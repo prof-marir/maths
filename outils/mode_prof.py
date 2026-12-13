@@ -271,6 +271,27 @@ def valmont(s, f, emp):
                  "async function profIn(){if(await ProfSite.verifier($('#ppw').value||'')){ProfSite.activer();PROF=true;render()}else toast('Mot de passe incorrect.')}", f)
     s = remplace(s, "function prof(a){if(!PROF){", "function prof(a){if(!PROF&&window.ProfSite&&ProfSite.actif())PROF=true;if(!PROF){", f)
     s = remplace(s, "onclick=\"PROF=false;go('set')\"", "onclick=\"PROF=false;if(window.ProfSite)ProfSite.quitter();go('set')\"", f)
+    # Sur le site, la progression part toute seule dans le tableau de bord : plus de bilan à envoyer ni de sauvegarde
+    def retire_section(t, debut):
+        i = t.find(debut)
+        if i < 0 or t.count(debut) != 1:
+            sys.exit(f"{f} : section introuvable : {debut[:60]!r}")
+        j = t.find("</section>", i) + len("</section>")
+        return t[:i] + t[j:]
+    s = retire_section(s, '<section class="card"><h2>📤 Envoyer mon bilan à mon enseignant·e</h2>')
+    s = retire_section(s, '<section class="card"><h2>💾 Sauvegarde</h2>')
+    i = s.find('<section class="card"><h2>📊 Tableau de classe</h2>')
+    j = s.find("</section>", i) + len("</section>")
+    if i < 0:
+        sys.exit(f"{f} : tableau de classe introuvable")
+    s = s[:i] + ('<section class="card"><h2>📊 Suivi de la classe</h2><p>Le suivi est automatique : la progression de chaque élève connecté '
+                 '(missions, étoiles, réussite, temps, défis brevet, notions à retravailler) arrive toute seule dans le tableau de bord. '
+                 'Plus besoin d’importer de sauvegardes.</p><a class="btn" href="tableau-de-bord.html?app=' + f[:-5] + '" style="text-decoration:none">'
+                 'Ouvrir le suivi des élèves</a></section>') + s[j:]
+    s = remplace(s, "if(S.intro&&S.xp>=60&&", "if(false&&", f)
+    s = re.sub(r" Pense à envoyer ton bilan à ton enseignant·e : [^']*", "", s)
+    s = remplace(s, "de suivre la classe à partir des sauvegardes des élèves et de créer", "de créer", f)
+    s = remplace(s, "Fiches d’exercices à imprimer, tableau de classe, codes de séance.", "Fiches d’exercices à imprimer, codes de séance, suivi de la classe.", f)
     return ajoute_tete(s, f)
 
 
