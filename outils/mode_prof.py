@@ -246,6 +246,12 @@ def cap(s, f, emp):
     s = remplace(s, "function quitProf(){lockProf();", "function quitProf(){if(window.ProfSite)ProfSite.quitter();lockProf();", f)
     # Sur le site, la progression part toute seule dans le tableau de bord : plus de sauvegarde à rappeler ni de bilan à transmettre
     s = remplace(s, "function bkRemind(){", "function bkRemind(){return'';", f)
+    s = remplace(s, "<h2>Mes badges et ma sauvegarde</h2>", "<h2>Mes badges</h2>", f)
+    i = s.find('\n <div class="panel"><div class="panel-title"><span class="panel-icon">⇩</span><div><h3>Sauvegarde et restauration</h3>')
+    j = s.find('<div id="bkm"></div></div>', i)
+    if i < 0 or j < 0:
+        sys.exit(f"{f} : bloc « Sauvegarde et restauration » introuvable")
+    s = s[:i] + s[j + len('<div id="bkm"></div></div>'):]  # sauvegarde inutile : la progression est enregistrée en ligne
     s = remplace(s, "${k('Enseignant','prof','',c=='prof')}", "", f)  # onglet devenu inutile (suivi dans le tableau de bord)
     i = s.find('<h3 class="subheading">Mon bilan pour mon enseignant</h3>')
     j = s.find('<div id="cbm"></div>', i)
