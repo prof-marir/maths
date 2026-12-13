@@ -166,7 +166,7 @@
   };
   const DOMAINE = "eleves.maths-lp.fr";
   const NOMS = { "appli-3pm": "Maths 3PM", "cap-brevet": "Cap sur le Brevet", "talents-valmont-1": "Valmont 1", "talents-valmont-2": "Valmont 2",
-    "automatismes-challenge": "Automatismes", "pourcentages-challenge": "Pourcentages", "3pm": "Fiches 3e", "1re": "Fiches 1re", "terminale": "Fiches Tle", "accueil": "Accueil" };
+    "automatismes-challenge": "Automatismes", "pourcentages-challenge": "Pourcentages", "automatismes-brevet": "Automatismes du Brevet", "proportionnalite": "Proportionnalité", "pythagore": "Pythagore", "thales": "Thalès", "3pm": "Fiches 3e", "1re": "Fiches 1re", "terminale": "Fiches Tle", "accueil": "Accueil" };
   const MOTS = ["lapin", "tigre", "soleil", "nuage", "pomme", "fusee", "robot", "dauphin", "volcan", "cactus", "planete", "girafe", "orange", "guitare",
     "banane", "comete", "pirate", "chateau", "olive", "koala", "panda", "zebre", "citron", "requin", "ballon", "cerise", "mouette", "renard", "tortue", "flocon"];
 
@@ -347,6 +347,33 @@ service cloud.firestore {
   const capLp = (S, id) => [1, 2, 3, 4].filter(l => S.lp && S.lp[id] && S.lp[id][l] && S.lp[id][l].p).length;
   const capStatut = (S, id) => { const s = capStc(S, id), p = pc(s.o, s.d) || 0; return !s.d ? "Non commencé" : (p >= 80 && s.d >= 5 ? "Maîtrisé" : "En cours"); };
 
+  /* Les 4 applis d'automatismes 3PM : progression par exercice (1 à 60, niveaux de 20), XP et tests sur 20 */
+  const CAT4 = {"automatismes-brevet": {"cats": ["Nombres et calculs", "Espace et géométrie", "Données et fonctions", "Algorithmique"], "c": "000000000000111111220000000000100000111110111111112222222033"}, "proportionnalite": {"cats": ["Proportionnalité", "Pourcentages", "Échelles", "Grandeurs"], "c": "000111121030122133131122031133021120313211123313203121332103"}, "pythagore": {"cats": ["Identification", "Calcul", "Applications", "Réciproque"], "c": "001101111111102222221133331122222111111133331222122102113320"}, "thales": {"cats": ["Identification", "Calcul", "Applications", "Réciproque"], "c": "000011110111111111221111111111333311222211111111333300302222"}};
+  function auto3pmSuivi(app, cp, cg) {
+    const cats = CAT4[app].cats, catDe = id => cats[+CAT4[app].c[id - 1]], niv = id => Math.floor((id - 1) / 20) + 1;
+    const lire = d => ({ p: J(d[cp]) || {}, g: J(d[cg]) || {} });
+    return {
+      lire, cols: ["XP", "Réussis", "Sans aide ★", "Niveau 1", "Niveau 2", "Niveau 3", "Meilleure série", "Tests", "Meilleur test", "Dernier test"],
+      ligne({ p, g }) {
+        const ids = Object.keys(p).map(Number), parf = ids.filter(i => p[i] === "perfect").length, h = g.hist || [], der = h[h.length - 1];
+        const n = l => ids.filter(i => niv(i) === l).length + "/20";
+        return [C(g.xp || 0), C(`${ids.length}/60`), C(parf), C(n(1)), C(n(2)), C(n(3)), C(g.best || 0), C(g.tests || 0),
+          C(g.tests ? `${g.bestTest || 0}/20` : null), C(der ? `${der.s}/20 (${jour(der.d)})` : null)];
+      },
+      detail({ p, g }) {
+        const l = cats.map(c => { const ids = Array.from({ length: 60 }, (_, i) => i + 1).filter(i => catDe(i) === c); return [c, ids.filter(i => p[i]).length, ids.length]; });
+        const grille = [1, 2, 3].map(lv => `<div style="margin:6px 0"><b>Niveau ${lv}</b> ${Array.from({ length: 20 }, (_, i) => { const id = (lv - 1) * 20 + i + 1, s = p[id];
+          return `<span title="Exercice ${id} · ${esc(catDe(id))}" style="display:inline-block;width:26px;text-align:center;margin:2px;border-radius:6px;padding:2px 0;font-size:.78rem;background:${s === "perfect" ? "#d3f0d9" : s ? "#fff3c4" : "#eeeaf6"}">${id}</span>`; }).join("")}</div>`).join("");
+        const t = (g.hist || []).slice().reverse().map(x => `<tr><td>${esc(jour(x.d))}</td><td><b>${x.s}/20</b></td></tr>`);
+        return `<h3>Exercices</h3><p class="doux">Vert : réussi sans aide (★) · jaune : réussi avec aide · gris : pas encore réussi.</p>${grille}
+          <h3>Réussite par domaine</h3>${barres(l)}<h3>Tests sur 20</h3>${tableau(["Date", "Note"], t)}${g.tests && !(g.hist || []).length ? `<p class="doux">${g.tests} test(s) passé(s) avant la mise en ligne du suivi · meilleur : ${g.bestTest}/20.</p>` : ""}`;
+      },
+      classe(liste) {
+        const l = cats.map(c => { const ids = Array.from({ length: 60 }, (_, i) => i + 1).filter(i => catDe(i) === c); return [c, liste.reduce((a, x) => a + ids.filter(i => x.p[i]).length, 0), ids.length * liste.length]; });
+        return `<h2>Exercices réussis par la classe, par domaine</h2>${barres(l)}`;
+      },
+    };
+  }
   const SUIVI = {
     "talents-valmont-1": valmont("tdv_v1", false),
     "talents-valmont-2": valmont("tdv_s2", true),
@@ -401,6 +428,10 @@ service cloud.firestore {
         return `<h3>Séances</h3>${tableau(["Date", "Type", "Niveau", "Note", "Durée", "Remarques"], h)}`;
       },
     },
+    "automatismes-brevet": auto3pmSuivi("automatismes-brevet", "automatismes_3pm_progress_v1", "automatismes_3pm_game_v1"),
+    "proportionnalite": auto3pmSuivi("proportionnalite", "automatismes_3pm_prop_progress_v1", "automatismes_3pm_prop_game_v1"),
+    "pythagore": auto3pmSuivi("pythagore", "automatismes_3pm_pythagore_progress_v1", "automatismes_3pm_pythagore_game_v1"),
+    "thales": auto3pmSuivi("thales", "automatismes_3pm_thales_progress_v1", "automatismes_3pm_thales_game_v1"),
     "appli-3pm": {
       cle: "maths3pm-eleve",
       cols: ["Chapitres commencés", "Exercices faits", "Réussis sans correction", "Évaluations rendues", "Moyenne des évaluations", "Temps"],
@@ -445,7 +476,8 @@ service cloud.firestore {
     if (manque.length) {
       $("actInfo").textContent = `Chargement de ${manque.length} progression${manque.length > 1 ? "s" : ""}…`;
       await Promise.all(manque.map(e => FB.getDoc(FB.doc(db, "eleves", e.uid, "apps", app)).then(s => {
-        cache[e.uid] = { S: s.exists() ? J(((s.data() || {}).data || {})[def.cle]) : null, maj: majDe(e) };
+        const d = s.exists() ? ((s.data() || {}).data || {}) : null;
+        cache[e.uid] = { S: d ? (def.lire ? def.lire(d) : J(d[def.cle])) : null, maj: majDe(e) };
       }).catch(() => { cache[e.uid] = { S: null, maj: -1 }; })));
     }
     if ($("actApp").value !== app) return;

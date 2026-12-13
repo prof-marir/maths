@@ -17,6 +17,13 @@
   const PRESENCE_S = 120;                          // présence et temps passé : toutes les 2 min
   const SYNC_S = 30;                               // progression : envoyée au plus toutes les 30 s si elle a changé
 
+  /* Résumé commun des 4 applis d'automatismes 3PM (60 exercices, XP, tests sur 20) */
+  function auto3pm(cp, cg) {
+    return d => { const p = lireJSON(d[cp]) || {}, g = lireJSON(d[cg]); if (!g && !Object.keys(p).length) return "";
+      const ok = Object.keys(p).length, h = (g && g.hist) || [];
+      return `${(g && g.xp) || 0} XP · ${ok}/60 exercices réussis` + (h.length ? ` · dernier test ${h[h.length - 1].s}/20` : g && g.tests ? ` · meilleur test ${g.bestTest}/20` : ""); };
+  }
+
   /* Données de chaque application dans le navigateur (clés localStorage) et leur résumé pour le prof */
   const APPS = {
     "appli-3pm": { nom: "Maths 3PM avec Algo", cles: ["maths3pm-eleve", "maths3pm-brouillon", "maths3pm-brouillon-pos"],
@@ -34,6 +41,10 @@
       resume: d => { const s = lireJSON(d.automatismes_challenge_v1); return s ? `${s.xp || 0} XP · niveau ${s.un || 1} · ${s.ok || 0}/${s.tot || 0} réussies` : ""; } },
     "pourcentages-challenge": { nom: "Pourcentages Challenge", cles: ["pcc_v1"],
       resume: d => { const s = lireJSON(d.pcc_v1); return s ? `${s.xp || 0} XP · niveau ${s.un || 1}` : ""; } },
+    "automatismes-brevet": { nom: "Automatismes du Brevet", cles: ["automatismes_3pm_progress_v1", "automatismes_3pm_game_v1"], resume: auto3pm("automatismes_3pm_progress_v1", "automatismes_3pm_game_v1") },
+    "proportionnalite": { nom: "Proportionnalité et pourcentage", cles: ["automatismes_3pm_prop_progress_v1", "automatismes_3pm_prop_game_v1"], resume: auto3pm("automatismes_3pm_prop_progress_v1", "automatismes_3pm_prop_game_v1") },
+    "pythagore": { nom: "Théorème de Pythagore", cles: ["automatismes_3pm_pythagore_progress_v1", "automatismes_3pm_pythagore_game_v1"], resume: auto3pm("automatismes_3pm_pythagore_progress_v1", "automatismes_3pm_pythagore_game_v1") },
+    "thales": { nom: "Théorème de Thalès", cles: ["automatismes_3pm_thales_progress_v1", "automatismes_3pm_thales_game_v1"], resume: auto3pm("automatismes_3pm_thales_progress_v1", "automatismes_3pm_thales_game_v1") },
     "3pm": { nom: "Fiches 3e" }, "1re": { nom: "Fiches 1re" }, "terminale": { nom: "Fiches Terminale" },
     "accueil": { nom: "Accueil" },
   };
@@ -144,6 +155,9 @@
       champs: (id, cl) => [['input[onchange*="S.nom="]', id], ['input[onchange*="S.cl="]', cl], ["#tn", NOM], ["#tp", id], ["#tc", cl]] },
   };
   IDENTITE["talents-valmont-2"] = IDENTITE["talents-valmont-1"];
+  ["automatismes-brevet", "proportionnalite", "pythagore", "thales"].forEach(k => {
+    IDENTITE[k] = { champs: (id, cl) => [["#inputStudentLastName", NOM], ["#inputStudentFirstName", id]] };
+  });
   const global = nom => { try { return Function(`return typeof ${nom} !== "undefined" ? ${nom} : null`)(); } catch (e) { return null; } };
   function identite() {
     const def = IDENTITE[APP]; if (!def || !eleve) return;

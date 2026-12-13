@@ -1,0 +1,2999 @@
+<!DOCTYPE html>
+<html lang="fr" data-author="@MARIR.A">
+<!--
+  ============================================================================
+  Automatismes du Brevet — 3e Prépa-Métiers
+  Auteur : @MARIR.A
+  © 2026 @MARIR.A — Tous droits réservés.
+  Cette application est une œuvre originale protégée par le droit d'auteur.
+  Toute copie, modification, republication ou redistribution, en tout ou partie,
+  sans l'autorisation écrite de son auteur est interdite.
+  Signature : @MARIR.A | Réf. de création : MARIRA-3PM-2026-11
+  ============================================================================
+-->
+<head>
+<meta name="author" content="@MARIR.A">
+<meta name="copyright" content="© 2026 @MARIR.A — Tous droits réservés">
+<meta name="application-name" content="Automatismes du Brevet — @MARIR.A">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Automatismes du Brevet — 3e Prépa-Métiers</title>
+<!-- Chargement de Tailwind CSS pour l'adaptabilité et les utilitaires -->
+
+<style>
+/* Mise en page utilitaire intégrée (aucune connexion Internet requise) */
+*,::before,::after{box-sizing:border-box;border:0 solid #e2e8f0}
+html{line-height:1.5;-webkit-text-size-adjust:100%}
+body{margin:0;line-height:inherit}
+h1,h2,h3,h4,p,figure,blockquote,dl,dd{margin:0}h1,h2,h3,h4{font-size:inherit;font-weight:inherit}
+ol,ul{list-style:none;margin:0;padding:0}
+button,input,select,textarea{font-family:inherit;font-size:100%;line-height:inherit;color:inherit;margin:0;padding:0}
+button{background-color:transparent;background-image:none;cursor:pointer}
+table{border-collapse:collapse;text-indent:0;border-color:inherit}
+svg,img{display:block;vertical-align:middle}
+::placeholder{color:#9ca3af}
+.bg-amber-200{background-color:#fde68a}
+.bg-amber-50{background-color:#fffbeb}
+.bg-amber-600{background-color:#d97706}
+.bg-blue-100{background-color:#dbeafe}
+.bg-blue-600{background-color:#2563eb}
+.bg-green-100{background-color:#dcfce7}
+.bg-green-50\/40{background-color:rgba(240,253,244,0.4)}
+.bg-red-100{background-color:#fee2e2}
+.bg-red-50{background-color:#fef2f2}
+.bg-red-50\/40{background-color:rgba(254,242,242,0.4)}
+.bg-red-600{background-color:#dc2626}
+.bg-slate-100{background-color:#f1f5f9}
+.bg-slate-200{background-color:#e2e8f0}
+.bg-slate-50{background-color:#f8fafc}
+.bg-slate-50\/60{background-color:rgba(248,250,252,0.6)}
+.bg-slate-900{background-color:#0f172a}
+.bg-white{background-color:#ffffff}
+.block{display:block}
+.border{border-width:1px}
+.border-2{border-width:2px}
+.border-amber-200{border-color:#fde68a}
+.border-amber-400{border-color:#fbbf24}
+.border-b{border-bottom-width:1px}
+.border-collapse{border-collapse:collapse}
+.border-red-200{border-color:#fecaca}
+.border-slate-100{border-color:#f1f5f9}
+.border-slate-200{border-color:#e2e8f0}
+.border-slate-300{border-color:#cbd5e1}
+.border-t{border-top-width:1px}
+.col-span-2{grid-column:span 2/span 2}
+.duration-300{transition-duration:.3s}
+.flex{display:flex}
+.flex-1{flex:1 1 0%}
+.flex-col{flex-direction:column}
+.flex-wrap{flex-wrap:wrap}
+.font-bold{font-weight:700}
+.font-extrabold{font-weight:800}
+.font-medium{font-weight:500}
+.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+.font-normal{font-weight:400}
+.font-semibold{font-weight:600}
+.gap-1{gap:0.25rem}
+.gap-1\.5{gap:0.375rem}
+.gap-2{gap:0.5rem}
+.gap-3{gap:0.75rem}
+.gap-3\.5{gap:0.875rem}
+.gap-4{gap:1rem}
+.gap-5{gap:1.25rem}
+.grid{display:grid}
+.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}
+.h-2\.5{height:0.625rem}
+.h-full{height:100%}
+.hidden{display:none}
+.inline-block{display:inline-block}
+.inline-flex{display:inline-flex}
+.items-center{align-items:center}
+.items-start{align-items:flex-start}
+.justify-between{justify-content:space-between}
+.justify-end{justify-content:flex-end}
+.leading-none{line-height:1}
+.leading-relaxed{line-height:1.625}
+.max-h-\[62vh\]{max-height:62vh}
+.max-w-4xl{max-width:56rem}
+.max-w-lg{max-width:32rem}
+.mb-1{margin-bottom:0.25rem}
+.mb-1\.5{margin-bottom:0.375rem}
+.mb-2{margin-bottom:0.5rem}
+.mb-2\.5{margin-bottom:0.625rem}
+.mb-3{margin-bottom:0.75rem}
+.mb-4{margin-bottom:1rem}
+.mb-5{margin-bottom:1.25rem}
+.mb-6{margin-bottom:1.5rem}
+.min-w-\[200px\]{min-width:200px}
+.ml-auto{margin-left:auto}
+.mt-2{margin-top:0.5rem}
+.mx-auto{margin-left:auto;margin-right:auto}
+.outline-none{outline:2px solid transparent;outline-offset:2px}
+.overflow-hidden{overflow:hidden}
+.overflow-x-auto{overflow-x:auto}
+.overflow-y-auto{overflow-y:auto}
+.p-2\.5{padding:0.625rem}
+.p-3{padding:0.75rem}
+.p-3\.5{padding:0.875rem}
+.p-4{padding:1rem}
+.pb-4{padding-bottom:1rem}
+.pr-1{padding-right:0.25rem}
+.pt-2{padding-top:0.5rem}
+.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}
+.px-2{padding-left:0.5rem;padding-right:0.5rem}
+.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}
+.px-3{padding-left:0.75rem;padding-right:0.75rem}
+.px-4{padding-left:1rem;padding-right:1rem}
+.px-5{padding-left:1.25rem;padding-right:1.25rem}
+.px-6{padding-left:1.5rem;padding-right:1.5rem}
+.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}
+.py-1{padding-top:0.25rem;padding-bottom:0.25rem}
+.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}
+.py-2{padding-top:0.5rem;padding-bottom:0.5rem}
+.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}
+.py-4{padding-top:1rem;padding-bottom:1rem}
+.py-8{padding-top:2rem;padding-bottom:2rem}
+.rounded{border-radius:.25rem}
+.rounded-full{border-radius:9999px}
+.rounded-lg{border-radius:.5rem}
+.rounded-md{border-radius:.375rem}
+.rounded-xl{border-radius:.75rem}
+.shadow{box-shadow:0 1px 3px rgba(0,0,0,.1),0 1px 2px rgba(0,0,0,.06)}
+.shadow-sm{box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.text-2xl{font-size:1.5rem;line-height:2rem}
+.text-3xl{font-size:1.875rem;line-height:2.25rem}
+.text-\[11px\]{font-size:11px}
+.text-amber-400{color:#fbbf24}
+.text-amber-900{color:#78350f}
+.text-amber-950{color:#451a03}
+.text-base{font-size:1rem;line-height:1.5rem}
+.text-blue-700{color:#1d4ed8}
+.text-blue-800{color:#1e40af}
+.text-center{text-align:center}
+.text-green-800{color:#166534}
+.text-left{text-align:left}
+.text-red-700{color:#b91c1c}
+.text-red-800{color:#991b1b}
+.text-slate-300{color:#cbd5e1}
+.text-slate-500{color:#64748b}
+.text-slate-600{color:#475569}
+.text-slate-700{color:#334155}
+.text-slate-800{color:#1e293b}
+.text-slate-900{color:#0f172a}
+.text-sm{font-size:.875rem;line-height:1.25rem}
+.text-white{color:#ffffff}
+.text-xl{font-size:1.25rem;line-height:1.75rem}
+.text-xs{font-size:.75rem;line-height:1rem}
+.tracking-wider{letter-spacing:.05em}
+.transition-all{transition:all .15s ease}
+.underline{text-decoration-line:underline}
+.uppercase{text-transform:uppercase}
+.w-36{width:9rem}
+.w-full{width:100%}
+.whitespace-pre-line{white-space:pre-line}
+.divide-slate-200>:not([hidden])~:not([hidden]){border-color:#e2e8f0}
+.divide-y>:not([hidden])~:not([hidden]){border-top-width:1px}
+.space-y-2>:not([hidden])~:not([hidden]){margin-top:0.5rem}
+@media(min-width:640px){.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:768px){.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1024px){.lg\:col-span-5{grid-column:span 5/span 5}
+.lg\:col-span-7{grid-column:span 7/span 7}
+.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}}
+.focus\:border-blue-600:focus{border-color:#2563eb}
+.hover\:bg-amber-700:hover{background-color:#b45309}
+.hover\:bg-red-700:hover{background-color:#b91c1c}
+.hover\:bg-slate-100:hover{background-color:#f1f5f9}
+.hover\:bg-slate-200:hover{background-color:#e2e8f0}
+.hover\:text-red-600:hover{color:#dc2626}
+.visual-stage table{border-collapse:collapse;margin:8px auto;font-size:1.15rem}
+.visual-stage th,.visual-stage td{border:1.5px solid #94a3b8;padding:9px 22px;text-align:center;background:#fff}
+.visual-stage th{background:#eff6ff;color:#1e3a8a;font-family:Georgia,serif;font-style:italic}
+.visual-stage svg{max-width:100%}
+
+  :root {
+    --bg-color: #edf2f7;
+    --card-bg: #ffffff;
+    --border-color: #cbd5e1;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --primary-blue: #1a56db;
+    --primary-blue-hover: #1e40af;
+    --hint-bg: #fef9c3;
+    --hint-border: #facc15;
+    --success-bg: #dcfce7;
+    --success-border: #22c55e;
+    --error-bg: #fee2e2;
+    --error-border: #ef4444;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background-color: var(--bg-color);
+    background-image: 
+      radial-gradient(#cbd5e1 1px, transparent 1px),
+      radial-gradient(#e2e8f0 1px, var(--bg-color) 1px);
+    background-size: 24px 24px;
+    background-position: 0 0, 12px 12px;
+    color: var(--text-main);
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .app-container {
+    max-width: 1180px;
+    margin: 0 auto;
+  }
+
+  /* EN-TÊTE */
+  .header-titles h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.65rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 4px;
+  }
+
+  .header-titles p {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .theme-select {
+    padding: 8px 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    background: #fff;
+    font-size: 0.85rem;
+    color: var(--text-main);
+    cursor: pointer;
+    height: 44px;
+    outline: none;
+  }
+
+  .theme-select:focus {
+    border-color: var(--primary-blue);
+  }
+
+  .nav-group {
+    display: flex;
+    align-items: stretch;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    height: 44px;
+  }
+
+  .nav-arrow {
+    background: #fff;
+    border: none;
+    padding: 0 14px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text-muted);
+    transition: background 0.15s, color 0.15s;
+  }
+
+  .nav-arrow:hover {
+    background: #f1f5f9;
+    color: var(--text-main);
+  }
+
+  .nav-center-btn {
+    background: #fff;
+    border: none;
+    border-left: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    padding: 4px 18px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-width: 175px;
+    transition: background 0.15s;
+  }
+
+  .nav-center-btn:hover {
+    background: #f8fafc;
+  }
+
+  .nav-center-btn .ex-title {
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--text-main);
+    line-height: 1.2;
+  }
+
+  .nav-center-btn .ex-level {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    line-height: 1.2;
+  }
+
+  .btn-random {
+    height: 44px;
+    padding: 0 16px;
+    background: #fff;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-weight: 500;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .btn-random:hover {
+    background: #f8fafc;
+    border-color: #94a3b8;
+  }
+
+  .btn-test-mode {
+    height: 44px;
+    padding: 0 16px;
+    background: #d97706;
+    color: #ffffff;
+    border: 1px solid #b45309;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 1px 3px rgba(217, 119, 6, 0.3);
+  }
+
+  .btn-test-mode:hover {
+    background: #b45309;
+  }
+
+  .btn-memo {
+    height: 44px;
+    padding: 0 16px;
+    background: #eff6ff;
+    color: #1d4ed8;
+    border: 1.5px solid #93c5fd;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .btn-memo:hover {
+    background: #dbeafe;
+    border-color: #60a5fa;
+  }
+
+  /* CARTES PRINCIPALES */
+  .card {
+    background: var(--card-bg);
+    border: 1px solid #dbe2ea;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    padding: 22px;
+  }
+
+  .left-card-title {
+    font-family: Georgia, "Times New Roman", serif;
+    font-style: italic;
+    color: #475569;
+    font-size: 1.02rem;
+    margin-bottom: 14px;
+  }
+
+  .visual-stage {
+    width: 100%;
+    min-height: 335px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  /* BARRE D'ÉTAPES */
+  .steps-bar {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 12px;
+    flex-wrap: wrap;
+  }
+
+  .step-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+  }
+
+  .step-badge {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    border: 1px solid #94a3b8;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: #fff;
+  }
+
+  .step-item.active {
+    color: #0f172a;
+    font-weight: 600;
+  }
+
+  .step-item.active .step-badge {
+    border-color: #0f172a;
+  }
+
+  .step-item.active .step-label {
+    background: #fef08a;
+    padding: 2px 8px;
+    border-radius: 4px;
+  }
+
+  .question-text {
+    font-size: 0.96rem;
+    line-height: 1.55;
+    color: #1e293b;
+    margin-bottom: 18px;
+  }
+
+  /* BOUTONS QCM & SAISIE */
+  .choices-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .choice-btn {
+    flex: 1;
+    min-width: 115px;
+    padding: 10px 14px;
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-weight: 500;
+    color: #1e293b;
+    cursor: pointer;
+    transition: all 0.15s;
+    text-align: center;
+  }
+
+  .choice-btn:hover {
+    background: #f8fafc;
+    border-color: #64748b;
+  }
+
+  .choice-btn.selected {
+    background: #eff6ff;
+    border: 2px solid var(--primary-blue);
+    color: var(--primary-blue);
+    font-weight: 600;
+  }
+
+  .input-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+
+  .answer-input {
+    flex: 1;
+    max-width: 260px;
+    padding: 10px 14px;
+    font-size: 1rem;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+
+  .answer-input:focus {
+    border-color: var(--primary-blue);
+  }
+
+  .unit-label {
+    font-weight: 600;
+    color: #475569;
+  }
+
+  /* TABLEAU RÉCAPITULATIF (STYLE TABLEAU DE VARIATIONS) */
+  .workspace-table {
+    width: 100%;
+    border: 1.5px solid #334155;
+    border-collapse: collapse;
+    margin-bottom: 18px;
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .workspace-table tr {
+    border-bottom: 1px solid #334155;
+  }
+
+  .workspace-table td.left-col {
+    width: 98px;
+    text-align: center;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 600;
+    padding: 12px 8px;
+    border-right: 1.5px solid #334155;
+    background: #fff;
+  }
+
+  .workspace-table td.right-col {
+    padding: 12px 16px;
+    font-size: 0.92rem;
+  }
+
+  .striped-zone {
+    height: 105px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #f8fafc,
+      #f8fafc 8px,
+      #f1f5f9 8px,
+      #f1f5f9 16px
+    );
+    text-align: center;
+    color: #94a3b8;
+    font-size: 0.9rem;
+    vertical-align: middle;
+  }
+
+  .striped-zone.resolved {
+    background: #f0fdf4;
+    color: #14532d;
+    font-weight: 500;
+  }
+
+  /* BOUTONS D'ACTION & INDICES */
+  .btn-hint-link {
+    background: none;
+    border: none;
+    color: #475569;
+    text-decoration: underline;
+    cursor: pointer;
+    font-size: 0.88rem;
+    padding: 4px 0;
+  }
+
+  .btn-hint-link:hover { color: #0f172a; }
+  .btn-hint-link:disabled { color: #94a3b8; text-decoration: none; cursor: default; }
+
+  .btn-verify {
+    background: var(--primary-blue);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 22px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-verify:hover { background: var(--primary-blue-hover); }
+
+  .btn-next {
+    background: #16a34a;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 10px 18px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: none;
+    transition: background 0.15s;
+  }
+
+  .btn-next:hover { background: #15803d; }
+
+  .hint-box {
+    background: var(--hint-bg);
+    border: 1px solid var(--hint-border);
+    border-left: 4px solid #eab308;
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: #1e293b;
+  }
+
+  .feedback-banner {
+    margin-bottom: 14px;
+    padding: 11px 14px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: none;
+  }
+
+  .feedback-banner.success {
+    display: block;
+    background: var(--success-bg);
+    border: 1px solid var(--success-border);
+    color: #14532d;
+  }
+
+  .feedback-banner.error {
+    display: block;
+    background: var(--error-bg);
+    border: 1px solid var(--error-border);
+    color: #7f1d1d;
+  }
+
+  /* FENÊTRE MODALE DE PROGRESSION */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.5);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 16px;
+  }
+
+  .modal-overlay.open {
+    display: flex;
+  }
+
+  .modal-card {
+    background: #fff;
+    width: 100%;
+    max-width: 680px;
+    max-height: 90vh;
+    overflow-y: auto;
+    border-radius: 8px;
+    padding: 26px 28px;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+  }
+
+  .btn-close-modal {
+    background: #fff;
+    border: 1.5px solid #3b82f6;
+    color: #1e293b;
+    padding: 6px 16px;
+    border-radius: 6px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+
+  .btn-close-modal:hover { background: #eff6ff; }
+
+  .ex-grid {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 6px;
+  }
+
+  @media (max-width: 640px) {
+    .ex-grid { grid-template-columns: repeat(6, 1fr); }
+  }
+
+  .ex-cell {
+    aspect-ratio: 1;
+    border: 1px solid #cbd5e1;
+    background: #fff;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #1e293b;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    transition: all 0.12s;
+  }
+
+  .ex-cell:hover {
+    border-color: #64748b;
+    background: #f8fafc;
+  }
+
+  .ex-cell.current {
+    border: 2px solid #eab308;
+    background: #fefce8;
+    font-weight: 700;
+  }
+
+  .ex-cell.done-assisted {
+    background: #dcfce7;
+    border-color: #4ade80;
+    color: #14532d;
+  }
+
+  .ex-cell.done-perfect {
+    background: #bbf7d0;
+    border-color: #16a34a;
+    color: #14532d;
+    font-weight: 700;
+  }
+
+  .ex-cell.done-perfect::after {
+    content: "★";
+    font-size: 0.55rem;
+    position: absolute;
+    bottom: 1px;
+    right: 3px;
+    color: #15803d;
+  }
+.tool-badge{display:inline-block;background:#e0e7ff;color:#4338ca;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:3px 10px;border-radius:5px}
+.btn-indigo{background:#4f46e5;color:#fff;font-weight:600;font-size:.9rem;padding:10px 20px;border-radius:8px;border:0;box-shadow:0 1px 3px rgba(79,70,229,.35);transition:background .15s}
+.btn-indigo:hover{background:#4338ca}
+.btn-verify-tool{height:44px;padding:0 14px;background:#fff;color:#4338ca;border:1.5px solid #c7d2fe;border-radius:6px;font-weight:600;font-size:.88rem;display:inline-flex;align-items:center;gap:6px;transition:all .15s}
+.btn-verify-tool:hover{background:#eef2ff;border-color:#818cf8}
+.vt-label{display:block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#334155;margin-bottom:6px}
+.vt-input{width:100%;border:2px solid #cbd5e1;border-radius:8px;padding:10px 12px;font-size:.92rem;background:#fff;outline:none}
+.vt-input:focus{border-color:#4f46e5}
+.vt-code{font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}
+.vt-row{display:grid;grid-template-columns:1fr;gap:14px;margin-top:16px}
+@media(min-width:640px){.vt-row{grid-template-columns:1fr 1.3fr}}
+.vt-result{margin-top:16px;border-radius:10px;padding:14px 16px;font-size:.9rem;line-height:1.5;border:2px solid}
+.vt-ok{background:#dcfce7;border-color:#22c55e;color:#14532d}
+.vt-warn{background:#fef3c7;border-color:#f59e0b;color:#78350f}
+.vt-ko{background:#fee2e2;border-color:#ef4444;color:#7f1d1d}
+.vt-result b.t{display:block;font-size:1rem;margin-bottom:4px}
+.fp-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:1.25rem;font-weight:800;letter-spacing:.08em;color:#1e1b4b;margin:2px 0}
+.lock-chip{display:inline-block;font-size:.72rem;font-weight:600;color:#4338ca;background:#eef2ff;border:1px solid #c7d2fe;border-radius:999px;padding:2px 10px}
+.ta-right{text-align:right}
+.vt-roster{margin-top:16px;border:1px dashed #c7d2fe;border-radius:8px;background:#f8faff}
+.vt-roster summary{cursor:pointer;padding:9px 12px;font-size:.85rem;font-weight:600;color:#4338ca}
+.vt-roster p{font-size:.78rem;color:#475569;padding:0 12px 8px;line-height:1.45}
+.vt-roster textarea{width:calc(100% - 24px);margin:0 12px 12px;font-size:.85rem;resize:vertical}
+.mt4{margin-top:1rem}
+/* ---- Aide à la saisie ---- */
+.keypad{display:flex;flex-wrap:wrap;gap:8px;margin:-6px 0 16px}
+.key{min-width:38px;height:34px;padding:0 12px;border:1px solid #cbd5e1;border-bottom-width:3px;border-radius:8px;background:#f8fafc;color:#1e293b;font-weight:700;font-size:.95rem;transition:transform .08s,background .15s,border-color .15s}
+.key:hover{background:#eff6ff;border-color:#93c5fd}
+.key:active{transform:translateY(2px);border-bottom-width:1px}
+/* ---- Ardoise de brouillon ---- */
+.scratch{display:none;background:#fffbeb;border:2px dashed #fbbf24;border-radius:10px;padding:10px 14px 12px;margin-bottom:16px;animation:pop .25s ease}
+.scratch.open{display:block}
+.scratch-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.scratch-head span{font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:#b45309}
+.scratch-head button{font-size:.72rem;color:#92400e;text-decoration:underline;opacity:.8}
+.scratch textarea{width:100%;min-height:96px;resize:vertical;border:0;outline:none;background:transparent;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.95rem;line-height:1.6;color:#78350f}
+.scratch textarea::placeholder{color:#c08a4a}
+@keyframes pop{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+/* ---- Profil & XP ---- */
+.xp-card{position:relative;margin-top:20px;border-radius:14px;padding:16px 18px 18px;background:linear-gradient(145deg,#0b1224,#1b2740);color:#e2e8f0;box-shadow:0 8px 24px rgba(11,18,36,.28);overflow:hidden}
+.xp-card::before{content:"";position:absolute;inset:-40% -10% auto auto;width:240px;height:240px;background:radial-gradient(circle,rgba(56,189,248,.16),transparent 65%);pointer-events:none}
+.xp-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.xp-title{font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#94a3b8}
+.xp-pills{display:flex;gap:6px;align-items:center}
+.xp-level{background:#7c3aed;color:#fff;font-size:.75rem;font-weight:800;padding:4px 12px;border-radius:999px;box-shadow:0 2px 8px rgba(124,58,237,.5)}
+.xp-streak{background:rgba(251,146,60,.16);color:#fdba74;border:1px solid rgba(251,146,60,.4);font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;display:none}
+.xp-row{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin-bottom:8px;position:relative}
+.xp-total{font-size:1.9rem;font-weight:900;color:#38bdf8;letter-spacing:-.01em;line-height:1.1}
+.xp-rank{font-size:.8rem;font-weight:700;color:#a5b4fc;margin-left:8px}
+.xp-next{font-size:.82rem;color:#94a3b8}
+.xp-bar{height:10px;border-radius:999px;background:#334155;overflow:hidden;margin-bottom:14px}
+.xp-fill{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,#3b82f6,#60a5fa 60%,#38bdf8);transition:width .9s cubic-bezier(.2,.8,.2,1);box-shadow:0 0 12px rgba(96,165,250,.6)}
+.xp-badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.xp-badge{text-align:center;padding:10px 6px 9px;border-radius:10px;background:rgba(56,189,248,.1);border:1px solid rgba(125,211,252,.28);transition:transform .15s}
+.xp-badge:hover{transform:translateY(-2px)}
+.xp-badge .ic{font-size:1.5rem;line-height:1.2;display:block}
+.xp-badge .nm{display:block;margin-top:4px;font-size:.72rem;font-weight:800;color:#f1f5f9}
+.xp-badge.locked{background:rgba(148,163,184,.07);border-color:rgba(148,163,184,.15)}
+.xp-badge.locked .ic{filter:grayscale(1);opacity:.35}
+.xp-badge.locked .nm{color:#64748b}
+.xp-badge.fresh{animation:badgeIn .8s ease}
+@keyframes badgeIn{0%{transform:scale(.6);opacity:.2}60%{transform:scale(1.15)}100%{transform:none;opacity:1}}
+.xp-float{position:absolute;right:0;top:-6px;font-weight:900;font-size:1.15rem;color:#4ade80;opacity:0;pointer-events:none;text-shadow:0 2px 8px rgba(0,0,0,.4)}
+.xp-float.go{animation:floatUp 1.4s ease-out}
+@keyframes floatUp{0%{opacity:0;transform:translateY(10px) scale(.8)}15%{opacity:1;transform:translateY(0) scale(1.15)}100%{opacity:0;transform:translateY(-34px) scale(1)}}
+.xp-gain{display:inline-block;margin-left:8px;background:#0f172a;color:#4ade80;font-weight:800;font-size:.8rem;padding:2px 10px;border-radius:999px}
+.xp-detail{font-size:.75rem;color:#166534;margin-left:6px;font-weight:500}
+.xp-test-line{background:#0f172a;color:#7dd3fc;border-radius:12px;padding:12px 16px;font-weight:600;font-size:.92rem;margin-bottom:20px}
+.toast-zone{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);display:flex;flex-direction:column;gap:8px;align-items:center;z-index:80;pointer-events:none}
+.toast{background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:12px;padding:11px 18px;font-weight:700;font-size:.92rem;box-shadow:0 10px 30px rgba(0,0,0,.35);animation:toastIn .35s ease,toastOut .4s ease 3.6s forwards}
+.toast.level{background:linear-gradient(135deg,#6d28d9,#2563eb);border-color:#a78bfa;font-size:1rem}
+@keyframes toastIn{from{opacity:0;transform:translateY(14px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes toastOut{to{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.xp-fill{transition:none}.xp-float.go,.toast,.xp-badge.fresh,.scratch{animation:none}}
+@media(max-width:1023px){.left-col-wrap{display:contents}.left-col-wrap .xp-card{order:5;margin-top:0}}
+/* Signature de l'auteur : @MARIR.A */
+.signature-badge{display:inline-flex;align-items:center;height:44px;padding:0 24px;background:#fbd5e0;border:3px solid #fdb1a8;border-radius:10px;color:#1f2937;font-size:1.05rem;letter-spacing:.02em;box-shadow:0 2px 6px rgba(253,177,168,.35);user-select:none}
+.sig-footer{display:block!important;visibility:visible!important;opacity:1!important;max-width:1180px;margin:26px auto 14px;text-align:center;font-size:.78rem;color:#64748b;padding:0 16px}
+.sig-line{font-size:.8rem;color:#64748b;margin:2px 0 0}
+/* ---- Carte culture ---- */
+.fact-card{position:relative;margin-top:20px;padding:16px 20px 12px 24px;border:1px solid #dbe3f5;border-radius:14px;background:linear-gradient(135deg,#fff,#f4f7ff);box-shadow:0 1px 3px rgba(15,23,42,.06);overflow:hidden}
+.fact-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--fa,#6366f1)}
+.fact-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.fact-title{font-size:.74rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:#4f46e5}
+.fact-type{font-size:.72rem;font-weight:700;padding:3px 11px;border-radius:999px;background:var(--fb,#e0e7ff);color:var(--fc,#4338ca)}
+.fact-body{display:flex;gap:16px;align-items:flex-start;min-height:70px}
+.fact-icon{font-size:2.1rem;line-height:1.1}
+.fact-text{font-size:1rem;line-height:1.6;color:#1e293b;margin:0}
+.fact-src{margin:6px 0 0;font-size:.84rem;color:#64748b;font-style:italic}
+.fact-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:12px;padding-top:9px;border-top:1px dashed #dbe3f5;font-size:.76rem;color:#64748b}
+.fact-card.reward{border-color:#fbbf24;background:linear-gradient(135deg,#fffdf2,#fff6cf)}
+.fact-card.reward::before{background:linear-gradient(#f59e0b,#fbbf24)}
+.fact-card.reward .fact-title{color:#b45309}
+.fact-card.swap .fact-body{animation:factIn .55s ease}
+@keyframes factIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.fact-card.swap .fact-body{animation:none}}
+@media(max-width:1023px){.right-col-wrap{display:contents}.right-col-wrap .fact-card{order:4;margin-top:0}}
+
+/* --- Export PNG du résultat (ajout) --- */
+#btn-export{margin-top:6px;background:#15803d;color:#fff;border:0;border-radius:10px;font-size:1.05rem;font-weight:700;padding:14px 28px;cursor:pointer;box-shadow:0 4px 12px rgba(21,128,61,0.25);font-family:inherit;transition:background 0.2s}
+#btn-export:hover{background:#166534}
+#btn-export[disabled]{opacity:.6;cursor:wait}
+#export-msg{margin-top:12px;font-weight:600;font-size:.95rem}
+#export-msg.err{color:#b91c1c}
+#export-msg.ok{color:#15803d}
+#export-preview{display:none;max-width:100%;width:320px;height:auto;margin:14px auto 0;border:1px solid #cbd5e1;border-radius:10px;box-shadow:0 2px 8px rgba(0,0,0,0.08)}
+</style>
+<script src="prof.js"></script>
+<script src="compte/firebase.js"></script>
+<script src="compte/compte.js" data-app="automatismes-brevet"></script>
+<script src="accueil.js"></script>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- EN-TÊTE -->
+  <header class="flex flex-wrap justify-between items-center gap-4 mb-5">
+    <div class="header-titles">
+      <h1>Automatismes du Brevet — 3<sup>e</sup> Prépa-Métiers</h1>
+      <p id="headerSubtitle">Application destinée à la classe de 3<sup>e</sup> prépa-métiers : observe le support à gauche, puis réponds à la question étape par étape.</p>
+    </div>
+
+    <div id="teacherTool" style="margin-left:auto;align-self:flex-start;order:2">
+      <button class="btn-verify-tool" id="btnOpenVerify" title="Outil enseignant : contrôler l'authenticité d'une capture d'écran">🔐 Vérifier</button>
+    </div>
+
+    <!-- Contrôles du mode Entraînement -->
+    <div class="flex flex-wrap items-center gap-2" id="trainingHeaderControls" style="order:3">
+      <select id="themeFilter" class="theme-select" title="Filtrer par domaine">
+        <option value="ALL">Tous les domaines (60)</option>
+        <option value="Nombres et calculs">Nombres et calculs</option>
+        <option value="Espace et géométrie">Espace et géométrie</option>
+        <option value="Données et fonctions">Données, probabilités &amp; fonctions</option>
+        <option value="Algorithmique">Algorithmique et programmation</option>
+      </select>
+
+      <div class="nav-group">
+        <button class="nav-arrow" id="btnPrev" title="Exercice précédent">&#9666;</button>
+        <button class="nav-center-btn" id="btnOpenModal" title="Afficher ma grille de progression">
+          <span class="ex-title" id="navExTitle">Exercice 1 / 60</span>
+          <span class="ex-level" id="navExLevel">Niveau 1 - pour démarrer</span>
+        </button>
+        <button class="nav-arrow" id="btnNextArrow" title="Exercice suivant">&#9656;</button>
+      </div>
+
+      <button class="btn-random" id="btnRandom" title="Tirer un exercice au hasard">Au hasard</button>
+      <button class="btn-test-mode" id="btnOpenTestSetup" title="Lancer un test noté sur 20 sans indice">🎯 Test (/20)</button>
+      <button class="btn-memo" id="btnOpenMemo" title="Ouvrir le formulaire d'aide et d'exemples">📘 Mémo</button>
+      <span class="signature-badge" id="signatureBadge" data-author="@MARIR.A">@MARIR.A</span>
+    </div>
+
+    <!-- Bandeau affiché uniquement pendant le Mode Test -->
+    <div id="testActiveBanner" class="hidden w-full bg-amber-50 border-2 border-amber-400 rounded-lg p-3 flex-wrap justify-between items-center gap-3">
+      <div class="flex items-center gap-3">
+        <span class="bg-amber-600 text-white text-xs font-bold uppercase px-2.5 py-1 rounded">Mode Test sans indice</span>
+        <span class="font-semibold text-slate-800 text-sm" id="testBannerStudent">Élève : —</span>
+        <span class="text-slate-600 text-sm font-bold" id="testBannerCounter">Question 1 / 20</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="w-36 bg-amber-200 h-2.5 rounded-full overflow-hidden">
+          <div id="testProgressBar" class="bg-amber-600 h-full transition-all duration-300" style="width: 5%;"></div>
+        </div>
+        <button id="btnQuitTestAsk" class="text-xs bg-white border border-slate-300 text-slate-700 px-3 py-1.5 rounded font-medium hover:bg-slate-100">Quitter le test</button>
+        <div id="quitTestConfirmGroup" class="hidden items-center gap-1.5">
+          <span class="text-xs text-red-700 font-semibold">Abandonner ?</span>
+          <button id="btnQuitTestYes" class="text-xs bg-red-600 text-white px-2 py-1 rounded font-semibold">Oui</button>
+          <button id="btnQuitTestNo" class="text-xs bg-slate-200 text-slate-700 px-2 py-1 rounded">Non</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- GRILLE PRINCIPALE EN 2 COLONNES (EXERCICES & TEST EN COURS) -->
+  <main id="workspaceMain" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <!-- VOLET DE GAUCHE : SUPPORT VISUEL -->
+    <div class="lg:col-span-5 left-col-wrap">
+    <section class="card">
+      <div class="left-card-title" id="leftCardTitle">Support de l'exercice</div>
+      <div class="visual-stage" id="visualStage"></div>
+    </section>
+
+    <!-- Profil & XP -->
+    <div class="xp-card" id="xpCard">
+      <div class="xp-head">
+        <span class="xp-title">🎮 Ton profil &amp; XP</span>
+        <span class="xp-pills"><span class="xp-streak" id="xpStreak"></span><span class="xp-level" id="xpLevel">Niveau 1</span></span>
+      </div>
+      <div class="xp-row">
+        <span><span class="xp-total" id="xpTotal">0 XP</span><span class="xp-rank" id="xpRank"></span></span>
+        <span class="xp-next" id="xpNext"></span>
+        <span class="xp-float" id="xpFloat"></span>
+      </div>
+      <div class="xp-bar" role="progressbar" aria-label="Progression vers le niveau suivant"><div class="xp-fill" id="xpFill"></div></div>
+      <div class="xp-badges" id="xpBadges"></div>
+    </div>
+    </div>
+
+    <!-- VOLET DE DROITE : QUESTION ET RÉPONSE -->
+    <div class="lg:col-span-7 right-col-wrap">
+    <section class="card">
+      <div class="steps-bar">
+        <div class="step-item active" id="step1Indicator">
+          <span class="step-badge">1</span>
+          <span class="step-label" id="stepDomainLabel">Nombres et calculs</span>
+        </div>
+        <div class="step-item" id="step2Indicator">
+          <span class="step-badge">2</span>
+          <span class="step-label">Méthode</span>
+        </div>
+        <div class="step-item" id="step3Indicator">
+          <span class="step-badge">3</span>
+          <span class="step-label">Validation</span>
+        </div>
+      </div>
+
+      <div class="question-text" id="questionText"></div>
+
+      <!-- Zone dynamique : QCM ou champ de saisie -->
+      <div id="answerContainer"></div>
+
+      <!-- Ardoise de brouillon -->
+      <div class="scratch" id="scratchPad">
+        <div class="scratch-head"><span>✏️ Ardoise de brouillon</span><button type="button" id="scratchClear">Effacer</button></div>
+        <textarea id="scratchText" rows="4" spellcheck="false" placeholder="Pose tes calculs ou écris tes étapes ici..."></textarea>
+      </div>
+
+      <!-- Tableau récapitulatif inspiré du tableau de variations -->
+      <table class="workspace-table">
+        <tbody>
+          <tr>
+            <td class="left-col">Domaine</td>
+            <td class="right-col" id="tableDomainCell">Nombres et calculs</td>
+          </tr>
+          <tr>
+            <td class="left-col">Ta réponse</td>
+            <td class="right-col" id="tableUserChoice"><em>En attente de sélection...</em></td>
+          </tr>
+          <tr>
+            <td class="left-col">Bilan</td>
+            <td class="right-col striped-zone" id="tableBilanCell">
+              Choisis ou saisis d'abord ta réponse ci-dessus
+            </td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div class="feedback-banner" id="feedbackBanner"></div>
+
+      <div class="flex justify-between items-center mb-4">
+        <div class="flex flex-wrap items-center gap-4">
+          <button class="btn-hint-link" id="btnMoreHint">💡 Demander un indice (1/2)</button>
+          <button class="btn-hint-link" id="btnNewVersion" title="Refaire la même question avec d'autres nombres">&#8635; Autres nombres</button>
+          <button class="btn-hint-link" id="btnScratch" aria-expanded="false" title="Ouvrir ou fermer l'ardoise de brouillon">✏️ Brouillon</button>
+        </div>
+        <div class="flex gap-2 ml-auto">
+          <button class="btn-verify" id="btnVerify">Vérifier</button>
+          <button class="btn-next" id="btnNextEx">Exercice suivant &#8594;</button>
+        </div>
+      </div>
+
+      <!-- Les indices sont strictement masqués tant que l'élève ne clique pas sur le bouton -->
+      <div class="hint-box" id="hintBox1" style="display:none;"></div>
+      <div class="hint-box mt-2" id="hintBox2" style="display:none;"></div>
+
+    </section>
+
+    <!-- Carte culture : citation, anecdote ou découverte -->
+    <div class="fact-card" id="factCard" aria-live="polite">
+      <div class="fact-head">
+        <span class="fact-title" id="factTitle">💡 Le savais-tu ?</span>
+        <span class="fact-type" id="factType"></span>
+      </div>
+      <div class="fact-body">
+        <span class="fact-icon" id="factIcon" aria-hidden="true">💡</span>
+        <div>
+          <p class="fact-text" id="factText"></p>
+          <p class="fact-src" id="factSrc"></p>
+        </div>
+      </div>
+      <div class="fact-foot">
+        <span id="factCount">🧠 Culture : 0 découverte</span>
+        <button type="button" class="btn-hint-link" id="btnNextFact">&#8635; Autre découverte</button>
+      </div>
+    </div>
+    </div>
+  </main>
+
+  <!-- ÉCRAN DE RÉSULTATS FINAUX DU MODE TEST (/20) -->
+  <section id="testResultScreen" class="hidden card max-w-4xl mx-auto mt-2">
+    <div class="border-b border-slate-200 pb-4 mb-5 flex flex-wrap justify-between items-center gap-4">
+      <div>
+        <span class="inline-block bg-blue-100 text-blue-800 text-xs font-bold uppercase px-2.5 py-1 rounded mb-1">Bilan officiel — 3e Prépa-Métiers</span>
+        <h2 class="text-2xl font-bold text-slate-900">Résultat du Test d'Automatismes</h2>
+        <p class="sig-line">Application créée par <strong>@MARIR.A</strong></p>
+        <p class="text-sm text-slate-500" id="testResultMeta">Date : — | Code de session : —</p>
+      </div>
+      <div class="bg-slate-900 text-white px-6 py-4 rounded-xl text-center shadow">
+        <div class="text-xs uppercase tracking-wider text-slate-300">Note finale</div>
+        <div class="text-3xl font-extrabold text-amber-400" id="testResultScoreBadge">0 / 20</div>
+      </div>
+    </div>
+
+    <!-- Identification de l'élève -->
+    <div class="bg-slate-50 border border-slate-200 rounded-lg p-4 mb-5 flex flex-wrap items-center justify-between gap-4">
+      <div>
+        <div class="text-xs uppercase font-bold text-slate-500">Élève évalué(e)</div>
+        <div class="text-xl font-bold text-slate-900" id="testResultStudentName">—</div>
+      </div>
+      <div class="ta-right">
+        <div class="text-xs uppercase font-bold text-slate-500">🔐 Empreinte numérique anti-triche</div>
+        <div class="fp-code" id="testResultFingerprint">—</div>
+        <span class="lock-chip">🔒 Nom verrouillé au lancement du test</span>
+      </div>
+    </div>
+
+    <!-- Consigne Capture d'écran ENT très visible -->
+    <div class="bg-amber-50 border-2 border-amber-400 rounded-xl p-4 mb-6 flex items-start gap-3.5 shadow-sm">
+      <div class="text-2xl leading-none">📸</div>
+      <div class="text-sm text-amber-950 leading-relaxed">
+        <strong class="block text-base font-bold text-amber-900 mb-1">CONSIGNE IMPORTANTE POUR ENVOYER TON TRAVAIL :</strong>
+        Fais une <strong>capture d'écran</strong> (touche <kbd class="px-1.5 py-0.5 bg-white border border-amber-400 rounded text-xs font-mono">Impr. écran</kbd> ou outil <em>Capture d'écran</em>) de cet encadré où apparaissent clairement <strong>ton Nom, ton Prénom, ta note sur 20 et ton empreinte numérique</strong>, puis envoie cette image à ton professeur via la messagerie ou le casier de <strong>l'ENT</strong>.
+      </div>
+    </div>
+
+    <div class="xp-test-line" id="testXpLine" style="display:none"></div>
+
+    <!-- Détail des 20 questions -->
+    <h3 class="font-bold text-slate-800 text-sm uppercase tracking-wider mb-3">Détail de tes 20 réponses</h3>
+    <div class="overflow-x-auto border border-slate-200 rounded-lg mb-6">
+      <table class="w-full text-left border-collapse text-sm">
+        <thead>
+          <tr class="bg-slate-100 border-b border-slate-200 text-slate-700">
+            <th class="py-2.5 px-3 font-semibold">#</th>
+            <th class="py-2.5 px-3 font-semibold">Automatisme évalué</th>
+            <th class="py-2.5 px-3 font-semibold">Ta réponse</th>
+            <th class="py-2.5 px-3 font-semibold">Bonne réponse</th>
+            <th class="py-2.5 px-3 font-semibold text-center">Statut</th>
+          </tr>
+        </thead>
+        <tbody id="testResultTableBody" class="divide-y divide-slate-200"></tbody>
+      </table>
+    </div>
+
+    <div class="flex justify-end gap-3">
+      <button id="btnBackToTraining" class="btn-verify">Retour au mode Entraînement</button>
+    </div>
+  </section>
+</div>
+
+<!-- FENÊTRE MODALE DE PROGRESSION -->
+<div class="modal-overlay" id="progressModal">
+  <div class="modal-card">
+    <div class="flex justify-between items-center mb-2">
+      <h2 class="text-xl font-semibold text-slate-900">Choisis un exercice</h2>
+      <button class="btn-close-modal" id="btnCloseModal">Fermer</button>
+    </div>
+    <div class="text-sm text-slate-500 mb-5" id="modalStatsText">
+      0 / 60 réussis, dont 0 sans erreur et sans aide &#9733;
+    </div>
+
+    <div class="mb-5">
+      <h3 class="text-sm font-bold text-slate-900 mb-2">Niveau 1 <span class="font-normal text-slate-500">- pour démarrer</span></h3>
+      <div class="ex-grid" id="gridLevel1"></div>
+    </div>
+
+    <div class="mb-5">
+      <h3 class="text-sm font-bold text-slate-900 mb-2">Niveau 2 <span class="font-normal text-slate-500">- pour consolider</span></h3>
+      <div class="ex-grid" id="gridLevel2"></div>
+    </div>
+
+    <div class="mb-5">
+      <h3 class="text-sm font-bold text-slate-900 mb-2">Niveau 3 <span class="font-normal text-slate-500">- pour aller plus loin</span></h3>
+      <div class="ex-grid" id="gridLevel3"></div>
+    </div>
+
+    <!-- Zone de réinitialisation sans boîte confirm() -->
+    <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+      <button class="text-sm text-slate-500 underline hover:text-red-600" id="btnResetProgress">
+        Effacer ma progression
+      </button>
+      <div id="resetConfirmZone" class="hidden items-center gap-2 bg-red-50 border border-red-200 px-3 py-1.5 rounded-md">
+        <span class="text-xs text-red-800 font-medium">Confirmer la remise à zéro ?</span>
+        <button id="btnConfirmResetYes" class="text-xs bg-red-600 text-white px-2.5 py-1 rounded font-semibold hover:bg-red-700">Oui, effacer</button>
+        <button id="btnConfirmResetNo" class="text-xs bg-white border border-slate-300 text-slate-700 px-2.5 py-1 rounded hover:bg-slate-100">Annuler</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FENÊTRE MODALE DE LANCEMENT DU MODE TEST (/20) -->
+<div class="modal-overlay" id="testSetupModal">
+  <div class="modal-card max-w-lg">
+    <div class="flex justify-between items-center mb-3">
+      <h2 class="text-xl font-bold text-slate-900">🎯 Mode Test — 20 questions</h2>
+      <button class="btn-close-modal" id="btnCloseTestSetup">Fermer</button>
+    </div>
+    <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+      Ce mode évalue ta maîtrise des automatismes du brevet dans les conditions d'examen :
+    </p>
+    <ul class="text-sm text-slate-700 space-y-2 mb-5 bg-amber-50 border border-amber-200 p-3.5 rounded-lg">
+      <li>• <strong>20 questions aléatoires</strong> (les questions et les nombres changent pour chaque élève).</li>
+      <li>• <strong>Aucun indice ni mémo</strong> disponible pendant toute la durée du test.</li>
+      <li>• <strong>Une seule validation</strong> par question pour obtenir une <strong>note sur 20</strong>.</li>
+      <li>• <strong>Ton nom et ton prénom seront verrouillés</strong> dès le lancement du test et protégés par une <strong>empreinte numérique</strong> : vérifie-les bien avant de commencer.</li>
+      <li>• À la fin, tu feras une <strong>capture d'écran (Impr. écran)</strong> de ton bilan avec ton Nom et Prénom pour l'envoyer sur <strong>l'ENT</strong>.</li>
+    </ul>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
+      <div>
+        <label class="block text-xs font-bold uppercase text-slate-700 mb-1" for="inputStudentLastName">Ton NOM *</label>
+        <input type="text" id="inputStudentLastName" class="w-full border-2 border-slate-300 rounded-md px-3 py-2 text-sm focus:border-blue-600 outline-none" placeholder="Ex : DUPONT"/>
+      </div>
+      <div>
+        <label class="block text-xs font-bold uppercase text-slate-700 mb-1" for="inputStudentFirstName">Ton Prénom *</label>
+        <input type="text" id="inputStudentFirstName" class="w-full border-2 border-slate-300 rounded-md px-3 py-2 text-sm focus:border-blue-600 outline-none" placeholder="Ex : Lucas"/>
+      </div>
+    </div>
+
+    <div id="testSetupError" class="hidden text-xs text-red-700 bg-red-50 border border-red-200 p-2.5 rounded mb-4 font-medium">
+      Merci de renseigner ton NOM et ton Prénom avant de commencer le test.
+    </div>
+
+    <div class="flex justify-end gap-2">
+      <button id="btnCancelTestSetup" class="px-4 py-2 text-sm border border-slate-300 rounded-md text-slate-700 hover:bg-slate-100">Annuler</button>
+      <button id="btnStartTestConfirm" class="px-5 py-2 text-sm bg-amber-600 hover:bg-amber-700 text-white font-semibold rounded-md shadow">Lancer mon test de 20 questions &#8594;</button>
+    </div>
+  </div>
+</div>
+
+<!-- FENÊTRE MODALE : OUTIL ENSEIGNANT DE VÉRIFICATION -->
+<div class="modal-overlay" id="verifyModal">
+  <div class="modal-card max-w-lg">
+    <div class="flex justify-between items-start mb-3">
+      <div>
+        <span class="tool-badge">Outil enseignant</span>
+        <h2 class="text-xl font-bold text-slate-900" style="margin-top:8px">🔐 Vérifier une capture d'écran</h2>
+      </div>
+      <button class="btn-close-modal" id="btnCloseVerify">Fermer</button>
+    </div>
+    <p class="text-sm text-slate-600 mb-4 leading-relaxed">
+      Saisis le <strong>Prénom et NOM</strong>, la <strong>note sur 20</strong> et l'<strong>empreinte numérique</strong> visibles sur la capture d'écran envoyée par l'élève sur l'ENT pour contrôler qu'aucune information n'a été modifiée.
+    </p>
+    <label class="vt-label" for="vName">Prénom et NOM affichés sur la capture</label>
+    <input type="text" id="vName" class="vt-input" placeholder="Ex : Lucas DUPONT" autocomplete="off"/>
+    <div class="vt-row">
+      <div>
+        <label class="vt-label" for="vScore">Note affichée (/20)</label>
+        <input type="number" id="vScore" class="vt-input" min="0" max="20" step="1" placeholder="Ex : 15"/>
+      </div>
+      <div>
+        <label class="vt-label" for="vCode">Empreinte numérique</label>
+        <input type="text" id="vCode" class="vt-input vt-code" placeholder="Ex : 3PM-K7R2-9F4A0" autocomplete="off" spellcheck="false"/>
+      </div>
+    </div>
+    <details class="vt-roster">
+      <summary>👥 Liste de la classe (facultatif)</summary>
+      <p>Un élève par ligne (Prénom NOM). Cette liste reste <b>uniquement sur cet ordinateur</b> : elle sert à retrouver à qui appartient une empreinte si un élève a pris la capture d'un camarade.</p>
+      <textarea id="vRoster" class="vt-input" rows="5" placeholder="Lucas DUPONT&#10;Camille MARTIN&#10;…"></textarea>
+    </details>
+    <div class="flex justify-end mt4">
+      <button class="btn-indigo" id="btnRunVerify">Vérifier l'authenticité</button>
+    </div>
+    <div id="verifyResult" class="hidden" role="status"></div>
+  </div>
+</div>
+
+<!-- FENÊTRE MODALE DU MÉMO DES AUTOMATISMES -->
+<div class="modal-overlay" id="memoModal">
+  <div class="modal-card" style="max-width: 880px;">
+    <div class="flex flex-wrap justify-between items-center gap-3 mb-3">
+      <div>
+        <h2 class="text-xl font-bold text-slate-900">📘 Mémo des Automatismes — Règles &amp; Exemples</h2>
+        <p class="text-xs text-slate-500">Retrouve toutes les méthodes essentielles et un exemple résolu pour chaque automatisme du Brevet.</p>
+      </div>
+      <button class="btn-close-modal" id="btnCloseMemo">Fermer</button>
+    </div>
+
+    <!-- Barre de recherche et filtres par thème -->
+    <div class="flex flex-wrap gap-2 mb-4 items-center">
+      <input type="text" id="memoSearchInput" class="flex-1 min-w-[200px] border border-slate-300 rounded-md px-3 py-2 text-sm outline-none focus:border-blue-600" placeholder="Rechercher un mot-clé (ex : fraction, Pythagore, médiane, volume, pourcentage...)"/>
+      <div class="flex flex-wrap gap-1" id="memoTabsContainer">
+        <button data-cat="ALL" class="memo-tab-btn px-3 py-1.5 text-xs font-semibold rounded bg-blue-600 text-white">Tous</button>
+        <button data-cat="Nombres et calculs" class="memo-tab-btn px-3 py-1.5 text-xs font-semibold rounded bg-slate-100 text-slate-700 hover:bg-slate-200">Nombres &amp; calculs</button>
+        <button data-cat="Espace et géométrie" class="memo-tab-btn px-3 py-1.5 text-xs font-semibold rounded bg-slate-100 text-slate-700 hover:bg-slate-200">Espace &amp; géométrie</button>
+        <button data-cat="Données et fonctions" class="memo-tab-btn px-3 py-1.5 text-xs font-semibold rounded bg-slate-100 text-slate-700 hover:bg-slate-200">Données, probas &amp; fonctions</button>
+        <button data-cat="Algorithmique" class="memo-tab-btn px-3 py-1.5 text-xs font-semibold rounded bg-slate-100 text-slate-700 hover:bg-slate-200">Algorithmique</button>
+      </div>
+    </div>
+
+    <!-- Liste des fiches mémo -->
+    <div id="memoCardsContainer" class="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[62vh] overflow-y-auto pr-1"></div>
+  </div>
+</div>
+
+<footer class="sig-footer" id="signatureFooter">© 2026 @MARIR.A — Application créée pour la classe de 3e prépa-métiers. Tous droits réservés.</footer>
+
+<div class="toast-zone" id="toastZone" aria-live="polite"></div>
+
+<script>
+/* ==========================================================================
+   BANQUE DES 60 AUTOMATISMES (3 NIVEAUX PROGRESSIFS - PROGRAMME OFFICIEL)
+   ========================================================================== */
+const GEN = (() => {
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,P=a=>a[R(0,a.length-1)],G=(a,b)=>b?G(b,a%b):a;
+const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const f=n=>String(+(+n).toFixed(2)).replace('.',','),fs=v=>v<0?"−"+-v:""+v,pt=(u,v)=>`(${fs(u)} ; ${fs(v)})`;
+const red=(n,d)=>{let g=G(n,d);return d/g==1?""+n/g:n/g+"/"+d/g};
+const mc=(c,pool,n=4)=>{let o=sh([c,...sh(pool.filter(v=>v!=c)).slice(0,n-1)]);return{o,a:o.indexOf(c),t:'c'}};
+const nl=(m,M,p,st=1)=>{let W=380,x=v=>20+(v-m)*(W-40)/(M-m),s=`<svg viewBox="0 0 ${W} 80" width="100%"><line x1="10" y1="40" x2="${W-10}" y2="40" stroke="#1f2a44" stroke-width="2"/>`;for(let v=m;v<=M+1e-9;v+=st){let X=x(v),L=v%1==0;s+=`<line x1="${X}" y1="${L?32:35}" x2="${X}" y2="${L?48:45}" stroke="#1f2a44"/>`+(L?`<text x="${X}" y="64" font-size="12" text-anchor="middle">${v}</text>`:"")}return s+`<circle cx="${x(p)}" cy="40" r="5" fill="#d33"/><text x="${x(p)}" y="26" font-size="14" text-anchor="middle" fill="#d33" font-weight="700">A</text></svg>`};
+const pl=(pts,m,M)=>{let W=300,k=(W-20)/(M-m),X=v=>10+(v-m)*k,Y=v=>10+(M-v)*k,s=`<svg viewBox="0 0 ${W} ${W}" width="100%" style="max-width:340px">`;for(let v=m;v<=M;v++)s+=`<line x1="${X(v)}" y1="10" x2="${X(v)}" y2="${W-10}" stroke="#d6e0ef"/><line x1="10" y1="${Y(v)}" x2="${W-10}" y2="${Y(v)}" stroke="#d6e0ef"/>`+(v?`<text x="${X(v)-3}" y="${Y(0)+12}" font-size="9" fill="#555">${v}</text><text x="${X(0)-12}" y="${Y(v)+3}" font-size="9" fill="#555">${v}</text>`:"");s+=`<line x1="10" y1="${Y(0)}" x2="${W-10}" y2="${Y(0)}" stroke="#1f2a44" stroke-width="1.5"/><line x1="${X(0)}" y1="10" x2="${X(0)}" y2="${W-10}" stroke="#1f2a44" stroke-width="1.5"/>`;pts.forEach(([a,b,n])=>s+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4.5" fill="#d33"/><text x="${X(a)+7}" y="${Y(b)-6}" font-size="13" font-weight="700" fill="#d33">${n}</text>`);return s+"</svg>"};
+const tri=(ab,ac,bc)=>`<svg viewBox="-20 0 280 180" width="100%" style="max-width:300px"><polygon points="30,150 30,30 220,150" fill="#eaf1fd" stroke="#1f2a44" stroke-width="2"/><path d="M30 138h12v12" fill="none" stroke="#1f2a44"/><g font-size="14" fill="#1f2a44"><text x="12" y="28">B</text><text x="12" y="168">A</text><text x="224" y="168">C</text><text x="24" y="95" text-anchor="end">${ab}</text><text x="125" y="168" text-anchor="middle">${ac}</text><text x="135" y="80">${bc}</text></g></svg>`;
+const bars=v=>{let s='<svg viewBox="0 0 300 200" width="100%" style="max-width:340px">';for(let i=0;i<=10;i+=2)s+=`<line x1="30" y1="${170-i*14}" x2="290" y2="${170-i*14}" stroke="#d6e0ef"/><text x="24" y="${174-i*14}" font-size="10" text-anchor="end">${i}</text>`;v.forEach((x,i)=>s+=`<rect x="${50+i*60}" y="${170-x*14}" width="36" height="${x*14}" fill="#1d3fbf" opacity=".85"/><text x="${68+i*60}" y="188" font-size="12" text-anchor="middle">${"ABCD"[i]}</text>`);return s+"</svg>"};
+const T3=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20]];
+const TH="NNNNNNNNNNNNGGGGGGDDNNNNNNNNNNGNNNNNGGGGGNGGGGGGGGDDDPPPPNAA".split("").map(c=>({N:"Nombres et calculs",G:"Espace et géométrie",D:"Données et probabilités",P:"Proportionnalité, fonctions",A:"Algorithmique et programmation"}[c]));
+const LV=["pour démarrer","on progresse","pour aller plus loin"];
+const Q=[
+// ===== Niveau 1 =====
+()=>{let[n,d]=P([[1,2],[1,4],[3,4],[1,10],[3,2],[5,2],[7,10],[3,10]]);return{q:`Écris <b>${n}/${d}</b> sous forme décimale.`,a:n/d,h:[`Une fraction est une division : ${n}/${d} = ${n} ÷ ${d}.`,d==10?"Divise par 10 : la virgule se décale d'un rang.":d==4?"1/4 = 0,25.":"1/2 = 0,5."]}},
+()=>{let a=R(1,9),b=R(1,9),X=`${a},${b}`,Y=`${a},0${b}`;return{q:"Quel est le plus grand de ces deux nombres ?",o:R(0,1)?[X,Y]:[Y,X],t:'c',get a(){return this.o.indexOf(X)},h:["Compare d'abord les parties entières, puis les dixièmes.","Le chiffre juste après la virgule est celui des dixièmes."]}},
+()=>{let a=R(11,99)/10,b=R(11,99)/10,s=R(0,1);if(s&&a<b)[a,b]=[b,a];return{q:`Calcule ${f(a)} ${s?"−":"+"} ${f(b)}.`,a:s?a-b:a+b,h:["Pose l'opération en alignant les virgules.","Calcule d'abord les dixièmes, puis les unités."]}},
+()=>{let[w,d]=P([["le tiers",3],["le quart",4],["la moitié",2],["le cinquième",5]]),n=d*R(2,9);return{q:`Calcule <b>${w} de ${n}</b>.`,a:n/d,h:[`Prendre ${w}, c'est diviser par ${d}.`,`Calcule ${n} ÷ ${d}.`]}},
+()=>{let p=P([50,25,10]),c=20*R(1,10);return{q:`Calcule <b>${p} % de ${c}</b>.`,a:c*p/100,h:[{50:"50 % c'est la moitié.",25:"25 % c'est le quart.",10:"10 % c'est le dixième."}[p],`Calcule ${c} ÷ ${100/p}.`]}},
+()=>{let n=R(2,12);return{q:`Calcule <b>${n}²</b>.`,a:n*n,h:[`${n}² signifie ${n} × ${n}.`,`Pense à la table de ${n}.`]}},
+()=>{let d=P([2,3,5,9]),n=R(100,999);if(R(0,1))n-=n%d;return{q:`Le nombre <b>${n}</b> est-il divisible par ${d} ?`,o:["Oui","Non"],a:n%d?1:0,t:'c',h:[{2:"Un nombre pair est divisible par 2.",3:"Additionne les chiffres : si la somme est dans la table de 3, c'est divisible par 3.",5:"Un nombre est divisible par 5 s'il finit par 0 ou 5.",9:"Additionne les chiffres : si la somme est dans la table de 9, c'est divisible par 9."}[d],`Regarde ${d==2||d==5?"le dernier chiffre":"la somme des chiffres"} de ${n}.`]}},
+()=>{let[w,g,t]=P([["le double",n=>2*n,"× 2"],["le triple",n=>3*n,"× 3"],["le successeur",n=>n+1,"+ 1"],["le prédécesseur",n=>n-1,"− 1"],["la moitié",n=>n/2,"÷ 2"],["le carré",n=>n*n,"n × n"]]),n=w=="la moitié"?2*R(2,9):R(3,12);return{q:`Quel est <b>${w}</b> de ${n} ?`,a:g(n),h:[`${w} de n, c'est : ${t}.`,`Remplace n par ${n}.`]}},
+()=>{let a=R(2,6),b=R(1,9),x=R(2,6);return{q:`Calcule <b>${a}x + ${b}</b> pour x = ${x}.`,a:a*x+b,h:[`Remplace x par ${x} : ${a} × ${x} + ${b}.`,"Fais la multiplication avant l'addition."]}},
+()=>{let x=R(1,12),b=R(1,12);return{q:`Résous : <b>x + ${b} = ${x+b}</b>`,pre:"x = ",a:x,h:[`Retire ${b} des deux côtés de l'égalité.`,`x = ${x+b} − ${b}`]}},
+()=>{let a=R(2,9),x=R(2,9);return{q:`Résous : <b>${a}x = ${a*x}</b>`,pre:"x = ",a:x,h:[`${a}x veut dire ${a} × x.`,`Divise ${a*x} par ${a}.`]}},
+()=>{let p=R(1,9);return{q:"Quelle est l'abscisse du point A ?",s:nl(0,10,p),a:p,h:["Compte les graduations depuis 0 jusqu'au point A.","Une graduation vaut 1."]}},
+()=>{let a=R(1,7),b=R(1,7);return{q:"Lis les coordonnées du point A. Écris-les sous la forme (abscisse ; ordonnée), par exemple (2 ; 5).",s:pl([[a,b,"A"]],0,8),t:'t',a:`${a};${b}`,d:pt(a,b),h:["L'abscisse se lit sur l'axe horizontal, l'ordonnée sur l'axe vertical.","Pars de l'origine : combien de carreaux vers la droite ? puis vers le haut ?"]}},
+()=>{let a=10*R(3,8),b=10*R(3,8);return{q:`Dans un triangle, deux angles mesurent ${a}° et ${b}°. Combien mesure le troisième angle (en degrés) ?`,a:180-a-b,h:["La somme des angles d'un triangle est 180°.",`Calcule ${a} + ${b}, puis retire le résultat à 180.`]}},
+()=>{let L=R(4,12),l=R(2,L-1);return{q:`Un rectangle mesure ${L} cm de long et ${l} cm de large. Calcule son périmètre (en cm).`,a:2*(L+l),h:["Périmètre = 2 × (longueur + largeur).",`Calcule d'abord ${L} + ${l}.`]}},
+()=>{let L=R(4,12),l=R(2,L-1);return{q:`Un rectangle mesure ${L} cm de long et ${l} cm de large. Calcule son aire (en cm²).`,a:L*l,h:["Aire = longueur × largeur.",`Calcule ${L} × ${l}.`]}},
+()=>{let s=P([["Il a 6 faces carrées.","Cube"],["Il a 6 faces rectangulaires.","Pavé droit"],["Il a deux disques comme bases.","Cylindre"],["Il a une base carrée et 4 faces triangulaires.","Pyramide"],["Il a une base en forme de disque et un sommet.","Cône"],["Il a deux bases triangulaires identiques.","Prisme droit"]]);return{q:`Quel est ce solide ?<br><i>${s[0]}</i>`,...mc(s[1],["Cube","Pavé droit","Cylindre","Pyramide","Cône","Prisme droit"]),h:["Pense à la forme des faces : carrés, rectangles, disques, triangles.","Y a-t-il un sommet ? Combien de faces ?"]}},
+()=>{let[A,B,k]=P([["m","cm",100],["km","m",1000],["cm","mm",10]]),n=R(2,9);return{q:`Convertis : ${n} ${A} = … ${B}`,a:n*k,h:[`1 ${A} = ${k} ${B}.`,`Multiplie ${n} par ${k}.`]}},
+()=>{let r=R(1,5),b=R(1,6),t=r+b;return{q:`Un sac contient ${r} boule(s) rouge(s) et ${b} boule(s) bleue(s). On tire une boule au hasard. Quelle est la probabilité d'obtenir une boule rouge ?<br><small>Réponds avec une fraction (simplifiée si possible).</small>`,t:'f',a:red(r,t),h:["Probabilité = cas favorables ÷ cas possibles.",`Il y a ${r} rouge(s) sur ${t} boules au total.`]}},
+()=>{let m=R(6,14),a=m+R(-3,3),b=m+R(-3,3),c=3*m-a-b;return{q:`Calcule la moyenne de ces trois notes : ${a} ; ${b} ; ${c}.`,a:m,h:["Moyenne = somme des valeurs ÷ nombre de valeurs.","Additionne les 3 notes, puis divise par 3."]}},
+// ===== Niveau 2 =====
+()=>{let d=P([4,5,20]),n=R(1,d-1);return{q:`Écris <b>${n}/${d}</b> sous forme décimale.`,a:n/d,h:["Cherche à obtenir un dénominateur 10 ou 100.",d==5?"Multiplie en haut et en bas par 2 pour avoir des dixièmes.":d==4?"Multiplie en haut et en bas par 25.":"Multiplie en haut et en bas par 5."]}},
+()=>{let[x,y]=sh([[1,2],[2,3],[3,4],[3,5],[4,5],[5,6],[2,5],[1,3]]).slice(0,2),X=x.join("/"),Y=y.join("/");return{q:"Quelle est la plus grande de ces deux fractions ?",o:[X,Y],t:'c',a:x[0]/x[1]>y[0]/y[1]?0:1,h:["Mets les deux fractions au même dénominateur.","Ou compare-les à 1/2."]}},
+()=>{let a=R(1,9)*P([-1,1]),b=R(1,9)*P([-1,1]),op=P(["+","−","×"]),pa=v=>v<0?`(${fs(v)})`:v;return{q:`Calcule : <b>${pa(a)} ${op} ${pa(b)}</b>`,a:op=="+"?a+b:op=="−"?a-b:a*b,h:[op=="+"?"Imagine une droite graduée : tu avances ou tu recules.":op=="−"?"Soustraire un nombre, c'est ajouter son opposé.":"Même signe : résultat positif. Signes différents : résultat négatif.","Calcule d'abord sans les signes, puis place le signe."]}},
+()=>{let[a,b]=P([[2,3],[3,4],[2,5],[3,5],[4,5],[5,6],[1,3],[3,8]]),k=R(2,6);return{q:`Simplifie la fraction <b>${a*k}/${b*k}</b> au maximum.`,t:'f',a:`${a}/${b}`,h:["Cherche un nombre qui divise le numérateur et le dénominateur.",`Essaie de diviser les deux nombres par ${k}.`]}},
+()=>{let d=R(3,9),a=R(1,d-2),b=R(1,d-1-a);return{q:`Calcule <b>${a}/${d} + ${b}/${d}</b>.<br><small>Réponds avec une fraction (simplifiée si possible).</small>`,t:'f',a:red(a+b,d),h:["Même dénominateur : on additionne les numérateurs et on garde le dénominateur.","Pense ensuite à simplifier."]}},
+()=>{let d=P([3,4,5]),a=R(2,d-1),n=d*R(2,8);return{q:`Calcule <b>${a}/${d} de ${n}</b>.`,a:n/d*a,h:[`Trouve d'abord 1/${d} de ${n} : c'est ${n} ÷ ${d}.`,`Multiplie ensuite le résultat par ${a}.`]}},
+()=>{let p=P([20,5,30,15]),c=20*R(2,10);return{q:`Calcule <b>${p} % de ${c}</b>.`,a:c*p/100,h:["Calcule d'abord 10 % : divise par 10.",{20:"20 % = 2 × 10 %.",5:"5 % = la moitié de 10 %.",30:"30 % = 3 × 10 %.",15:"15 % = 10 % + 5 %."}[p]]}},
+()=>{if(R(0,1)){let n=R(11,99);return{q:`Complète : ${f(n/10)} = <b>…</b> / 10`,a:n,h:["Multiplier par 10 décale la virgule d'un rang vers la droite.",`${f(n/10)} × 10 = ?`]}}let n=R(1,19)*5;return{q:`Complète : ${f(n/100)} = <b>…</b> %`,a:n,h:["Un pourcentage est une fraction de dénominateur 100.",`${f(n/100)} = …/100`]}},
+()=>{let m=R(11,99)/10,n=R(2,5),N=Math.round(m*10**n);return{q:`Complète : ${N.toLocaleString('fr-FR')} = ${f(m)} × 10<sup>…</sup><br><small>Écris l'exposant.</small>`,a:n,h:[`Combien de rangs faut-il décaler la virgule pour passer de ${f(m)} à ${N} ?`,"Chaque rang vers la droite = une multiplication par 10."]}},
+()=>{let d=P([3,9]),c=d*R(12,100),p=[];while(p.length<3){let x=R(100,900);if(x%d&&!p.includes(x))p.push(x)}return{q:`Parmi ces nombres, lequel est divisible par ${d} ?`,...mc(c,[c,...p]),h:["Additionne les chiffres de chaque nombre.",`Le bon nombre a une somme de chiffres dans la table de ${d}.`]}},
+()=>{let s=P([["Le triangle ABC a trois côtés de même longueur.","équilatéral"],["Le triangle ABC a deux côtés de même longueur : AB = AC.","isocèle"],["Le triangle ABC a un angle droit en A.","rectangle"],["Le quadrilatère ABCD a quatre côtés de même longueur et un angle droit.","carré"],["Le quadrilatère ABCD a quatre angles droits.","rectangle"],["Le quadrilatère ABCD a quatre côtés de même longueur.","losange"]]);return{q:`Quelle est la nature de cette figure ?<br><i>${s[0]}</i>`,...mc(s[1],["équilatéral","isocèle","rectangle","carré","losange"]),h:["Pense aux côtés égaux et aux angles droits.","Un triangle a 3 côtés, un quadrilatère en a 4."]}},
+()=>{let a=R(2,6),b=R(2,6),c=R(1,a+b-1),k=a+b-c;return{q:`Simplifie : <b>${a}x + ${b}x − ${c}x</b>`,t:'e',a:x=>k*x,d:(k==1?"":k)+"x",m:/^\d*x$/,h:["Additionne et soustrais les nombres devant x.",`${a} + ${b} − ${c} = ?`]}},
+()=>{let a=R(2,5),b=R(1,9),x=P([2,3,4,-1,-2,-3]);return{q:`Calcule <b>${a}x² + ${b}</b> pour x = ${fs(x)}.`,a:a*x*x+b,h:["x² = x × x. Un carré est toujours positif !",`Calcule d'abord ${x<0?`(${fs(x)})`:x}², puis multiplie par ${a}.`]}},
+()=>{let k=R(2,6),m=R(1,9),s=R(0,1)?1:-1;return{q:`Développe : <b>${k}(x ${s>0?"+":"−"} ${m})</b>`,t:'e',a:x=>k*x+s*k*m,d:`${k}x ${s>0?"+":"−"} ${k*m}`,m:/^[^()]*$/,h:[`Multiplie ${k} par x, puis ${k} par ${m}.`,s<0?"Attention au signe − devant le deuxième terme.":`${k} × x + ${k} × ${m}`]}},
+()=>{let a=R(2,6),b=R(1,9),x=R(1,9);return{q:`Résous : <b>${a}x + ${b} = ${a*x+b}</b>`,pre:"x = ",a:x,h:[`Retire ${b} des deux côtés.`,`Puis divise par ${a}.`]}},
+()=>{let p=R(-9,9)/2;if(p%1==0)p+=.5;return{q:"Quelle est l'abscisse du point A ?<br><small>Écris un nombre décimal.</small>",s:nl(-5,5,p,.5),a:p,h:["Entre deux nombres entiers, il y a une graduation au milieu.","Une graduation vaut 0,5."]}},
+()=>{let a=R(-4,4)||2,b=R(-4,4)||-3;return{q:"Lis les coordonnées du point A, sous la forme (abscisse ; ordonnée).",s:pl([[a,b,"A"]],-5,5),t:'t',a:`${a};${b}`,d:pt(a,b),h:["Abscisse : lecture sur l'axe horizontal. Ordonnée : sur l'axe vertical.","À gauche de l'origine ou en dessous, le nombre est négatif."]}},
+()=>{let s=R(0,1),a=R(20,80);return{q:`Deux angles sont ${s?"supplémentaires":"complémentaires"}. L'un mesure ${a}°. Combien mesure l'autre (en degrés) ?`,a:(s?180:90)-a,h:[s?"Angles supplémentaires : somme = 180° (angle plat).":"Angles complémentaires : somme = 90° (angle droit).",`Calcule ${s?180:90} − ${a}.`]}},
+()=>{let[A,B,k]=P([["L","dL",10],["L","cL",100],["kg","g",1000],["h","min",60],["min","s",60],["m²","dm²",100],["cm²","mm²",100],["m³","dm³",1000]]),n=R(2,9);return{q:`Convertis : ${n} ${A} = … ${B}`,a:n*k,h:[`1 ${A} = ${k} ${B}.`,`${n} × ${k} = ?`]}},
+()=>{let r=R(2,10);return{q:`Un cercle a un rayon de ${r} cm. Calcule son périmètre en cm (π ≈ 3,14).`,a:6.28*r,h:["Périmètre = 2 × π × r.",`Calcule 2 × 3,14 × ${r}.`]}},
+// ===== Niveau 3 =====
+()=>{if(R(0,1)){let b=2*R(2,8),h=R(2,9);return{q:`Calcule l'aire d'un triangle de base ${b} cm et de hauteur ${h} cm (en cm²).`,a:b*h/2,h:["Aire du triangle = base × hauteur ÷ 2.",`Calcule ${b} × ${h}, puis divise par 2.`]}}let r=R(2,6);return{q:`Calcule l'aire d'un disque de rayon ${r} cm (π ≈ 3,14), en cm².`,a:3.14*r*r,h:["Aire du disque = π × r × r.",`${r} × ${r} = ${r*r}, puis multiplie par 3,14.`]}},
+()=>{let a=R(2,7),x=R(-5,6)||2,b=R(1,9),s=R(0,1),c=a*x+(s?b:-b);return{q:`Résous : <b>${a}x ${s?"+":"−"} ${b} = ${fs(c)}</b>`,pre:"x = ",a:x,h:[`${s?"Retire":"Ajoute"} ${b} des deux côtés.`,`Puis divise par ${a}.`]}},
+()=>{if(R(0,1)){let c=R(2,6);return{q:`Calcule le volume d'un cube d'arête ${c} cm (en cm³).`,a:c**3,h:["Volume du cube = arête × arête × arête.",`${c} × ${c} × ${c}`]}}let L=R(3,9),l=R(2,6),h=R(2,6);return{q:`Calcule le volume d'un pavé droit de ${L} cm sur ${l} cm sur ${h} cm (en cm³).`,a:L*l*h,h:["Volume = longueur × largeur × hauteur.",`Calcule ${L} × ${l}, puis × ${h}.`]}},
+()=>{if(R(0,1)){let r=R(1,5),h=R(2,10);return{q:`Calcule le volume d'un cylindre de rayon ${r} cm et de hauteur ${h} cm (π ≈ 3,14), en cm³.`,a:3.14*r*r*h,h:["Volume = aire du disque de base × hauteur.",`Aire de la base : 3,14 × ${r} × ${r}.`]}}let B=R(3,12),h=R(2,9);return{q:`Un prisme droit a une base d'aire ${B} cm² et une hauteur de ${h} cm. Calcule son volume (en cm³).`,a:B*h,h:["Volume du prisme droit = aire de la base × hauteur.",`Calcule ${B} × ${h}.`]}},
+()=>{let[a,b,c]=P(T3);return{q:`ABC est rectangle en A, avec AB = ${a} cm et AC = ${b} cm. Calcule BC (en cm).`,s:tri(a,b,"?"),a:c,h:["Pythagore : BC² = AB² + AC² (BC est l'hypoténuse).",`${a}² + ${b}² = ${a*a+b*b}. Cherche le nombre dont le carré vaut ${a*a+b*b}.`]}},
+()=>{let[a,b,c]=P(T3),sw=R(0,1),p=sw?a:b,q=sw?b:a;return{q:`ABC est rectangle en A, avec BC = ${c} cm et AB = ${p} cm. Calcule AC (en cm).`,s:tri(p,"?",c),a:q,h:["BC est l'hypoténuse : AC² = BC² − AB².",`${c}² − ${p}² = ${c*c-p*p}. Cherche le nombre dont le carré vaut ${c*c-p*p}.`]}},
+()=>{let a=R(2,5),k=R(2,4),m=R(2,6);return{q:`Dans le triangle ABC, M est sur [AB], N est sur [AC] et (MN) // (BC). AM = ${a} cm, AB = ${a*k} cm et MN = ${m} cm. Calcule BC (en cm).`,a:m*k,h:["Thalès : AM/AB = MN/BC.",`AB est ${k} fois plus grand que AM, donc BC est ${k} fois plus grand que MN.`]}},
+()=>{let h=2*R(2,9);return{q:`ABC est rectangle en A, l'angle B mesure 60° et BC = ${h} cm. On donne cos 60° = 0,5. Calcule AB (en cm).`,a:h/2,h:["cos(B) = côté adjacent ÷ hypoténuse = AB ÷ BC.","AB = BC × cos 60°."]}},
+()=>{let a=R(1,4)*P([-1,1]),b=R(1,4)*P([-1,1]),x=R(0,1);return{q:`Le point A a pour coordonnées ${pt(a,b)}. Quelles sont les coordonnées de son symétrique par rapport à l'axe des ${x?"ordonnées":"abscisses"} ?`,s:pl([[a,b,"A"]],-5,5),t:'t',a:x?`${-a};${b}`:`${a};${-b}`,d:x?pt(-a,b):pt(a,-b),h:["Le symétrique est de l'autre côté de l'axe, à la même distance.",x?"Axe vertical : l'ordonnée ne change pas, l'abscisse change de signe.":"Axe horizontal : l'abscisse ne change pas, l'ordonnée change de signe."]}},
+()=>{let a=R(-4,4),b=R(-4,4);if(R(0,1))return{q:`A a pour coordonnées ${pt(a,b)}. Quelles sont les coordonnées du symétrique de A par rapport à l'origine O ?`,t:'t',a:`${-a};${-b}`,d:pt(-a,-b),h:["Dans une symétrie centrale de centre O, O est le milieu de [AA'].","Les deux coordonnées changent de signe."]};let p=R(1,4),q=R(1,4);return{q:`A a pour coordonnées ${pt(a,b)}. On déplace A de ${p} vers la droite et de ${q} vers le haut (translation). Quelles sont ses nouvelles coordonnées ?`,t:'t',a:`${a+p};${b+q}`,d:pt(a+p,b+q),h:["Vers la droite : on ajoute à l'abscisse. Vers le haut : on ajoute à l'ordonnée.",`Abscisse : ${a} + ${p}. Ordonnée : ${b} + ${q}.`]}},
+()=>{let N=P([20,40]),p=P([10,15,25,30,45,60,75]),n=N*p/100;return{q:`Dans un groupe de ${N} personnes, ${n} portent des lunettes. Quelle est la fréquence de ces personnes, en pourcentage ?`,a:p,suf:"%",h:["Fréquence = effectif ÷ total.",`${n} ÷ ${N}, puis multiplie par 100 pour avoir un pourcentage.`]}},
+()=>{let m=R(8,14),v=[R(-2,2),R(-2,2),R(-2,2),R(-2,2)];v.push(-v.reduce((s,x)=>s+x));return{q:`Calcule la moyenne de cette série : ${v.map(x=>m+x).join(" ; ")}.`,a:m,h:["Moyenne = somme des valeurs ÷ nombre de valeurs.","Il y a 5 valeurs : divise la somme par 5."]}},
+()=>{let v=Array.from({length:7},()=>R(1,20)),s=[...v].sort((a,b)=>a-b);return{q:`Trouve la médiane de cette série : ${v.join(" ; ")}.`,a:s[3],h:["Range d'abord les valeurs dans l'ordre croissant.","Avec 7 valeurs, la médiane est la 4e valeur."]}},
+()=>{let u=P([.5,1.5,2,2.5,3,4]),n=R(2,4),k=R(2,4);return{q:`${n} cahiers coûtent ${f(u*n)} €. Combien coûtent ${n*k} cahiers ?`,a:u*n*k,suf:"€",h:[`Cherche le prix d'un seul cahier (retour à l'unité).`,`Ou : ${n*k} = ${n} × ${k}, donc le prix est multiplié par ${k}.`]}},
+()=>{let a=[R(1,3),R(4,6),R(7,9)],k=R(2,5),p=R(0,1),c=R(1,4),b=a.map(x=>k*x+(p?0:c));return{q:"Ce tableau est-il un tableau de proportionnalité ?",s:`<table><tr><th>x</th>${a.map(x=>`<td>${x}</td>`).join("")}</tr><tr><th>y</th>${b.map(x=>`<td>${x}</td>`).join("")}</tr></table>`,o:["Oui","Non"],t:'c',a:p?0:1,h:["Calcule y ÷ x pour chaque colonne.","Si tu trouves toujours le même nombre, c'est un tableau de proportionnalité."]}},
+()=>{let c=20*R(2,10),r=P([10,20,25,50]),s=R(0,1);return{q:`Un article coûte ${c} €. Son prix ${s?"augmente":"baisse"} de ${r} %. Quel est le nouveau prix (en €) ?`,a:c*(1+(s?r:-r)/100),suf:"€",h:[`Calcule d'abord ${r} % de ${c} €.`,s?"Ajoute ce montant au prix de départ.":"Retire ce montant au prix de départ."]}},
+()=>{let v=[R(2,9),R(2,9),R(2,9),R(2,9)],i=R(0,3),k=R(0,1);return{q:k?"Quelle est la différence entre la plus grande et la plus petite barre ?":`Quelle est la valeur de la barre ${"ABCD"[i]} ?`,s:bars(v),a:k?Math.max(...v)-Math.min(...v):v[i],h:["Lis la hauteur de la barre sur l'axe vertical.","Aide-toi des lignes horizontales."]}},
+()=>{let k=R(2,6),m=R(1,6);return{q:`Factorise : <b>${k}x + ${k*m}</b>`,t:'e',a:x=>k*x+k*m,d:`${k}(x + ${m})`,m:/\(/,h:["Cherche un nombre qui divise les deux termes.",`${k}x = ${k} × x et ${k*m} = ${k} × ${m}.`]}},
+()=>{let n=R(2,9),k=R(2,5),m=R(1,9),s=R(0,1);return{q:`Programme de calcul :<br>• Choisir un nombre<br>• Le multiplier par ${k}<br>• Ajouter ${m}${s?"<br>• Soustraire le nombre de départ":""}<br>Quel est le résultat si on choisit ${n} ?`,a:k*n+m-(s?n:0),h:["Fais les étapes dans l'ordre, une par une.",`Première étape : ${n} × ${k} = ${n*k}.`]}},
+()=>{let a=R(3,7),c=R(1,a),b=R(2,6),d=R(1,b);return{q:`Un robot part du point (0 ; 0). Il avance de ${a} vers la droite, monte de ${b}, recule de ${c} vers la gauche, puis descend de ${d}. Quelles sont ses coordonnées finales ?`,t:'t',a:`${a-c};${b-d}`,d:pt(a-c,b-d),h:["Droite : + sur l'abscisse, gauche : −. Haut : + sur l'ordonnée, bas : −.","Calcule l'abscisse, puis l'ordonnée, séparément."]}}
+];
+// ---- vérification ----
+function ev(s,x){s=String(s).toLowerCase().replace(/\s/g,'').replace(/,/g,'.').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/\^/g,'**').replace(/²/g,'**2').replace(/(\d|\))(?=x|\()/g,'$1*').replace(/x(?=\d|\(|x)/g,'x*').replace(/\)(?=\d)/g,')*');if(!/^[0-9x+\-*/().]+$/.test(s))return NaN;try{return Function('x','return '+s)(x)}catch(e){return NaN}}
+function chk(q,v){let t=q.t||'n';v=String(v).trim();
+ if(t=='c')return +v===q.a?1:0;
+ if(t=='t')return v.replace(/[()\s]/g,'').replace(/−/g,'-').replace(',',';')==q.a?1:0;
+ if(t=='f'){let s=v.replace(/\s/g,'').replace(/−/g,'-');if(s==q.a)return 1;if(Math.abs(ev(s)-ev(q.a))<1e-6)return s.includes('/')?2:1;return 0}
+ if(t=='e'){if(q.m&&!q.m.test(v.replace(/\s/g,'')))return 0;return[0,1,2,-1,3.5].every(x=>Math.abs(ev(v,x)-q.a(x))<1e-6)?1:0}
+ return Math.abs(ev(v.replace(/[^\d,.\-−+*/()×÷ ]/g,''))-q.a)<.011?1:0}
+const ans=q=>q.d||(q.t=='c'?q.o[q.a]:q.t?q.a:f(q.a));
+
+return { Q, chk, ans };
+})();
+const EX_TITLES = ["Fraction simple en écriture décimale", "Comparer deux nombres décimaux", "Calculer avec des nombres décimaux", "Prendre une fraction d'un nombre", "Pourcentages simples (50 %, 25 %, 10 %)", "Les carrés de 1 à 12", "Critères de divisibilité", "Double, triple, moitié, successeur…", "Calculer la valeur d'une expression", "Équation x + b = c", "Équation ax = c", "Lire l'abscisse d'un point", "Lire les coordonnées d'un point", "Somme des angles d'un triangle", "Périmètre d'un rectangle", "Aire d'un rectangle", "Reconnaître un solide", "Convertir des longueurs", "Probabilité simple", "Calculer une moyenne", "Fractions et écriture décimale", "Comparer des fractions", "Calculer avec des nombres relatifs", "Simplifier une fraction", "Additionner des fractions", "Fraction d'un nombre", "Calculer un pourcentage", "Écrire un nombre sous plusieurs formes", "Notation scientifique", "Critères de divisibilité (choix)", "Reconnaître une figure d'après son codage", "Simplifier une expression littérale", "Expression avec une puissance", "Développer une expression", "Résoudre ax + b = c", "Droite graduée (demi-graduations)", "Coordonnées avec des nombres négatifs", "Angles complémentaires et supplémentaires", "Convertir aires, volumes, durées…", "Périmètre d'un cercle", "Aire d'un triangle ou d'un disque", "Équation avec des nombres relatifs", "Volume d'un cube ou d'un pavé droit", "Volume d'un cylindre ou d'un prisme", "Pythagore : calculer l'hypoténuse", "Pythagore : calculer un côté", "Thalès : calculer une longueur", "Cosinus : calculer une longueur", "Symétrie axiale", "Symétrie centrale et translation", "Calculer une fréquence", "Moyenne d'une série", "Déterminer une médiane", "Proportionnalité : linéarité", "Reconnaître la proportionnalité", "Pourcentage d'augmentation ou de réduction", "Lire un diagramme en barres", "Factoriser une expression", "Programme de calcul", "Déplacement d'un robot"];
+const EX_CATS = "NNNNNNNNNNNNGGGGGGDDNNNNNNNNNNGNNNNNGGGGGNGGGGGGGGDDDPPPPNAA";
+const CAT_MAP = { N: "Nombres et calculs", G: "Espace et géométrie", D: "Données et fonctions", P: "Données et fonctions", A: "Algorithmique" };
+const EXERCISES = EX_TITLES.map((title, i) => ({ id: i + 1, level: Math.floor(i / 20) + 1, cat: CAT_MAP[EX_CATS[i]], title }));
+let errCount = 0;
+
+const STORAGE_KEY = "automatismes_3pm_progress_v1";
+let currentIndex = 0;
+let currentExerciseObj = EXERCISES[0];
+let selectedAnswer = "";
+let hintStepShown = 0; // 0 = aucun indice affiché, 1 = indice 1 affiché, 2 = indices 1 et 2 affichés
+let usedAnyHint = false;
+let madeErrorOnCurrent = false;
+let progressData = loadProgress();
+
+// État du Mode Test (/20)
+let isTestMode = false;
+let testQuestions = [];
+let testCurrentIdx = 0;
+let testHistory = [];
+let studentFullName = "";
+let testSessionCode = "";
+
+// Données complètes pour le bouton "📘 Mémo"
+const MEMO_ITEMS = [
+  {
+    cat: "Nombres et calculs",
+    title: "Fractions simples en écriture décimale",
+    rule: "À connaître par cœur : 1/2 = 0,5 ; 1/4 = 0,25 ; 3/4 = 0,75 ; 3/2 = 1,5 ; 5/2 = 2,5 ; 1/10 = 0,1 ; 100/100 = 1 ; 7/1 = 7.",
+    example: "Exemple : 3/4 = 3 × 0,25 = 0,75  et  5/2 = 5 ÷ 2 = 2,5."
+  },
+  {
+    cat: "Nombres et calculs",
+    title: "Comparer et calculer avec des décimaux (positifs ou négatifs)",
+    rule: "Pour comparer deux décimaux, on compare d'abord la partie entière, puis le chiffre des dixièmes, puis des centièmes. Avec des négatifs : -5 + 8 = +3.",
+    example: "Exemple : 14,2 > 14,18 car 14,2 = 14,20 et 20 centièmes > 18 centièmes."
+  },
+  {
+    cat: "Nombres et calculs",
+    title: "Simplifier et calculer avec des fractions",
+    rule: "Pour simplifier, on divise le numérateur et le dénominateur par un même nombre. Pour additionner deux fractions de même dénominateur, on additionne les numérateurs.",
+    example: "Exemple : 15/20 = (3×5)/(4×5) = 3/4.  Et  2/7 + 3/7 = 5/7."
+  },
+  {
+    cat: "Nombres et calculs",
+    title: "Prendre une fraction ou un pourcentage d'un nombre",
+    rule: "• Le tiers = diviser par 3 ; le quart = diviser par 4.\n• 50 % = la moitié (÷ 2) ; 25 % = le quart (÷ 4) ; 10 % = diviser par 10 ; 1 % = diviser par 100.",
+    example: "Exemple : Le tiers de 18 est 18 ÷ 3 = 6.  25 % de 40 € = 40 ÷ 4 = 10 €."
+  },
+  {
+    cat: "Nombres et calculs",
+    title: "Écritures multiples d'un même nombre & Notation scientifique",
+    rule: "• Un même nombre peut s'écrire en décimal, fraction ou pourcentage.\n• Notation scientifique : a × 10^n avec 1 ≤ a < 10.",
+    example: "Exemple : 1,2 = 12/10 = 6/5 = 1 + 1/5 = 120 %.  Et  4 500 = 4,5 × 10³."
+  },
+  {
+    cat: "Nombres et calculs",
+    title: "Carrés des entiers (1 à 12) & Critères de divisibilité",
+    rule: "• Carrés : 1²=1, 2²=4, 3²=9, 4²=16, 5²=25, 6²=36, 7²=49, 8²=64, 9²=81, 10²=100, 11²=121, 12²=144.\n• Divisibilité : par 2 (pair), par 5 (finit par 0 ou 5), par 3 ou 9 (somme des chiffres dans la table de 3 ou 9).",
+    example: "Exemple : 9² = 9 × 9 = 81.  63 est divisible par 9 car 6 + 3 = 9."
+  },
+  {
+    cat: "Nombres et calculs",
+    title: "Vocabulaire sur un entier n & Calcul littéral",
+    rule: "Pour un entier n : double = 2n, triple = 3n, moitié = n/2, prédécesseur = n - 1, successeur = n + 1, carré = n².\nDévelopper : k(a + b) = ka + kb. Factoriser : ka + kb = k(a + b).",
+    example: "Exemple : 3(x + 4) = 3x + 12.  Factoriser 5x + 15 = 5(x + 3)."
+  },
+  {
+    cat: "Nombres et calculs",
+    title: "Résoudre une équation simple & Droite graduée",
+    rule: "• Équation ax = c → x = c ÷ a.\n• Équation ax + b = c → ax = c - b puis x = (c - b) ÷ a.\n• Sur une droite graduée, les nombres négatifs sont à gauche de 0.",
+    example: "Exemple : 2x + 5 = 13 → 2x = 8 → x = 8 ÷ 2 = 4."
+  },
+  {
+    cat: "Espace et géométrie",
+    title: "Coordonnées dans un repère orthogonal",
+    rule: "Un point M se repère par (abscisse x ; ordonnée y). On lit toujours l'axe horizontal (x) en premier, puis l'axe vertical (y).",
+    example: "Exemple : Pour M(3 ; 2), on avance de 3 horizontalement et on monte de 2 verticalement."
+  },
+  {
+    cat: "Espace et géométrie",
+    title: "Codages, Angles et Somme des angles d'un triangle",
+    rule: "• Angle droit = 90°, angle plat = 180°, angles opposés par le sommet = égaux.\n• La somme des 3 angles d'un triangle vaut toujours 180°.",
+    example: "Exemple : Si deux angles d'un triangle mesurent 70° et 50°, le 3e vaut 180° - (70° + 50°) = 60°."
+  },
+  {
+    cat: "Espace et géométrie",
+    title: "Conversions d'unités & Solides",
+    rule: "• 1 m = 100 cm ; 1 km = 1 000 m ; 1 kg = 1 000 g ; 1 L = 100 cL = 1 000 mL.\n• Correspondance à connaître : 1 dm³ = 1 L et 1 m³ = 1 000 L.",
+    example: "Exemple : 3,5 m = 350 cm. Un cube de volume 4 dm³ contient exactement 4 Litres."
+  },
+  {
+    cat: "Espace et géométrie",
+    title: "Périmètres, Aires et Volumes",
+    rule: "• Périmètre disque = 2 × π × R. Aire disque = π × R².\n• Aire rectangle = L × l. Aire triangle = (Base × Hauteur) ÷ 2.\n• Volume pavé = L × l × h. Volume prisme ou cylindre = Aire(base) × hauteur.",
+    example: "Exemple : Triangle de base 8 cm et hauteur 5 cm → Aire = (8 × 5) ÷ 2 = 20 cm²."
+  },
+  {
+    cat: "Espace et géométrie",
+    title: "Théorèmes de Pythagore, de Thalès et Cosinus",
+    rule: "• Pythagore (triangle rectangle en A) : BC² = AB² + AC².\n• Thalès ((MN)//(BC)) : AM/AB = AN/AC = MN/BC.\n• Cosinus d'un angle aigu = Côté adjacent / Hypoténuse.",
+    example: "Exemple : Si AB = 4 cm et AC = 3 cm (rectangle en A), alors BC² = 4² + 3² = 16 + 9 = 25 donc BC = 5 cm."
+  },
+  {
+    cat: "Espace et géométrie",
+    title: "Symétrie axiale, Symétrie centrale et Translation",
+    rule: "Ces transformations conservent toutes les longueurs, les mesures d'angles, l'alignement et les aires (la figure ne change pas de taille).",
+    example: "Exemple : L'image d'une figure d'aire 12 cm² par translation a aussi une aire de 12 cm²."
+  },
+  {
+    cat: "Données et fonctions",
+    title: "Probabilités et Fréquences",
+    rule: "• Probabilité = Nombre d'issues favorables / Nombre total d'issues.\n• Fréquence en % = (Effectif ÷ Effectif total) × 100.",
+    example: "Exemple : 6 élèves sur 20 portent des lunettes → Fréquence = 6/20 = 30/100 = 30 %."
+  },
+  {
+    cat: "Données et fonctions",
+    title: "Moyenne et Médiane d'une série statistique",
+    rule: "• Moyenne = Somme de toutes les valeurs ÷ Nombre de valeurs.\n• Médiane : on range d'abord les valeurs dans l'ordre croissant, puis on prend la valeur centrale.",
+    example: "Exemple : Série 14 ; 6 ; 18 ; 9 ; 11 → Triée : 6 ; 9 ; 11 ; 14 ; 18 → Médiane = 11."
+  },
+  {
+    cat: "Données et fonctions",
+    title: "Proportionnalité, Pourcentages d'évolution et Graphiques",
+    rule: "• Pour baisser un prix de 10 %, on calcule 10 % du prix puis on le soustrait.\n• Sur la courbe d'une fonction f, f(x) se lit sur l'axe vertical (ordonnées) à partir de x sur l'axe horizontal.",
+    example: "Exemple : Article à 50 € soldé à -10 % → Remise = 5 €, nouveau prix = 50 - 5 = 45 €."
+  },
+  {
+    cat: "Algorithmique",
+    title: "Programmes de calcul et Scripts de déplacement",
+    rule: "On applique chaque instruction dans l'ordre étape par étape. Pour une boucle « Répéter 4 fois (Avancer, Tourner de 90°) », on obtient un carré.",
+    example: "Exemple : Choisir 3 → Ajouter 4 (3+4=7) → Multiplier par 2 (7×2=14)."
+  }
+];
+
+function loadProgress() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? JSON.parse(raw) : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function saveProgress() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(progressData));
+  } catch (e) {}
+}
+
+/* ==========================================================================
+   GÉNÉRATEUR DYNAMIQUE DE VARIANTES ALÉATOIRES POUR LE MODE TEST
+   (Garantit que 2 élèves n'ont jamais les mêmes questions ni les mêmes valeurs)
+   ========================================================================== */
+function shuffleArray(arr) {
+  const copy = [...arr];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function createRandomizedVariant(base) {
+  const g = GEN.Q[base.id - 1]();
+  const ex = Object.assign({}, base, { _g: g, q: g.q });
+  if (g.t === "c") {
+    ex.type = "qcm"; ex.choices = g.o.map(String); ex.ans = String(g.o[g.a]);
+  } else {
+    ex.type = "input"; ex.ans = GEN.ans(g); ex.unit = g.suf || ""; ex.pre = g.pre || "";
+  }
+  ex.h1 = g.h[0]; ex.h2 = g.h[1] || g.h[0];
+  ex.exp = `${ex.h1} ${g.h[1] || ""} Réponse : <b>${ex.ans}${ex.unit ? " " + ex.unit : ""}</b>.`;
+  if (g.s) { ex.visType = "svg"; ex.svg = g.s; }
+  else {
+    const m = g.q.match(/<b>(.*?)<\/b>/) || g.q.match(/<i>(.*?)<\/i>/);
+    ex.visType = "card";
+    ex.visData = { big: m ? m[1].replace(/<[^>]+>/g, "") : base.title, sub: base.cat };
+  }
+  return ex;
+}
+
+function judge(ex, v) {
+  if (ex.type === "qcm") return v === ex.ans ? 1 : 0;
+  return GEN.chk(ex._g, v);
+}
+
+/* ==========================================================================
+   RENDU DES SUPPORTS VISUELS
+   ========================================================================== */
+function renderVisual(ex) {
+  const stage = document.getElementById("visualStage");
+  document.getElementById("leftCardTitle").textContent = ex.title;
+  const d = ex.visData || {};
+  if (ex.visType === "svg") { stage.innerHTML = ex.svg; return; }
+
+  if (ex.visType === "fraction_bar") {
+    const total = d.den;
+    const filled = d.num;
+    const barsCount = Math.ceil(filled / total);
+    let rects = "";
+    let unitIndex = 0;
+    for (let b = 0; b < barsCount; b++) {
+      const yOffset = 100 + b * 75;
+      const w = 280 / total;
+      for (let i = 0; i < total; i++) {
+        unitIndex++;
+        const isColored = unitIndex <= filled;
+        rects += `<rect x="${60 + i * w}" y="${yOffset}" width="${w}" height="48" fill="${isColored ? '#3b82f6' : '#f1f5f9'}" stroke="#1e293b" stroke-width="2"/>`;
+      }
+    }
+    stage.innerHTML = `
+      <svg viewBox="0 0 400 280" width="100%" height="280">
+        <text x="200" y="55" text-anchor="middle" font-size="26" font-weight="bold" fill="#0f172a">Fraction : ${d.label}</text>
+        ${rects}
+        <text x="200" y="255" text-anchor="middle" font-size="14" fill="#64748b">Chaque barre unité est partagée en ${total} parts égales</text>
+      </svg>`;
+  }
+  else if (ex.visType === "numberline") {
+    const min = d.min;
+    const max = d.max;
+    const count = max - min;
+    const stepPx = 300 / count;
+    let ticks = "";
+    for (let v = min; v <= max; v++) {
+      const x = 50 + (v - min) * stepPx;
+      const isZero = v === 0;
+      ticks += `
+        <line x1="${x}" y1="${isZero ? 128 : 133}" x2="${x}" y2="${isZero ? 152 : 147}" stroke="#0f172a" stroke-width="${isZero ? 2.5 : 1.5}"/>
+        <text x="${x}" y="172" text-anchor="middle" font-size="14" font-weight="${v === 0 || v === 1 ? 'bold' : 'normal'}" fill="#334155">${v}</text>
+      `;
+    }
+    const ptX = 50 + (d.pt - min) * stepPx;
+    stage.innerHTML = `
+      <svg viewBox="0 0 400 260" width="100%" height="260">
+        <line x1="30" y1="140" x2="375" y2="140" stroke="#0f172a" stroke-width="2"/>
+        <polygon points="380,140 370,135 370,145" fill="#0f172a"/>
+        ${ticks}
+        <circle cx="${ptX}" cy="140" r="6" fill="#dc2626"/>
+        <text x="${ptX}" y="115" text-anchor="middle" font-size="18" font-weight="bold" fill="#dc2626">${d.label}</text>
+      </svg>`;
+  }
+  else if (ex.visType === "coords") {
+    const ox = 180, oy = 190, s = 32;
+    let grid = "";
+    for (let gx = -4; gx <= 5; gx++) {
+      const x = ox + gx * s;
+      grid += `<line x1="${x}" y1="20" x2="${x}" y2="250" stroke="#e2e8f0" stroke-width="1"/>`;
+      if (gx !== 0) grid += `<text x="${x}" y="${oy + 18}" text-anchor="middle" font-size="11" fill="#475569">${gx}</text>`;
+    }
+    for (let gy = -1; gy <= 5; gy++) {
+      const y = oy - gy * s;
+      grid += `<line x1="40" y1="${y}" x2="350" y2="${y}" stroke="#e2e8f0" stroke-width="1"/>`;
+      if (gy !== 0) grid += `<text x="${ox - 12}" y="${y + 4}" text-anchor="end" font-size="11" fill="#475569">${gy}</text>`;
+    }
+    const px = ox + d.x * s;
+    const py = oy - d.y * s;
+    stage.innerHTML = `
+      <svg viewBox="0 0 400 270" width="100%" height="270">
+        ${grid}
+        <line x1="40" y1="${oy}" x2="355" y2="${oy}" stroke="#0f172a" stroke-width="2"/>
+        <line x1="${ox}" y1="250" x2="${ox}" y2="18" stroke="#0f172a" stroke-width="2"/>
+        <text x="350" y="${oy - 8}" font-size="13" font-style="italic" font-weight="bold">x</text>
+        <text x="${ox + 10}" y="28" font-size="13" font-style="italic" font-weight="bold">y</text>
+        <text x="${ox - 10}" y="${oy + 15}" font-size="11">0</text>
+        <line x1="${px}" y1="${oy}" x2="${px}" y2="${py}" stroke="#3b82f6" stroke-dasharray="4,4"/>
+        <line x1="${ox}" y1="${py}" x2="${px}" y2="${py}" stroke="#3b82f6" stroke-dasharray="4,4"/>
+        <circle cx="${px}" cy="${py}" r="5.5" fill="#dc2626"/>
+        <text x="${px + 10}" y="${py - 8}" font-size="16" font-weight="bold" fill="#dc2626">${d.label}</text>
+      </svg>`;
+  }
+  else if (ex.visType === "triangle_coded") {
+    if (d.kind === "isocele") {
+      stage.innerHTML = `
+        <svg viewBox="0 0 400 260" width="100%" height="260">
+          <polygon points="200,45 110,210 290,210" fill="#eff6ff" stroke="#0f172a" stroke-width="2.5"/>
+          <text x="200" y="32" text-anchor="middle" font-size="16" font-weight="bold">A</text>
+          <text x="92" y="220" font-size="16" font-weight="bold">B</text>
+          <text x="302" y="220" font-size="16" font-weight="bold">C</text>
+          <line x1="145" y1="122" x2="163" y2="132" stroke="#dc2626" stroke-width="3"/>
+          <line x1="255" y1="122" x2="237" y2="132" stroke="#dc2626" stroke-width="3"/>
+        </svg>`;
+    } else {
+      stage.innerHTML = `
+        <svg viewBox="0 0 400 260" width="100%" height="260">
+          <polygon points="100,200 100,65 300,200" fill="#eff6ff" stroke="#0f172a" stroke-width="2.5"/>
+          <rect x="100" y="182" width="18" height="18" fill="none" stroke="#dc2626" stroke-width="2"/>
+          <text x="80" y="212" font-size="16" font-weight="bold">A</text>
+          <text x="80" y="65" font-size="16" font-weight="bold">C</text>
+          <text x="310" y="212" font-size="16" font-weight="bold">B</text>
+          ${d.b ? `<text x="200" y="225" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">${d.b}</text>` : ""}
+          ${d.h ? `<text x="62" y="140" text-anchor="middle" font-size="14" font-weight="bold" fill="#1d4ed8">${d.h}</text>` : ""}
+        </svg>`;
+    }
+  }
+  else if (ex.visType === "triangle_angles") {
+    stage.innerHTML = `
+      <svg viewBox="0 0 400 260" width="100%" height="260">
+        <polygon points="180,50 85,205 315,205" fill="#fefce8" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="180" y="92" text-anchor="middle" font-size="15" font-weight="bold" fill="#dc2626">${d.a3}</text>
+        <text x="125" y="192" font-size="14" font-weight="bold" fill="#1d4ed8">${d.a1}</text>
+        <text x="265" y="192" font-size="14" font-weight="bold" fill="#1d4ed8">${d.a2}</text>
+      </svg>`;
+  }
+  else if (ex.visType === "angle_fig") {
+    stage.innerHTML = `
+      <svg viewBox="0 0 400 260" width="100%" height="260">
+        <line x1="120" y1="200" x2="300" y2="200" stroke="#0f172a" stroke-width="3"/>
+        <line x1="120" y1="200" x2="120" y2="55" stroke="#0f172a" stroke-width="3"/>
+        <rect x="120" y="174" width="26" height="26" fill="#fef08a" stroke="#dc2626" stroke-width="2"/>
+        <text x="165" y="170" font-size="18" font-weight="bold" fill="#dc2626">90°</text>
+      </svg>`;
+  }
+  else if (ex.visType === "opposite_angles") {
+    stage.innerHTML = `
+      <svg viewBox="0 0 400 260" width="100%" height="260">
+        <line x1="70" y1="70" x2="330" y2="190" stroke="#0f172a" stroke-width="2.5"/>
+        <line x1="70" y1="190" x2="330" y2="70" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="130" y="136" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d4ed8">55°</text>
+        <text x="270" y="136" text-anchor="middle" font-size="18" font-weight="bold" fill="#dc2626">? °</text>
+      </svg>`;
+  }
+  else if (ex.visType === "rect_fig") {
+    stage.innerHTML = `
+      <svg viewBox="0 0 400 260" width="100%" height="260">
+        <rect x="90" y="65" width="220" height="130" fill="#eff6ff" stroke="#0f172a" stroke-width="2.5"/>
+        <text x="200" y="52" text-anchor="middle" font-size="16" font-weight="bold" fill="#1d4ed8">Longueur = ${d.L} ${d.unit}</text>
+        <text x="320" y="135" font-size="16" font-weight="bold" fill="#1d4ed8">${d.l} ${d.unit}</text>
+      </svg>`;
+  }
+  else if (ex.visType === "circle_fig") {
+    stage.innerHTML = `
+      <svg viewBox="0 0 400 260" width="100%" height="260">
+        <circle cx="200" cy="130" r="80" fill="#eff6ff" stroke="#0f172a" stroke-width="2.5"/>
+        <circle cx="200" cy="130" r="3.5" fill="#0f172a"/>
+        <line x1="200" y1="130" x2="280" y2="130" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="240" y="120" text-anchor="middle" font-size="15" font-weight="bold" fill="#dc2626">R = ${d.r} cm</text>
+      </svg>`;
+  }
+  else if (ex.visType === "thales_fig") {
+    stage.innerHTML = `
+      <svg viewBox="0 0 400 260" width="100%" height="260">
+        <polygon points="80,195 310,60 330,195" fill="#f8fafc" stroke="#0f172a" stroke-width="2.5"/>
+        <line x1="195" y1="127" x2="205" y2="195" stroke="#dc2626" stroke-width="2.5"/>
+        <text x="62" y="202" font-size="16" font-weight="bold">A</text>
+        <text x="190" y="118" font-size="15" font-weight="bold" fill="#dc2626">M</text>
+        <text x="202" y="215" font-size="15" font-weight="bold" fill="#dc2626">N</text>
+        <text x="315" y="55" font-size="16" font-weight="bold">B</text>
+        <text x="340" y="202" font-size="16" font-weight="bold">C</text>
+        <text x="200" y="242" text-anchor="middle" font-size="13" fill="#475569">Les droites (MN) et (BC) sont parallèles</text>
+      </svg>`;
+  }
+  else if (ex.visType === "solid") {
+    if (d.shape === "cylindre") {
+      stage.innerHTML = `
+        <svg viewBox="0 0 400 260" width="100%" height="260">
+          <ellipse cx="200" cy="65" rx="70" ry="22" fill="#dbeafe" stroke="#0f172a" stroke-width="2"/>
+          <path d="M130,65 L130,185 A70,22 0 0,0 270,185 L270,65" fill="#eff6ff" stroke="#0f172a" stroke-width="2"/>
+          <ellipse cx="200" cy="65" rx="70" ry="22" fill="#bfdbfe" stroke="#0f172a" stroke-width="2"/>
+          <ellipse cx="200" cy="185" rx="70" ry="22" fill="none" stroke="#64748b" stroke-width="1.5" stroke-dasharray="5,5"/>
+          ${d.dim ? `<text x="200" y="235" text-anchor="middle" font-size="14" font-weight="bold" fill="#1e40af">${d.dim}</text>` : ""}
+        </svg>`;
+    } else {
+      stage.innerHTML = `
+        <svg viewBox="0 0 400 260" width="100%" height="260">
+          <rect x="100" y="90" width="150" height="100" fill="#eff6ff" stroke="#0f172a" stroke-width="2"/>
+          <polygon points="100,90 145,55 295,55 250,90" fill="#dbeafe" stroke="#0f172a" stroke-width="2"/>
+          <polygon points="250,90 295,55 295,155 250,190" fill="#bfdbfe" stroke="#0f172a" stroke-width="2"/>
+          <text x="200" y="225" text-anchor="middle" font-size="15" font-weight="bold" fill="#1e40af">${d.dim || ""}</text>
+        </svg>`;
+    }
+  }
+  else if (ex.visType === "barchart") {
+    let bars = "";
+    d.values.forEach((v, idx) => {
+      const bx = 95 + idx * 65;
+      const bh = v * 20;
+      const by = 200 - bh;
+      bars += `
+        <rect x="${bx}" y="${by}" width="36" height="${bh}" fill="#3b82f6" rx="2"/>
+        <text x="${bx + 18}" y="220" text-anchor="middle" font-size="13" font-weight="bold">${d.labels[idx]}</text>
+      `;
+    });
+    let yLines = "";
+    for (let yv = 0; yv <= 8; yv += 2) {
+      const yPos = 200 - yv * 20;
+      yLines += `
+        <line x1="65" y1="${yPos}" x2="345" y2="${yPos}" stroke="#e2e8f0"/>
+        <text x="55" y="${yPos + 4}" text-anchor="end" font-size="12" fill="#475569">${yv}</text>
+      `;
+    }
+    stage.innerHTML = `
+      <svg viewBox="0 0 400 260" width="100%" height="260">
+        ${yLines}
+        <line x1="65" y1="30" x2="65" y2="200" stroke="#0f172a" stroke-width="2"/>
+        <line x1="65" y1="200" x2="350" y2="200" stroke="#0f172a" stroke-width="2"/>
+        ${bars}
+      </svg>`;
+  }
+  else if (ex.visType === "func_curve") {
+    const ox = 60, oy = 220, s = 32;
+    let grid = "";
+    for (let i = 0; i <= 6; i++) {
+      const x = ox + i * s * 1.4;
+      grid += `<line x1="${x}" y1="25" x2="${x}" y2="${oy}" stroke="#e2e8f0"/>`;
+      grid += `<text x="${x}" y="${oy + 18}" text-anchor="middle" font-size="12">${i}</text>`;
+    }
+    for (let j = 0; j <= 6; j++) {
+      const y = oy - j * 30;
+      grid += `<line x1="${ox}" y1="${y}" x2="340" y2="${y}" stroke="#e2e8f0"/>`;
+      grid += `<text x="${ox - 12}" y="${y + 4}" text-anchor="end" font-size="12">${j}</text>`;
+    }
+    const x2 = ox + 2 * s * 1.4, y4 = oy - 4 * 30;
+    const x4 = ox + 4 * s * 1.4, y2 = oy - 2 * 30;
+    const x5 = ox + 5 * s * 1.4, y6 = oy - 6 * 30;
+    stage.innerHTML = `
+      <svg viewBox="0 0 400 260" width="100%" height="260">
+        ${grid}
+        <line x1="${ox}" y1="${oy}" x2="350" y2="${oy}" stroke="#0f172a" stroke-width="2"/>
+        <line x1="${ox}" y1="${oy}" x2="${ox}" y2="20" stroke="#0f172a" stroke-width="2"/>
+        <path d="M ${x2},${y4} C ${x2+35},${y4+35} ${x4-20},${y2} ${x4},${y2} C ${x4+15},${y2} ${x5-15},${y6+30} ${x5},${y6}" fill="none" stroke="#0f172a" stroke-width="3"/>
+        <circle cx="${x2}" cy="${y4}" r="4.5" fill="#0f172a"/>
+        <circle cx="${x5}" cy="${y6}" r="4.5" fill="#0f172a"/>
+      </svg>`;
+  }
+  else if (ex.visType === "table_prop") {
+    stage.innerHTML = `
+      <div style="width:90%; max-width:360px;">
+        <table style="width:100%; border-collapse:collapse; border:2px solid #1e293b; text-align:center; font-size:1.05rem;">
+          <tr style="border-bottom:1.5px solid #1e293b; background:#f8fafc;">
+            <th style="padding:14px; border-right:1.5px solid #1e293b;">${d.h1}</th>
+            <td style="padding:14px; border-right:1px solid #cbd5e1; font-weight:600;">${d.v1[0]}</td>
+            <td style="padding:14px; font-weight:600;">${d.v1[1]}</td>
+          </tr>
+          <tr>
+            <th style="padding:14px; border-right:1.5px solid #1e293b; background:#f8fafc;">${d.h2}</th>
+            <td style="padding:14px; border-right:1px solid #cbd5e1; font-weight:600;">${d.v2[0]}</td>
+            <td style="padding:14px; font-weight:700; color:#dc2626; font-size:1.2rem;">${d.v2[1]}</td>
+          </tr>
+        </table>
+      </div>`;
+  }
+  else if (ex.visType === "algo_box") {
+    const lines = d.steps.map(s => `<div style="padding:6px 0; font-family:monospace; font-size:1rem;">${s}</div>`).join("");
+    stage.innerHTML = `
+      <div style="width:88%; background:#fffbeb; border:2px solid #f59e0b; border-left:8px solid #d97706; border-radius:6px; padding:18px 20px;">
+        <div style="font-weight:700; color:#b45309; margin-bottom:8px; font-size:0.9rem; text-transform:uppercase;">Algorithme / Programme</div>
+        ${lines}
+      </div>`;
+  }
+  else {
+    stage.innerHTML = `
+      <div style="text-align:center; padding:30px 20px; background:#f8fafc; border:2px dashed #cbd5e1; border-radius:8px; width:90%;">
+        <div style="font-size:2.1rem; font-weight:700; color:#0f172a; margin-bottom:12px;">${d.big}</div>
+        <div style="font-size:0.92rem; color:#64748b;">${d.sub || ""}</div>
+      </div>`;
+  }
+}
+
+/* ==========================================================================
+   CHARGEMENT D'UN EXERCICE (MODE ENTRAÎNEMENT OU MODE TEST)
+   ========================================================================== */
+function setStepActive(stepNumber) {
+  ["step1Indicator", "step2Indicator", "step3Indicator"].forEach((id, idx) => {
+    const el = document.getElementById(id);
+    if (idx + 1 === stepNumber) el.classList.add("active");
+    else el.classList.remove("active");
+  });
+}
+
+function renderExerciseObject(ex) {
+  currentExerciseObj = ex;
+  selectedAnswer = "";
+  hintStepShown = 0;
+  usedAnyHint = false;
+  madeErrorOnCurrent = false;
+  errCount = 0;
+  solvedCurrent = false;
+  document.getElementById("scratchText").value = "";
+  document.getElementById("xpCard").style.display = isTestMode ? "none" : "";
+  document.getElementById("factCard").style.display = isTestMode ? "none" : "";
+  if (!isTestMode) showFact(ex, false);
+
+  setStepActive(1);
+
+  document.getElementById("stepDomainLabel").textContent = ex.cat;
+  document.getElementById("tableDomainCell").textContent = ex.cat;
+  document.getElementById("questionText").innerHTML = ex.q;
+
+  document.getElementById("tableUserChoice").innerHTML = "<em>En attente de sélection...</em>";
+  const bilanCell = document.getElementById("tableBilanCell");
+  bilanCell.className = "right-col striped-zone";
+  bilanCell.innerHTML = isTestMode
+    ? "Mode Test : sélectionne ou écris ta réponse puis clique sur « Valider et suivant »"
+    : "Choisis ou saisis d'abord ta réponse ci-dessus";
+
+  const fb = document.getElementById("feedbackBanner");
+  fb.className = "feedback-banner";
+  fb.style.display = "none";
+  document.getElementById("btnNextEx").style.display = "none";
+
+  // IMPORTANT : Aucun indice affiché par défaut !
+  const hb1 = document.getElementById("hintBox1");
+  const hb2 = document.getElementById("hintBox2");
+  hb1.innerHTML = `<strong>Indice 1.</strong> ${ex.h1}`;
+  hb2.innerHTML = `<strong>Indice 2.</strong> ${ex.h2}`;
+  hb1.style.display = "none";
+  hb2.style.display = "none";
+
+  const btnHint = document.getElementById("btnMoreHint");
+  const btnVerify = document.getElementById("btnVerify");
+
+  if (isTestMode) {
+    btnHint.style.display = "none";
+    document.getElementById("btnNewVersion").style.display = "none";
+    btnVerify.textContent = testCurrentIdx < testQuestions.length - 1
+      ? "Valider et question suivante →"
+      : "Valider et terminer le test ✔";
+  } else {
+    btnHint.style.display = "inline-block";
+    document.getElementById("btnNewVersion").style.display = "inline-block";
+    btnHint.disabled = false;
+    btnHint.textContent = "💡 Demander un indice (1/2)";
+    btnVerify.textContent = "Vérifier";
+  }
+
+  renderVisual(ex);
+
+  const container = document.getElementById("answerContainer");
+  container.innerHTML = "";
+
+  if (ex.type === "qcm") {
+    const row = document.createElement("div");
+    row.className = "choices-row";
+    ex.choices.forEach(ch => {
+      const btn = document.createElement("button");
+      btn.className = "choice-btn";
+      btn.textContent = ch;
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".choice-btn").forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedAnswer = ch;
+        setStepActive(2);
+        document.getElementById("tableUserChoice").innerHTML = `<strong>${ch}</strong>`;
+      });
+      row.appendChild(btn);
+    });
+    container.appendChild(row);
+  } else {
+    const row = document.createElement("div");
+    row.className = "input-row";
+    row.innerHTML = `
+      ${ex.pre ? `<span class="unit-label">${ex.pre}</span>` : ""}
+      <input type="text" id="freeInput" class="answer-input" placeholder="Tape ta réponse ici..." autocomplete="off"/>
+      <span class="unit-label">${ex.unit || ""}</span>
+    `;
+    container.appendChild(row);
+    container.appendChild(buildKeypad());
+    const inp = document.getElementById("freeInput");
+    inp.addEventListener("input", () => {
+      selectedAnswer = inp.value.trim();
+      if (selectedAnswer) setStepActive(2);
+      document.getElementById("tableUserChoice").innerHTML = selectedAnswer
+        ? `<strong>${selectedAnswer} ${ex.unit || ""}</strong>`
+        : "<em>En attente de saisie...</em>";
+    });
+    inp.addEventListener("keydown", e => {
+      if (e.key === "Enter") verifyCurrentAnswer();
+    });
+  }
+}
+
+function loadExercise(index) {
+  isTestMode = false;
+  currentIndex = index;
+  const ex = createRandomizedVariant(EXERCISES[currentIndex]);
+
+  document.getElementById("navExTitle").textContent = `Exercice ${ex.id} / 60`;
+  const levelNames = {
+    1: "Niveau 1 - pour démarrer",
+    2: "Niveau 2 - pour consolider",
+    3: "Niveau 3 - pour aller plus loin"
+  };
+  document.getElementById("navExLevel").textContent = levelNames[ex.level];
+
+  renderExerciseObject(ex);
+}
+
+function normalizeAnswer(str) {
+  return String(str).trim().toLowerCase().replace(",", ".").replace(/\s+/g, "");
+}
+
+function verifyCurrentAnswer() {
+  const ex = currentExerciseObj;
+  const fb = document.getElementById("feedbackBanner");
+  const bilanCell = document.getElementById("tableBilanCell");
+  if (!isTestMode && solvedCurrent) return; // évite de gagner des XP plusieurs fois sur la même question
+
+  if (!selectedAnswer) {
+    fb.className = "feedback-banner error";
+    fb.textContent = "Sélectionne ou écris d'abord une réponse avant de valider.";
+    fb.style.display = "block";
+    return;
+  }
+
+  const verdict = judge(ex, selectedAnswer);
+  const isCorrect = verdict === 1;
+
+  // Cas 1 : MODE TEST (/20) -> Enregistrement direct sans indice et passage à la suite
+  if (isTestMode) {
+    testHistory.push({
+      num: testCurrentIdx + 1,
+      title: ex.title,
+      cat: ex.cat,
+      q: ex.q,
+      userAns: selectedAnswer + (ex.type === "input" && ex.unit ? " " + ex.unit : ""),
+      expectedAns: ex.ans + (ex.type === "input" && ex.unit ? " " + ex.unit : ""),
+      isCorrect: isCorrect
+    });
+
+    if (testCurrentIdx < testQuestions.length - 1) {
+      testCurrentIdx++;
+      updateTestBanner();
+      renderExerciseObject(testQuestions[testCurrentIdx]);
+    } else {
+      finishTestMode();
+    }
+    return;
+  }
+
+  // Cas 2 : MODE ENTRAÎNEMENT
+  if (isCorrect) {
+    setStepActive(3);
+    const isPerfect = !usedAnyHint && !madeErrorOnCurrent;
+    const prevStatus = progressData[ex.id];
+    progressData[ex.id] = (prevStatus === "perfect" || isPerfect) ? "perfect" : "assisted";
+    saveProgress();
+
+    fb.className = "feedback-banner success";
+    fb.innerHTML = isPerfect
+      ? "&#10004; Bravo ! Réponse exacte du premier coup et sans demander d'indice &#9733;"
+      : "&#10004; Bonne réponse ! Tu as bien validé cet automatisme.";
+    fb.style.display = "block";
+
+    solvedCurrent = true;
+    fb.innerHTML += gameOnCorrect(ex, isPerfect, prevStatus);
+    showFact(ex, true);
+    bilanCell.className = "right-col striped-zone resolved";
+    bilanCell.innerHTML = `<strong>Correction :</strong> ${ex.exp}`;
+    document.getElementById("btnNextEx").style.display = "inline-block";
+  } else {
+    madeErrorOnCurrent = true;
+    fb.className = "feedback-banner error";
+    errCount++;
+    gameOnError();
+    let msg = verdict === 2
+      ? "&#10008; Ta valeur est juste, mais ta fraction n'est pas simplifiée : simplifie-la au maximum."
+      : "&#10008; Ce n'est pas tout à fait ça. Tu peux cliquer sur « Demander un indice » si tu as besoin d'aide.";
+    if (errCount >= 3 && verdict !== 2) msg += ` La réponse attendue était : <b>${ex.ans}${ex.unit ? " " + ex.unit : ""}</b>. Essaie « Autres nombres » pour recommencer.`;
+    fb.innerHTML = msg;
+    fb.style.display = "block";
+  }
+}
+
+/* ==========================================================================
+   GESTION DU MODE TEST (20 QUESTIONS ALÉATOIRES SANS INDICE)
+   ========================================================================== */
+function startTestMode(lastName, firstName) {
+  studentFullName = `${firstName} ${lastName.toUpperCase()}`.trim();
+  testSessionCode = "";
+
+  // Tirage aléatoire équilibré sur les 3 niveaux (7 Niv 1 + 7 Niv 2 + 6 Niv 3 = 20 questions)
+  const lvl1 = shuffleArray(EXERCISES.filter(e => e.level === 1)).slice(0, 7);
+  const lvl2 = shuffleArray(EXERCISES.filter(e => e.level === 2)).slice(0, 7);
+  const lvl3 = shuffleArray(EXERCISES.filter(e => e.level === 3)).slice(0, 6);
+
+  const picked20 = [...lvl1, ...lvl2, ...lvl3]; // difficulté croissante, ordre mélangé dans chaque niveau
+  testQuestions = picked20.map(ex => createRandomizedVariant(ex));
+  testCurrentIdx = 0;
+  testHistory = [];
+  isTestMode = true;
+
+  // Mise à jour de l'interface
+  document.getElementById("trainingHeaderControls").classList.add("hidden");
+  document.getElementById("teacherTool").style.display = "none";
+  const banner = document.getElementById("testActiveBanner");
+  banner.classList.remove("hidden");
+  banner.classList.add("flex");
+  document.getElementById("testResultScreen").classList.add("hidden");
+  document.getElementById("workspaceMain").classList.remove("hidden");
+
+  updateTestBanner();
+  renderExerciseObject(testQuestions[0]);
+}
+
+function updateTestBanner() {
+  document.getElementById("testBannerStudent").textContent = `🔒 Élève : ${studentFullName}`;
+  document.getElementById("testBannerCounter").textContent = `Question ${testCurrentIdx + 1} / ${testQuestions.length}`;
+  const pct = Math.round(((testCurrentIdx + 1) / testQuestions.length) * 100);
+  document.getElementById("testProgressBar").style.width = `${pct}%`;
+}
+
+function finishTestMode() {
+  isTestMode = false;
+  document.getElementById("workspaceMain").classList.add("hidden");
+  document.getElementById("testActiveBanner").classList.add("hidden");
+  document.getElementById("testActiveBanner").classList.remove("flex");
+
+  const resultScreen = document.getElementById("testResultScreen");
+  resultScreen.classList.remove("hidden");
+
+  const score = testHistory.filter(h => h.isCorrect).length;
+  gameOnTest(score);
+  testSessionCode = makeFingerprint(studentFullName, score);
+  document.getElementById("testResultFingerprint").textContent = testSessionCode;
+  document.getElementById("testResultScoreBadge").textContent = `${score} / 20`;
+  document.getElementById("testResultStudentName").textContent = studentFullName;
+
+  const now = new Date();
+  const dateStr = now.toLocaleDateString("fr-FR") + " à " + now.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  document.getElementById("testResultMeta").textContent = `Date : ${dateStr}`;
+
+  const tbody = document.getElementById("testResultTableBody");
+  tbody.innerHTML = "";
+  testHistory.forEach(item => {
+    const tr = document.createElement("tr");
+    tr.className = item.isCorrect ? "bg-green-50/40" : "bg-red-50/40";
+    tr.innerHTML = `
+      <td class="py-2 px-3 font-bold text-slate-700">${item.num}</td>
+      <td class="py-2 px-3 text-slate-800">
+        <div class="font-medium">${item.title}</div>
+        <div class="text-xs text-slate-500">${item.cat}</div>
+      </td>
+      <td class="py-2 px-3 font-semibold ${item.isCorrect ? 'text-green-800' : 'text-red-700'}">${item.userAns}</td>
+      <td class="py-2 px-3 text-slate-700 font-medium">${item.expectedAns}</td>
+      <td class="py-2 px-3 text-center">
+        ${item.isCorrect
+          ? '<span class="inline-block bg-green-100 text-green-800 text-xs font-bold px-2 py-0.5 rounded">✔ Juste (1 pt)</span>'
+          : '<span class="inline-block bg-red-100 text-red-800 text-xs font-bold px-2 py-0.5 rounded">✘ Faux (0 pt)</span>'}
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+
+  try {
+    ajouterBoutonExport({ nom: studentFullName, classe: '3PM', score: score, total: 20, noteTxt: String(score),
+      dateTexte: dateStr, codeId: 'testResultFingerprint', theme: 'Automatismes du Brevet' });
+  } catch (e) { console.error(e); }
+}
+
+function exitTestToTraining() {
+  isTestMode = false;
+  document.getElementById("testResultScreen").classList.add("hidden");
+  document.getElementById("testActiveBanner").classList.add("hidden");
+  document.getElementById("testActiveBanner").classList.remove("flex");
+  document.getElementById("trainingHeaderControls").classList.remove("hidden");
+  document.getElementById("teacherTool").style.display = "";
+  document.getElementById("workspaceMain").classList.remove("hidden");
+  loadExercise(currentIndex);
+}
+
+/* ==========================================================================
+   RENDU DU MÉMO DES AUTOMATISMES
+   ========================================================================== */
+let currentMemoCat = "ALL";
+
+function renderMemoCards() {
+  const query = document.getElementById("memoSearchInput").value.trim().toLowerCase();
+  const container = document.getElementById("memoCardsContainer");
+  container.innerHTML = "";
+
+  const filtered = MEMO_ITEMS.filter(item => {
+    const matchCat = currentMemoCat === "ALL" || item.cat === currentMemoCat;
+    const matchText = !query ||
+      item.title.toLowerCase().includes(query) ||
+      item.rule.toLowerCase().includes(query) ||
+      item.example.toLowerCase().includes(query);
+    return matchCat && matchText;
+  });
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<div class="col-span-2 text-center py-8 text-slate-500 text-sm">Aucun automatisme ne correspond à ta recherche.</div>`;
+    return;
+  }
+
+  filtered.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "border border-slate-200 rounded-lg p-3.5 bg-slate-50/60 flex flex-col justify-between";
+    card.innerHTML = `
+      <div>
+        <div class="text-[11px] font-bold uppercase tracking-wider text-blue-700 mb-1">${item.cat}</div>
+        <h4 class="font-bold text-slate-900 text-sm mb-1.5">${item.title}</h4>
+        <p class="text-xs text-slate-700 whitespace-pre-line leading-relaxed mb-2.5">${item.rule}</p>
+      </div>
+      <div class="bg-amber-50 border border-amber-200 rounded px-2.5 py-2 text-xs text-amber-950 font-medium">
+        💡 ${item.example}
+      </div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+/* ==========================================================================
+   FENÊTRE MODALE DE PROGRESSION (60 EXERCICES EN 3 NIVEAUX)
+   ========================================================================== */
+function renderModalGrids() {
+  const g1 = document.getElementById("gridLevel1");
+  const g2 = document.getElementById("gridLevel2");
+  const g3 = document.getElementById("gridLevel3");
+  g1.innerHTML = ""; g2.innerHTML = ""; g3.innerHTML = "";
+
+  let totalDone = 0;
+  let totalPerfect = 0;
+
+  EXERCISES.forEach((ex, idx) => {
+    const status = progressData[ex.id];
+    if (status === "assisted" || status === "perfect") totalDone++;
+    if (status === "perfect") totalPerfect++;
+
+    const btn = document.createElement("button");
+    btn.className = "ex-cell";
+    if (idx === currentIndex) btn.classList.add("current");
+    if (status === "assisted") btn.classList.add("done-assisted");
+    if (status === "perfect") btn.classList.add("done-perfect");
+
+    btn.textContent = ex.id;
+    btn.title = `${ex.cat} : ${ex.title}`;
+    btn.addEventListener("click", () => {
+      loadExercise(idx);
+      closeModal();
+    });
+
+    if (ex.level === 1) g1.appendChild(btn);
+    else if (ex.level === 2) g2.appendChild(btn);
+    else g3.appendChild(btn);
+  });
+
+  document.getElementById("modalStatsText").innerHTML =
+    `${totalDone} / 60 réussis, dont ${totalPerfect} sans erreur et sans aide &#9733;`;
+}
+
+function openModal() {
+  document.getElementById("resetConfirmZone").classList.add("hidden");
+  document.getElementById("resetConfirmZone").classList.remove("flex");
+  renderModalGrids();
+  document.getElementById("progressModal").classList.add("open");
+}
+
+function closeModal() {
+  document.getElementById("progressModal").classList.remove("open");
+}
+
+/* ==========================================================================
+   ÉCOUTEURS D'ÉVÉNEMENTS
+   ========================================================================== */
+document.getElementById("btnVerify").addEventListener("click", verifyCurrentAnswer);
+
+// Bouton d'indices progressifs (0 -> 1er indice -> 2e indice)
+document.getElementById("btnMoreHint").addEventListener("click", () => {
+  if (isTestMode) return;
+  const btn = document.getElementById("btnMoreHint");
+  usedAnyHint = true;
+
+  if (hintStepShown === 0) {
+    hintStepShown = 1;
+    document.getElementById("hintBox1").style.display = "block";
+    btn.textContent = "💡 Un autre indice (2/2)";
+  } else if (hintStepShown === 1) {
+    hintStepShown = 2;
+    document.getElementById("hintBox2").style.display = "block";
+    btn.disabled = true;
+    btn.textContent = "2 indices affichés";
+  }
+});
+
+document.getElementById("btnPrev").addEventListener("click", () => {
+  const prev = (currentIndex - 1 + EXERCISES.length) % EXERCISES.length;
+  loadExercise(prev);
+});
+
+document.getElementById("btnNextArrow").addEventListener("click", () => {
+  const next = (currentIndex + 1) % EXERCISES.length;
+  loadExercise(next);
+});
+
+document.getElementById("btnNextEx").addEventListener("click", () => {
+  const next = (currentIndex + 1) % EXERCISES.length;
+  loadExercise(next);
+});
+
+document.getElementById("btnRandom").addEventListener("click", () => {
+  const theme = document.getElementById("themeFilter").value;
+  const pool = theme === "ALL"
+    ? EXERCISES.map((_, i) => i)
+    : EXERCISES.map((ex, i) => ex.cat === theme ? i : -1).filter(i => i !== -1);
+  const randIdx = pool[Math.floor(Math.random() * pool.length)];
+  loadExercise(randIdx);
+});
+
+document.getElementById("themeFilter").addEventListener("change", (e) => {
+  const theme = e.target.value;
+  if (theme !== "ALL") {
+    const firstIdx = EXERCISES.findIndex(ex => ex.cat === theme);
+    if (firstIdx !== -1) loadExercise(firstIdx);
+  }
+});
+
+document.getElementById("btnOpenModal").addEventListener("click", openModal);
+document.getElementById("btnCloseModal").addEventListener("click", closeModal);
+document.getElementById("progressModal").addEventListener("click", (e) => {
+  if (e.target.id === "progressModal") closeModal();
+});
+
+// Réinitialisation sans confirm() natif
+document.getElementById("btnResetProgress").addEventListener("click", () => {
+  const zone = document.getElementById("resetConfirmZone");
+  zone.classList.remove("hidden");
+  zone.classList.add("flex");
+});
+
+document.getElementById("btnConfirmResetNo").addEventListener("click", () => {
+  const zone = document.getElementById("resetConfirmZone");
+  zone.classList.add("hidden");
+  zone.classList.remove("flex");
+});
+
+document.getElementById("btnConfirmResetYes").addEventListener("click", () => {
+  progressData = {};
+  saveProgress();
+  resetGame();
+  renderModalGrids();
+  const zone = document.getElementById("resetConfirmZone");
+  zone.classList.add("hidden");
+  zone.classList.remove("flex");
+});
+
+// Événements du Mode Test (/20)
+document.getElementById("btnOpenTestSetup").addEventListener("click", () => {
+  document.getElementById("testSetupError").classList.add("hidden");
+  document.getElementById("testSetupModal").classList.add("open");
+});
+
+document.getElementById("btnCloseTestSetup").addEventListener("click", () => {
+  document.getElementById("testSetupModal").classList.remove("open");
+});
+
+document.getElementById("btnCancelTestSetup").addEventListener("click", () => {
+  document.getElementById("testSetupModal").classList.remove("open");
+});
+
+document.getElementById("btnStartTestConfirm").addEventListener("click", () => {
+  const last = document.getElementById("inputStudentLastName").value.trim();
+  const first = document.getElementById("inputStudentFirstName").value.trim();
+  if (!last || !first) {
+    document.getElementById("testSetupError").classList.remove("hidden");
+    return;
+  }
+  document.getElementById("testSetupModal").classList.remove("open");
+  startTestMode(last, first);
+});
+
+document.getElementById("btnQuitTestAsk").addEventListener("click", () => {
+  document.getElementById("btnQuitTestAsk").classList.add("hidden");
+  const grp = document.getElementById("quitTestConfirmGroup");
+  grp.classList.remove("hidden");
+  grp.classList.add("flex");
+});
+
+document.getElementById("btnQuitTestNo").addEventListener("click", () => {
+  document.getElementById("btnQuitTestAsk").classList.remove("hidden");
+  const grp = document.getElementById("quitTestConfirmGroup");
+  grp.classList.add("hidden");
+  grp.classList.remove("flex");
+});
+
+document.getElementById("btnQuitTestYes").addEventListener("click", () => {
+  document.getElementById("btnQuitTestAsk").classList.remove("hidden");
+  const grp = document.getElementById("quitTestConfirmGroup");
+  grp.classList.add("hidden");
+  grp.classList.remove("flex");
+  exitTestToTraining();
+});
+
+document.getElementById("btnBackToTraining").addEventListener("click", exitTestToTraining);
+
+
+
+// Événements de la fenêtre Mémo
+document.getElementById("btnOpenMemo").addEventListener("click", () => {
+  renderMemoCards();
+  document.getElementById("memoModal").classList.add("open");
+});
+
+document.getElementById("btnCloseMemo").addEventListener("click", () => {
+  document.getElementById("memoModal").classList.remove("open");
+});
+
+document.getElementById("memoModal").addEventListener("click", (e) => {
+  if (e.target.id === "memoModal") {
+    document.getElementById("memoModal").classList.remove("open");
+  }
+});
+
+document.getElementById("memoSearchInput").addEventListener("input", renderMemoCards);
+
+document.querySelectorAll(".memo-tab-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".memo-tab-btn").forEach(b => {
+      b.className = "memo-tab-btn px-3 py-1.5 text-xs font-semibold rounded bg-slate-100 text-slate-700 hover:bg-slate-200";
+    });
+    btn.className = "memo-tab-btn px-3 py-1.5 text-xs font-semibold rounded bg-blue-600 text-white";
+    currentMemoCat = btn.getAttribute("data-cat");
+    renderMemoCards();
+  });
+});
+
+/* ==========================================================================
+   EMPREINTE NUMÉRIQUE ANTI-TRICHE (SHA-256 + clé secrète)
+   L'empreinte dépend du NOM et de la NOTE : si l'un des deux est retouché
+   sur la capture d'écran, la vérification échoue.
+   >>> L'enseignant peut changer la clé ci-dessous (avant de distribuer le fichier). <<<
+   ========================================================================== */
+const FP_SECRET = "3PM-brevet-automatismes-clé-2026";
+const FP_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+
+function sha256hex(msg) {
+  const bytes = new TextEncoder().encode(msg), len = bytes.length;
+  const K = [], H = [];
+  for (let n = 2, c = 0; c < 64; n++) {
+    let prime = true;
+    for (let d = 2; d * d <= n; d++) if (n % d === 0) { prime = false; break; }
+    if (!prime) continue;
+    if (c < 8) H[c] = (Math.sqrt(n) % 1) * 4294967296 | 0;
+    K[c++] = (Math.cbrt(n) % 1) * 4294967296 | 0;
+  }
+  const total = (((len + 8) >> 6) + 1) * 64, buf = new Uint8Array(total);
+  buf.set(bytes); buf[len] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(total - 4, (len * 8) >>> 0);
+  dv.setUint32(total - 8, Math.floor(len * 8 / 4294967296));
+  const rr = (x, n) => (x >>> n) | (x << (32 - n));
+  let h = H.slice();
+  for (let off = 0; off < total; off += 64) {
+    const w = new Array(64);
+    for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4) | 0;
+    for (let i = 16; i < 64; i++) {
+      const s0 = rr(w[i - 15], 7) ^ rr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+      const s1 = rr(w[i - 2], 17) ^ rr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+    }
+    let [a, b, c, d, e, f, g, hh] = h;
+    for (let i = 0; i < 64; i++) {
+      const S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25), ch = (e & f) ^ (~e & g);
+      const t1 = (hh + S1 + ch + K[i] + w[i]) | 0;
+      const S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22), mj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + mj) | 0;
+      hh = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    h = h.map((v, i) => (v + [a, b, c, d, e, f, g, hh][i]) | 0);
+  }
+  return h.map(v => (v >>> 0).toString(16).padStart(8, "0")).join("");
+}
+
+// Nom normalisé : sans accents, sans casse, ordre Prénom/NOM indifférent
+function normalizeName(name) {
+  return String(name).normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase()
+    .replace(/[^A-Z0-9]+/g, " ").trim().split(" ").filter(Boolean).sort().join(" ");
+}
+
+function makeFingerprint(name, score) {
+  const hex = sha256hex(`${FP_SECRET}|${normalizeName(name)}|${score}`);
+  let code = "";
+  for (let i = 0; i < 9; i++) code += FP_ALPHABET[parseInt(hex.substr(i * 2, 2), 16) % 32];
+  return `3PM-${code.slice(0, 4)}-${code.slice(4)}`;
+}
+
+function showVerifyResult(kind, title, text) {
+  const box = document.getElementById("verifyResult");
+  box.className = "vt-result vt-" + kind;
+  box.innerHTML = `<b class="t">${title}</b>${text}`;
+}
+
+function runVerification() {
+  const name = document.getElementById("vName").value.trim();
+  const scoreRaw = document.getElementById("vScore").value.trim();
+  const codeRaw = document.getElementById("vCode").value.trim().toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const score = Number(scoreRaw);
+  if (!name || scoreRaw === "" || !Number.isInteger(score) || score < 0 || score > 20 || !codeRaw) {
+    return showVerifyResult("warn", "Informations incomplètes", "Renseigne le prénom et NOM, une note entière entre 0 et 20, et l'empreinte numérique.");
+  }
+  const code = codeRaw.startsWith("3PM") ? codeRaw.slice(3) : codeRaw;
+  const shown = `3PM-${code.slice(0, 4)}-${code.slice(4)}`;
+  if (code.length !== 9) {
+    return showVerifyResult("warn", "Empreinte au mauvais format", "L'empreinte doit ressembler à <b>3PM-XXXX-XXXXX</b> (9 caractères après « 3PM »). Vérifie la recopie.");
+  }
+  if (makeFingerprint(name, score) === shown) {
+    return showVerifyResult("ok", "✔ Capture authentique", `Le nom <b>${name}</b>, la note <b>${score} / 20</b> et l'empreinte <b>${shown}</b> concordent : rien n'a été modifié.`);
+  }
+  for (let s = 0; s <= 20; s++) {
+    if (s !== score && makeFingerprint(name, s) === shown) {
+      return showVerifyResult("ko", "✘ Note retouchée", `L'empreinte est bien celle de <b>${name}</b>, mais elle correspond à une note de <b>${s} / 20</b> et non de ${score} / 20. La note a été modifiée sur la capture.`);
+    }
+  }
+  const roster = document.getElementById("vRoster").value.split("\n").map(x => x.trim()).filter(Boolean);
+  for (const who of roster) {
+    for (let s = 0; s <= 20; s++) {
+      if (makeFingerprint(who, s) === shown) {
+        return showVerifyResult("ko", "✘ Capture d'un camarade", `Cette empreinte appartient à <b>${who}</b> (note réelle : <b>${s} / 20</b>), pas à ${name}. L'élève a utilisé ou recopié la capture d'un camarade.`);
+      }
+    }
+  }
+  showVerifyResult("ko", "✘ Capture non conforme", "L'empreinte ne correspond à aucune note pour ce nom : le <b>nom a probablement été modifié</b>, ou l'empreinte est falsifiée. Vérifie d'abord la recopie (fautes, noms composés). Pour retrouver à qui appartient l'empreinte, renseigne la liste de la classe ci-dessus.");
+}
+
+document.getElementById("btnOpenVerify").addEventListener("click", () => {
+  document.getElementById("verifyResult").className = "hidden";
+  document.getElementById("verifyModal").classList.add("open");
+  document.getElementById("vName").focus();
+});
+document.getElementById("btnCloseVerify").addEventListener("click", () => document.getElementById("verifyModal").classList.remove("open"));
+document.getElementById("verifyModal").addEventListener("click", (e) => { if (e.target.id === "verifyModal") e.currentTarget.classList.remove("open"); });
+document.getElementById("btnRunVerify").addEventListener("click", runVerification);
+try { document.getElementById("vRoster").value = localStorage.getItem("auto3pm_roster") || ""; } catch (e) {}
+document.getElementById("vRoster").addEventListener("input", e => { try { localStorage.setItem("auto3pm_roster", e.target.value); } catch (err) {} });
+["vName", "vScore", "vCode"].forEach(id => document.getElementById(id).addEventListener("keydown", e => { if (e.key === "Enter") runVerification(); }));
+
+/* ==========================================================================
+   AIDE À LA SAISIE (clavier de caractères mathématiques)
+   ========================================================================== */
+function insertKey(ch) {
+  const inp = document.getElementById("freeInput");
+  if (!inp) return;
+  inp.focus();
+  const a = inp.selectionStart ?? inp.value.length, b = inp.selectionEnd ?? a;
+  if (ch === "⌫") {
+    if (a !== b) inp.setRangeText("", a, b, "end");
+    else if (a > 0) inp.setRangeText("", a - 1, a, "end");
+  } else {
+    inp.setRangeText(ch, a, b, "end");
+  }
+  inp.dispatchEvent(new Event("input", { bubbles: true }));
+}
+
+function buildKeypad() {
+  const pad = document.createElement("div");
+  pad.className = "keypad";
+  pad.setAttribute("role", "group");
+  pad.setAttribute("aria-label", "Aide à la saisie : caractères mathématiques");
+  ["x", "²", "/", "(", ")", ";", "−", ",", "⌫"].forEach(ch => {
+    const k = document.createElement("button");
+    k.type = "button";
+    k.className = "key";
+    k.textContent = ch;
+    k.title = ch === "⌫" ? "Effacer le dernier caractère" : `Insérer « ${ch} »`;
+    k.addEventListener("mousedown", e => e.preventDefault()); // garde le curseur dans la case réponse
+    k.addEventListener("click", () => insertKey(ch));
+    pad.appendChild(k);
+  });
+  return pad;
+}
+
+/* ==========================================================================
+   ARDOISE DE BROUILLON
+   ========================================================================== */
+document.getElementById("btnScratch").addEventListener("click", () => {
+  const pad = document.getElementById("scratchPad");
+  const open = pad.classList.toggle("open");
+  document.getElementById("btnScratch").setAttribute("aria-expanded", String(open));
+  if (open) document.getElementById("scratchText").focus();
+});
+document.getElementById("scratchClear").addEventListener("click", () => {
+  const t = document.getElementById("scratchText");
+  t.value = ""; t.focus();
+});
+
+/* ==========================================================================
+   GAMIFICATION : XP, NIVEAUX ET BADGES
+   ========================================================================== */
+const GAME_KEY = "automatismes_3pm_game_v1";
+const XP_PER_LEVEL = 150;
+const RANKS = ["Apprenti", "Calculateur", "Stratège", "Pro des maths", "Expert", "Maître", "Légende"];
+const BADGES = [
+  { id: "first",    icon: "⭐", name: "Premier Pas",   desc: "Réussir une première question." },
+  { id: "fire",     icon: "🔥", name: "En Feu",        desc: "3 bonnes réponses de suite, du premier coup et sans indice." },
+  { id: "ace",      icon: "🏆", name: "As des Maths",  desc: "Réussir 10 exercices sans erreur et sans aide (★)." },
+  { id: "explorer", icon: "🧭", name: "Explorateur",   desc: "Réussir au moins un exercice dans chacun des 4 domaines." },
+  { id: "tester",   icon: "🎯", name: "Testeur",       desc: "Terminer un test de 20 questions." },
+  { id: "honor",    icon: "🎓", name: "Mention TB",    desc: "Obtenir 16/20 ou plus à un test." }
+];
+const GAME_DEFAULT = () => ({ xp: 0, streak: 0, best: 0, total: 0, tests: 0, bestTest: 0, badges: {}, seen: {} });
+let solvedCurrent = false;
+let G = loadGame();
+
+function loadGame() {
+  try { return Object.assign(GAME_DEFAULT(), JSON.parse(localStorage.getItem(GAME_KEY)) || {}); }
+  catch (e) { return GAME_DEFAULT(); }
+}
+function saveGame() { try { localStorage.setItem(GAME_KEY, JSON.stringify(G)); } catch (e) {} }
+function resetGame() { G = GAME_DEFAULT(); saveGame(); renderGame(); if (typeof updateFactCount === "function") updateFactCount(); }
+const levelOf = xp => Math.floor(xp / XP_PER_LEVEL) + 1;
+const rankOf = lvl => RANKS[Math.min(lvl - 1, RANKS.length - 1)];
+
+function renderGame(freshIds = []) {
+  const lvl = levelOf(G.xp), into = G.xp % XP_PER_LEVEL;
+  document.getElementById("xpLevel").textContent = `Niveau ${lvl}`;
+  document.getElementById("xpTotal").textContent = `${G.xp} XP`;
+  document.getElementById("xpRank").textContent = `· ${rankOf(lvl)}`;
+  document.getElementById("xpNext").textContent = `Prochain niveau : ${into} / ${XP_PER_LEVEL} XP`;
+  document.getElementById("xpFill").style.width = `${Math.max(2, (into / XP_PER_LEVEL) * 100)}%`;
+  const st = document.getElementById("xpStreak");
+  st.style.display = G.streak >= 2 ? "inline-block" : "none";
+  st.textContent = `🔥 Série ×${G.streak}`;
+  const box = document.getElementById("xpBadges");
+  box.innerHTML = "";
+  BADGES.forEach(b => {
+    const got = !!G.badges[b.id];
+    const el = document.createElement("div");
+    el.className = "xp-badge" + (got ? "" : " locked") + (freshIds.includes(b.id) ? " fresh" : "");
+    el.title = got ? `${b.name} — ${b.desc}` : `À débloquer : ${b.desc}`;
+    el.innerHTML = `<span class="ic">${b.icon}</span><span class="nm">${b.name}</span>`;
+    box.appendChild(el);
+  });
+}
+
+function toast(msg, kind) {
+  const z = document.getElementById("toastZone");
+  const t = document.createElement("div");
+  t.className = "toast" + (kind ? " " + kind : "");
+  t.textContent = msg;
+  z.appendChild(t);
+  setTimeout(() => t.remove(), 4100);
+}
+
+function floatXP(n) {
+  const f = document.getElementById("xpFloat");
+  f.textContent = `+${n} XP`;
+  f.classList.remove("go"); void f.offsetWidth; f.classList.add("go");
+}
+
+function checkBadges() {
+  const vals = Object.values(progressData);
+  const perfect = vals.filter(v => v === "perfect").length;
+  const cats = new Set(EXERCISES.filter(e => progressData[e.id]).map(e => e.cat));
+  const rules = {
+    first: G.total >= 1, fire: G.best >= 3, ace: perfect >= 10, explorer: cats.size >= 4,
+    tester: G.tests >= 1, honor: G.bestTest >= 16
+  };
+  const fresh = [];
+  BADGES.forEach(b => { if (rules[b.id] && !G.badges[b.id]) { G.badges[b.id] = true; fresh.push(b); } });
+  return fresh;
+}
+
+function celebrate(levelBefore, freshBadges) {
+  const lvl = levelOf(G.xp);
+  if (lvl > levelBefore) {
+    toast(`🎉 Niveau ${lvl} atteint ! Rang : ${rankOf(lvl)}`, "level");
+  }
+  freshBadges.forEach((b, i) => setTimeout(() => { toast(`${b.icon} Nouveau badge : ${b.name}`); }, 400 + i * 700));
+}
+
+function gameOnCorrect(ex, isPerfect, prevStatus) {
+  const before = levelOf(G.xp);
+  const first = prevStatus === undefined;
+  const base = { 1: 10, 2: 15, 3: 20 }[ex.level] || 10;
+  const gain = first ? base : Math.max(3, Math.round(base * 0.4));
+  G.total++;
+  if (isPerfect) { G.streak++; G.best = Math.max(G.best, G.streak); } else { G.streak = 0; }
+  const bonus = isPerfect ? (first ? 5 : 2) : 0;
+  const streakBonus = isPerfect && G.streak >= 3 ? Math.min(G.streak - 2, 5) : 0;
+  const total = gain + bonus + streakBonus;
+  G.xp += total;
+  const fresh = checkBadges();
+  saveGame();
+  renderGame(fresh.map(b => b.id));
+  floatXP(total);
+  celebrate(before, fresh);
+  const parts = [`${gain} réussite`];
+  if (bonus) parts.push(`${bonus} sans aide`);
+  if (streakBonus) parts.push(`${streakBonus} série 🔥`);
+  return `<span class="xp-gain">+${total} XP</span><span class="xp-detail">(${parts.join(" + ")})</span>`;
+}
+
+function gameOnError() {
+  if (G.streak) { G.streak = 0; saveGame(); renderGame(); }
+}
+
+function gameOnTest(score) {
+  const before = levelOf(G.xp);
+  const gain = score * 3;
+  G.xp += gain; G.tests++; G.bestTest = Math.max(G.bestTest, score);
+  const fresh = checkBadges();
+  saveGame();
+  renderGame(fresh.map(b => b.id));
+  const line = document.getElementById("testXpLine");
+  line.style.display = "block";
+  line.innerHTML = `🎮 <strong>+${gain} XP</strong> gagnés grâce à ce test · tu es maintenant <strong>niveau ${levelOf(G.xp)}</strong> (${rankOf(levelOf(G.xp))})` +
+    (fresh.length ? ` · nouveau badge : ${fresh.map(b => b.icon + " " + b.name).join(", ")}` : "");
+  celebrate(before, fresh);
+}
+
+/* ==========================================================================
+   SIGNATURE DE L'AUTEUR — @MARIR.A
+   Cette application est protégée par le droit d'auteur. La signature est
+   affichée dans l'en-tête et en pied de page ; si elle est supprimée, masquée
+   ou modifiée, elle est automatiquement rétablie.
+   ========================================================================== */
+const SIGNATURE = "@MARIR.A";
+const SIG_NOTICE = `© 2026 ${SIGNATURE} — Application créée pour la classe de 3e prépa-métiers. Tous droits réservés.`;
+
+function sigIsOk() {
+  const foot = document.getElementById("signatureFooter");
+  const badge = document.getElementById("signatureBadge");
+  if (!foot || !badge) return false;
+  if (foot.textContent.trim() !== SIG_NOTICE || badge.textContent.trim() !== SIGNATURE) return false;
+  const cs = getComputedStyle(foot), r = foot.getBoundingClientRect();
+  return cs.display !== "none" && cs.visibility === "visible" && parseFloat(cs.opacity) > 0.9 && r.height > 6 && r.width > 40;
+}
+
+function sigRepair() {
+  let foot = document.getElementById("signatureFooter");
+  if (foot) foot.remove();
+  foot = document.createElement("footer");
+  foot.id = "signatureFooter"; foot.className = "sig-footer"; foot.textContent = SIG_NOTICE;
+  document.body.appendChild(foot);
+
+  let badge = document.getElementById("signatureBadge");
+  if (!badge) {
+    badge = document.createElement("span");
+    badge.id = "signatureBadge"; badge.className = "signature-badge";
+    (document.getElementById("trainingHeaderControls") || document.body).appendChild(badge);
+  }
+  badge.textContent = SIGNATURE;
+  badge.removeAttribute("style");
+}
+
+function sigGuard() { if (!sigIsOk()) sigRepair(); }
+new MutationObserver(sigGuard).observe(document.documentElement, { childList: true, subtree: true, attributes: true, characterData: true });
+setInterval(sigGuard, 3000);
+try { console.log("%c" + SIGNATURE + " %c© 2026 — Application protégée, tous droits réservés.", "background:#fbd5e0;border:2px solid #fdb1a8;padding:3px 10px;border-radius:6px;font-weight:700", "color:#64748b"); } catch (e) {}
+
+/* ==========================================================================
+   CULTURE : « LE SAVAIS-TU ? » (anecdotes, découvertes, citations, encouragements)
+   Une nouvelle découverte s'affiche à chaque changement de question et à chaque bonne réponse.
+   Domaines : N = nombres, G = géométrie, D = données/proportionnalité, A = algorithmique, * = tous
+   ========================================================================== */
+const FACT_TYPES = {
+  sci:   ["🔬", "Fait scientifique",  "#ccfbf1", "#0f766e", "#14b8a6"],
+  math:  ["🧮", "Le monde des maths", "#e0e7ff", "#4338ca", "#6366f1"],
+  who:   ["👤", "Grands noms",        "#fce7f3", "#be185d", "#ec4899"],
+  quote: ["💬", "Citation",           "#fef3c7", "#b45309", "#f59e0b"],
+  boost: ["💪", "Encouragement",      "#dcfce7", "#166534", "#22c55e"]
+};
+const FACTS = [
+  ["math","N","Le mot « algorithme » vient du nom du savant perse Al-Khwârizmî (IXe siècle). Le mot « algèbre » vient aussi de l'un de ses livres, Al-jabr."],
+  ["math","N","Le zéro est né en Inde : en 628, le mathématicien Brahmagupta a été l'un des premiers à donner des règles pour calculer avec lui."],
+  ["math","N","Tes chiffres « arabes » (0, 1, 2, 3…) viennent d'Inde. Ils sont arrivés en Europe grâce aux savants arabes, puis à Fibonacci, qui les a fait connaître en 1202."],
+  ["math","N","Un « googol » est le nombre 10 puissance 100 (un 1 suivi de 100 zéros). Ce nom a été inventé dans les années 1920 par un enfant de 9 ans, Milton Sirotta."],
+  ["sci","N","La lumière du Soleil met environ 8 minutes pour nous arriver. Le Soleil est à environ 1,5 × 10⁸ km, soit 150 millions de kilomètres."],
+  ["sci","N","Un atome mesure environ 10⁻¹⁰ m. La notation scientifique permet d'écrire aussi bien des nombres minuscules que des nombres géants."],
+  ["sci","N","Une année-lumière, c'est la distance que parcourt la lumière en un an : environ 9,46 × 10¹² km, soit près de 9 460 milliards de kilomètres."],
+  ["math","N","Les Égyptiens de l'Antiquité écrivaient presque toutes leurs fractions comme des sommes de fractions avec 1 au numérateur. Le papyrus Rhind (vers 1650 av. J.-C.) en est la preuve."],
+  ["who","N","On raconte que le jeune Carl Friedrich Gauss a calculé 1 + 2 + 3 + … + 100 en quelques secondes : il a groupé les nombres par paires de somme 101, soit 50 × 101 = 5 050 !","Une légende célèbre sur Gauss"],
+  ["math","N","Les Babyloniens comptaient en base 60, il y a près de 4 000 ans. Nous en avons gardé les 60 minutes d'une heure et les 60 secondes d'une minute."],
+  ["math","N","Le signe « = » a été inventé en 1557 par Robert Recorde, un mathématicien gallois : pour lui, rien n'était plus égal que deux traits parallèles."],
+  ["sci","N","Ton cœur bat environ 100 000 fois par jour, soit plus de 36 millions de battements par an."],
+  ["sci","N","Si on dépliait l'ADN d'une seule de tes cellules, il mesurerait environ 2 mètres de long !"],
+  ["math","N","Les plus grands nombres premiers connus ont plus de 40 millions de chiffres. Ils sont trouvés par ordinateur, grâce à des projets où des volontaires partagent la puissance de leurs machines."],
+  ["sci","N","Le kilogramme a longtemps été défini par un cylindre de platine gardé près de Paris. Depuis 2019, il est défini grâce à une constante de la physique, la constante de Planck."],
+  ["who","N","Au XVIIe siècle, René Descartes a pris l'habitude de noter les inconnues avec les dernières lettres de l'alphabet (x, y, z). C'est pour ça qu'on cherche encore « x » aujourd'hui !"],
+  ["math","N","À Rome, l'empereur Auguste faisait payer une taxe de 1/100 sur certaines ventes : une sorte de « pourcentage » avant l'heure !"],
+  ["sci","N","En 1999, la sonde Mars Climate Orbiter de la NASA s'est perdue à cause d'une confusion d'unités : une équipe utilisait des unités anglo-saxonnes, l'autre des unités métriques. Les conversions, c'est sérieux !"],
+  ["math","G","Selon la tradition, Thalès a mesuré la hauteur d'une pyramide en comparant son ombre à celle d'un bâton. C'est l'idée de ton théorème de Thalès !"],
+  ["math","G","Le théorème de Pythagore était déjà utilisé par les Babyloniens il y a près de 4 000 ans, bien avant Pythagore. La tablette Plimpton 322 en est un témoin."],
+  ["sci","G","Le GPS te localise grâce à la géométrie : ton téléphone calcule sa distance à plusieurs satellites (au moins 4) pour trouver où tu es."],
+  ["sci","G","Vers 240 av. J.-C., Ératosthène a calculé la taille de la Terre en mesurant l'angle de l'ombre d'un bâton à Alexandrie. Son résultat est étonnamment proche de la réalité !"],
+  ["math","G","On pense que les 360° d'un tour complet viennent des Babyloniens. 360 a beaucoup de diviseurs (2, 3, 4, 5, 6, 8, 9, 10, 12…) : c'est pratique pour partager un cercle."],
+  ["sci","G","Les flocons de neige ont presque toujours 6 branches, à cause de la forme hexagonale des cristaux de glace."],
+  ["sci","G","Les abeilles construisent leurs alvéoles en hexagones : c'est la forme qui utilise le moins de cire pour couvrir une surface. Les mathématiciens l'ont prouvé en 1999."],
+  ["math","G","Le mètre est né sous la Révolution française : il a été défini comme la dix-millionième partie de la distance entre le pôle Nord et l'équateur. Delambre et Méchain l'ont mesurée entre 1792 et 1799."],
+  ["sci","G","Aujourd'hui, le mètre est défini grâce à la vitesse de la lumière : c'est la distance parcourue par la lumière en 1/299 792 458 de seconde."],
+  ["who","G","Hipparque, astronome grec du IIe siècle av. J.-C., est considéré comme le père de la trigonométrie (celle du cosinus et du sinus). Il en avait besoin pour étudier les étoiles."],
+  ["who","G","Archimède aurait crié « Eurêka ! » en comprenant, dans son bain, comment mesurer le volume d'une couronne en or. Il a aussi trouvé les formules du volume de la sphère et du cylindre.","Tradition antique"],
+  ["math","G","Pi (π) est le rapport entre le périmètre et le diamètre de n'importe quel cercle. Il vaut environ 3,14159… et ses décimales ne s'arrêtent jamais et ne se répètent pas."],
+  ["sci","G","Le Pi Day se fête le 14 mars (3/14 en écriture américaine). C'est aussi la date de naissance d'Albert Einstein, en 1879."],
+  ["sci","G","La foudre chauffe l'air autour d'elle jusqu'à environ 30 000 °C, bien plus que la surface du Soleil (environ 5 500 °C)."],
+  ["who","G","Euclide a écrit « Les Éléments » vers 300 av. J.-C. : ce livre de géométrie a été étudié pendant plus de 2 000 ans !"],
+  ["math","G","En 1736, Euler a prouvé qu'on ne peut pas traverser les 7 ponts de Königsberg une seule fois chacun. Ce problème est à l'origine de la théorie des graphes, utilisée pour les itinéraires GPS."],
+  ["sci","G","1 litre, c'est 1 dm³ : le volume d'un cube de 10 cm d'arête."],
+  ["who","D","Les probabilités sont nées en 1654 d'échanges de lettres entre Blaise Pascal et Pierre de Fermat, pour résoudre un problème de jeu de hasard."],
+  ["math","D","Au Loto, la probabilité de trouver les 5 bons numéros et le numéro chance est d'environ 1 sur 19 millions. Gagner est vraiment très rare !"],
+  ["who","D","Florence Nightingale, infirmière anglaise, a utilisé des diagrammes colorés pour montrer que la maladie tuait plus de soldats que les combats. Les statistiques ont sauvé des vies !"],
+  ["math","D","Pile ou face : même après 5 « pile » d'affilée, la probabilité d'obtenir pile au tirage suivant reste 1/2. La pièce n'a pas de mémoire !"],
+  ["math","D","La médiane coupe une série en deux groupes de même taille. On l'utilise pour les salaires : quelques très hauts salaires font monter la moyenne, mais pas la médiane."],
+  ["sci","D","Un sondage interroge environ 1 000 personnes pour représenter des millions d'habitants. Cela fonctionne si l'échantillon est choisi au hasard."],
+  ["math","D","La proportionnalité est partout : recettes de cuisine, vitesse, échelle d'une carte… quand une grandeur double, l'autre double aussi."],
+  ["math","D","Sur une carte à l'échelle 1/100 000, 1 cm sur la carte représente 100 000 cm, soit 1 km sur le terrain."],
+  ["sci","D","La suite de Fibonacci (1, 1, 2, 3, 5, 8, 13…) se retrouve dans les spirales des tournesols et des pommes de pin. Chaque nombre est la somme des deux précédents."],
+  ["sci","D","Un guépard peut courir à environ 100 km/h sur de courtes distances, soit près de 28 mètres par seconde !"],
+  ["sci","D","Le corps d'un adulte contient environ 60 % d'eau. Pour une personne de 50 kg, cela fait environ 30 kg d'eau."],
+  ["who","A","En 1843, Ada Lovelace a écrit ce qui est considéré comme le premier programme informatique de l'histoire, pour une machine qui n'a jamais été construite à l'époque."],
+  ["who","A","Margaret Hamilton dirigeait l'équipe qui a écrit les programmes de bord d'Apollo 11, qui ont aidé les astronautes à se poser sur la Lune en 1969."],
+  ["sci","A","En 1947, une équipe a trouvé un papillon de nuit coincé dans un relais de l'ordinateur Harvard Mark II et l'a collé dans son journal. Le mot « bug » existait déjà, mais l'anecdote est restée célèbre !"],
+  ["sci","A","Les robots sur Mars reçoivent leurs instructions de la Terre, mais le signal met plusieurs minutes à arriver. Les ingénieurs écrivent donc des suites d'instructions très précises, comme un programme de calcul."],
+  ["math","A","Un programme de calcul est comme une recette : si les étapes sont dans le bon ordre, on obtient toujours le même résultat. C'est la base de tout algorithme."],
+  ["math","A","Les ordinateurs n'utilisent que deux chiffres : 0 et 1. Ce système binaire a été décrit par Leibniz en 1703."],
+  ["who","A","Alan Turing a imaginé dès 1936 une machine théorique capable d'exécuter n'importe quelle suite d'instructions : l'idée de base de nos ordinateurs."],
+  ["quote","*","« Je n'ai pas de talent particulier, je suis seulement passionnément curieux. »","Albert Einstein, 1952"],
+  ["quote","*","« Je pense, donc je suis. »","René Descartes, 1637"],
+  ["quote","*","« Donnez-moi un point d'appui et je soulèverai le monde. »","Archimède (citation rapportée par Pappus)"],
+  ["quote","*","« Les mathématiques sont la reine des sciences. »","Attribuée à Carl Friedrich Gauss"],
+  ["quote","*","« Rien ne se perd, rien ne se crée, tout se transforme. »","Formule souvent attribuée à Lavoisier"],
+  ["boost","*","Chaque erreur est une information : elle te montre exactement ce qu'il faut revoir. C'est comme ça qu'on progresse !"],
+  ["boost","*","Un automatisme se construit par la répétition : 10 minutes par jour valent mieux qu'une heure une fois par mois."],
+  ["boost","*","Les plus grands mathématiciens se sont trompés des centaines de fois avant de trouver. Continue !"],
+  ["boost","*","À chaque fois que tu t'entraînes, ton cerveau crée de nouvelles connexions. Tu deviens vraiment plus fort(e) !"],
+  ["boost","*","Pas besoin d'être « fort(e) en maths » : il faut surtout s'entraîner régulièrement et ne pas lâcher."],
+  ["boost","*","Relire l'énoncé, utiliser le brouillon, essayer : c'est exactement la méthode des chercheurs. Bravo !"],
+  ["boost","*","Chaque question réussie te rapproche du brevet. Tu avances, continue comme ça !"]
+];
+const FACT_DOMAIN = { "Nombres et calculs": "N", "Espace et géométrie": "G", "Données et fonctions": "D", "Algorithmique": "A" };
+let recentFacts = [];
+
+function pickFact(ex, reward) {
+  const dom = FACT_DOMAIN[ex.cat];
+  let pool = FACTS.map((_, i) => i).filter(i => !recentFacts.includes(i));
+  const r = Math.random();
+  if (reward && r < 0.3) {
+    const b = pool.filter(i => ["boost", "quote"].includes(FACTS[i][0]));
+    if (b.length) pool = b;
+  } else if (r < 0.75) {
+    const d = pool.filter(i => FACTS[i][1] === dom);
+    if (d.length) pool = d;
+  }
+  const unseen = pool.filter(i => !G.seen[i]);
+  if (unseen.length && Math.random() < 0.85) pool = unseen;
+  const i = pool[Math.floor(Math.random() * pool.length)];
+  recentFacts.push(i);
+  if (recentFacts.length > 16) recentFacts.shift();
+  return i;
+}
+
+function updateFactCount() {
+  const n = Object.keys(G.seen).length;
+  document.getElementById("factCount").textContent = `🧠 Culture : ${n} découverte${n > 1 ? "s" : ""} sur ${FACTS.length}`;
+}
+
+function showFact(ex, reward) {
+  const i = pickFact(ex, reward), f = FACTS[i], t = FACT_TYPES[f[0]];
+  G.seen[i] = true; saveGame();
+  const card = document.getElementById("factCard");
+  card.classList.toggle("reward", !!reward);
+  card.style.setProperty("--fa", t[4]); card.style.setProperty("--fb", t[2]); card.style.setProperty("--fc", t[3]);
+  document.getElementById("factTitle").textContent = reward ? "🎉 Bravo ! Découverte débloquée" : "💡 Le savais-tu ?";
+  document.getElementById("factType").textContent = `${t[0]} ${t[1]}`;
+  document.getElementById("factIcon").textContent = t[0];
+  document.getElementById("factText").textContent = f[2];
+  document.getElementById("factSrc").textContent = f[3] ? "— " + f[3] : "";
+  document.getElementById("factSrc").style.display = f[3] ? "" : "none";
+  card.classList.remove("swap"); void card.offsetWidth; card.classList.add("swap");
+  updateFactCount();
+}
+document.getElementById("btnNextFact").addEventListener("click", () => { if (currentExerciseObj) showFact(currentExerciseObj, false); });
+
+document.getElementById("btnNewVersion").addEventListener("click", () => loadExercise(currentIndex));
+
+window.onload = function () {
+  renderGame();
+  const first = EXERCISES.findIndex(e => !progressData[e.id]);
+  loadExercise(first === -1 ? 0 : first);
+};
+
+// ============================================================
+// 7. EXPORT DU RÉSULTAT EN IMAGE PNG (ajout)
+// ============================================================
+function nettoyerPourFichier(txt) {
+    return String(txt || '')
+        .normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^A-Za-z0-9]+/g, '_')
+        .replace(/^_+|_+$/g, '');
+}
+
+function nomFichierPNG(nom, classe) {
+    const n = nettoyerPourFichier(nom).toUpperCase() || 'RESULTAT';
+    const c = nettoyerPourFichier(classe).toUpperCase();
+    return (c ? n + '_' + c : n) + '.png';
+}
+
+function ajouterBoutonExport(data) {
+    const ancien = document.getElementById('export-bloc');
+    if (ancien) ancien.remove();
+    const rangee = document.getElementById('btnBackToTraining').parentElement;
+    const bloc = document.createElement('div');
+    bloc.id = 'export-bloc';
+    bloc.style.textAlign = 'center';
+    bloc.style.margin = '8px 0 24px';
+    bloc.innerHTML = '<button type="button" id="btn-export">📥 Télécharger mon résultat (PNG)</button>'
+        + '<div id="export-msg" role="status"></div>'
+        + '<img id="export-preview" alt="Aperçu de ma fiche de résultat">';
+    rangee.parentElement.insertBefore(bloc, rangee);
+    document.getElementById('btn-export').addEventListener('click', () => exporterResultatPNG(data));
+}
+
+function exporterResultatPNG(data) {
+    const btn = document.getElementById('btn-export');
+    const msg = document.getElementById('export-msg');
+    const prev = document.getElementById('export-preview');
+    msg.className = ''; msg.textContent = '';
+    btn.disabled = true;
+    try {
+        // Le code est lu directement dans le résultat affiché : il est donc strictement identique.
+        const codeEl = document.getElementById(data.codeId || 'code-verif-final');
+        const code = codeEl ? codeEl.textContent.trim() : '';
+        if (!code) throw new Error('Code de vérification introuvable');
+        const canvas = dessinerFicheResultat({
+            nom: data.nom,
+            classe: data.classe,
+            score: data.score, total: data.total, noteTxt: data.noteTxt, theme: data.theme,
+            dateTexte: data.dateTexte || (data.now.toLocaleDateString('fr-FR') + ' à ' + data.now.toLocaleTimeString('fr-FR', {hour:'2-digit', minute:'2-digit'})),
+            sorties: data.sorties,
+            code: code
+        });
+        const fichier = nomFichierPNG(data.nom, data.classe);
+        canvas.toBlob(blob => {
+            try {
+                if (!blob) throw new Error('Image vide');
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url; a.download = fichier;
+                document.body.appendChild(a); a.click(); document.body.removeChild(a);
+                prev.src = url; prev.style.display = 'block';
+                setTimeout(() => URL.revokeObjectURL(url), 60000);
+                msg.className = 'ok';
+                msg.textContent = '✅ Image enregistrée : ' + fichier + '. Si rien ne se télécharge (smartphone), appuie longuement sur l\u2019image ci-dessous pour l\u2019enregistrer.';
+            } catch (e) { erreurExport(msg, e); }
+            btn.disabled = false;
+        }, 'image/png');
+    } catch (e) {
+        erreurExport(msg, e);
+        btn.disabled = false;
+    }
+}
+
+function erreurExport(msg, e) {
+    console.error(e);
+    msg.className = 'err';
+    msg.textContent = '❌ L\u2019exportation a échoué. Réessaie, ou fais une capture d\u2019écran de ta note et envoie-la à ton professeur.';
+}
+
+function dessinerFicheResultat(d) {
+    const W = 1080, H = 1350;
+    const FONT = '"Segoe UI", Arial, Helvetica, sans-serif';
+    const BLEU = '#2563eb', VERT = '#15803d', ENCRE = '#1f2937', GRIS = '#6b7280', LIGNE = '#d6dbe6';
+    const canvas = document.createElement('canvas');
+    canvas.width = W; canvas.height = H;
+    const c = canvas.getContext('2d');
+    if (!c) throw new Error('Canvas non disponible');
+
+    const rr = (x, y, w, h, r) => {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.arcTo(x + w, y, x + w, y + h, r);
+        c.arcTo(x + w, y + h, x, y + h, r);
+        c.arcTo(x, y + h, x, y, r);
+        c.arcTo(x, y, x + w, y, r);
+        c.closePath();
+    };
+    const txt = (t, x, y, size, weight, color, align, maxW, family) => {
+        let s = size;
+        c.font = weight + ' ' + s + 'px ' + (family || FONT);
+        if (maxW) { while (c.measureText(t).width > maxW && s > 14) { s -= 2; c.font = weight + ' ' + s + 'px ' + (family || FONT); } }
+        c.fillStyle = color; c.textAlign = align || 'center'; c.textBaseline = 'middle';
+        c.fillText(t, x, y);
+    };
+    const carte = (x, y, w, h, bord, ep) => {
+        c.save();
+        c.shadowColor = 'rgba(37,99,235,0.10)'; c.shadowBlur = 24; c.shadowOffsetY = 6;
+        rr(x, y, w, h, 28); c.fillStyle = '#ffffff'; c.fill();
+        c.restore();
+        rr(x, y, w, h, 28); c.lineWidth = ep || 2; c.strokeStyle = bord || LIGNE; c.stroke();
+    };
+
+    // Fond clair
+    const fond = c.createLinearGradient(0, 0, 0, H);
+    fond.addColorStop(0, '#f4f7ff'); fond.addColorStop(1, '#eaf6ee');
+    c.fillStyle = fond; c.fillRect(0, 0, W, H);
+
+    // Bandeau titre
+    c.fillStyle = BLEU; c.fillRect(0, 0, W, 230);
+    c.fillStyle = VERT; c.fillRect(0, 230, W, 12);
+    txt('RÉSULTAT DE MON ÉVALUATION', W / 2, 105, 58, '800', '#ffffff', 'center', 960);
+    txt(d.theme || '', W / 2, 172, 36, '500', 'rgba(255,255,255,0.92)', 'center', 900);
+
+    // Pastille « Évaluation terminée »
+    rr(W / 2 - 215, 272, 430, 62, 31); c.fillStyle = '#dcfce7'; c.fill();
+    c.lineWidth = 3; c.strokeStyle = VERT; c.stroke();
+    c.beginPath(); c.moveTo(W / 2 - 178, 304); c.lineTo(W / 2 - 164, 318); c.lineTo(W / 2 - 140, 290);
+    c.lineWidth = 6; c.lineCap = 'round'; c.lineJoin = 'round'; c.strokeStyle = VERT; c.stroke();
+    txt('Évaluation terminée', W / 2 + 22, 304, 34, '700', VERT, 'center', 320);
+
+    // Identité
+    carte(60, 365, 960, 215);
+    txt('ÉLÈVE', 110, 405, 24, '700', GRIS, 'left');
+    txt(d.nom, 110, 455, 56, '800', ENCRE, 'left', 860);
+    c.fillStyle = LIGNE; c.fillRect(110, 495, 860, 2);
+    txt('CLASSE', 110, 530, 24, '700', GRIS, 'left');
+    txt(d.classe ? d.classe : 'Non renseignée', 330, 530, 38, '700', d.classe ? BLEU : GRIS, 'left', 640);
+
+    // Note
+    carte(60, 610, 960, 360, VERT, 6);
+    txt('NOTE OBTENUE', W / 2, 660, 30, '700', GRIS, 'center');
+    const sTxt = String(d.noteTxt !== undefined ? d.noteTxt : d.score), nTxt = ' / 20';
+    c.font = '800 230px ' + FONT; const w1 = c.measureText(sTxt).width;
+    c.font = '700 96px ' + FONT; const w2 = c.measureText(nTxt).width;
+    const x0 = (W - (w1 + w2)) / 2;
+    txt(sTxt, x0, 805, 230, '800', VERT, 'left');
+    txt(nTxt, x0 + w1, 835, 96, '700', BLEU, 'left');
+    const bonnes = d.score + ' bonne' + (d.score > 1 ? 's' : '') + ' réponse' + (d.score > 1 ? 's' : '') + ' sur ' + (d.total || 20);
+    txt(bonnes, W / 2, 925, 38, '700', ENCRE, 'center', 860);
+
+    // Informations
+    carte(60, 1000, 960, 150);
+    txt('Date et heure', 110, 1038, 30, '600', GRIS, 'left');
+    txt(d.dateTexte, 970, 1038, 34, '700', ENCRE, 'right', 560);
+    c.fillStyle = LIGNE; c.fillRect(110, 1075, 860, 2);
+    if (d.sorties !== undefined) {
+        txt('Sorties de page détectées', 110, 1112, 30, '600', GRIS, 'left');
+        txt(String(d.sorties), 970, 1112, 40, '800', d.sorties > 0 ? '#b91c1c' : VERT, 'right');
+    } else {
+        txt('Épreuve', 110, 1112, 30, '600', GRIS, 'left');
+        txt((d.total || 20) + ' questions · sans indice', 970, 1112, 34, '700', ENCRE, 'right', 560);
+    }
+
+    // Code de vérification
+    rr(60, 1175, 960, 120, 20); c.fillStyle = '#ffffff'; c.fill();
+    c.setLineDash([14, 10]); c.lineWidth = 3; c.strokeStyle = ENCRE; c.stroke(); c.setLineDash([]);
+    txt('CODE DE VÉRIFICATION', W / 2, 1207, 24, '700', GRIS, 'center');
+    txt(d.code, W / 2, 1256, 54, '700', ENCRE, 'center', 880, '"Courier New", Courier, monospace');
+
+    // Signature
+    txt('@MARIR.A', W / 2, 1325, 26, '700', 'rgba(37,99,235,0.55)', 'center');
+
+    return canvas;
+}
+</script>
+<script>
+/* Site : l'outil enseignant « Vérifier » n'apparaît qu'en mode prof ; les notes des tests sont gardées pour le suivi */
+(function () {
+  if (!(window.ProfSite && ProfSite.actif())) {
+    const st = document.createElement("style"); st.textContent = "#btnOpenVerify{display:none!important}"; document.head.appendChild(st);
+  }
+  const noter = gameOnTest;
+  window.gameOnTest = function (score) {
+    try { G.hist = (Array.isArray(G.hist) ? G.hist : []).concat({ d: Date.now(), s: score }).slice(-30); } catch (e) {}
+    return noter.apply(this, arguments);
+  };
+})();
+</script>
+</body>
+</html>

@@ -229,6 +229,23 @@ def challenge(s, f, emp):
     return ajoute_fin(ajoute_tete(s, f), CHALLENGE, f)
 
 
+AUTO3PM = """/* Site : l'outil enseignant « Vérifier » n'apparaît qu'en mode prof ; les notes des tests sont gardées pour le suivi */
+(function () {
+  if (!(window.ProfSite && ProfSite.actif())) {
+    const st = document.createElement("style"); st.textContent = "#btnOpenVerify{display:none!important}"; document.head.appendChild(st);
+  }
+  const noter = gameOnTest;
+  window.gameOnTest = function (score) {
+    try { G.hist = (Array.isArray(G.hist) ? G.hist : []).concat({ d: Date.now(), s: score }).slice(-30); } catch (e) {}
+    return noter.apply(this, arguments);
+  };
+})();"""
+
+
+def auto3pm(s, f, emp):
+    return ajoute_fin(ajoute_tete(s, f), AUTO3PM, f)
+
+
 def ajoute_comptes(s, f, app):  # connexion élève (compte/compte.js), juste après prof.js
     tag = '<script src="prof.js"></script>\n'
     if tag not in s:
@@ -255,6 +272,8 @@ def main():
         "cap-brevet.html": cap,
         "talents-valmont-1.html": valmont, "talents-valmont-2.html": valmont,
         "automatismes-challenge.html": challenge, "pourcentages-challenge.html": challenge,
+        "automatismes-brevet.html": auto3pm, "proportionnalite.html": auto3pm,
+        "pythagore.html": auto3pm, "thales.html": auto3pm,
     }
     for nom, fn in regles.items():
         src = os.path.join(a.src, nom)
