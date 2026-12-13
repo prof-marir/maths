@@ -300,7 +300,9 @@
   FB.onAuthStateChanged(auth, async u => {
     minuteurs.forEach(clearInterval); minuteurs = [];
     if (!u) { uid = eleve = null; if (!enProf()) ecranConnexion(); return; }
-    if (u.email && !u.email.endsWith("@" + DOMAINE)) return;   // compte enseignant (tableau de bord) : rien à faire ici
+    if (u.email && !u.email.endsWith("@" + DOMAINE)) {          // compte enseignant (tableau de bord) : rien à faire ici
+      document.dispatchEvent(new CustomEvent("compte:prof", { detail: { uid: u.uid } })); return;
+    }
     uid = u.uid;
     let fiche;
     try { fiche = await FB.getDoc(FB.doc(db, "eleves", uid)); }
@@ -321,6 +323,7 @@
     if (dernierEnvoi === null) dernierEnvoi = "";
     pret = true;
     fermerConnexion(); puce(); identite();
+    document.dispatchEvent(new CustomEvent("compte:pret", { detail: { uid, eleve } }));
     if (APP === "talents-valmont-2") await saison1();
     presence(false); envoyer();
     minuteurs.push(setInterval(() => { if (document.visibilityState === "visible") presence(true); }, PRESENCE_S * 1000));
@@ -329,5 +332,5 @@
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") envoyer(); });
   window.addEventListener("pagehide", envoyer);
 
-  window.Compte = { eleve: () => eleve, deconnecter, envoyer, APPS };
+  window.Compte = { eleve: () => eleve, uid: () => uid, pret: () => pret, db, auth, deconnecter, envoyer, APPS, APP };
 })();

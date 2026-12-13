@@ -407,7 +407,8 @@ def ajoute_comptes(s, f, app):  # connexion élève (compte/compte.js), juste ap
     tag = '<script src="prof.js"></script>\n'
     if tag not in s:
         sys.exit(f"{f} : prof.js absent")
-    return s.replace(tag, tag + f'<script src="compte/firebase.js"></script>\n<script src="compte/compte.js" data-app="{app}"></script>\n', 1)
+    return s.replace(tag, tag + f'<script src="compte/firebase.js"></script>\n<script src="compte/compte.js" data-app="{app}"></script>\n'
+                     '<script src="compte/moderation.js"></script>\n<script src="compte/messagerie.js"></script>\n', 1)
 
 
 CALC_JS = '<script src="calculatrice.js"></script>\n'

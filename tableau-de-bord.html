@@ -6,7 +6,9 @@
 <meta name="robots" content="noindex">
 <title>Tableau de bord prof</title>
 <script src="prof.js?v=aaeb910b"></script>
-<script src="compte/firebase.js?v=13c0a0e8"></script>
+<script src="compte/firebase.js?v=bb599a12"></script>
+<script src="compte/moderation.js?v=96589dbb"></script>
+<script src="compte/regles.js?v=7bfc76d9"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -62,6 +64,8 @@
   .barres .jauge i { display: block; height: 100%; border-radius: 99px; }
   #actDetail .carte, #actClasse .carte { margin-top: 18px; }
   .cache { display: none !important; }
+  .compteur { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: #e03131; color: #fff; font-size: .75rem; margin-left: 4px; }
+  .alerte-modo { background: #fff4e6; border: 2px solid #f97316; color: #7c2d12; border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .imprimer { display: none; }
   @media print {
     header, .onglets, .ecran, .cpt-puce { display: none !important; }
@@ -106,9 +110,11 @@
       <button type="button" data-onglet="activite">Suivi par activité</button>
       <button type="button" data-onglet="comptes">Comptes et mots de passe</button>
       <button type="button" data-onglet="creer">Créer des comptes</button>
+      <button type="button" data-onglet="messagerie">💬 Messagerie <span class="compteur cache" id="msgCompteur"></span></button>
     </nav>
 
     <section data-vue="suivi">
+      <div class="alerte-modo cache" id="alerteModo"></div>
       <div class="barre"><label for="filtreClasse" style="margin:0">Classe</label><select id="filtreClasse"></select><span class="doux">Mise à jour en direct · « en ligne » = actif il y a moins de 5 minutes</span></div>
       <div class="chiffres" id="chiffres"></div>
       <div style="overflow:auto"><table><thead><tr><th>Élève</th><th>Classe</th><th>Dernière activité</th><th>Où ?</th><th>Progression par application</th></tr></thead><tbody id="corpsSuivi"></tbody></table></div>
@@ -132,6 +138,7 @@
       <div style="overflow:auto"><table><thead><tr><th>Identifiant</th><th>Mot de passe</th><th>Classe</th><th>État</th><th></th></tr></thead><tbody id="corpsComptes"></tbody></table></div>
     </section>
 
+    <section data-vue="messagerie" class="cache" id="vueMessagerie"></section>
     <section data-vue="creer" class="cache">
       <div class="carte">
         <h2>Créer les comptes d'une classe</h2>
@@ -195,39 +202,16 @@
     demarrer(u);
   });
 
-  function regles(uid) {
-    return `rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    function estProf() { return request.auth != null && request.auth.uid == "${uid}"; }
-    function moi(uid) { return request.auth != null && request.auth.uid == uid; }
-
-    // Fiche de chaque élève : créée par le prof ; l'élève ne modifie que sa présence et ses résumés
-    match /eleves/{uid} {
-      allow read: if estProf() || moi(uid);
-      allow create, delete: if estProf();
-      allow update: if estProf() || (moi(uid) &&
-        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vu', 'app', 'page', 'apps']));
-
-      // Progression détaillée de chaque application
-      match /apps/{app} {
-        allow read, write: if estProf() || moi(uid);
-      }
-    }
-
-    // Mots de passe des élèves : lisibles par le prof seulement
-    match /secrets/{uid} {
-      allow read, write: if estProf();
-    }
-  }
-}`;
-  }
+  const regles = uid => ReglesFirestore(uid);   // compte/regles.js : comptes élèves + messagerie (bot modérateur)
 
   function demarrer(u) {
+    window.TDB = { db, uid: u.uid, eleves: () => eleves, regles: () => regles(u.uid), suivant: [] };
+    document.dispatchEvent(new CustomEvent("tdb:pret"));
     arret = FB.onSnapshot(FB.collection(db, "eleves"), snap => {
       eleves = snap.docs.map(d => Object.assign({ uid: d.id }, d.data())).sort((a, b) => String(a.id).localeCompare(String(b.id), "fr", { numeric: true }));
       vue("vueProf");
       majClasses(); afficherSuivi(); afficherComptes(); actApresInstantane();
+      document.dispatchEvent(new CustomEvent("tdb:eleves"));
     }, err => {
       console.warn(err);
       $("texteRegles").textContent = regles(u.uid);
@@ -588,5 +572,6 @@ service cloud.firestore {
   };
 })();
 </script>
+<script src="compte/messagerie-prof.js?v=c5461685"></script>
 </body>
 </html>
