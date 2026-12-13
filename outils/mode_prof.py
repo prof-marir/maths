@@ -177,9 +177,36 @@ def appli3pm(s, f, emp, mdp):
     m = re.search(r'(id="page-prof"[^>]*>)(.*?)(</script>)', s, re.S)
     if not m:
         sys.exit(f"{f} : espace prof intégré introuvable")
-    page = patch(base64.b64decode(m.group(2).strip()).decode("utf-8"), f + " (espace prof)")
+    page = espace_prof_site(patch(base64.b64decode(m.group(2).strip()).decode("utf-8"), f + " (espace prof)"), f + " (espace prof)")
     s = s[:m.start(2)] + base64.b64encode(page.encode("utf-8")).decode() + s[m.end(2):]
     return ajoute_tete(suivi_auto(patch(s, f), f), f)
+
+
+def espace_prof_site(t, f):
+    """Espace prof intégré : sur le site, les suivis et les notes arrivent tout seuls dans le tableau de bord.
+    On retire l'import de fichiers, le collage et la saisie des codes d'évaluation ; on garde les codes de déblocage."""
+    for a, b, n in [
+        ('\n  <button class="btn-profil seulement-prof" data-act="coller" aria-label="Coller un suivi">📋 <span class="txt">Coller un suivi</span></button>'
+         '\n  <label class="btn-envoi-mini seulement-prof" for="f-import" role="button" tabindex="0">📥 <span class="txt">Importer des suivis</span></label>', "", 1),
+        ("    if (!tous.length) {\n      app.innerHTML = h + vueVide() + `<h2 class=\"sous-titre\">📝 Évaluations</h2>` + vueEvals() + `<h2 class=\"sous-titre\">🔑 Codes de déblocage des chapitres</h2>` + vueCodes([]);",
+         "    if (true) {\n      app.innerHTML = h + vueVide() + `<h2 class=\"sous-titre\">🔑 Codes de déblocage des chapitres</h2>` + vueCodes([]);", 1),
+        ("""      <h2>Aucun suivi importé pour l'instant</h2>
+      <ol>
+        <li>Les élèves appuient sur <b>« Envoyer mon suivi »</b> dans leur app, puis choisissent <b>AirDrop</b> et votre iPad.</li>
+        <li>Sur votre iPad, enregistrez les fichiers reçus dans un dossier de l'app <b>Fichiers</b> (par exemple « Suivis 3PM »).</li>
+        <li>Ici, appuyez sur <b>« Importer des suivis »</b> et sélectionnez tous les fichiers d'un coup.</li>
+      </ol>
+      <label class="gros-btn" for="f-import" style="max-width:360px;cursor:pointer">📥 Importer des suivis</label>
+      <p class="note">Pour passer de l'iPad au PC : « Sauvegarder la classe » crée un seul fichier à importer de la même façon sur l'autre appareil.</p>""",
+         """      <h2>Le suivi des élèves est automatique</h2>
+      <p>Les élèves n'ont plus rien à envoyer : leurs exercices, leurs traces écrites et leurs notes d'évaluation arrivent tout seuls dans le tableau de bord, dès qu'ils sont connectés.</p>
+      <a class="gros-btn" href="tableau-de-bord.html?app=appli-3pm" target="_top" style="max-width:360px;text-decoration:none;text-align:center">📊 Ouvrir le suivi des élèves</a>""", 1),
+        ('\n        <br><small class="note">La colonne « Débloqué par » se met à jour avec les suivis reçus.</small>', "", 1),
+        ("<th>Code évaluation</th><th>Débloqué par</th>", "<th>Code évaluation</th>", 1),
+        ('\n        <td>${ouvert ? "tous" : liste.length ? `<span class="pastille-etat ${n === liste.length ? "ok" : n ? "moyen" : "gris"}">${n}/${liste.length} élève${liste.length > 1 ? "s" : ""}</span>` : "—"}</td>', "", 1),
+    ]:
+        t = remplace(t, a, b, f, n)
+    return t
 
 
 def suivi_auto(s, f):
