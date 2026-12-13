@@ -10451,8 +10451,8 @@ var qrcode = function() {
       return `${tete}
         <div class="carte eval-regles"><h2>Avant de commencer</h2>
           <ul><li>📝 L'évaluation est <b>notée sur 20</b>.</li><li>🚫 <b>Pas d'aide</b> : pas d'indice, pas de correction pendant l'évaluation.</li>
-          <li>🧮 Tu peux utiliser la <b>calculatrice</b> et le <b>brouillon</b>.</li><li>🔒 Une fois commencée, <b>tu ne peux plus quitter</b> l'évaluation avant d'avoir rendu ta copie et envoyé ton résultat à ton prof.</li>
-          <li>📤 À la fin, tu envoies ton résultat (image PNG ou PDF) à ton prof par AirDrop.</li></ul>
+          <li>🧮 Tu peux utiliser la <b>calculatrice</b> et le <b>brouillon</b>.</li><li>🔒 Une fois commencée, <b>tu ne peux plus quitter</b> l'évaluation avant d'avoir rendu ta copie.</li>
+          <li>📊 À la fin, ta note arrive automatiquement dans le suivi de ton prof.</li></ul>
           <h3>Compétences évaluées</h3><ul class="eval-comp">${E.competences.map(c => `<li>${U.esc(c)}</li>`).join("")}</ul>
           ${evalOuverte(chId)
             ? `<div class="ligne-btns"><button class="gros-btn second" data-aller="${chId}">← Pas maintenant</button><button class="gros-btn" data-eval-commencer="${chId}">Commencer l'évaluation</button></div>`
@@ -10490,7 +10490,7 @@ var qrcode = function() {
     return `${tete}
       <div class="eval-note"><div class="eval-cercle"><b>${CALC.fr(ev.note)}</b><span>/ 20</span></div><div><h2>${ev.note >= 16 ? "Excellent travail !" : ev.note >= 12 ? "Bon travail !" : ev.note >= 10 ? "C'est validé, continue tes efforts !" : "Courage, revois le cours et les défis."}</h2>
         <p>Copie rendue le ${new Date(ev.rendu).toLocaleDateString("fr-FR")} à ${new Date(ev.rendu).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}</p></div></div>
-      <div class="carte eval-code"><span>🔐 Ton code d'évaluation, à donner à ton prof :</span><b>${ev.code}</b>
+      <div class="carte eval-code" style="display:none"><span>🔐 Ton code d'évaluation, à donner à ton prof :</span><b>${ev.code}</b>
         ${EVALCODE.qrSvg(EVALCODE.qrTexte(ev.code, S.profil), 170)}
         <small>Le QR code est aussi sur ton image PNG : ton prof l'importe dans son espace pour enregistrer ta note. Le code peut aussi être tapé.</small></div>
       <div class="carte eval-res">${exos}</div>

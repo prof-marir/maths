@@ -143,7 +143,12 @@
      id = identifiant du compte (ex. 3pma-07), cl = classe. Les cases sont remplies et verrouillées. */
   const NOM = "Élève";
   const IDENTITE = {
-    "appli-3pm": { champs: (id, cl) => [["#f-prenom", id], ["#f-nom", NOM], ["#f-classe", cl]] },
+    "appli-3pm": { champs: (id, cl) => [["#f-prenom", id], ["#f-nom", NOM], ["#f-classe", cl]],
+      cacher: ["#form-profil", '[data-aller="profil"]'],
+      apres: () => {                                  // premier lancement : le profil est créé tout seul avec le compte
+        const f = document.querySelector(".bienvenue #form-profil");
+        if (f && !f.dataset.compte) { f.dataset.compte = "1"; f.requestSubmit ? f.requestSubmit() : f.dispatchEvent(new Event("submit", { cancelable: true })); }
+      } },
     "cap-brevet": { etat: (S, id, cl) => { S.who = { n: NOM, p: id, c: cl }; },
       champs: (id, cl) => [["#bn", NOM], ["#cbn", NOM], ["#bp", id], ["#cbp", id], ["#bc", cl], ["#cbc", cl]] },
     "talents-valmont-1": { etat: (S, id, cl) => { S.name = id; S.ln = NOM; S.cls = cl; },
@@ -152,7 +157,17 @@
     "automatismes-challenge": { etat: (S, id, cl) => { S.nom = id; S.cl = cl; },
       champs: (id, cl) => [['input[onchange*="S.nom="]', id], ['input[onchange*="S.cl="]', cl], ["#tn", NOM], ["#tp", id], ["#tc", cl]] },
     "pourcentages-challenge": { etat: (S, id, cl) => { S.nom = id; S.cl = cl; },
-      champs: (id, cl) => [['input[onchange*="S.nom="]', id], ['input[onchange*="S.cl="]', cl], ["#tn", NOM], ["#tp", id], ["#tc", cl]] },
+      champs: (id, cl) => [['input[onchange*="S.nom="]', id], ['input[onchange*="S.cl="]', cl], ['input[onchange*="S.gr="]', ""], ["#tn", NOM], ["#tp", id], ["#tc", cl]] },
+  };
+  // Valmont : le prénom vient du compte ; l'élève personnalise toujours son personnage
+  IDENTITE["talents-valmont-1"].apres = () => {
+    document.querySelectorAll("#app p, #app h2").forEach(e => {
+      if (e.tagName === "H2" && e.textContent.trim() === "Ou crée ton personnage") e.textContent = "Crée ton personnage";
+      else if (e.tagName === "P" && e.textContent.includes("Comment t’appelles-tu ?")) {
+        const t = e.textContent.replace("Comment t’appelles-tu ?", "").trim();
+        if (!t) e.style.display = "none"; else if (e.children.length === 0) e.textContent = t;
+      }
+    });
   };
   IDENTITE["talents-valmont-2"] = IDENTITE["talents-valmont-1"];
   ["automatismes-brevet", "proportionnalite", "pythagore", "thales"].forEach(k => {
@@ -170,15 +185,23 @@
       }
     }
     const regles = def.champs(id, cl);
-    const remplir = () => regles.forEach(([sel, v]) => document.querySelectorAll(sel).forEach(i => {
-      if (!v || i.tagName !== "INPUT" || i.closest(".cpt-voile")) return;
-      if (i.value !== v) {
-        i.value = v;
-        i.dispatchEvent(new Event("input", { bubbles: true }));
-        i.dispatchEvent(new Event("change", { bubbles: true }));
-      }
-      if (!i.readOnly) { i.readOnly = true; i.title = "Rempli avec ton compte"; i.style.background = "#f1eefb"; }
-    }));
+    // Les cases d'identité sont remplies avec le compte puis masquées : l'élève n'a plus rien à saisir
+    const cacher = el => { if (el && el.style.display !== "none") el.style.display = "none"; };
+    const remplir = () => {
+      regles.forEach(([sel, v]) => document.querySelectorAll(sel).forEach(i => {
+        if (i.tagName !== "INPUT" || i.closest(".cpt-voile")) return;
+        if (v && i.value !== v) {
+          i.value = v;
+          i.dispatchEvent(new Event("input", { bubbles: true }));
+          i.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        if (!i.readOnly) i.readOnly = true;
+        cacher(i.closest("label, .champ-form, .vt-field") || i);
+        if (i.id) document.querySelectorAll(`label[for="${i.id}"]`).forEach(cacher);
+      }));
+      (def.cacher || []).forEach(sel => document.querySelectorAll(sel).forEach(cacher));
+      if (def.apres) try { def.apres(); } catch (e) {}
+    };
     remplir();
     let attente = 0;
     new MutationObserver(() => { if (!attente) attente = requestAnimationFrame(() => { attente = 0; remplir(); }); })

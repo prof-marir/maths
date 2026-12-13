@@ -1048,7 +1048,7 @@ svg,img{display:block;vertical-align:middle}
         <div class="text-xs uppercase font-bold text-slate-500">Élève évalué(e)</div>
         <div class="text-xl font-bold text-slate-900" id="testResultStudentName">—</div>
       </div>
-      <div class="ta-right">
+      <div class="ta-right" style="display:none">
         <div class="text-xs uppercase font-bold text-slate-500">🔐 Empreinte numérique anti-triche</div>
         <div class="fp-code" id="testResultFingerprint">—</div>
         <span class="lock-chip">🔒 Nom verrouillé au lancement du test</span>
@@ -1056,7 +1056,7 @@ svg,img{display:block;vertical-align:middle}
     </div>
 
     <!-- Consigne Capture d'écran ENT -->
-    <div class="bg-amber-50 border-2 border-amber-400 rounded-xl p-4 mb-6 flex items-start gap-3.5 shadow-sm">
+    <div style="display:none" class="bg-amber-50 border-2 border-amber-400 rounded-xl p-4 mb-6 flex items-start gap-3.5 shadow-sm">
       <div class="text-2xl leading-none">📸</div>
       <div class="text-sm text-amber-950 leading-relaxed">
         <strong class="block text-base font-bold text-amber-900 mb-1">CONSIGNE IMPORTANTE POUR ENVOYER TON TRAVAIL :</strong>
@@ -1142,8 +1142,7 @@ svg,img{display:block;vertical-align:middle}
       <li>• <strong>20 questions aléatoires</strong> (les nombres changent pour chaque élève).</li>
       <li>• <strong>Aucun indice ni mémo</strong> disponible pendant le test.</li>
       <li>• <strong>Une seule validation</strong> par question pour obtenir une <strong>note sur 20</strong>.</li>
-      <li>• <strong>Nom et prénom verrouillés</strong> et protégés par une <strong>empreinte numérique</strong>.</li>
-      <li>• Capture d'écran obligatoire à la fin pour transmettre ton travail sur l'ENT.</li>
+      <li>• Ta note arrive <strong>automatiquement</strong> dans le suivi de ton professeur.</li>
     </ul>
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">

@@ -226,7 +226,7 @@ svg.chara.fr{border-radius:24px}
 <header class="top"><button class="logo" onclick="if(S.intro)go('map')" aria-label="Talents de Valmont – retour au plan"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#1d2b4f"/><path d="M12 34 Q32 12 52 34Z" fill="#f2b134"/><rect x="16" y="34" width="32" height="18" rx="2" fill="#fff"/><path d="M22 52 V42 Q26 37 30 42 V52 M34 52 V42 Q38 37 42 42 V52" fill="#9fd3ec"/><circle cx="50" cy="14" r="5" fill="#ff7a45"/></svg><span><b>TALENTS DE VALMONT</b><small>Maths · 3e prépa-métiers</small></span></button><div id="me"></div></header>
 <nav id="nav" aria-label="Navigation principale"></nav>
 <main id="app"></main>
-<footer>Talents de Valmont · ville, entreprises et personnages fictifs · la progression reste sur cet appareil.</footer>
+<footer>Talents de Valmont · ville, entreprises et personnages fictifs · la progression est enregistrée avec ton compte.</footer>
 <div id="story" hidden></div><div id="modal" hidden></div><div id="print" aria-hidden="true"></div><div id="calc" class="calc" hidden role="dialog" aria-label="Calculatrice"></div><button type="button" id="calcFab" class="calc-fab" hidden onclick="CALC.open=true;calcSync()">🧮 Calculatrice</button><div id="toast" role="status" aria-live="polite"></div>
 <script>
 /* ===================================================================
@@ -1476,7 +1476,7 @@ function storyEnd(){const d=ST&&ST.done;ST=null;drawStory();if(d)d()}
 addEventListener('keydown',e=>{if(ST&&e.key==='Escape')storyEnd()});
 
 /* ---------- accueil & création du personnage ---------- */
-function start(a){a.innerHTML=`<section class="hero"><div class="hero-t"><span class="eyebrow">MATHS · 3e PRÉPA-MÉTIERS</span><h1>Talents de Valmont</h1><p>Les Halles de Valmont rouvrent avec la <b>Grande Fête des Métiers</b>… mais rien n’est prêt ! Deviens le ou la stagiaire de la ville, aide <b>12 professionnels</b> grâce aux maths et sauve la fête.</p><div class="row"><button class="btn big" onclick="go('create')">▶ Commencer l’aventure</button></div><p class="small">Ta progression reste sur cet appareil. À la fin, tu envoies ton bilan (PDF ou image) à ton enseignant·e.</p></div>
+function start(a){a.innerHTML=`<section class="hero"><div class="hero-t"><span class="eyebrow">MATHS · 3e PRÉPA-MÉTIERS</span><h1>Talents de Valmont</h1><p>Les Halles de Valmont rouvrent avec la <b>Grande Fête des Métiers</b>… mais rien n’est prêt ! Deviens le ou la stagiaire de la ville, aide <b>12 professionnels</b> grâce aux maths et sauve la fête.</p><div class="row"><button class="btn big" onclick="go('create')">▶ Commencer l’aventure</button></div><p class="small">Ta progression est enregistrée avec ton compte.</p></div>
  <div class="hero-c">${[CH.nora.l,WI('res').ch.l,WI('btp').ch.l,WI('san').ch.l,WI('log').ch.l].map((l,i)=>`<div class="hc hc${i}">${chara(l)}</div>`).join('')}</div></section>
  <section class="grid3">${W.map(w=>`<div class="mini" style="--c:${w.col}" title="${w.fam}"><span aria-hidden="true">${w.ic}</span><b>${w.short}</b></div>`).join('')}</section>`}
 function avEdit(){const a=S.av,g=(k,arr,lab,sw)=>`<fieldset class="avf"><legend>${lab}</legend><div class="avo">${arr.map((x,i)=>`<button type="button" class="avb ${a[k]==i?'on':''}" aria-pressed="${a[k]==i}" onclick="avSet('${k}',${i})" ${sw?`style="--sw:${x}" aria-label="${lab} ${i+1}"`:''}>${sw?'<i></i>':x}</button>`).join('')}</div></fieldset>`;

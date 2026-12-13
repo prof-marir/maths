@@ -233,12 +233,17 @@ def suivi_auto(s, f):
         ('<button class="gros-btn ${ev.exporte ? "" : "desactive"}" data-eval-terminer="${chId}" ${ev.exporte ? "" : "disabled"}>',
          '<button class="gros-btn" data-eval-terminer="${chId}">', 1),
         ("if (!progCh(id).eval.exporte) return; S.evalEnCours = null;", "S.evalEnCours = null;", 1),
+        ("<li>📤 À la fin, tu envoies ton résultat (image PNG ou PDF) à ton prof par AirDrop.</li>",
+         "<li>📊 À la fin, ta note arrive automatiquement dans le suivi de ton prof.</li>", 1),
+        ("avant d'avoir rendu ta copie et envoyé ton résultat à ton prof.", "avant d'avoir rendu ta copie.", 1),
+        ('<div class="carte eval-code">', '<div class="carte eval-code" style="display:none">', 1),
     ]:
         s = remplace(s, a, b, f, n)
     return s
 
 
 def cap(s, f, emp):
+    s = remplace(s, "function bilanForm(){", "function bilanForm(){return'';", f)   # plus de bilan image à envoyer (suivi automatique)
     s = re.sub(r"PROF_PW='[^']*'", "PROF_PW=''", s)
     s = remplace(s, "function profLogin(){const i=$('#pw');if(i&&i.value.trim()===PROF_PW){V.ok=TS=1;render()}else toast('Mot de passe incorrect')}",
                  "async function profLogin(){const i=$('#pw');if(i&&await ProfSite.verifier(i.value)){ProfSite.activer();V.ok=TS=1;render()}else toast('Mot de passe incorrect')}", f)
@@ -295,6 +300,8 @@ def valmont(s, f, emp):
     # Codes de séance retirés (côté élève dans « Défis » et côté enseignant)
     s = retire_section(s, '<section class="card"><h2>🎟️ Code de séance</h2><p>Ton enseignant·e')
     s = retire_section(s, '<section class="card"><h2>🎟️ Code de séance</h2><p>Les élèves tapent')
+    s = s.replace("Ta progression reste sur cet appareil. À la fin, tu envoies ton bilan (PDF ou image) à ton enseignant·e.", "Ta progression est enregistrée avec ton compte.")
+    s = remplace(s, "personnages fictifs · la progression reste sur cet appareil.", "personnages fictifs · la progression est enregistrée avec ton compte.", f)
     s = remplace(s, "if(S.intro&&S.xp>=60&&", "if(false&&", f)
     s = re.sub(r" Pense à envoyer ton bilan à ton enseignant·e : [^']*", "", s)
     s = remplace(s, "d’imprimer des fiches d’exercices, de suivre la classe à partir des sauvegardes des élèves et de créer des codes de séance.", "d’imprimer des fiches d’exercices et d’ouvrir le suivi de la classe.", f)
@@ -354,6 +361,12 @@ def challenge(s, f, emp):
     ici = os.path.dirname(os.path.abspath(__file__))
     lire = lambda n: open(os.path.join(ici, n), encoding="utf-8").read()
     if f == "automatismes-challenge.html":
+        s = remplace(s, "Nom verrouillé, bilan avec empreinte à envoyer au professeur.", "Ta note arrive automatiquement dans le suivi de ton professeur.", f)
+        s = remplace(s, "<li>Ton nom sera <b>verrouillé</b> et figurera sur le bilan avec ton empreinte numérique.</li>", "", f)
+        s = remplace(s, '<p>Trame : <code>${r.tr}</code></p><p>🔐 Empreinte numérique :<br><b style="font-size:1.4rem;letter-spacing:2px">${r.fp}</b></p>', "", f)
+        s = remplace(s, "📸 <b>Consigne :</b> fais une <b>capture d’écran</b> de l’encadré ci-dessus (nom, note, code de session, empreinte et détail) et envoie-la à ton professeur via l’ENT.<br>",
+                     "✅ Ta note est enregistrée automatiquement : ton professeur la voit dans son suivi.<br>", f)
+        s = remplace(s, "' · Empreinte '+r.fp", "''", f)
         s = remplace(s, '<button class="ghost" onclick="profQuit()">Quitter le mode prof</button></div>\'',
                      '<button class="ghost" onclick="profHome()">🧭 Choix des niveaux</button><button class="red" onclick="profQuit()">🚪 Quitter le mode PROF</button></div>\'', f)
         propre = "prof_challenge_auto.js"
@@ -379,6 +392,14 @@ AUTO3PM = """/* Site : plus d'outil enseignant « Vérifier » ; les notes des t
 
 
 def auto3pm(s, f, emp):
+    # Plus d'empreinte ni de capture d'écran à envoyer : la note arrive toute seule dans le suivi
+    s, n1 = re.subn(r'<div class="ta-right">(\s*<div[^>]*>🔐 Empreinte numérique anti-triche)', r'<div class="ta-right" style="display:none">\1', s)
+    s, n2 = re.subn(r"(<!-- Consigne Capture d'écran ENT[^>]*-->\s*<div) ", r'\1 style="display:none" ', s)
+    s, n3 = re.subn(r"\s*<li>• <strong>(Nom et prénom verrouillés|Ton nom et ton prénom seront verrouillés)</strong>[^\n]*?</li>", "", s)
+    s, n4 = re.subn(r"<li>• (Capture d'écran obligatoire à la fin|À la fin, tu feras une <strong>capture d'écran)[^\n]*?</li>",
+                    "<li>• Ta note arrive <strong>automatiquement</strong> dans le suivi de ton professeur.</li>", s)
+    if (n1, n2, n3, n4) != (1, 1, 1, 1):
+        sys.exit(f"{f} : consignes capture/empreinte introuvables {(n1, n2, n3, n4)}")
     return ajoute_fin(ajoute_tete(s, f), AUTO3PM, f)
 
 
