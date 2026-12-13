@@ -288,10 +288,38 @@ def valmont(s, f, emp):
                  '(missions, étoiles, réussite, temps, défis brevet, notions à retravailler) arrive toute seule dans le tableau de bord. '
                  'Plus besoin d’importer de sauvegardes.</p><a class="btn" href="tableau-de-bord.html?app=' + f[:-5] + '" style="text-decoration:none">'
                  'Ouvrir le suivi des élèves</a></section>') + s[j:]
+    # Espace enseignant retiré des réglages (le suivi est dans le tableau de bord du site)
+    s = retire_section(s, '<section class="card"><h2>👩\u200d🏫 Espace enseignant</h2>')
+    # Codes de séance retirés (côté élève dans « Défis » et côté enseignant)
+    s = retire_section(s, '<section class="card"><h2>🎟️ Code de séance</h2><p>Ton enseignant·e')
+    s = retire_section(s, '<section class="card"><h2>🎟️ Code de séance</h2><p>Les élèves tapent')
     s = remplace(s, "if(S.intro&&S.xp>=60&&", "if(false&&", f)
     s = re.sub(r" Pense à envoyer ton bilan à ton enseignant·e : [^']*", "", s)
-    s = remplace(s, "de suivre la classe à partir des sauvegardes des élèves et de créer", "de créer", f)
-    s = remplace(s, "Fiches d’exercices à imprimer, tableau de classe, codes de séance.", "Fiches d’exercices à imprimer, codes de séance, suivi de la classe.", f)
+    s = remplace(s, "d’imprimer des fiches d’exercices, de suivre la classe à partir des sauvegardes des élèves et de créer des codes de séance.", "d’imprimer des fiches d’exercices et d’ouvrir le suivi de la classe.", f)
+    # Sur le site, la saison 2 récupère toute seule le profil de la saison 1 (compte/compte.js) : plus de fichier à transférer
+    if f == "talents-valmont-1.html":
+        s = remplace(s, '<p>Ton aventure continue dans l’application <b>Talents de Valmont – Saison 2</b> ! Télécharge ton profil, puis charge-le dans la saison 2 : '
+                        'ton personnage, tes pièces, tes compagnons, tes cadres et tes tenues te suivront.</p><div class="row"><button class="btn c" onclick="profilS2()">'
+                        '🚀 Télécharger mon profil pour la saison 2</button></div>',
+                     "<p>${S.fin?'Bravo, tu as terminé la saison 1 ! Les Olympiades t’attendent dans <b>Talents de Valmont – Saison 2</b>.':"
+                     "'La saison 2 s’ouvrira quand tu auras terminé la saison 1 : gagne au moins '+NEED+' tampons, puis réussis la grande finale du Défi brevet (10/20 ou plus).'}"
+                     " Ton personnage, tes pièces, tes compagnons, tes cadres et tes tenues te suivront automatiquement.</p>"
+                     "${S.fin?'<div class=\"row\"><a class=\"btn c\" href=\"talents-valmont-2.html\" style=\"text-decoration:none\">🚀 Ouvrir la saison 2</a></div>':''}", f)
+        s = retire_section(s, '<section class="card s2go"><h2>🚀 Saison 2</h2>')
+    if f == "talents-valmont-2.html":
+        s = remplace(s, "Tu as joué à la saison 1 ? À l’étape suivante, charge ton profil Valmont : ton personnage, tes pièces et tes objets te suivent.",
+                     "Ton profil de la saison 1 est récupéré automatiquement : ton personnage, tes pièces et tes objets te suivent.", f)
+        fichier = '<label class="btn c">📂 Charger mon profil Valmont<input type="file" accept=".json,application/json" hidden onchange="importS1(this)"></label>'
+        s = remplace(s, '<h2>🚀 Tu viens de la saison 1 ?</h2><p>Dans la saison 1, va dans <b>🛂 Passeport</b> (ou ⚙️ Réglages) et clique sur '
+                        '<b>« Télécharger mon profil pour la saison 2 »</b>. Charge ensuite ce fichier ici : ton personnage, tes pièces, tes compagnons, '
+                        'tes cadres et tes tenues arrivent avec toi, et Nora se souviendra de tes exploits !</p>\n <div class="row">' + fichier + '</div>',
+                     "<h2>🚀 Ton profil de la saison 1</h2><p>${S.s1?'Ton profil de la saison 1 a été récupéré automatiquement':'Ton profil de la saison 1 est récupéré automatiquement dès que tu es connecté·e'} : "
+                     "ton personnage, tes pièces, tes compagnons, tes cadres et tes tenues arrivent avec toi, et Nora se souviendra de tes exploits !</p>\n "
+                     "${window.ProfSite&&ProfSite.actif()?'<div class=\"row\">" + fichier.replace('"', '\\"') + "</div>':''}", f)
+        s = remplace(s, "Tu peux (re)charger le fichier « profil Valmont » téléchargé dans la saison 1 : ton personnage, tes pièces et tes objets seront ajoutés "
+                        "(ta progression de la saison 2 est conservée).</p>" + fichier.replace("btn c", "btn g"),
+                     "Il est récupéré automatiquement avec ton compte.</p>${window.ProfSite&&ProfSite.actif()?'"
+                     + fichier.replace("btn c", "btn g").replace('"', '\\"') + "':''}", f)
     return ajoute_tete(s, f)
 
 

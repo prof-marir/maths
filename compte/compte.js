@@ -185,6 +185,39 @@
       .observe(document.body, { childList: true, subtree: true });
   }
 
+  /* ---------- Talents de Valmont : la saison 2 suit la saison 1 ---------- */
+  // Saison 2 verrouillée tant que la saison 1 n'est pas terminée (S.fin), puis profil de la saison 1 importé tout seul.
+  // Rien de tout cela en mode prof : compte.js ne fait rien quand le mode prof est actif.
+  async function saison1() {
+    let d1 = null;
+    try {
+      const snap = await FB.getDoc(FB.doc(db, "eleves", uid, "apps", "talents-valmont-1"));
+      if (snap.exists()) d1 = lireJSON(((snap.data() || {}).data || {}).tdv_v1);
+    } catch (e) { console.warn("Compte : saison 1 illisible", e); }
+    const local = lireJSON(LS.getItem("tdv_v1"));
+    if (local && typeof local === "object" && (!d1 || (local.fin && !d1.fin) || (local.xp || 0) > (d1.xp || 0))) d1 = local;
+    if (!d1 || typeof d1 !== "object" || !d1.fin) { verrouSaison2(d1); return; }
+    const S = global("S"), importS1 = global("importS1");
+    if (!S || S.s1 || typeof importS1 !== "function") return;
+    const fichier = new File([JSON.stringify({ app: "TALENTS_VALMONT_PROFIL", data: d1 })], "profil-saison-1.json", { type: "application/json" });
+    try { importS1({ files: [fichier], value: "" }); } catch (e) { console.warn("Compte : import saison 1 impossible", e); }
+  }
+  function verrouSaison2(d1) {
+    const tp = d1 && d1.bs ? Object.values(d1.bs).filter(x => x && x.ok).length : 0;
+    quandPret(() => {
+      const v = document.createElement("div");
+      v.className = "cpt-voile cpt-verrou";
+      v.innerHTML = `<div class="cpt-carte" style="text-align:center">
+        <div style="font-size:3rem;line-height:1">🔒</div>
+        <h2>La saison 2 est verrouillée</h2>
+        <p>Les Olympiades s'ouvriront quand tu auras terminé la <b>saison 1</b> : gagne au moins 6 tampons, puis réussis la grande finale du Défi brevet (10/20 ou plus).<br>Ton personnage, tes pièces et tes objets te suivront automatiquement.</p>
+        <p style="font-weight:600;color:#1d1b33">${d1 ? `Tes tampons : ${Math.min(tp, 12)} / 12` : "Tu n'as pas encore commencé la saison 1."}</p>
+        <a class="cpt-btn" style="display:block;text-decoration:none;box-sizing:border-box" href="talents-valmont-1.html">▶ Aller à la saison 1</a>
+        <a class="cpt-prof" href="index.html">🏠 Retour à l'accueil</a></div>`;
+      document.body.appendChild(v);
+    });
+  }
+
   /* ---------- Progression : récupération puis envoi ---------- */
   async function recuperer() {
     const m = meta();
@@ -262,6 +295,7 @@
     if (dernierEnvoi === null) dernierEnvoi = "";
     pret = true;
     fermerConnexion(); puce(); identite();
+    if (APP === "talents-valmont-2") await saison1();
     presence(false); envoyer();
     minuteurs.push(setInterval(() => { if (document.visibilityState === "visible") presence(true); }, PRESENCE_S * 1000));
     minuteurs.push(setInterval(envoyer, SYNC_S * 1000));
