@@ -10225,8 +10225,7 @@ var qrcode = function() {
     if (r.vue === "section" || r.vue === "memo" || r.vue === "trace") gauche = `<button class="retour-btn" data-aller="${r.ch}">← Chapitre</button>`;
     else if (r.vue === "chapitre" || r.vue === "profil") gauche = `<button class="retour-btn" data-aller="">← Accueil</button>`;
     barre.innerHTML = `${MODE_PROF ? `<div class="bandeau-prof"><span>👩‍🏫 <b>Mode prof</b> : tous les chapitres sont ouverts. Vos essais ne sont pas mélangés avec ceux des élèves.</span><a href="prof.html">Espace prof</a><button data-quitter-prof>Quitter le mode prof</button></div>` : ""}<div class="barre-in">${gauche}<span class="espace"></span>
-      <button class="btn-profil" data-affichage aria-label="Réglages d'affichage">Aa</button>
-      <button class="btn-envoi-mini" data-action="envoyer" aria-label="Envoyer mon suivi">📤 <span class="txt">Envoyer mon suivi</span></button></div>`;
+      <button class="btn-profil" data-affichage aria-label="Réglages d'affichage">Aa</button></div>`;
   }
 
   /* ==========================================================
@@ -10245,7 +10244,7 @@ var qrcode = function() {
           <button class="gros-btn" type="submit">C'est parti !</button>
         </form>
         <span class="cree-par" style="align-self:center">✍️ Créé par @MARIR.A</span>
-        <p class="note" style="text-align:center">Tes réponses restent sur ta tablette. Tu les enverras à ton prof avec le bouton « Envoyer mon suivi ».</p>
+        <p class="note" style="text-align:center">Ton travail est enregistré automatiquement avec ton compte : ton prof le voit en direct.</p>
       </div>`;
     $("#form-profil").addEventListener("submit", e => {
       e.preventDefault();
@@ -10272,9 +10271,8 @@ var qrcode = function() {
       <div class="accueil-haut">
         <div class="carte"><div class="algo"><img src="${APP.algo}" alt=""><div class="bulle">Bonjour <b>${U.esc(S.profil.prenom)}</b> ! Choisis un chapitre pour continuer. Chaque exercice réussi fait avancer ta barre de progression.</div></div></div>
         <div class="carte carte-envoi">
-          <h2>📤 Mon suivi</h2>
-          <p>${txtEnvoi} Envoie ton travail à ton prof quand il te le demande.</p>
-          <button class="gros-btn" data-action="envoyer">Envoyer mon suivi</button>
+          <h2>📊 Mon suivi</h2>
+          <p>Ton travail est enregistré automatiquement : ton prof le voit en direct, tu n'as rien à envoyer.</p>
           <button class="gros-btn second" data-code="">🔑 J'ai un code de mon prof</button>
         </div>
       </div>
@@ -10312,8 +10310,8 @@ var qrcode = function() {
   function vueVerrou(chId) {
     const info = PROGRAMME.find(c => c.id === chId);
     return `<header class="bandeau" style="--c:${info.couleur}"><span class="lettre">🔒</span><h1>${U.esc(info.titre)}</h1><p>Ce chapitre est verrouillé.</p></header>
-      <div class="algo grand"><img src="${APP.algo}" alt=""><div class="bulle">Ce chapitre s'ouvrira quand ton prof donnera le code à la classe. En attendant, termine le chapitre en cours et envoie ton suivi.</div></div>
-      <div class="ligne-btns"><button class="gros-btn second" data-action="envoyer">📤 Envoyer mon suivi</button><button class="gros-btn" data-code="${chId}">🔑 Entrer un code</button></div>`;
+      <div class="algo grand"><img src="${APP.algo}" alt=""><div class="bulle">Ce chapitre s'ouvrira quand ton prof donnera le code à la classe. En attendant, termine le chapitre en cours.</div></div>
+      <div class="ligne-btns"><button class="gros-btn" data-code="${chId}">🔑 Entrer un code</button></div>`;
   }
 
   function vueChapitre(chId) {
@@ -10339,7 +10337,7 @@ var qrcode = function() {
         <h1>${U.esc(ch.titre)}</h1><p>${U.esc(ch.accroche)}</p>
       </header>
       <div class="algo grand"><img src="${APP.algo}" alt=""><div class="bulle">${ch.intro}</div></div>
-      ${fini ? `<div class="bravo"><img src="${APP.algo}" alt=""><div><b>${U.esc(ch.bravo || "Bravo, chapitre terminé !")}</b>${st.ok}/${st.total} exercices réussis du premier coup. Pense à envoyer ton suivi !</div></div>` : ""}
+      ${fini ? `<div class="bravo"><img src="${APP.algo}" alt=""><div><b>${U.esc(ch.bravo || "Bravo, chapitre terminé !")}</b>${st.ok}/${st.total} exercices réussis du premier coup.</div></div>` : ""}
       <div class="titre-zone">Ta carte de mission <small>${st.faits}/${st.total} exercices faits</small></div>
       <div class="mission">${mission}
         ${boutonTrace}
@@ -10404,7 +10402,7 @@ var qrcode = function() {
         ${t.fini
           ? `<div class="msg ok">✓ Trace écrite terminée ! Score au premier essai : ${t.scoreInitial}/${total}.</div>
              <button class="gros-btn imprimer" data-imprimer-trace="${chId}">🖨️ Imprimer ma trace écrite (PDF)</button>
-             <div class="ligne-btns"><button class="gros-btn second" data-aller="${chId}-memo">★ La fiche mémo</button><button class="gros-btn" data-action="envoyer">📤 Envoyer mon suivi</button></div>`
+             <div class="ligne-btns"><button class="gros-btn second" data-aller="${chId}-memo">★ La fiche mémo</button></div>`
           : `<div class="trace-compteur"><span class="jauge"><i style="width:${(100 * remplis) / total}%"></i></span><span id="trace-compte">${remplis}/${total} complétés</span></div>
              <div id="trace-msg">${t.msg ? `<div class="msg ${t.msgOk ? "ok" : "ko"}">${t.msg}</div>` : ""}</div>
              <button class="gros-btn" data-trace-verif="${chId}">Vérifier ma trace écrite</button>`}
@@ -10497,10 +10495,10 @@ var qrcode = function() {
         <small>Le QR code est aussi sur ton image PNG : ton prof l'importe dans son espace pour enregistrer ta note. Le code peut aussi être tapé.</small></div>
       <div class="carte eval-res">${exos}</div>
       <div class="carte eval-envoi">
-        <h3>📤 Envoie ton résultat à ton prof</h3>
-        <p>${ev.exporte ? "✓ Résultat envoyé. Tu peux le renvoyer si besoin." : "Pour terminer l'évaluation, envoie ton résultat (image ou PDF) à ton prof par AirDrop."}</p>
+        <h3>✓ Résultat transmis à ton prof</h3>
+        <p>Ta note est enregistrée automatiquement : ton prof la voit dans son suivi. Tu peux aussi garder ton résultat en image ou en PDF.</p>
         <div class="ligne-btns"><button class="gros-btn" data-eval-png="${chId}">🖼️ Image PNG</button><button class="gros-btn second" data-eval-pdf="${chId}">📄 PDF</button></div>
-        ${S.evalEnCours ? `<button class="gros-btn ${ev.exporte ? "" : "desactive"}" data-eval-terminer="${chId}" ${ev.exporte ? "" : "disabled"}>Terminer et revenir au chapitre</button>` : `<button class="gros-btn second" data-aller="${chId}">← Revenir au chapitre</button>`}
+        ${S.evalEnCours ? `<button class="gros-btn" data-eval-terminer="${chId}">Terminer et revenir au chapitre</button>` : `<button class="gros-btn second" data-aller="${chId}">← Revenir au chapitre</button>`}
         ${MODE_PROF ? `<button class="petit-btn" data-eval-reinit="${chId}">↺ Réinitialiser l'évaluation (mode prof)</button>` : ""}
       </div>`;
   }
@@ -10655,22 +10653,21 @@ var qrcode = function() {
     return `
       <header class="bandeau" style="--c:${info.couleur}"><span class="lettre">★</span><h1>La fiche mémo</h1><p>${U.esc(ch.titre)} : tout le cours en un coup d'œil</p></header>
       <div class="memo-grille">${ch.memo.map(m => `<div class="encadre ${m.couleur}"><span class="tag">${U.esc(m.titre)}</span><div class="memo-p">${m.html}</div></div>`).join("")}</div>
-      <nav class="nav-bas"><button class="gros-btn second" data-aller="${chId}">← Retour au chapitre</button><button class="gros-btn" data-action="envoyer">📤 Envoyer mon suivi</button></nav>`;
+      <nav class="nav-bas"><button class="gros-btn second" data-aller="${chId}">← Retour au chapitre</button></nav>`;
   }
 
   function vueProfil() {
     const pr = S.profil;
     const envois = S.envois.slice(-8).reverse().map(t => `<li>${U.dateHeure(t)}</li>`).join("") || "<li>Aucun envoi pour l'instant.</li>";
     return `
-      <header class="bandeau violet"><h1>Mon profil</h1><p>Ces informations apparaissent dans le suivi envoyé à ton prof.</p></header>
+      <header class="bandeau violet"><h1>Mon profil</h1><p>Ces informations apparaissent dans ton suivi.</p></header>
       <form class="carte" id="form-profil" style="display:flex;flex-direction:column;gap:14px">
         <div class="champ-form"><label for="f-prenom">Prénom</label><input id="f-prenom" value="${U.esc(pr.prenom)}" required></div>
         <div class="champ-form"><label for="f-nom">Nom</label><input id="f-nom" value="${U.esc(pr.nom)}" required></div>
         <div class="champ-form"><label for="f-classe">Classe</label><input id="f-classe" value="${U.esc(pr.classe)}" required></div>
         <button class="gros-btn" type="submit">Enregistrer</button>
         <p class="msg ok cache" id="f-ok">✓ Enregistré</p>
-      </form>
-      <div class="carte"><h2 class="sous-titre">Mes derniers envois</h2><ul>${envois}</ul></div>`;
+      </form>`;
   }
 
   /* ==========================================================
@@ -11250,7 +11247,7 @@ var qrcode = function() {
     const epdf = e.target.closest("[data-eval-pdf]");
     if (epdf) { evalExporterPdf(epdf.dataset.evalPdf); return; }
     const et = e.target.closest("[data-eval-terminer]");
-    if (et) { const id = et.dataset.evalTerminer; if (!progCh(id).eval.exporte) return; S.evalEnCours = null; sauver(); aller(id); return; }
+    if (et) { const id = et.dataset.evalTerminer; S.evalEnCours = null; sauver(); aller(id); return; }
     if (e.target.closest("[data-eval-abandon]")) { const id = S.evalEnCours; S.evalEnCours = null; sauver(); aller(id || ""); return; }
     const eri = e.target.closest("[data-eval-reinit]");
     if (eri) { delete progCh(eri.dataset.evalReinit).eval; S.evalEnCours = null; sauver(); aller(eri.dataset.evalReinit); return; }

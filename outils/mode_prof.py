@@ -179,7 +179,36 @@ def appli3pm(s, f, emp, mdp):
         sys.exit(f"{f} : espace prof intégré introuvable")
     page = patch(base64.b64decode(m.group(2).strip()).decode("utf-8"), f + " (espace prof)")
     s = s[:m.start(2)] + base64.b64encode(page.encode("utf-8")).decode() + s[m.end(2):]
-    return ajoute_tete(patch(s, f), f)
+    return ajoute_tete(suivi_auto(patch(s, f), f), f)
+
+
+def suivi_auto(s, f):
+    """Sur le site, le suivi part tout seul (compte élève) : plus de bouton « Envoyer mon suivi »,
+    et l'évaluation se termine sans export obligatoire (la note arrive dans le tableau de bord)."""
+    env = '<button class="gros-btn" data-action="envoyer">📤 Envoyer mon suivi</button>'
+    for a, b, n in [
+        ('\n      <button class="btn-envoi-mini" data-action="envoyer" aria-label="Envoyer mon suivi">📤 <span class="txt">Envoyer mon suivi</span></button></div>`;', '</div>`;', 1),
+        ("Tes réponses restent sur ta tablette. Tu les enverras à ton prof avec le bouton « Envoyer mon suivi ».",
+         "Ton travail est enregistré automatiquement avec ton compte : ton prof le voit en direct.", 1),
+        ('          <h2>📤 Mon suivi</h2>\n          <p>${txtEnvoi} Envoie ton travail à ton prof quand il te le demande.</p>\n'
+         '          <button class="gros-btn" data-action="envoyer">Envoyer mon suivi</button>\n',
+         "          <h2>📊 Mon suivi</h2>\n          <p>Ton travail est enregistré automatiquement : ton prof le voit en direct, tu n'as rien à envoyer.</p>\n", 1),
+        ("En attendant, termine le chapitre en cours et envoie ton suivi.", "En attendant, termine le chapitre en cours.", 1),
+        ('<button class="gros-btn second" data-action="envoyer">📤 Envoyer mon suivi</button><button class="gros-btn" data-code="${chId}">',
+         '<button class="gros-btn" data-code="${chId}">', 1),
+        (" Pense à envoyer ton suivi !", "", 1),
+        (env, "", 2),
+        ("Ces informations apparaissent dans le suivi envoyé à ton prof.", "Ces informations apparaissent dans ton suivi.", 1),
+        ('\n      <div class="carte"><h2 class="sous-titre">Mes derniers envois</h2><ul>${envois}</ul></div>`;', '`;', 1),
+        ("<h3>📤 Envoie ton résultat à ton prof</h3>", "<h3>✓ Résultat transmis à ton prof</h3>", 1),
+        ('${ev.exporte ? "✓ Résultat envoyé. Tu peux le renvoyer si besoin." : "Pour terminer l\'évaluation, envoie ton résultat (image ou PDF) à ton prof par AirDrop."}',
+         "Ta note est enregistrée automatiquement : ton prof la voit dans son suivi. Tu peux aussi garder ton résultat en image ou en PDF.", 1),
+        ('<button class="gros-btn ${ev.exporte ? "" : "desactive"}" data-eval-terminer="${chId}" ${ev.exporte ? "" : "disabled"}>',
+         '<button class="gros-btn" data-eval-terminer="${chId}">', 1),
+        ("if (!progCh(id).eval.exporte) return; S.evalEnCours = null;", "S.evalEnCours = null;", 1),
+    ]:
+        s = remplace(s, a, b, f, n)
+    return s
 
 
 def cap(s, f, emp):

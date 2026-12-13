@@ -302,6 +302,7 @@ service cloud.firestore {
     ["ch17", 17, "Périmètre, aire et volume", 41], ["ch18", 18, "Équations du 1er degré", 69], ["ch19", 19, "Notion de probabilité", 53],
     ["ch20", 20, "Les symétries", 32], ["ch21", 21, "Trigonométrie", 26], ["ch22", 22, "Grandeurs composées", 25]];
 
+  const TROUS_3PM = {"ch01":28,"ch02":20,"ch03":13,"ch04":14,"ch05":15,"ch06":19,"ch07":13,"ch08":15,"ch09":12,"ch10":11,"ch11":14,"ch12":13,"ch13":11,"ch14":12,"ch15":13,"ch16":13,"ch17":12,"ch18":11,"ch19":9,"ch20":11,"ch21":10,"ch22":11};
   const J = t => { try { return JSON.parse(t); } catch (e) { return null; } };
   const pc = (o, d) => (d ? Math.round(100 * o / d) : null);
   const virg = x => String(Math.round(x * 100) / 100).replace(".", ",");
@@ -434,27 +435,30 @@ service cloud.firestore {
     "thales": auto3pmSuivi("thales", "automatismes_3pm_thales_progress_v1", "automatismes_3pm_thales_game_v1"),
     "appli-3pm": {
       cle: "maths3pm-eleve",
-      cols: ["Chapitres commencés", "Exercices faits", "Réussis sans correction", "Évaluations rendues", "Moyenne des évaluations", "Temps"],
+      cols: ["Chapitres commencés", "Exercices faits", "Réussis sans correction", "Traces écrites finies", "Évaluations rendues", "Moyenne des évaluations", "Temps"],
       stats(S) {
         const prog = S.prog || {};
         return CHAP_3PM.map(([id, num, titre, total]) => {
           const p = prog[id] || {}, it = Object.values(p.items || {});
           const faits = it.filter(x => x && x.ok).length, reussis = it.filter(x => x && x.ok && !x.corr).length, ev = p.eval || null;
-          return { id, num, titre, total, tentes: it.length, faits, reussis, temps: p.temps || 0, ev, vu: !!prog[id] };
+          const premier = it.filter(x => x && x.ok && !x.corr && !x.indice && (x.essaisOk || x.essais || 1) <= 1).length;
+          const tr = p.trace || null, trace = tr && (tr.fini || tr.essais) ? { fini: !!tr.fini, score: tr.scoreInitial ?? null, sur: TROUS_3PM[id] || null } : null;
+          return { id, num, titre, total, tentes: it.length, faits, reussis, premier, trace, temps: p.temps || 0, ev, vu: !!prog[id] };
         });
       },
       ligne(S) {
         const st = this.stats(S), vus = st.filter(x => x.vu), ev = st.filter(x => x.ev && x.ev.statut === "rendu" && x.ev.note != null);
         const tot = vus.reduce((a, x) => a + x.total, 0), f = vus.reduce((a, x) => a + x.faits, 0), r = vus.reduce((a, x) => a + x.reussis, 0);
         const moy = ev.length ? ev.reduce((a, x) => a + x.ev.note, 0) / ev.length : null;
-        return [C(vus.length), C(tot ? `${f}/${tot}` : 0), C(f ? `${r} (${pc(r, f)} %)` : null, f ? `${r} ${cPct(pc(r, f))}` : null), C(ev.length), C(sur20(moy)), C(duree(st.reduce((a, x) => a + x.temps, 0)))];
+        return [C(vus.length), C(tot ? `${f}/${tot}` : 0), C(f ? `${r} (${pc(r, f)} %)` : null, f ? `${r} ${cPct(pc(r, f))}` : null), C(st.filter(x => x.trace && x.trace.fini).length), C(ev.length), C(sur20(moy)), C(duree(st.reduce((a, x) => a + x.temps, 0)))];
       },
       detail(S) {
-        const l = this.stats(S).filter(x => x.vu).map(x => `<tr><td>${x.num ? "Ch. " + x.num + " · " : ""}${esc(x.titre)}</td><td>${x.faits}/${x.total}</td><td>${x.faits ? `${x.reussis} ${cPct(pc(x.reussis, x.faits))}` : "—"}</td><td>${duree(x.temps)}</td>
+        const l = this.stats(S).filter(x => x.vu).map(x => `<tr><td>${x.num ? "Ch. " + x.num + " · " : ""}${esc(x.titre)}</td><td>${x.faits}/${x.total}</td><td>${x.faits ? `${x.reussis} ${cPct(pc(x.reussis, x.faits))}` : "—"}</td><td>${x.faits ? x.premier : "—"}</td>
+          <td>${x.trace ? (x.trace.fini ? `✓ ${x.trace.score != null ? x.trace.score + (x.trace.sur ? "/" + x.trace.sur : "") + " au 1er essai" : "terminée"}` : "en cours") : "—"}</td><td>${duree(x.temps)}</td>
           <td>${x.ev ? (x.ev.statut === "rendu" ? `<b>${esc(sur20(x.ev.note))}</b>` : x.ev.statut === "encours" ? "en cours" : "—") : "—"}</td></tr>`);
         const pr = S.profil || {};
         return `${pr.prenom ? `<p class="doux">Profil dans l'appli : ${esc(pr.prenom)} ${esc(pr.nom || "")} · ${esc(pr.classe || "")}</p>` : ""}
-          <h3>Par chapitre</h3>${tableau(["Chapitre", "Exercices faits", "Réussis sans correction", "Temps", "Évaluation"], l)}`;
+          <h3>Par chapitre</h3>${tableau(["Chapitre", "Exercices faits", "Réussis sans correction", "Du premier coup", "Trace écrite", "Temps", "Évaluation"], l)}`;
       },
       classe(liste) {
         const l = CHAP_3PM.map(([id, num, titre]) => { let f = 0, r = 0; liste.forEach(S => { const it = Object.values(((S.prog || {})[id] || {}).items || {}); f += it.filter(x => x && x.ok).length; r += it.filter(x => x && x.ok && !x.corr).length; });
