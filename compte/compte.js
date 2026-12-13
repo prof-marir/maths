@@ -174,9 +174,9 @@
     IDENTITE[k] = { champs: (id, cl) => [["#inputStudentLastName", NOM], ["#inputStudentFirstName", id]] };
   });
   const global = nom => { try { return Function(`return typeof ${nom} !== "undefined" ? ${nom} : null`)(); } catch (e) { return null; } };
-  function identite() {
-    const def = IDENTITE[APP]; if (!def || !eleve) return;
-    const id = String(eleve.id), cl = String(eleve.classe || "");
+  function identite(qui = eleve) {
+    const def = IDENTITE[APP]; if (!def || !qui) return;
+    const id = String(qui.id), cl = String(qui.classe || "");
     if (def.etat) {
       const S = global("S"), save = global("save");
       if (S && typeof S === "object") {
@@ -294,6 +294,9 @@
   }
 
   /* ---------- Démarrage ---------- */
+  // En mode prof non plus, pas de cases d'identité : elles sont remplies avec « Prof » et masquées
+  if (enProf()) quandPret(() => identite({ id: "Prof", classe: "Prof" }));
+
   FB.onAuthStateChanged(auth, async u => {
     minuteurs.forEach(clearInterval); minuteurs = [];
     if (!u) { uid = eleve = null; if (!enProf()) ecranConnexion(); return; }
