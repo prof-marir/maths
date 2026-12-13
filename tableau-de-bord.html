@@ -533,7 +533,7 @@ service cloud.firestore {
       <td>${e.actif === false ? `<span class="doux">désactivé</span>` : `<span class="ok">actif</span>`}</td>
       <td><button class="btn" type="button" data-bascule="${e.uid}">${e.actif === false ? "Réactiver" : "Désactiver"}</button></td></tr>`).join("")
       || `<tr><td colspan="5" class="doux">Aucun compte pour l'instant.</td></tr>`;
-    $("zoneImpression").innerHTML = l.filter(e => e.actif !== false).map(e => `<div class="ticket">Maths : Cours et activités<br>ali59155.github.io/maths<br><br>Identifiant : <b>${esc(e.id)}</b><br>Mot de passe : <b>${esc(secrets[e.uid] || "")}</b></div>`).join("");
+    $("zoneImpression").innerHTML = l.filter(e => e.actif !== false).map(e => `<div class="ticket">Maths : Cours et activités<br>prof-marir.github.io/maths<br><br>Identifiant : <b>${esc(e.id)}</b><br>Mot de passe : <b>${esc(secrets[e.uid] || "")}</b></div>`).join("");
   }
   $("filtreClasse2").onchange = afficherComptes;
   $("corpsComptes").onclick = async ev => {
