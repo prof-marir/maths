@@ -1,0 +1,1014 @@
+<!DOCTYPE html>
+<!--
+  ============================================================================
+  AUTOMATISMES CHALLENGE — V2.1 (évolution directe de la V2 : 4 domaines dans chacun des 5 niveaux)
+  Auteur : @MARIR.A
+  © 2026 @MARIR.A — Application créée pour la classe de 3e prépa-métiers.
+  Tous droits réservés.
+  Propriété intellectuelle : cette application est une œuvre de son auteur.
+  Toute reproduction, modification ou réutilisation sans son autorisation est
+  interdite. Cette mention identifie l'auteur et vise à décourager les
+  réutilisations non autorisées ; elle n'empêche pas techniquement la copie.
+  Structure : 1) charte graphique (reprise de POURCENTAGES CHALLENGE V7)
+              2) banque pédagogique GEN (60 automatismes d'origine + 12 ajouts + 37 ajouts V2.1)
+              3) mémo, culture, empreinte SHA-256  4) application (shell)
+  ============================================================================
+-->
+<html lang="fr" data-author="@MARIR.A"><head><meta charset="utf-8">
+<meta name="author" content="@MARIR.A"><meta name="copyright" content="© 2026 @MARIR.A — Tous droits réservés">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AUTOMATISMES CHALLENGE — @MARIR.A</title>
+<style>
+:root{--navy:#0f2a43;--navy2:#1b4167;--orange:#ff8a1f;--yellow:#ffc933;--green:#1fa971;--red:#d9482b;--blue:#2f80ed;--bg:#eef3f8;--card:#fff;--ink:#14263a;--mut:#5b6b7c;--line:#d5dee8;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;min-height:100vh}
+button,input{font:inherit}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}[hidden]{display:none!important}
+header.top{display:flex;align-items:center;gap:10px;padding:8px 18px;background:var(--navy);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px #0003}
+.brand{font-weight:800;letter-spacing:.5px;font-size:1.1rem;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;cursor:pointer;padding:4px 6px;margin:0}
+.brand,.hbtn{box-shadow:none!important;transform:none!important}.brand svg{width:36px;height:36px}.brand b{color:var(--yellow)}.sp{flex:1}
+.hbtn{background:#ffffff1a;color:#fff;border:1px solid #ffffff40;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.9rem;margin:0}.hbtn:hover{background:#ffffff33}
+main{max-width:1280px;margin:0 auto;padding:18px 18px 50px}
+.screen{animation:rise .4s both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1,h2,h3{margin:.2em 0;line-height:1.2}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--orange);color:#14263a;border:0;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #c76a0c;margin:4px;transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-2px);box-shadow:0 5px 0 #c76a0c}button:active{transform:translateY(1px);box-shadow:0 1px 0 #c76a0c}
+button.navy{background:var(--navy);color:#fff;box-shadow:0 3px 0 #06131f}button.green{background:var(--green);color:#fff;box-shadow:0 3px 0 #127a50}
+button.ghost{background:#fff;border:2px solid var(--line);box-shadow:none;color:var(--ink)}button.red{background:var(--red);color:#fff;box-shadow:0 3px 0 #9a2f19}
+button.big{font-size:1.2rem;padding:14px 30px;border-radius:14px}
+.panel{background:var(--card);border-radius:20px;padding:20px;border:1px solid var(--line);box-shadow:0 6px 20px #0f2a4311;margin-bottom:16px}
+.hero{position:relative;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center;border-radius:22px;overflow:hidden;padding:28px;margin-bottom:18px;background:linear-gradient(135deg,#bfe0ff,#e8f4ff 60%,#fff7e0);box-shadow:0 10px 30px #0f2a4333}
+.hero .panel{margin:0;position:relative;z-index:2}.hl{position:relative;z-index:2;text-align:center}
+.fl{position:absolute;font-style:normal;font-weight:900;color:#2f80ed33;font-size:5rem;animation:fl 6s ease-in-out infinite}
+.f1{left:3%;top:8%}.f2{left:38%;bottom:4%;color:#1fa97133;font-size:3rem;animation-delay:-2s}.f3{left:55%;top:6%;color:#ff8a1f44;font-size:3rem;animation-delay:-4s}.f4{left:20%;bottom:6%;font-size:4rem;animation-delay:-1s}
+@keyframes fl{50%{transform:translateY(-16px) rotate(6deg)}}
+.kick{margin:0;color:var(--navy2);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+.title{font-size:clamp(1.8rem,4.6vw,3.6rem);font-weight:900;margin:.15em 0;color:var(--navy);text-shadow:0 3px 0 #fff8}.title .ac{color:var(--orange);display:block}
+.sub{color:var(--navy2);font-size:1.1rem;margin:.2em 0 .8em}
+label.f{display:block;font-weight:600;font-size:.9rem;margin:6px 0}label.f input{display:block;width:100%;margin-top:3px;padding:9px 11px;border:2px solid var(--line);border-radius:10px}label.f input:focus{border-color:var(--blue);outline:none}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sec{font-size:1.3rem;margin:14px 0 8px}.lvls{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lc{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 4px 14px #0f2a4311;display:flex;flex-direction:column;transition:transform .2s}.lc:hover{transform:translateY(-4px)}
+.lc .hd{padding:14px;color:#fff;font-weight:800;display:flex;justify-content:space-between;align-items:center}.lc .hd i{font-style:normal;font-size:2rem}
+.lc .bd2{padding:14px;flex:1;display:flex;flex-direction:column;gap:6px}.lc.lock{opacity:.55;filter:grayscale(.5)}
+.bar{height:11px;background:#e3eaf2;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .5s}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bd{display:inline-block;margin:4px;padding:6px 12px;background:#e3eaf2;border-radius:20px;opacity:.55}.bd.on{background:#fff7e0;border:2px solid var(--yellow);opacity:1;font-weight:700}
+.qs{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;align-items:start}
+.qtag{display:inline-block;color:#fff;font-weight:700;border-radius:999px;padding:4px 14px;font-size:.9rem}
+.qtext{font-size:clamp(1.3rem,2.4vw,2rem);margin:14px 0;color:var(--navy)}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.opt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);justify-content:flex-start;text-align:left;font-size:1.05rem;padding:14px;margin:0}.opt:hover{border-color:var(--blue)}
+.good{background:#e4f7ee!important;border-color:var(--green)!important}.bad{background:#fdeae6!important;border-color:var(--red)!important}
+input[type=text].big{font-size:1.6rem;padding:12px 14px;border:3px solid var(--line);border-radius:12px;width:200px;max-width:100%}
+.tools{margin-top:10px;display:flex;flex-wrap:wrap}.chip{display:inline-block;background:#e3eaf2;border-radius:999px;padding:5px 12px;font-weight:700;margin:3px;font-variant-numeric:tabular-nums}
+.cor{background:#fff7e0;border:2px solid var(--yellow);border-radius:var(--r);padding:12px 16px;margin:12px 0}
+.ok{color:var(--green)}.ko{color:var(--red)}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.cg button{margin:0;background:#e3eaf2;box-shadow:0 2px 0 var(--line);padding:9px}
+#cd{background:var(--navy);color:#fff;border-radius:10px;padding:10px;font-size:1.5rem;text-align:right;min-height:48px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.mm h3{color:var(--orange);margin:10px 0 2px}.mm p{margin:2px 0}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:16px}.sc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:center;box-shadow:0 4px 14px #0f2a4311}.sc b{display:block;font-size:1.9rem;color:var(--navy)}.sc span{color:var(--mut);font-size:.9rem}
+.note{font-size:4.5rem;font-weight:900;color:var(--orange);line-height:1}
+.mast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);font-size:.92rem;text-align:left}th{background:#f3f7fb}
+.pop{animation:pp .6s}@keyframes pp{50%{transform:scale(1.04)}}
+.chip.wr{background:#fdeae6;color:var(--red)}.chip.okc{background:#e4f7ee;color:#127a50}
+.ill{width:100%;max-width:340px;height:auto}.ill .br{transform-box:fill-box;transform-origin:bottom;animation:gr 3s ease-in-out infinite}.ill .br:nth-child(2){animation-delay:.3s}.ill .br:nth-child(3){animation-delay:.6s}.ill .tg{transform-box:fill-box;transform-origin:20% 0;animation:sw 3.5s ease-in-out infinite}.ill .cn{transform-box:fill-box;transform-origin:center;animation:fl 3s ease-in-out infinite}
+@keyframes gr{50%{transform:scaleY(.72)}}@keyframes sw{50%{transform:rotate(-7deg)}}
+.vb{display:flex;gap:14px;align-items:flex-end;height:190px;padding-top:8px}.vb div{flex:1;text-align:center;font-size:.8rem;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.vb i{display:block;border-radius:10px 10px 0 0;min-height:4px;transition:height .6s}.vb b{font-size:.95rem}
+tr.best td{background:#fff7e0}
+.mh{display:flex;align-items:center;gap:10px;margin-bottom:30px}.mh h2{margin:0;font-size:1.7rem}.chev{width:36px;height:36px;background:#4c9a52;clip-path:polygon(0 0,60% 0,100% 50%,60% 100%,0 100%,40% 50%)}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.mc{border:2px solid var(--navy);border-radius:10px;padding:10px;background:#fff;position:relative}.mc h3{margin:-22px 0 6px;background:#fff;border:2px dashed var(--line);padding:3px 6px;text-align:center;font-size:1rem;color:var(--ink)}
+.mc>b{display:block;text-align:center;margin:4px 0}.mc ul{padding-left:18px;margin:6px 0}.mc li{margin:4px 0}
+.fm{border:2px solid var(--navy);border-radius:6px;padding:4px 8px;text-align:center;margin:6px auto;width:max-content;max-width:100%;color:var(--ink);font-style:italic}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.1}.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:2px solid currentColor}
+.c1>b,.c1 li{color:#2f80ed}.c2>b,.c2 li{color:#d9482b}.c3>b,.c3 li{color:#1a8f5d}.c4>b,.c4 li{color:#c76a0c}
+.sig{display:block;width:max-content;max-width:100%;margin:2px auto 12px;font-size:.85rem;background:#ffffffb0;border:1px solid var(--line);border-radius:999px;padding:3px 14px;color:var(--navy2)}.sig b{color:var(--orange)}
+.foot{margin-top:22px;background:var(--navy);color:#dbe7f3;text-align:center;padding:12px 16px;border-radius:14px;font-size:.85rem;line-height:1.4}
+.chip.inf{background:#e8f1ff;color:#1b4167}
+#cal.sci{background:#0f2a43;border-color:#0b1f33;color:#fff}.sci h3{color:#fff;margin-top:0}
+.scr{background:#dfeee6;border-radius:12px;padding:8px 12px;margin-bottom:10px;box-shadow:inset 0 2px 6px #0004;text-align:right}
+#ce{min-height:22px;color:#4a6a5a;font-size:.95rem;overflow-x:auto;white-space:nowrap}
+#cal .scr #cd{background:transparent;color:#0f2a43;font-size:1.9rem;font-weight:700;padding:0;margin:0;min-height:40px;overflow-x:auto;white-space:nowrap}
+.cg5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.k{margin:0!important;padding:11px 0;border-radius:12px;font-weight:700;color:#fff;box-shadow:0 3px 0 #0006;font-size:1rem}
+.k.num{background:#2a4d73}.k.fn{background:#1b4167;font-size:.88rem}.k.op{background:#3b6ea5}.k.red{background:#d9482b}.k.eq{background:#ff8a1f;color:#14263a}
+@media(max-width:900px){.hero,.two,.qs{grid-template-columns:1fr}.lvls,.stats{grid-template-columns:1fr 1fr}.ans,.mast{grid-template-columns:1fr}}
+@media(max-width:520px){.brand span{display:none}.hbtn{padding:6px 10px;font-size:.8rem}header.top{padding:6px 10px}.lvls,.stats{grid-template-columns:1fr}main{padding:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media print{header.top,button,input{display:none}body{background:#fff}.panel,.sc{box-shadow:none}}
+.lvls{grid-template-columns:repeat(5,1fr)}.c5>b,.c5 li{color:#7b4fd6}
+.exm{background:#f1f9f5;border:2px solid var(--green);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.dif{display:inline-block;font-size:.7em;padding:2px 10px;border-radius:999px;color:#fff;vertical-align:middle;margin-right:6px;background:#1fa971}.dif.d1{background:#2f80ed}.dif.d2{background:#ff8a1f}.dif.d3{background:#d9482b}
+.ctx{background:#f7f4ff;border:2px solid #cdbcf5;border-radius:14px;padding:12px 16px;margin:10px 0;font-size:1.05rem;line-height:1.55}
+.stps{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.stp{padding:6px 14px;border-radius:999px;background:#e3eaf2;color:var(--mut);font-weight:700;font-size:.9rem}.stp.on{background:#7b4fd6;color:#fff}.stp.ok{background:var(--green);color:#fff}
+.stbox{border:2px solid #7b4fd6;border-radius:14px;padding:12px 16px;margin:12px 0;background:#fff}.stbox h3{margin:0 0 4px;color:#7b4fd6}.qq{font-style:italic;color:var(--navy2);margin:2px 0 8px}
+.t5{border-collapse:collapse;width:100%;margin:8px 0}.t5 th,.t5 td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}.t5 th{background:#f1ecff}
+label.ck{display:block;padding:6px 8px;border-radius:8px;margin:3px 0;cursor:pointer}label.ck.good{background:#e3f6ec}label.ck.bad{background:#fdeae6}
+.sub{margin:10px 0}.sub>label{font-weight:700;display:block;margin-bottom:4px}.inl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input.sin{width:9em;font-size:1.1rem;padding:8px 10px;border:2px solid var(--line);border-radius:10px}input.sin.good{border-color:var(--green);background:#e3f6ec}input.sin.bad{border-color:var(--red);background:#fdeae6}
+textarea.txa{width:100%;font:inherit;padding:10px;border:2px solid var(--line);border-radius:10px;margin:6px 0}.okp{color:#127a50;font-weight:700}.ko{color:var(--red);font-weight:700}
+@media(max-width:900px){.lvls{grid-template-columns:1fr 1fr}input.sin{width:7em}}
+
+.rtn{display:block;font-style:normal;font-size:.8rem;color:#7b4fd6;font-weight:700}.rtn2{display:block;color:#7b4fd6;margin:6px 0 0}
+.rp{border:2px dashed #cdbcf5;border-radius:12px;padding:8px 12px;margin:8px 0;background:#faf8ff}.rp summary{cursor:pointer;font-weight:800;color:#7b4fd6}.rq{margin:8px 0}.rq>span:first-child{display:block;font-weight:600;margin-bottom:4px}.ro{display:flex;gap:6px;flex-wrap:wrap}
+.rpo{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 2px 0 var(--line);padding:6px 12px;margin:0;font-size:.95rem}.rpo.good{background:#e3f6ec;border-color:var(--green)}.rpo.bad{background:#fdeae6;border-color:var(--red);opacity:.7}
+.sens{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.sens span{padding:6px 14px;border-radius:999px;background:#eef3f8;font-weight:700;border:2px solid var(--line)}.sens .up.on{background:#e3f6ec;border-color:var(--green);color:#127a50}.sens .dn.on{background:#fdeae6;border-color:var(--red);color:#b13a21}
+.rit{border:2px solid var(--green);border-radius:12px;padding:6px 12px;margin:10px 0;background:#f1f9f5}.rit summary{cursor:pointer;font-weight:800;color:#127a50}
+.profban{background:#7b4fd6;color:#fff;padding:8px 14px;border-radius:12px;margin:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.profban button{margin:0}
+.pbar{border:2px dashed #7b4fd6;border-radius:12px;padding:10px;margin-top:12px;background:#faf8ff}.profbtn{font-size:.85rem;opacity:.8}
+
+/* ===== V7 ===== */
+.qbox{font-size:clamp(1.15rem,2.1vw,1.45rem);font-weight:400;line-height:1.5;margin:14px 0;color:var(--navy)}
+.qbox b,.qbox strong{font-weight:700}
+.bdpanel{background:linear-gradient(160deg,#10294a,#1d4378);border-color:#2a4f86}.bdpanel h2,.bdpanel h3{color:#fff}.bdpanel small{font-size:.6em;color:#9fb8d9;font-weight:600;margin-left:6px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:10px 6px;margin-top:10px}
+.bdg{display:flex;flex-direction:column;align-items:center;text-align:center}.bdg svg{width:100%;max-width:65px;height:auto;filter:drop-shadow(0 4px 4px #0006)}
+.bdn{margin-top:2px;font-size:.7rem;font-weight:700;color:#fff;line-height:1.25}
+.bdg.off svg{filter:grayscale(1) brightness(.8);opacity:.4}.bdg.off .bdn{color:#8fa3bd;font-weight:600}
+@media(max-width:520px){.bgrid{grid-template-columns:repeat(4,1fr);gap:8px 4px}.bdn{font-size:.62rem}.hbtn{white-space:nowrap;padding:6px 8px;font-size:.72rem}header.top{gap:5px;padding:6px 8px}}
+/* ===== Ajouts AUTOMATISMES CHALLENGE (sur la base de la charte V7) ===== */
+select{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);max-width:100%}
+.kp{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.kp button{margin:0;padding:8px 14px;background:#e3eaf2;color:var(--ink);box-shadow:0 2px 0 var(--line)}
+.vis{background:#f7faff;border:2px solid var(--line);border-radius:var(--r);padding:10px;text-align:center;margin:8px 0;overflow-x:auto}.vis svg{margin:auto;max-width:100%}
+.vis.card .big{font-size:2.1rem;font-weight:800;color:var(--navy)}.vis table{margin:auto;width:auto}.vis td,.vis th{border:1px solid var(--line);text-align:center;padding:6px 14px}
+.opt.sel{border-color:var(--blue);background:#e8f1ff}.tbn{padding:10px 16px}.tbn .bar{margin:6px 0}
+.tz{position:fixed;bottom:14px;right:14px;z-index:70;display:flex;flex-direction:column;gap:8px;max-width:min(92vw,340px)}
+.toast{background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;box-shadow:0 6px 18px #0005;animation:rise .35s both;font-weight:600}.toast.lv{background:var(--orange);color:#14263a}.toast.bd{background:#7b4fd6}
+.xpg{display:inline-block;background:#e4f7ee;color:#127a50;border-radius:999px;padding:3px 12px;font-weight:800}
+.mdl{position:fixed;inset:0;background:#0f2a43cc;z-index:60;overflow:auto;padding:20px}.mdl>.panel{max-width:900px;margin:0 auto}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px;margin-bottom:8px}.gr button{margin:0;padding:8px 0;background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:none}.gr .v{background:#e4f7ee;border-color:var(--green)}.gr .p{background:#fff7e0;border-color:var(--yellow)}.gr .lk{opacity:.4;cursor:not-allowed}
+.tab{background:#e3eaf2;color:var(--ink);box-shadow:none}.tab.on{background:var(--navy);color:#fff}
+.fact{border-left:6px solid var(--blue);border-radius:var(--r);padding:12px 14px;margin-bottom:6px}
+.rw{display:grid;grid-template-columns:minmax(120px,200px) 1fr 60px;gap:10px;align-items:center;margin:8px 0 0}
+tr.bad td{background:#fdeae6}.profban{margin-bottom:12px}
+@media(max-width:520px){.rw{grid-template-columns:1fr 60px}.rw span{grid-column:1/-1}.vis.card .big{font-size:1.6rem}}
+
+.sc.tro{padding:8px}.sc.tro b{font-size:1.1rem}.sc.tro span{font-size:.8rem}
+/* ===== V2 ===== */
+.mg.mx{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}.stl{margin:6px 0;padding-left:22px}.stl li{margin:5px 0}
+.rsl{display:inline-block;background:#e4f7ee;border:2px solid var(--green);border-radius:8px;padding:1px 10px;font-weight:800;color:#127a50}
+.erb{background:#fdeae6;border:2px solid var(--red);border-radius:12px;padding:6px 12px;margin:8px 0;font-size:.92rem}.erb ul{margin:4px 0;padding-left:18px}
+.cor.cs .stl li{margin:7px 0}.mx .vis{margin:10px 0}.mx .vis small{display:block;margin:4px 0}
+</style><script src="prof.js"></script>
+<script src="compte/firebase.js"></script>
+<script src="compte/compte.js" data-app="automatismes-challenge"></script>
+</head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d5deee"/></linearGradient><linearGradient id="g-bronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b27a"/><stop offset="1" stop-color="#c8683a"/></linearGradient><linearGradient id="g-silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6d3e8"/><stop offset="1" stop-color="#7f90ad"/></linearGradient><linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe07e"/><stop offset="1" stop-color="#f5a31a"/></linearGradient><linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe0ff"/><stop offset="1" stop-color="#1e9be0"/></linearGradient><linearGradient id="g-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc0e0"/><stop offset="1" stop-color="#ee63a8"/></linearGradient><linearGradient id="g-violet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3b8ff"/><stop offset="1" stop-color="#8a5ce0"/></linearGradient></defs></svg>
+<header class="top"><button class="brand" onclick="menu()" aria-label="Accueil"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#ff8a1f"/><text x="22" y="31" text-anchor="middle" font-size="26" font-weight="900" fill="#0f2a43">π</text></svg><span>AUTOMATISMES <b>CHALLENGE</b></span></button><span class="sp"></span>
+<button class="hbtn" id="hbm" onclick="memo()">📘 Mémo</button><button class="hbtn" id="hbd" onclick="dash()">📈 Tableau de bord</button><button class="hbtn" onclick="profLogin()">🔑 MODE PROF</button></header>
+<main id="m"></main><div class="tz" id="tz" aria-live="polite"></div>
+<footer class="foot" id="sigf">© 2026 @MARIR.A — Application créée pour la classe de 3e prépa-métiers. Tous droits réservés. Toute reproduction ou modification sans l’autorisation de l’auteur est interdite.</footer>
+<script>
+/* ===== 1. Banque pédagogique d'origine (automatismes_brevet_3PM_Claude) + ajouts ===== */
+const GEN = (() => {
+const R=(a,b)=>Math.floor(Math.random()*(b-a+1))+a,P=a=>a[R(0,a.length-1)],G=(a,b)=>b?G(b,a%b):a;
+const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const f=n=>String(+(+n).toFixed(2)).replace('.',','),fs=v=>v<0?"−"+-v:""+v,pt=(u,v)=>`(${fs(u)} ; ${fs(v)})`;
+const red=(n,d)=>{let g=G(n,d);return d/g==1?""+n/g:n/g+"/"+d/g};
+const mc=(c,pool,n=4)=>{let o=sh([c,...sh(pool.filter(v=>v!=c)).slice(0,n-1)]);return{o,a:o.indexOf(c),t:'c'}};
+const nl=(m,M,p,st=1)=>{let W=380,x=v=>20+(v-m)*(W-40)/(M-m),s=`<svg viewBox="0 0 ${W} 80" width="100%"><line x1="10" y1="40" x2="${W-10}" y2="40" stroke="#1f2a44" stroke-width="2"/>`;for(let v=m;v<=M+1e-9;v+=st){let X=x(v),L=v%1==0;s+=`<line x1="${X}" y1="${L?32:35}" x2="${X}" y2="${L?48:45}" stroke="#1f2a44"/>`+(L?`<text x="${X}" y="64" font-size="12" text-anchor="middle">${v}</text>`:"")}return s+`<circle cx="${x(p)}" cy="40" r="5" fill="#d33"/><text x="${x(p)}" y="26" font-size="14" text-anchor="middle" fill="#d33" font-weight="700">A</text></svg>`};
+const pl=(pts,m,M)=>{let W=300,k=(W-20)/(M-m),X=v=>10+(v-m)*k,Y=v=>10+(M-v)*k,s=`<svg viewBox="0 0 ${W} ${W}" width="100%" style="max-width:340px">`;for(let v=m;v<=M;v++)s+=`<line x1="${X(v)}" y1="10" x2="${X(v)}" y2="${W-10}" stroke="#d6e0ef"/><line x1="10" y1="${Y(v)}" x2="${W-10}" y2="${Y(v)}" stroke="#d6e0ef"/>`+(v?`<text x="${X(v)-3}" y="${Y(0)+12}" font-size="9" fill="#555">${v}</text><text x="${X(0)-12}" y="${Y(v)+3}" font-size="9" fill="#555">${v}</text>`:"");s+=`<line x1="10" y1="${Y(0)}" x2="${W-10}" y2="${Y(0)}" stroke="#1f2a44" stroke-width="1.5"/><line x1="${X(0)}" y1="10" x2="${X(0)}" y2="${W-10}" stroke="#1f2a44" stroke-width="1.5"/>`;pts.forEach(([a,b,n])=>s+=`<circle cx="${X(a)}" cy="${Y(b)}" r="4.5" fill="#d33"/><text x="${X(a)+7}" y="${Y(b)-6}" font-size="13" font-weight="700" fill="#d33">${n}</text>`);return s+"</svg>"};
+const tri=(ab,ac,bc)=>`<svg viewBox="-20 0 280 180" width="100%" style="max-width:300px"><polygon points="30,150 30,30 220,150" fill="#eaf1fd" stroke="#1f2a44" stroke-width="2"/><path d="M30 138h12v12" fill="none" stroke="#1f2a44"/><g font-size="14" fill="#1f2a44"><text x="12" y="28">B</text><text x="12" y="168">A</text><text x="224" y="168">C</text><text x="24" y="95" text-anchor="end">${ab}</text><text x="125" y="168" text-anchor="middle">${ac}</text><text x="135" y="80">${bc}</text></g></svg>`;
+const bars=v=>{let s='<svg viewBox="0 0 300 200" width="100%" style="max-width:340px">';for(let i=0;i<=10;i+=2)s+=`<line x1="30" y1="${170-i*14}" x2="290" y2="${170-i*14}" stroke="#d6e0ef"/><text x="24" y="${174-i*14}" font-size="10" text-anchor="end">${i}</text>`;v.forEach((x,i)=>s+=`<rect x="${50+i*60}" y="${170-x*14}" width="36" height="${x*14}" fill="#1d3fbf" opacity=".85"/><text x="${68+i*60}" y="188" font-size="12" text-anchor="middle">${"ABCD"[i]}</text>`);return s+"</svg>"};
+const T3=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[8,15,17],[12,16,20]];
+const TH="NNNNNNNNNNNNGGGGGGDDNNNNNNNNNNGNNNNNGGGGGNGGGGGGGGDDDPPPPNAA".split("").map(c=>({N:"Nombres et calculs",G:"Espace et géométrie",D:"Données et probabilités",P:"Proportionnalité, fonctions",A:"Algorithmique et programmation"}[c]));
+const LV=["pour démarrer","on progresse","pour aller plus loin"];
+const Q=[
+// ===== Niveau 1 =====
+()=>{let[n,d]=P([[1,2],[1,4],[3,4],[1,10],[3,2],[5,2],[7,10],[3,10]]);return{q:`Écris <b>${n}/${d}</b> sous forme décimale.`,a:n/d,h:[`Une fraction est une division : ${n}/${d} = ${n} ÷ ${d}.`,d==10?"Divise par 10 : la virgule se décale d'un rang.":d==4?"1/4 = 0,25.":"1/2 = 0,5."]}},
+()=>{let a=R(1,9),b=R(1,9),X=`${a},${b}`,Y=`${a},0${b}`;return{q:"Quel est le plus grand de ces deux nombres ?",o:R(0,1)?[X,Y]:[Y,X],t:'c',get a(){return this.o.indexOf(X)},h:["Compare d'abord les parties entières, puis les dixièmes.","Le chiffre juste après la virgule est celui des dixièmes."]}},
+()=>{let a=R(11,99)/10,b=R(11,99)/10,s=R(0,1);if(s&&a<b)[a,b]=[b,a];return{q:`Calcule ${f(a)} ${s?"−":"+"} ${f(b)}.`,a:s?a-b:a+b,h:["Pose l'opération en alignant les virgules.","Calcule d'abord les dixièmes, puis les unités."]}},
+()=>{let[w,d]=P([["le tiers",3],["le quart",4],["la moitié",2],["le cinquième",5]]),n=d*R(2,9);return{q:`Calcule <b>${w} de ${n}</b>.`,a:n/d,h:[`Prendre ${w}, c'est diviser par ${d}.`,`Calcule ${n} ÷ ${d}.`]}},
+()=>{let p=P([50,25,10]),c=20*R(1,10);return{q:`Calcule <b>${p} % de ${c}</b>.`,a:c*p/100,h:[{50:"50 % c'est la moitié.",25:"25 % c'est le quart.",10:"10 % c'est le dixième."}[p],`Calcule ${c} ÷ ${100/p}.`]}},
+()=>{let n=R(2,12);return{q:`Calcule <b>${n}²</b>.`,a:n*n,h:[`${n}² signifie ${n} × ${n}.`,`Pense à la table de ${n}.`]}},
+()=>{let d=P([2,3,5,9]),n=R(100,999);if(R(0,1))n-=n%d;return{q:`Le nombre <b>${n}</b> est-il divisible par ${d} ?`,o:["Oui","Non"],a:n%d?1:0,t:'c',h:[{2:"Un nombre pair est divisible par 2.",3:"Additionne les chiffres : si la somme est dans la table de 3, c'est divisible par 3.",5:"Un nombre est divisible par 5 s'il finit par 0 ou 5.",9:"Additionne les chiffres : si la somme est dans la table de 9, c'est divisible par 9."}[d],`Regarde ${d==2||d==5?"le dernier chiffre":"la somme des chiffres"} de ${n}.`]}},
+()=>{let[w,g,t]=P([["le double",n=>2*n,"× 2"],["le triple",n=>3*n,"× 3"],["le successeur",n=>n+1,"+ 1"],["le prédécesseur",n=>n-1,"− 1"],["la moitié",n=>n/2,"÷ 2"],["le carré",n=>n*n,"n × n"]]),n=w=="la moitié"?2*R(2,9):R(3,12);return{q:`Quel est <b>${w}</b> de ${n} ?`,a:g(n),h:[`${w} de n, c'est : ${t}.`,`Remplace n par ${n}.`]}},
+()=>{let a=R(2,6),b=R(1,9),x=R(2,6);return{q:`Calcule <b>${a}x + ${b}</b> pour x = ${x}.`,a:a*x+b,h:[`Remplace x par ${x} : ${a} × ${x} + ${b}.`,"Fais la multiplication avant l'addition."]}},
+()=>{let x=R(1,12),b=R(1,12);return{q:`Résous : <b>x + ${b} = ${x+b}</b>`,pre:"x = ",a:x,h:[`Retire ${b} des deux côtés de l'égalité.`,`x = ${x+b} − ${b}`]}},
+()=>{let a=R(2,9),x=R(2,9);return{q:`Résous : <b>${a}x = ${a*x}</b>`,pre:"x = ",a:x,h:[`${a}x veut dire ${a} × x.`,`Divise ${a*x} par ${a}.`]}},
+()=>{let p=R(1,9);return{q:"Quelle est l'abscisse du point A ?",s:nl(0,10,p),a:p,h:["Compte les graduations depuis 0 jusqu'au point A.","Une graduation vaut 1."]}},
+()=>{let a=R(1,7),b=R(1,7);return{q:"Lis les coordonnées du point A. Écris-les sous la forme (abscisse ; ordonnée), par exemple (2 ; 5).",s:pl([[a,b,"A"]],0,8),t:'t',a:`${a};${b}`,d:pt(a,b),h:["L'abscisse se lit sur l'axe horizontal, l'ordonnée sur l'axe vertical.","Pars de l'origine : combien de carreaux vers la droite ? puis vers le haut ?"]}},
+()=>{let a=10*R(3,8),b=10*R(3,8);return{q:`Dans un triangle, deux angles mesurent ${a}° et ${b}°. Combien mesure le troisième angle (en degrés) ?`,a:180-a-b,h:["La somme des angles d'un triangle est 180°.",`Calcule ${a} + ${b}, puis retire le résultat à 180.`]}},
+()=>{let L=R(4,12),l=R(2,L-1);return{q:`Un rectangle mesure ${L} cm de long et ${l} cm de large. Calcule son périmètre (en cm).`,a:2*(L+l),h:["Périmètre = 2 × (longueur + largeur).",`Calcule d'abord ${L} + ${l}.`]}},
+()=>{let L=R(4,12),l=R(2,L-1);return{q:`Un rectangle mesure ${L} cm de long et ${l} cm de large. Calcule son aire (en cm²).`,a:L*l,h:["Aire = longueur × largeur.",`Calcule ${L} × ${l}.`]}},
+()=>{let s=P([["Il a 6 faces carrées.","Cube"],["Il a 6 faces rectangulaires, qui ne sont pas toutes carrées.","Pavé droit"],["Il a deux disques comme bases.","Cylindre"],["Il a une base carrée et 4 faces triangulaires.","Pyramide"],["Il a une base en forme de disque et un sommet.","Cône"],["Il a deux bases triangulaires identiques.","Prisme droit"]]);return{q:`Quel est ce solide ?<br><i>${s[0]}</i>`,...mc(s[1],["Cube","Pavé droit","Cylindre","Pyramide","Cône","Prisme droit"]),h:["Pense à la forme des faces : carrés, rectangles, disques, triangles.","Y a-t-il un sommet ? Combien de faces ?"]}},
+()=>{let[A,B,k]=P([["m","cm",100],["km","m",1000],["cm","mm",10]]),n=R(2,9);return{q:`Convertis : ${n} ${A} = … ${B}`,a:n*k,h:[`1 ${A} = ${k} ${B}.`,`Multiplie ${n} par ${k}.`]}},
+()=>{let r=R(1,5),b=R(1,6),t=r+b;return{q:`Un sac contient ${r} boule(s) rouge(s) et ${b} boule(s) bleue(s). On tire une boule au hasard. Quelle est la probabilité d'obtenir une boule rouge ?<br><small>Réponds avec une fraction (simplifiée si possible).</small>`,t:'f',a:red(r,t),h:["Probabilité = cas favorables ÷ cas possibles.",`Il y a ${r} rouge(s) sur ${t} boules au total.`]}},
+()=>{let m=R(6,14),a=m+R(-3,3),b=m+R(-3,3),c=3*m-a-b;return{q:`Calcule la moyenne de ces trois notes : ${a} ; ${b} ; ${c}.`,a:m,h:["Moyenne = somme des valeurs ÷ nombre de valeurs.","Additionne les 3 notes, puis divise par 3."]}},
+// ===== Niveau 2 =====
+()=>{let d=P([4,5,20]),n=R(1,d-1);return{q:`Écris <b>${n}/${d}</b> sous forme décimale.`,a:n/d,h:["Cherche à obtenir un dénominateur 10 ou 100.",d==5?"Multiplie en haut et en bas par 2 pour avoir des dixièmes.":d==4?"Multiplie en haut et en bas par 25.":"Multiplie en haut et en bas par 5."]}},
+()=>{let[x,y]=sh([[1,2],[2,3],[3,4],[3,5],[4,5],[5,6],[2,5],[1,3]]).slice(0,2),X=x.join("/"),Y=y.join("/");return{q:"Quelle est la plus grande de ces deux fractions ?",o:[X,Y],t:'c',a:x[0]/x[1]>y[0]/y[1]?0:1,h:["Mets les deux fractions au même dénominateur.","Ou compare-les à 1/2."]}},
+()=>{let a=R(1,9)*P([-1,1]),b=R(1,9)*P([-1,1]),op=P(["+","−","×"]),pa=v=>v<0?`(${fs(v)})`:v;return{q:`Calcule : <b>${pa(a)} ${op} ${pa(b)}</b>`,a:op=="+"?a+b:op=="−"?a-b:a*b,h:[op=="+"?"Imagine une droite graduée : tu avances ou tu recules.":op=="−"?"Soustraire un nombre, c'est ajouter son opposé.":"Même signe : résultat positif. Signes différents : résultat négatif.","Calcule d'abord sans les signes, puis place le signe."]}},
+()=>{let[a,b]=P([[2,3],[3,4],[2,5],[3,5],[4,5],[5,6],[1,3],[3,8]]),k=R(2,6);return{q:`Simplifie la fraction <b>${a*k}/${b*k}</b> au maximum.`,t:'f',a:`${a}/${b}`,h:["Cherche un nombre qui divise le numérateur et le dénominateur.",`Essaie de diviser les deux nombres par ${k}.`]}},
+()=>{let d=R(3,9),a=R(1,d-2),b=R(1,d-1-a);return{q:`Calcule <b>${a}/${d} + ${b}/${d}</b>.<br><small>Réponds avec une fraction (simplifiée si possible).</small>`,t:'f',a:red(a+b,d),h:["Même dénominateur : on additionne les numérateurs et on garde le dénominateur.","Pense ensuite à simplifier."]}},
+()=>{let d=P([3,4,5]),a=R(2,d-1),n=d*R(2,8);return{q:`Calcule <b>${a}/${d} de ${n}</b>.`,a:n/d*a,h:[`Trouve d'abord 1/${d} de ${n} : c'est ${n} ÷ ${d}.`,`Multiplie ensuite le résultat par ${a}.`]}},
+()=>{let p=P([20,5,30,15]),c=20*R(2,10);return{q:`Calcule <b>${p} % de ${c}</b>.`,a:c*p/100,h:["Calcule d'abord 10 % : divise par 10.",{20:"20 % = 2 × 10 %.",5:"5 % = la moitié de 10 %.",30:"30 % = 3 × 10 %.",15:"15 % = 10 % + 5 %."}[p]]}},
+()=>{if(R(0,1)){let n=R(11,99);return{q:`Complète : ${f(n/10)} = <b>…</b> / 10`,a:n,h:["Multiplier par 10 décale la virgule d'un rang vers la droite.",`${f(n/10)} × 10 = ?`]}}let n=R(1,19)*5;return{q:`Complète : ${f(n/100)} = <b>…</b> %`,a:n,h:["Un pourcentage est une fraction de dénominateur 100.",`${f(n/100)} = …/100`]}},
+()=>{let m=R(11,99)/10,n=R(2,5),N=Math.round(m*10**n);return{q:`Complète : ${N.toLocaleString('fr-FR')} = ${f(m)} × 10<sup>…</sup><br><small>Écris l'exposant.</small>`,a:n,h:[`Combien de rangs faut-il décaler la virgule pour passer de ${f(m)} à ${N} ?`,"Chaque rang vers la droite = une multiplication par 10."]}},
+()=>{let d=P([3,9]),c=d*R(12,100),p=[];while(p.length<3){let x=R(100,900);if(x%d&&!p.includes(x))p.push(x)}return{q:`Parmi ces nombres, lequel est divisible par ${d} ?`,...mc(c,[c,...p]),h:["Additionne les chiffres de chaque nombre.",`Le bon nombre a une somme de chiffres dans la table de ${d}.`]}},
+()=>{let s=P([["Le triangle ABC a trois côtés de même longueur.","équilatéral"],["Le triangle ABC a deux côtés de même longueur : AB = AC.","isocèle"],["Le triangle ABC a un angle droit en A.","rectangle"],["Le quadrilatère ABCD a quatre côtés de même longueur et un angle droit.","carré"],["Le quadrilatère ABCD a quatre angles droits.","rectangle"],["Le quadrilatère ABCD a quatre côtés de même longueur.","losange"]]);return{q:`Quelle est la nature <b>la plus précise</b> de cette figure ?<br><i>${s[0]}</i>`,...mc(s[1],["équilatéral","isocèle","rectangle","carré","losange"]),h:["Pense aux côtés égaux et aux angles droits.","Un triangle a 3 côtés, un quadrilatère en a 4."]}},
+()=>{let a=R(2,6),b=R(2,6),c=R(1,a+b-1),k=a+b-c;return{q:`Simplifie : <b>${a}x + ${b}x − ${c}x</b>`,t:'e',a:x=>k*x,d:(k==1?"":k)+"x",m:/^\d*x$/,h:["Additionne et soustrais les nombres devant x.",`${a} + ${b} − ${c} = ?`]}},
+()=>{let a=R(2,5),b=R(1,9),x=P([2,3,4,-1,-2,-3]);return{q:`Calcule <b>${a}x² + ${b}</b> pour x = ${fs(x)}.`,a:a*x*x+b,h:["x² = x × x. Un carré est toujours positif !",`Calcule d'abord ${x<0?`(${fs(x)})`:x}², puis multiplie par ${a}.`]}},
+()=>{let k=R(2,6),m=R(1,9),s=R(0,1)?1:-1;return{q:`Développe : <b>${k}(x ${s>0?"+":"−"} ${m})</b>`,t:'e',a:x=>k*x+s*k*m,d:`${k}x ${s>0?"+":"−"} ${k*m}`,m:/^[^()]*$/,h:[`Multiplie ${k} par x, puis ${k} par ${m}.`,s<0?"Attention au signe − devant le deuxième terme.":`${k} × x + ${k} × ${m}`]}},
+()=>{let a=R(2,6),b=R(1,9),x=R(1,9);return{q:`Résous : <b>${a}x + ${b} = ${a*x+b}</b>`,pre:"x = ",a:x,h:[`Retire ${b} des deux côtés.`,`Puis divise par ${a}.`]}},
+()=>{let p=R(-9,9)/2;if(p%1==0)p+=.5;return{q:"Quelle est l'abscisse du point A ?<br><small>Écris un nombre décimal.</small>",s:nl(-5,5,p,.5),a:p,h:["Entre deux nombres entiers, il y a une graduation au milieu.","Une graduation vaut 0,5."]}},
+()=>{let a=R(-4,4)||2,b=R(-4,4)||-3;return{q:"Lis les coordonnées du point A, sous la forme (abscisse ; ordonnée).",s:pl([[a,b,"A"]],-5,5),t:'t',a:`${a};${b}`,d:pt(a,b),h:["Abscisse : lecture sur l'axe horizontal. Ordonnée : sur l'axe vertical.","À gauche de l'origine ou en dessous, le nombre est négatif."]}},
+()=>{let s=R(0,1),a=R(20,80);return{q:`Deux angles sont ${s?"supplémentaires":"complémentaires"}. L'un mesure ${a}°. Combien mesure l'autre (en degrés) ?`,a:(s?180:90)-a,h:[s?"Angles supplémentaires : somme = 180° (angle plat).":"Angles complémentaires : somme = 90° (angle droit).",`Calcule ${s?180:90} − ${a}.`]}},
+()=>{let[A,B,k]=P([["L","dL",10],["L","cL",100],["kg","g",1000],["h","min",60],["min","s",60],["m²","dm²",100],["cm²","mm²",100],["m³","dm³",1000]]),n=R(2,9);return{q:`Convertis : ${n} ${A} = … ${B}`,a:n*k,h:[`1 ${A} = ${k} ${B}.`,`${n} × ${k} = ?`]}},
+()=>{let r=R(2,10);return{q:`Un cercle a un rayon de ${r} cm. Calcule son périmètre en cm (π ≈ 3,14).`,a:6.28*r,h:["Périmètre = 2 × π × r.",`Calcule 2 × 3,14 × ${r}.`]}},
+// ===== Niveau 3 =====
+()=>{if(R(0,1)){let b=2*R(2,8),h=R(2,9);return{q:`Calcule l'aire d'un triangle de base ${b} cm et de hauteur ${h} cm (en cm²).`,a:b*h/2,h:["Aire du triangle = base × hauteur ÷ 2.",`Calcule ${b} × ${h}, puis divise par 2.`]}}let r=R(2,6);return{q:`Calcule l'aire d'un disque de rayon ${r} cm (π ≈ 3,14), en cm².`,a:3.14*r*r,h:["Aire du disque = π × r × r.",`${r} × ${r} = ${r*r}, puis multiplie par 3,14.`]}},
+()=>{let a=R(2,7),x=R(-5,6)||2,b=R(1,9),s=R(0,1),c=a*x+(s?b:-b);return{q:`Résous : <b>${a}x ${s?"+":"−"} ${b} = ${fs(c)}</b>`,pre:"x = ",a:x,h:[`${s?"Retire":"Ajoute"} ${b} des deux côtés.`,`Puis divise par ${a}.`]}},
+()=>{if(R(0,1)){let c=R(2,6);return{q:`Calcule le volume d'un cube d'arête ${c} cm (en cm³).`,a:c**3,h:["Volume du cube = arête × arête × arête.",`${c} × ${c} × ${c}`]}}let L=R(3,9),l=R(2,6),h=R(2,6);return{q:`Calcule le volume d'un pavé droit de ${L} cm sur ${l} cm sur ${h} cm (en cm³).`,a:L*l*h,h:["Volume = longueur × largeur × hauteur.",`Calcule ${L} × ${l}, puis × ${h}.`]}},
+()=>{if(R(0,1)){let r=R(1,5),h=R(2,10);return{q:`Calcule le volume d'un cylindre de rayon ${r} cm et de hauteur ${h} cm (π ≈ 3,14), en cm³.`,a:3.14*r*r*h,h:["Volume = aire du disque de base × hauteur.",`Aire de la base : 3,14 × ${r} × ${r}.`]}}let B=R(3,12),h=R(2,9);return{q:`Un prisme droit a une base d'aire ${B} cm² et une hauteur de ${h} cm. Calcule son volume (en cm³).`,a:B*h,h:["Volume du prisme droit = aire de la base × hauteur.",`Calcule ${B} × ${h}.`]}},
+()=>{let[a,b,c]=P(T3);return{q:`ABC est rectangle en A, avec AB = ${a} cm et AC = ${b} cm. Calcule BC (en cm).`,s:tri(a,b,"?"),a:c,h:["Pythagore : BC² = AB² + AC² (BC est l'hypoténuse).",`${a}² + ${b}² = ${a*a+b*b}. Cherche le nombre dont le carré vaut ${a*a+b*b}.`]}},
+()=>{let[a,b,c]=P(T3),sw=R(0,1),p=sw?a:b,q=sw?b:a;return{q:`ABC est rectangle en A, avec BC = ${c} cm et AB = ${p} cm. Calcule AC (en cm).`,s:tri(p,"?",c),a:q,h:["BC est l'hypoténuse : AC² = BC² − AB².",`${c}² − ${p}² = ${c*c-p*p}. Cherche le nombre dont le carré vaut ${c*c-p*p}.`]}},
+()=>{let a=R(2,5),k=R(2,4),m=R(2,6);return{q:`Dans le triangle ABC, M est sur [AB], N est sur [AC] et (MN) // (BC). AM = ${a} cm, AB = ${a*k} cm et MN = ${m} cm. Calcule BC (en cm).`,a:m*k,h:["Thalès : AM/AB = MN/BC.",`AB est ${k} fois plus grand que AM, donc BC est ${k} fois plus grand que MN.`]}},
+()=>{let h=2*R(2,9);return{q:`ABC est rectangle en A, l'angle B mesure 60° et BC = ${h} cm. On donne cos 60° = 0,5. Calcule AB (en cm).`,a:h/2,h:["cos(B) = côté adjacent ÷ hypoténuse = AB ÷ BC.","AB = BC × cos 60°."]}},
+()=>{let a=R(1,4)*P([-1,1]),b=R(1,4)*P([-1,1]),x=R(0,1);return{q:`Le point A a pour coordonnées ${pt(a,b)}. Quelles sont les coordonnées de son symétrique par rapport à l'axe des ${x?"ordonnées":"abscisses"} ?`,s:pl([[a,b,"A"]],-5,5),t:'t',a:x?`${-a};${b}`:`${a};${-b}`,d:x?pt(-a,b):pt(a,-b),h:["Le symétrique est de l'autre côté de l'axe, à la même distance.",x?"Axe vertical : l'ordonnée ne change pas, l'abscisse change de signe.":"Axe horizontal : l'abscisse ne change pas, l'ordonnée change de signe."]}},
+()=>{let a=R(-4,4),b=R(-4,4);if(R(0,1))return{q:`A a pour coordonnées ${pt(a,b)}. Quelles sont les coordonnées du symétrique de A par rapport à l'origine O ?`,t:'t',a:`${-a};${-b}`,d:pt(-a,-b),h:["Dans une symétrie centrale de centre O, O est le milieu de [AA'].","Les deux coordonnées changent de signe."]};let p=R(1,4),q=R(1,4);return{q:`A a pour coordonnées ${pt(a,b)}. On déplace A de ${p} vers la droite et de ${q} vers le haut (translation). Quelles sont ses nouvelles coordonnées ?`,t:'t',a:`${a+p};${b+q}`,d:pt(a+p,b+q),h:["Vers la droite : on ajoute à l'abscisse. Vers le haut : on ajoute à l'ordonnée.",`Abscisse : ${a} + ${p}. Ordonnée : ${b} + ${q}.`]}},
+()=>{let N=P([20,40]),p=P([10,15,25,30,45,60,75]),n=N*p/100;return{q:`Dans un groupe de ${N} personnes, ${n} portent des lunettes. Quelle est la fréquence de ces personnes, en pourcentage ?`,a:p,suf:"%",h:["Fréquence = effectif ÷ total.",`${n} ÷ ${N}, puis multiplie par 100 pour avoir un pourcentage.`]}},
+()=>{let m=R(8,14),v=[R(-2,2),R(-2,2),R(-2,2),R(-2,2)];v.push(-v.reduce((s,x)=>s+x));return{q:`Calcule la moyenne de cette série : ${v.map(x=>m+x).join(" ; ")}.`,a:m,h:["Moyenne = somme des valeurs ÷ nombre de valeurs.","Il y a 5 valeurs : divise la somme par 5."]}},
+()=>{let v=Array.from({length:7},()=>R(1,20)),s=[...v].sort((a,b)=>a-b);return{q:`Trouve la médiane de cette série : ${v.join(" ; ")}.`,a:s[3],h:["Range d'abord les valeurs dans l'ordre croissant.","Avec 7 valeurs, la médiane est la 4e valeur."]}},
+()=>{let u=P([.5,1.5,2,2.5,3,4]),n=R(2,4),k=R(2,4);return{q:`${n} cahiers coûtent ${f(u*n)} €. Combien coûtent ${n*k} cahiers ?`,a:u*n*k,suf:"€",h:[`Cherche le prix d'un seul cahier (retour à l'unité).`,`Ou : ${n*k} = ${n} × ${k}, donc le prix est multiplié par ${k}.`]}},
+()=>{let a=[R(1,3),R(4,6),R(7,9)],k=R(2,5),p=R(0,1),c=R(1,4),b=a.map(x=>k*x+(p?0:c));return{q:"Ce tableau est-il un tableau de proportionnalité ?",s:`<table><tr><th>x</th>${a.map(x=>`<td>${x}</td>`).join("")}</tr><tr><th>y</th>${b.map(x=>`<td>${x}</td>`).join("")}</tr></table>`,o:["Oui","Non"],t:'c',a:p?0:1,h:["Calcule y ÷ x pour chaque colonne.","Si tu trouves toujours le même nombre, c'est un tableau de proportionnalité."]}},
+()=>{let c=20*R(2,10),r=P([10,20,25,50]),s=R(0,1);return{q:`Un article coûte ${c} €. Son prix ${s?"augmente":"baisse"} de ${r} %. Quel est le nouveau prix (en €) ?`,a:c*(1+(s?r:-r)/100),suf:"€",h:[`Calcule d'abord ${r} % de ${c} €.`,s?"Ajoute ce montant au prix de départ.":"Retire ce montant au prix de départ."]}},
+()=>{let v=[R(2,9),R(2,9),R(2,9),R(2,9)],i=R(0,3),k=R(0,1);return{q:k?"Quelle est la différence entre la plus grande et la plus petite barre ?":`Quelle est la valeur de la barre ${"ABCD"[i]} ?`,s:bars(v),a:k?Math.max(...v)-Math.min(...v):v[i],h:["Lis la hauteur de la barre sur l'axe vertical.","Aide-toi des lignes horizontales."]}},
+()=>{let k=R(2,6),m=R(1,6);return{q:`Factorise : <b>${k}x + ${k*m}</b>`,t:'e',a:x=>k*x+k*m,d:`${k}(x + ${m})`,m:/\(/,h:["Cherche un nombre qui divise les deux termes.",`${k}x = ${k} × x et ${k*m} = ${k} × ${m}.`]}},
+()=>{let n=R(2,9),k=R(2,5),m=R(1,9),s=R(0,1);return{q:`Programme de calcul :<br>• Choisir un nombre<br>• Le multiplier par ${k}<br>• Ajouter ${m}${s?"<br>• Soustraire le nombre de départ":""}<br>Quel est le résultat si on choisit ${n} ?`,a:k*n+m-(s?n:0),h:["Fais les étapes dans l'ordre, une par une.",`Première étape : ${n} × ${k} = ${n*k}.`]}},
+()=>{let a=R(3,7),c=R(1,a),b=R(2,6),d=R(1,b);return{q:`Un robot part du point (0 ; 0). Il avance de ${a} vers la droite, monte de ${b}, recule de ${c} vers la gauche, puis descend de ${d}. Quelles sont ses coordonnées finales ?`,t:'t',a:`${a-c};${b-d}`,d:pt(a-c,b-d),h:["Droite : + sur l'abscisse, gauche : −. Haut : + sur l'ordonnée, bas : −.","Calcule l'abscisse, puis l'ordonnée, séparément."]}}
+];
+// ---- vérification ----
+function ev(s,x){s=String(s).toLowerCase().replace(/\s/g,'').replace(/,/g,'.').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').replace(/\^/g,'**').replace(/²/g,'**2').replace(/(\d|\))(?=x|\()/g,'$1*').replace(/x(?=\d|\(|x)/g,'x*').replace(/\)(?=\d)/g,')*');if(!/^[0-9x+\-*/().]+$/.test(s))return NaN;try{return Function('x','return '+s)(x)}catch(e){return NaN}}
+function chk(q,v){let t=q.t||'n';v=String(v).trim();
+ if(t=='c')return +v===q.a?1:0;
+ if(t=='t')return v.replace(/[()\s]/g,'').replace(/−/g,'-').replace(',',';')==q.a?1:0;
+ if(t=='f'){let s=v.replace(/\s/g,'').replace(/−/g,'-');if(s==q.a)return 1;if(Math.abs(ev(s)-ev(q.a))<1e-6)return s.includes('/')?2:1;return 0}
+ if(t=='e'){if(q.m&&!q.m.test(v.replace(/\s/g,'')))return 0;return[0,1,2,-1,3.5].every(x=>Math.abs(ev(v,x)-q.a(x))<1e-6)?1:0}
+ const s=v.replace(/[^\d,.\-−+*/()×÷ ]/g,'').replace(/\s/g,'');if(!/^[+\-−]?\d+([.,]\d+)?$/.test(s))return 0;return Math.abs(ev(s)-q.a)<.011?1:0}
+const ans=q=>q.d||(q.t=='c'?q.o[q.a]:q.t?q.a:f(q.a));
+
+/* ---- EXTENSION : 12 automatismes supplémentaires (ids 61 à 72), ajoutés APRÈS les 60 originaux ---- */
+const X=[
+// 61 — Priorités opératoires (niveau 1)
+()=>{let a=R(2,9),b=R(2,9),c=R(2,9),k=R(0,2);
+ if(k==0)return{q:`Calcule : <b>${a} + ${b} × ${c}</b>`,a:a+b*c,h:["Sans parenthèses, la multiplication est prioritaire sur l'addition.",`Calcule d'abord ${b} × ${c} = ${b*c}, puis ajoute ${a}.`]};
+ if(k==1)return{q:`Calcule : <b>(${a} + ${b}) × ${c}</b>`,a:(a+b)*c,h:["On calcule d'abord ce qui est entre parenthèses.",`${a} + ${b} = ${a+b}, puis multiplie par ${c}.`]};
+ let A=b*c+R(1,20);return{q:`Calcule : <b>${A} − ${b} × ${c}</b>`,a:A-b*c,h:["La multiplication passe avant la soustraction.",`Calcule d'abord ${b} × ${c} = ${b*c}, puis retire-le de ${A}.`]}},
+// 62 — Puissances (niveau 2)
+()=>{if(R(0,1)){let[b,e]=P([[2,3],[2,4],[2,5],[3,2],[3,3],[3,4],[5,2],[5,3],[10,2],[10,3],[10,4],[4,3],[6,2]]);return{q:`Calcule <b>${b}<sup>${e}</sup></b>.`,a:b**e,h:[`${b}<sup>${e}</sup> signifie ${Array(e).fill(b).join(" × ")}.`,"Fais les multiplications une par une."]}}
+ let b=P([2,3,5,10]),m=R(2,5),n=R(2,5);return{q:`Complète : ${b}<sup>${m}</sup> × ${b}<sup>${n}</sup> = ${b}<sup>…</sup><br><small>Écris l'exposant.</small>`,a:m+n,h:["Pour multiplier deux puissances d'un même nombre, on additionne les exposants.",`${m} + ${n} = ?`]}},
+// 63 — Fonction linéaire (niveau 4)
+()=>{let k=R(2,9),n=R(2,9);if(R(0,1))return{q:`Soit la fonction linéaire <b>f(x) = ${k}x</b>. Calcule f(${n}).`,a:k*n,h:[`Remplace x par ${n} dans l'expression.`,`f(${n}) = ${k} × ${n}.`]};
+ return{q:`Soit la fonction linéaire <b>f(x) = ${k}x</b>. Quel nombre a pour image ${k*n} ?`,a:n,h:[`On cherche x tel que ${k}x = ${k*n}.`,`Divise ${k*n} par ${k}.`]}},
+// 64 — Fonction affine (niveau 4)
+()=>{let a=R(2,6),b=R(1,9),s=R(0,1)?1:-1,x=R(-3,5),F=`f(x) = ${a}x ${s>0?"+":"−"} ${b}`,px=x<0?`(${fs(x)})`:x;
+ if(R(0,1))return{q:`Soit <b>${F}</b>. Calcule f(${fs(x)}).`,a:a*x+s*b,h:[`Remplace x par ${px} : ${a} × ${px} ${s>0?"+":"−"} ${b}.`,"Fais la multiplication d'abord, puis l'addition ou la soustraction."]};
+ let t=R(1,6),im=a*t+s*b;return{q:`Soit <b>${F}</b>. Quel nombre a pour image ${fs(im)} ?`,a:t,h:[`On résout ${a}x ${s>0?"+":"−"} ${b} = ${fs(im)}.`,`${s>0?"Retire":"Ajoute"} ${b} des deux côtés, puis divise par ${a}.`]}},
+// 65 — Boucle « répéter » (niveau 5)
+()=>{let d=R(1,9),k=R(3,6),s=R(2,5);return{q:`Un script :<br>• mettre <i>n</i> à ${d}<br>• répéter ${k} fois : ajouter ${s} à <i>n</i><br>Quelle est la valeur finale de <i>n</i> ?`,a:d+k*s,h:[`À chaque tour de boucle, n augmente de ${s}.`,`${k} tours : ${k} × ${s} = ${k*s}, à ajouter à ${d}.`]}},
+// 66 — Condition « si… sinon » (niveau 5)
+()=>{let t=R(8,14),n=R(5,20),u=R(2,6),v=R(2,6);return{q:`Un programme :<br>• demander un nombre <i>n</i><br>• si n &gt; ${t} alors n ← n − ${u}<br>• sinon n ← n + ${v}<br>Quel est le résultat si on entre ${n} ?`,a:n>t?n-u:n+v,h:[`Teste la condition : ${n} est-il strictement supérieur à ${t} ?`,"Applique ensuite la bonne instruction (« alors » ou « sinon »)."]}},
+// 67 — Programme de calcul à l'envers (niveau 5)
+()=>{let x=R(2,12),k=R(2,6),m=R(1,9);return{q:`Programme de calcul :<br>• Choisir un nombre<br>• Le multiplier par ${k}<br>• Ajouter ${m}<br>On obtient ${k*x+m}. Quel nombre a-t-on choisi au départ ?`,a:x,h:["Remonte le programme à l'envers : fais les opérations inverses.",`Retire ${m} à ${k*x+m}, puis divise par ${k}.`]}},
+// 68 — Prix HT / TTC (niveau 5)
+()=>{let p=R(2,40)*10,t=P([20,10]);return{q:`Un artisan facture ${p} € hors taxes (HT). La TVA est de ${t} %. Quel est le prix TTC (en €) ?`,a:Math.round(p*(100+t))/100,suf:"€",h:[`Calcule d'abord la TVA : ${t} % de ${p} €.`,`Prix TTC = prix HT + TVA (ou prix HT × ${f(1+t/100)}).`]}},
+// 69 — Vitesse, distance, durée (niveau 5)
+()=>{let v=P([30,40,45,50,60,80,90]),t=P([2,3,4,1.5,2.5]);if(R(0,1))return{q:`Une voiture roule à ${v} km/h pendant ${f(t)} h. Quelle distance parcourt-elle (en km) ?`,a:v*t,h:["Distance = vitesse × durée.",`Calcule ${v} × ${f(t)}.`]};
+ return{q:`Un véhicule parcourt ${f(v*t)} km en ${f(t)} h. Quelle est sa vitesse moyenne (en km/h) ?`,a:v,h:["Vitesse = distance ÷ durée.",`Calcule ${f(v*t)} ÷ ${f(t)}.`]}},
+// 70 — Échelle et Pythagore (niveau 5)
+()=>{let[a,b,c]=P(T3.filter(t=>t[2]<=17)),sw=R(0,1),pied=sw?a:b,haut=sw?b:a;return{q:`Une échelle de ${c} m est appuyée contre un mur vertical. Son pied est à ${pied} m du mur. À quelle hauteur du mur touche-t-elle ? (en m)`,s:tri("?",pied,c),a:haut,h:["Le mur et le sol forment un angle droit : l'échelle est l'hypoténuse d'un triangle rectangle.",`h² = ${c}² − ${pied}² = ${c*c-pied*pied}. Cherche le nombre dont le carré vaut ${c*c-pied*pied}.`]}},
+// 71 — Échelle d'une carte (niveau 5)
+()=>{let[s,u]=P([[50000,2],[100000,1],[25000,4]]),k=R(2,6),cm=u*k;return{q:`Sur une carte à l'échelle 1/${s}, deux villes sont distantes de ${cm} cm. Quelle est la distance réelle (en km) ?`,a:k,h:[`1 cm sur la carte représente ${s} cm sur le terrain, soit ${f(s/100000)} km.`,`Multiplie ${cm} par ${f(s/100000)}.`]}},
+// 72 — Moyenne pondérée (niveau 5)
+()=>{let a=R(8,16),b=R(8,16),c;do{c=R(6,18)}while((a+2*b+c)%4);return{q:`Un élève a obtenu ${a} (coefficient 1), ${b} (coefficient 2) et ${c} (coefficient 1). Calcule sa moyenne.`,a:(a+2*b+c)/4,h:["Multiplie chaque note par son coefficient, additionne, puis divise par la somme des coefficients.",`Somme des coefficients : 1 + 2 + 1 = 4. Calcule ${a} + 2 × ${b} + ${c}, puis divise par 4.`]}}
+];
+
+/* ---- V2.1 : 37 automatismes supplémentaires (ids 73 à 109) pour équilibrer les 4 domaines dans les 5 niveaux ---- */
+const Y=[
+// 73 — Équation ax + b = cx + d (niveau 5)
+()=>{let c=R(1,5),a=c+R(1,5),x=R(1,9),b=R(1,12),d=b+(a-c)*x;return{q:`Résous : <b>${a}x + ${b} = ${c}x + ${d}</b>`,pre:"x = ",a:x,h:[`Regroupe les termes en x d'un seul côté : retire ${c}x des deux côtés de l'égalité.`,`${a}x − ${c}x = ${d} − ${b}, soit ${a-c}x = ${d-b}. Divise ensuite par ${a-c}.`]}},
+// 74 — Additionner deux fractions de dénominateurs différents (niveau 5)
+()=>{let b=P([2,3,4,5]),k=P([2,3]),d=b*k,a=R(1,b-1),c=R(1,d-1),n=a*k+c;return{q:`Calcule <b>${a}/${b} + ${c}/${d}</b>.<br><small>Réponds avec une fraction (simplifiée si possible).</small>`,t:'f',a:red(n,d),h:[`Pour additionner, il faut le même dénominateur : ici ${d}, car ${d} = ${b} × ${k}.`,`${a}/${b} = ${a*k}/${d}. Additionne ensuite ${a*k} + ${c} au numérateur, puis simplifie si possible.`]}},
+// 75 — Lire un tableau d'effectifs (niveau 1)
+()=>{let [tt,nm]=P([["Sport préféré",["Football","Basket","Natation","Danse"]],["Couleur préférée",["Rouge","Bleu","Vert","Jaune"]],["Repas à la cantine",["Pizza","Pâtes","Riz","Salade"]]]),v=nm.map(()=>R(3,15)),i=R(0,3),s=`<table><tr><th>${tt}</th>${nm.map(n=>`<th>${n}</th>`).join("")}</tr><tr><th>Effectif</th>${v.map(x=>`<td>${x}</td>`).join("")}</tr></table>`;
+ if(R(0,1))return{q:`Dans une classe, on a interrogé les élèves. Combien d'élèves ont choisi <b>${nm[i]}</b> ?`,s,a:v[i],h:["Dans ce tableau, chaque colonne correspond à un choix.",`Repère la colonne « ${nm[i]} » et lis le nombre écrit sur la ligne « Effectif ».`]};
+ return{q:"Dans une classe, on a interrogé les élèves. Quel est l'<b>effectif total</b> (nombre d'élèves interrogés) ?",s,a:v.reduce((x,y)=>x+y,0),h:["L'effectif total est la somme de tous les effectifs du tableau.",`Additionne : ${v.join(" + ")}.`]}},
+// 76 — Étendue d'une série (niveau 1)
+()=>{let n=R(5,7),v=Array.from({length:n},()=>R(2,30)),mx=Math.max(...v),mn=Math.min(...v);if(mx==mn){v[0]=mx+R(1,5);mx=v[0]}return{q:`Calcule l'<b>étendue</b> de cette série : ${v.join(" ; ")}.`,a:mx-mn,h:["Étendue = plus grande valeur − plus petite valeur.",`Repère la plus grande valeur (${mx}) et la plus petite (${mn}), puis fais la soustraction.`]}},
+// 77 — Probabilité avec un dé (niveau 2)
+()=>{let[w,n]=P([["un nombre pair",3],["un nombre impair",3],["un multiple de 3",2],["un nombre supérieur ou égal à 5",2],["le nombre 6",1],["un nombre strictement inférieur à 3",2],["un nombre inférieur ou égal à 4",4]]);return{q:`On lance un dé équilibré à 6 faces numérotées de 1 à 6. Quelle est la probabilité d'obtenir <b>${w}</b> ?<br><small>Réponds avec une fraction (simplifiée si possible).</small>`,t:'f',a:red(n,6),h:["Probabilité = nombre de cas favorables ÷ nombre de cas possibles (ici 6 faces).",`Compte les faces qui conviennent : il y en a ${n}. Écris ${n}/6, puis simplifie si possible.`]}},
+// 78 — Événement contraire et « ou » (niveau 4)
+()=>{let T=P([8,10,12,15,20]),r=R(1,Math.floor(T/3)),b=R(1,Math.floor(T/3)),v=T-r-b,base=`Un sac contient ${r} boule(s) rouge(s), ${b} boule(s) bleue(s) et ${v} boule(s) verte(s). On tire une boule au hasard.`;
+ if(R(0,1))return{q:`${base} Quelle est la probabilité d'obtenir une boule <b>qui n'est pas rouge</b> ?<br><small>Réponds avec une fraction (simplifiée si possible).</small>`,t:'f',a:red(T-r,T),h:["La probabilité de l'événement contraire est 1 − P(événement). Tu peux aussi compter directement les boules qui conviennent.",`Il y a ${T} boules en tout et ${r} rouge(s) : ${T} − ${r} boules ne sont pas rouges.`]};
+ return{q:`${base} Quelle est la probabilité d'obtenir une boule <b>rouge ou bleue</b> ?<br><small>Réponds avec une fraction (simplifiée si possible).</small>`,t:'f',a:red(r+b,T),h:["Pour « rouge ou bleue », on additionne les cas favorables : les boules rouges et les boules bleues.",`Cas favorables : ${r} + ${b}. Cas possibles : ${T}.`]}},
+// 79 — Convertir une vitesse (niveau 4)
+()=>{if(R(0,1)){let v=P([2,5,10,15,20,25]);return{q:`Une cycliste roule à ${v} m/s. Quelle est sa vitesse en km/h ?`,a:Math.round(v*36)/10,suf:"km/h",h:["En 1 seconde on parcourt v mètres ; en 1 heure (3 600 s) on parcourt 3 600 × v mètres, soit 3,6 × v kilomètres. Donc 1 m/s = 3,6 km/h.",`Pour passer des m/s aux km/h, multiplie par 3,6 : ${v} × 3,6.`]}}
+ let v=P([18,36,54,72,90,108]);return{q:`Un train roule à ${v} km/h. Quelle est sa vitesse en m/s ?`,a:v/3.6,suf:"m/s",h:["1 m/s = 3,6 km/h. Pour passer des km/h aux m/s, on divise par 3,6.",`Calcule ${v} ÷ 3,6.`]}},
+// 80 — Fonction affine : coefficient directeur (niveau 5)
+()=>{let a=R(-4,6)||3,b=R(-5,8),x1=R(0,3),x2=x1+R(1,3),y1=a*x1+b,y2=a*x2+b,p=v=>v<0?`(${fs(v)})`:v;return{q:`Soit <i>f</i> une fonction affine telle que <b>f(${x1}) = ${fs(y1)}</b> et <b>f(${x2}) = ${fs(y2)}</b>. Calcule son coefficient directeur <i>a</i>.`,pre:"a = ",a:a,h:["Pour une fonction affine, a = (f(x₂) − f(x₁)) ÷ (x₂ − x₁).",`Calcule ${fs(y2)} − ${p(y1)} = ${fs(y2-y1)}, puis divise par ${x2} − ${x1} = ${x2-x1}.`]}},
+// 81 — Taux d'évolution (niveau 5)
+()=>{let c=20*R(2,10),r=P([10,20,25,50]),s=R(0,1),n=Math.round(c*(100+(s?r:-r)))/100,dv=Math.abs(Math.round((n-c)*100)/100);return{q:`Le prix d'un article passe de ${c} € à ${f(n)} €. Quel est le taux ${s?"d'augmentation":"de diminution"} (en %) ?`,a:r,suf:"%",h:["Taux d'évolution = variation ÷ valeur de départ.",`La variation est de ${f(dv)} €. Calcule ${f(dv)} ÷ ${c}, puis multiplie par 100.`]}},
+// 82 — Médiane, effectif pair (niveau 5)
+()=>{let n=P([6,8]),v=Array.from({length:n},()=>R(2,20)),s=[...v].sort((a,b)=>a-b),m=(s[n/2-1]+s[n/2])/2;return{q:`Trouve la médiane de cette série de ${n} valeurs : ${v.join(" ; ")}.`,a:m,h:["Range d'abord les valeurs dans l'ordre croissant.",`Avec ${n} valeurs (effectif pair), la médiane est la moyenne de la ${n/2}e et de la ${n/2+1}e valeur.`]}},
+// 83 — Moyenne : note manquante (niveau 5)
+()=>{let m=R(9,15),x,l;do{x=[R(5,18),R(5,18),R(5,18)];l=4*m-x[0]-x[1]-x[2]}while(l<2||l>20);return{q:`Un élève a obtenu ${x[0]}, ${x[1]} et ${x[2]} à ses trois premiers contrôles. Quelle note doit-il obtenir au 4<sup>e</sup> contrôle pour que sa moyenne soit exactement ${m} ?`,a:l,h:["Moyenne × nombre de notes = somme de toutes les notes.",`La somme des 4 notes doit valoir 4 × ${m} = ${4*m}. Retire-lui la somme des 3 notes déjà connues.`]}},
+// 84 — Deux évolutions successives (niveau 5)
+()=>{let c=100*R(1,9),a=P([10,20,50]);return{q:`Un prix de ${c} € augmente de ${a} %, puis le nouveau prix baisse de ${a} %. Quel est le prix final (en €) ?`,a:Math.round(c*(100+a)*(100-a)/100)/100,suf:"€",h:["Chaque pourcentage s'applique au prix obtenu à l'étape précédente, pas au prix de départ.",`Augmenter de ${a} %, c'est multiplier par ${f(1+a/100)} ; baisser de ${a} %, c'est multiplier par ${f(1-a/100)}.`]}},
+// 85 — Aire d'une figure composée (niveau 3)
+()=>{if(R(0,1)){let L=R(6,12),l=R(4,L-1),c=R(2,l-1);return{q:`Une plaque rectangulaire de ${L} cm sur ${l} cm est percée d'un trou carré de ${c} cm de côté. Calcule l'aire de la plaque (en cm²).`,a:L*l-c*c,h:["Aire de la plaque = aire du rectangle − aire du trou.",`Aire du rectangle : ${L} × ${l}. Aire du trou : ${c} × ${c}.`]}}
+ let a=R(4,10),b=R(3,8),c=R(2,6);return{q:`Un terrain est formé d'un rectangle de ${a} m sur ${b} m et d'un carré de ${c} m de côté, collés l'un à l'autre sans se chevaucher. Calcule l'aire totale du terrain (en m²).`,a:a*b+c*c,h:["Découpe la figure en figures simples, calcule chaque aire, puis additionne.",`Aire du rectangle : ${a} × ${b}. Aire du carré : ${c} × ${c}.`]}},
+// 86 — Réciproque de Pythagore (niveau 4)
+()=>{let[a,b,c]=P(T3),yes=R(0,1);if(!yes)c+=R(1,2);return{q:`Un triangle ABC a pour côtés AB = ${a} cm, AC = ${b} cm et BC = ${c} cm. Ce triangle est-il rectangle ?`,o:["Oui","Non"],t:'c',a:yes?0:1,h:["Réciproque de Pythagore : si BC² = AB² + AC² (BC étant le plus grand côté), alors le triangle est rectangle ; sinon, il ne l'est pas.",`Calcule ${c}² d'un côté, et ${a}² + ${b}² de l'autre, puis compare les deux résultats.`]}},
+// 87 — Trigonométrie : trouver un angle remarquable (niveau 5)
+()=>{let k=R(2,8),w=R(0,2),L=["AB = "+k+" cm et BC = "+(2*k)+" cm","AC = "+k+" cm et BC = "+(2*k)+" cm","AB = AC = "+k+" cm"][w],ang=[60,30,45][w],rule=["cos(B) = côté adjacent ÷ hypoténuse = AB ÷ BC.","sin(B) = côté opposé ÷ hypoténuse = AC ÷ BC.","tan(B) = côté opposé ÷ côté adjacent = AC ÷ AB."][w],rp=[k+"/"+(2*k),k+"/"+(2*k),k+"/"+k][w];return{q:`ABC est un triangle rectangle en A, avec ${L}. Quelle est la mesure de l'angle ABC ?<br><small>On rappelle : cos 60° = 0,5 ; sin 30° = 0,5 ; tan 45° = 1.</small>`,...mc(ang+"°",["30°","45°","60°","90°"]),h:[`Dans le triangle rectangle ABC, l'angle B a pour côté adjacent [AB], pour côté opposé [AC] et pour hypoténuse [BC]. ${rule}`,`Calcule le rapport ${rp}, puis cherche l'angle qui lui correspond parmi les valeurs rappelées.`]}},
+// 88 — Agrandissement et réduction (niveau 5)
+()=>{let t=R(0,3);if(t==0){let k=P([2,3]),A=R(3,12);return{q:`On agrandit une figure : toutes ses longueurs sont multipliées par ${k}. Son aire initiale est ${A} cm². Quelle est sa nouvelle aire (en cm²) ?`,a:A*k*k,h:["Si les longueurs sont multipliées par k, les aires sont multipliées par k².",`k² = ${k} × ${k} = ${k*k}. Multiplie l'aire ${A} par ${k*k}.`]}}
+ if(t==1){let k=P([2,3]),V=R(2,10);return{q:`On agrandit un solide : toutes ses longueurs sont multipliées par ${k}. Son volume initial est ${V} cm³. Quel est son nouveau volume (en cm³) ?`,a:V*k**3,h:["Si les longueurs sont multipliées par k, les volumes sont multipliés par k³.",`k³ = ${k} × ${k} × ${k} = ${k**3}. Multiplie le volume ${V} par ${k**3}.`]}}
+ if(t==2){let A=4*R(2,12);return{q:`On réduit une figure : toutes ses longueurs sont multipliées par 0,5. Son aire initiale est ${A} cm². Quelle est sa nouvelle aire (en cm²) ?`,a:A/4,h:["Si les longueurs sont multipliées par k, les aires sont multipliées par k².",`k² = 0,5 × 0,5 = 0,25. Multiplie l'aire ${A} par 0,25 (ou divise-la par 4).`]}}
+ let V=8*R(2,10);return{q:`On réduit un solide : toutes ses longueurs sont multipliées par 0,5. Son volume initial est ${V} cm³. Quel est son nouveau volume (en cm³) ?`,a:V/8,h:["Si les longueurs sont multipliées par k, les volumes sont multipliés par k³.",`k³ = 0,5 × 0,5 × 0,5 = 0,125. Multiplie le volume ${V} par 0,125 (ou divise-le par 8).`]}},
+// 89 — Réciproque de Thalès (niveau 5)
+()=>{let a=R(2,5),k=R(2,4),c=R(2,6),yes=R(0,1),b=a*k,d=c*k+(yes?0:R(1,2));return{q:`Dans le triangle ABC, M est un point de [AB] et N est un point de [AC]. AM = ${a} cm, AB = ${b} cm, AN = ${c} cm et AC = ${d} cm. Les droites (MN) et (BC) sont-elles parallèles ?`,o:["Oui","Non"],t:'c',a:yes?0:1,h:["Réciproque de Thalès : si AM/AB = AN/AC (points alignés dans le même ordre), alors (MN) et (BC) sont parallèles.",`Compare ${a}/${b} et ${c}/${d} : calcule les deux quotients, ou fais les produits en croix (${a} × ${d} et ${b} × ${c}).`]}},
+// 90 — Programme de calcul à deux étapes (niveau 1)
+()=>{let n=R(2,9),k=R(2,5),m=R(1,9);if(R(0,1))return{q:`Programme de calcul :<br>• Choisir un nombre<br>• Lui ajouter ${m}<br>• Multiplier le résultat par ${k}<br>Quel est le résultat si on choisit ${n} ?`,a:(n+m)*k,h:["Fais les étapes dans l'ordre : ici, l'addition vient avant la multiplication.",`Première étape : ${n} + ${m} = ${n+m}. Multiplie ensuite par ${k}.`]};
+ let r=R(1,Math.min(15,n*k-1));return{q:`Programme de calcul :<br>• Choisir un nombre<br>• Le multiplier par ${k}<br>• Retirer ${r}<br>Quel est le résultat si on choisit ${n} ?`,a:n*k-r,h:["Fais les étapes dans l'ordre, une par une.",`Première étape : ${n} × ${k} = ${n*k}. Retire ensuite ${r}.`]}},
+// 91 — Suivre les variables d'un script (niveau 1)
+()=>{let a=R(2,9),b=R(2,9),w=R(0,1);return{q:`Voici un script :<br>• x ← ${a}<br>• y ← ${b}<br>• x ← x + y<br>• y ← y × 2<br>Quelle est la valeur de <b>${w?"y":"x"}</b> à la fin du script ?`,a:w?b*2:a+b,h:["Le symbole ← signifie « prend la valeur ». Suis le script ligne par ligne en notant x et y.",`Après les deux premières lignes : x = ${a} et y = ${b}. Poursuis avec les lignes suivantes.`]}},
+// 92 — Boucle « répéter » : pas parcourus (niveau 1)
+()=>{let n=R(3,6),d=R(5,20),e=R(2,9);return{q:`Un lutin exécute ce script :<br>• répéter ${n} fois : avancer de ${d} pas<br>• puis avancer de ${e} pas<br>Combien de pas a-t-il parcourus au total ?`,a:n*d+e,h:["La boucle « répéter » exécute plusieurs fois la même instruction : commence par calculer les pas faits dans la boucle.",`${n} × ${d} = ${n*d} pas dans la boucle. N'oublie pas le dernier déplacement.`]}},
+// 93 — Condition « si… sinon » (niveau 1)
+()=>{let t=R(5,15),n=R(1,20),w=P([["Gagné","Perdu"],["Bravo","Dommage"],["Oui","Non"]]);return{q:`Un programme :<br>• demander un nombre <i>n</i><br>• si n &gt; ${t} alors dire « ${w[0]} »<br>• sinon dire « ${w[1]} »<br>Que dit le programme si on entre ${n} ?`,o:w,t:'c',a:n>t?0:1,h:[`Teste la condition : ${n} est-il strictement plus grand que ${t} ?`,"Si la condition est vraie, on exécute « alors » ; sinon, on exécute « sinon »."]}},
+// 94 — Script de tracé : angle de rotation (niveau 1)
+()=>{let[n,nm]=P([[3,"un triangle équilatéral"],[4,"un carré"],[6,"un hexagone régulier"],[5,"un pentagone régulier"]]);return{q:`On veut tracer ${nm} avec ce script :<br>• répéter ${n} fois : avancer de 50 pas, puis tourner de <b>… °</b><br>Quel est l'angle de rotation ?`,a:360/n,suf:"°",h:[`Pour revenir à son point de départ, le lutin fait un tour complet (360°), partagé entre les ${n} sommets.`,`Divise 360 par ${n}.`]}},
+// 95 — Boucle « pour » avec compteur (niveau 2)
+()=>{let n=R(3,6),c=P([1,2,3]);return{q:`Un script :<br>• s ← 0<br>• pour i allant de 1 à ${n} : s ← s + ${c==1?"i":c+" × i"}<br>• afficher s<br>Quelle valeur est affichée ?`,a:c*n*(n+1)/2,h:["La boucle « pour i allant de 1 à n » se répète en donnant à i les valeurs 1, 2, 3… jusqu'à n.",`Écris chaque ajout : ${Array.from({length:n},(_,i)=>c==1?i+1:c+"×"+(i+1)).join(" + ")}. Additionne-les.`]}},
+// 96 — Programme de calcul avec un carré (niveau 2)
+()=>{let n=R(2,9),k=R(1,9),w=R(0,1);return{q:`Programme de calcul :<br>• Choisir un nombre <i>n</i><br>• Calculer son carré<br>• Ajouter ${k}${w?"<br>• Soustraire le nombre de départ":""}<br>Quel est le résultat pour n = ${n} ?`,a:n*n+k-(w?n:0),h:["Le carré de n, c'est n × n (et non n × 2).",`${n}² = ${n*n}. Termine ensuite avec les étapes suivantes, dans l'ordre.`]}},
+// 97 — Boucle « tant que » : doublements (niveau 3)
+()=>{let a=R(1,5),s=P([30,50,100,200]),n=a;while(n<s)n*=2;return{q:`Un script :<br>• n ← ${a}<br>• tant que n &lt; ${s} : n ← n × 2<br>• afficher n<br>Quelle valeur est affichée ?`,a:n,h:["Une boucle « tant que » recommence tant que la condition est vraie et s'arrête dès qu'elle est fausse.",`Écris les valeurs successives de n : ${a}, ${2*a}, ${4*a}… et arrête-toi dès que n est supérieur ou égal à ${s}.`]}},
+// 98 — Script avec tarif (niveau 3)
+()=>{let s=P([2,3,4]),a=P([4,5,6]),b=P([2,3]),n=R(1,s+5);return{q:`Un script calcule le prix d'un parking :<br>• demander la durée <i>n</i> (en heures)<br>• si n ≤ ${s} alors prix ← n × ${a}<br>• sinon prix ← ${s} × ${a} + (n − ${s}) × ${b}<br>Quel est le prix (en €) pour n = ${n} ?`,a:n<=s?n*a:s*a+(n-s)*b,suf:"€",h:[`Teste d'abord la condition n ≤ ${s} pour savoir quelle formule utiliser.`,n<=s?`Ici ${n} ≤ ${s} : prix = ${n} × ${a}.`:`Ici ${n} > ${s} : prix = ${s} × ${a} + (${n} − ${s}) × ${b}.`]}},
+// 99 — Programme de calcul en fonction de x (niveau 3)
+()=>{let k=R(2,6),m=R(1,9),w=R(0,1);return{q:`Programme de calcul :<br>• Choisir un nombre <i>x</i><br>${w?`• Lui ajouter ${m}<br>• Multiplier le résultat par ${k}`:`• Le multiplier par ${k}<br>• Ajouter ${m}`}<br>Écris le résultat en fonction de <i>x</i>.`,t:'e',a:x=>w?k*(x+m):k*x+m,d:w?`${k}(x + ${m})`:`${k}x + ${m}`,h:["Note x le nombre de départ, puis traduis chaque étape du programme par une opération.",w?`« Ajouter ${m} » donne x + ${m}. Pour « multiplier le résultat par ${k} », il faut des parenthèses.`:`« Multiplier par ${k} » donne ${k}x. « Ajouter ${m} » donne ensuite ${k}x + ${m}.`]}},
+// 100 — Boucle, condition et compteur (niveau 4)
+()=>{let N=P([20,24,30,40]),k=P([3,4,5,6,7]);return{q:`Un script :<br>• c ← 0<br>• pour i allant de 1 à ${N} : si i est un multiple de ${k}, alors c ← c + 1<br>• afficher c<br>Quelle valeur est affichée ?`,a:Math.floor(N/k),h:["La variable c est un compteur : elle augmente de 1 chaque fois que la condition est vraie.",`Liste les multiples de ${k} inférieurs ou égaux à ${N} : ${k}, ${2*k}, ${3*k}… Combien y en a-t-il ?`]}},
+// 101 — Script de tracé : longueur du contour (niveau 4)
+()=>{let[n,nm]=P([[3,"un triangle équilatéral"],[4,"un carré"],[5,"un pentagone régulier"],[6,"un hexagone régulier"],[8,"un octogone régulier"]]),c=P([20,30,40,50,60]);return{q:`Un lutin exécute le script :<br>• répéter ${n} fois : avancer de ${c} pas, puis tourner de ${360/n}°<br>Il revient à son point de départ. Quelle est la longueur totale du chemin parcouru (en pas) ?`,a:n*c,suf:"pas",h:[`Le lutin trace ${n} côtés de même longueur : la figure obtenue est ${nm}.`,`Longueur totale = nombre de côtés × longueur d'un côté = ${n} × ${c}.`]}},
+// 102 — Boucle « tant que » : nombre de tours (niveau 4)
+()=>{let a=R(10,40),b=P([5,8,10,12]),o=a+b*R(4,9)+R(1,b-1),s=a,n=0;while(s<o){s+=b;n++}return{q:`Un script :<br>• s ← ${a}<br>• n ← 0<br>• tant que s &lt; ${o} : s ← s + ${b} et n ← n + 1<br>• afficher n<br>Quelle valeur est affichée ?`,a:n,h:[`La boucle continue tant que s est strictement inférieur à ${o} ; n compte le nombre de tours.`,`Il manque ${o-a} à s pour atteindre ${o}, et s augmente de ${b} à chaque tour : combien de tours faut-il pour atteindre ou dépasser ${o} ?`]}},
+// 103 — Script avec condition (niveau 4)
+()=>{let k=R(2,5),m=R(5,20),x=R(0,9),y=k*x-m;return{q:`Un script :<br>• demander un nombre <i>x</i><br>• y ← ${k} × x − ${m}<br>• si y &lt; 0 alors y ← 0<br>• afficher y<br>Quelle valeur est affichée si on entre x = ${x} ?`,a:Math.max(0,y),h:["Suis le script ligne par ligne : la condition « si y < 0 » est testée après le calcul de y.",`y = ${k} × ${x} − ${m} = ${fs(y)}. Cette valeur est-elle strictement inférieure à 0 ?`]}},
+// 104 — Retrouver le nombre de départ (niveau 4)
+()=>{let x=R(2,9),k=R(1,20);return{q:`Programme de calcul :<br>• Choisir un nombre positif<br>• Calculer son carré<br>• Ajouter ${k}<br>Le résultat obtenu est ${x*x+k}. Quel nombre a-t-on choisi au départ ?`,a:x,h:["Remonte le programme à l'envers : fais les opérations inverses en partant du résultat.",`Retire ${k} à ${x*x+k} : tu obtiens un carré. Cherche le nombre positif dont le carré est égal à ce résultat.`]}},
+// 105 — Programme de calcul : forme développée (niveau 5)
+()=>{let a=R(2,6);return{q:`Programme de calcul :<br>• Choisir un nombre <i>x</i><br>• Lui ajouter ${a}<br>• Élever le résultat au carré<br>• Soustraire ${a*a}<br>Écris le résultat sous forme développée et réduite, en fonction de <i>x</i>.`,t:'e',a:x=>x*x+2*a*x,d:`x² + ${2*a}x`,m:/^[^()]*$/,h:[`Traduis le programme : (x + ${a})² − ${a*a}. Rappel : (x + a)² = x² + 2ax + a².`,`(x + ${a})² = x² + ${2*a}x + ${a*a}. Termine en soustrayant ${a*a}.`]}},
+// 106 — Script répété (Syracuse) (niveau 5)
+()=>{let n=P([5,6,7,9,10,12]),k=R(3,5),s=n,tr=[n];for(let i=0;i<k;i++){s=s%2?3*s+1:s/2;tr.push(s)}return{q:`Un script :<br>• n ← ${n}<br>• répéter ${k} fois :<br>&nbsp;&nbsp;&nbsp;si n est pair alors n ← n ÷ 2<br>&nbsp;&nbsp;&nbsp;sinon n ← 3 × n + 1<br>• afficher n<br>Quelle valeur est affichée ?`,a:s,h:["À chaque tour, teste d'abord si n est pair ou impair, puis applique la bonne instruction.",`Premier tour : ${n} est ${n%2?"impair":"pair"}, donc n devient ${tr[1]}. Continue ainsi jusqu'au tour ${k}.`]}},
+// 107 — Boucles imbriquées (niveau 5)
+()=>{if(R(0,1)){let a=R(3,6),b=R(3,6);return{q:`Un script :<br>• pour i allant de 1 à ${a} :<br>&nbsp;&nbsp;&nbsp;pour j allant de 1 à ${b} : tracer un point<br>Combien de points sont tracés en tout ?`,a:a*b,h:[`La boucle intérieure trace ${b} points ; elle est recommencée à chaque tour de la boucle extérieure.`,`${a} tours de la boucle extérieure × ${b} points par tour.`]}}
+ let a=R(4,8);return{q:`Un script :<br>• pour i allant de 1 à ${a} :<br>&nbsp;&nbsp;&nbsp;répéter i fois : tracer un point<br>Combien de points sont tracés en tout ?`,a:a*(a+1)/2,h:["Au tour numéro i, on trace i points : 1 point, puis 2 points, puis 3 points…",`Additionne : 1 + 2 + 3 + … + ${a}.`]}},
+// 108 — Script « tant que » avec soustractions (niveau 5)
+()=>{let[p,q]=P([[12,18],[18,24],[24,36],[20,30],[21,35],[30,45],[28,42],[16,24]]),a=p,b=q;while(a!=b){if(a>b)a-=b;else b-=a}return{q:`Un script :<br>• a ← ${p} et b ← ${q}<br>• tant que a ≠ b :<br>&nbsp;&nbsp;&nbsp;si a &gt; b alors a ← a − b<br>&nbsp;&nbsp;&nbsp;sinon b ← b − a<br>• afficher a<br>Quelle valeur est affichée ?`,a:a,h:["À chaque tour, on remplace le plus grand des deux nombres par la différence : la boucle s'arrête quand a = b.",`Premier tour : ${Math.max(p,q)} − ${Math.min(p,q)} = ${Math.abs(p-q)}. Continue en notant a et b à chaque tour.`]}},
+// 109 — Script répétitif : valeur finale (niveau 5)
+()=>{let a=R(1,4),k=P([2,3]),m=R(1,5),n=R(3,4),u=a,u1=k*a+m;for(let i=0;i<n;i++)u=k*u+m;return{q:`Un script :<br>• u ← ${a}<br>• répéter ${n} fois : u ← ${k} × u + ${m}<br>• afficher u<br>Quelle valeur est affichée ?`,a:u,h:["Fais comme à la main : note la valeur de u après chaque tour de boucle.",`Tour 1 : u = ${k} × ${a} + ${m} = ${u1}. Continue jusqu'au tour ${n}.`]}}
+];
+
+return { Q, X, Y, chk, ans };
+})();
+const EX_TITLES = ["Fraction simple en écriture décimale", "Comparer deux nombres décimaux", "Calculer avec des nombres décimaux", "Prendre une fraction d'un nombre", "Pourcentages simples (50 %, 25 %, 10 %)", "Les carrés de 1 à 12", "Critères de divisibilité", "Double, triple, moitié, successeur…", "Calculer la valeur d'une expression", "Équation x + b = c", "Équation ax = c", "Lire l'abscisse d'un point", "Lire les coordonnées d'un point", "Somme des angles d'un triangle", "Périmètre d'un rectangle", "Aire d'un rectangle", "Reconnaître un solide", "Convertir des longueurs", "Probabilité simple", "Calculer une moyenne", "Fractions et écriture décimale", "Comparer des fractions", "Calculer avec des nombres relatifs", "Simplifier une fraction", "Additionner des fractions", "Fraction d'un nombre", "Calculer un pourcentage", "Écrire un nombre sous plusieurs formes", "Notation scientifique", "Critères de divisibilité (choix)", "Reconnaître une figure d'après son codage", "Simplifier une expression littérale", "Expression avec une puissance", "Développer une expression", "Résoudre ax + b = c", "Droite graduée (demi-graduations)", "Coordonnées avec des nombres négatifs", "Angles complémentaires et supplémentaires", "Convertir aires, volumes, durées…", "Périmètre d'un cercle", "Aire d'un triangle ou d'un disque", "Équation avec des nombres relatifs", "Volume d'un cube ou d'un pavé droit", "Volume d'un cylindre ou d'un prisme", "Pythagore : calculer l'hypoténuse", "Pythagore : calculer un côté", "Thalès : calculer une longueur", "Cosinus : calculer une longueur", "Symétrie axiale", "Symétrie centrale et translation", "Calculer une fréquence", "Moyenne d'une série", "Déterminer une médiane", "Proportionnalité : linéarité", "Reconnaître la proportionnalité", "Pourcentage d'augmentation ou de réduction", "Lire un diagramme en barres", "Factoriser une expression", "Programme de calcul", "Déplacement d'un robot"];
+const EX_CATS = "NNNNNNNNNNNNGGGGGGDDNNNNNNNNNNGNNNNNGGGGGNGGGGGGGGDDDPPPPNAA";
+/* ===== 2. Mémo d'origine ===== */
+const MEMO_ITEMS = [
+  {
+    cat: "Nombres et calculs",
+    title: "Fractions simples en écriture décimale",
+    rule: "À connaître par cœur : 1/2 = 0,5 ; 1/4 = 0,25 ; 3/4 = 0,75 ; 3/2 = 1,5 ; 5/2 = 2,5 ; 1/10 = 0,1 ; 100/100 = 1 ; 7/1 = 7.",
+    example: "Exemple : 3/4 = 3 × 0,25 = 0,75  et  5/2 = 5 ÷ 2 = 2,5."
+  },
+  {
+    cat: "Nombres et calculs",
+    title: "Comparer et calculer avec des décimaux (positifs ou négatifs)",
+    rule: "Pour comparer deux décimaux, on compare d'abord la partie entière, puis le chiffre des dixièmes, puis des centièmes. Avec des négatifs : -5 + 8 = +3.",
+    example: "Exemple : 14,2 > 14,18 car 14,2 = 14,20 et 20 centièmes > 18 centièmes."
+  },
+  {
+    cat: "Nombres et calculs",
+    title: "Simplifier et calculer avec des fractions",
+    rule: "Pour simplifier, on divise le numérateur et le dénominateur par un même nombre. Pour additionner deux fractions de même dénominateur, on additionne les numérateurs.",
+    example: "Exemple : 15/20 = (3×5)/(4×5) = 3/4.  Et  2/7 + 3/7 = 5/7."
+  },
+  {
+    cat: "Nombres et calculs",
+    title: "Prendre une fraction ou un pourcentage d'un nombre",
+    rule: "• Le tiers = diviser par 3 ; le quart = diviser par 4.\n• 50 % = la moitié (÷ 2) ; 25 % = le quart (÷ 4) ; 10 % = diviser par 10 ; 1 % = diviser par 100.",
+    example: "Exemple : Le tiers de 18 est 18 ÷ 3 = 6.  25 % de 40 € = 40 ÷ 4 = 10 €."
+  },
+  {
+    cat: "Nombres et calculs",
+    title: "Écritures multiples d'un même nombre & Notation scientifique",
+    rule: "• Un même nombre peut s'écrire en décimal, fraction ou pourcentage.\n• Notation scientifique : a × 10^n avec 1 ≤ a < 10.",
+    example: "Exemple : 1,2 = 12/10 = 6/5 = 1 + 1/5 = 120 %.  Et  4 500 = 4,5 × 10³."
+  },
+  {
+    cat: "Nombres et calculs",
+    title: "Carrés des entiers (1 à 12) & Critères de divisibilité",
+    rule: "• Carrés : 1²=1, 2²=4, 3²=9, 4²=16, 5²=25, 6²=36, 7²=49, 8²=64, 9²=81, 10²=100, 11²=121, 12²=144.\n• Divisibilité : par 2 (pair), par 5 (finit par 0 ou 5), par 3 ou 9 (somme des chiffres dans la table de 3 ou 9).",
+    example: "Exemple : 9² = 9 × 9 = 81.  63 est divisible par 9 car 6 + 3 = 9."
+  },
+  {
+    cat: "Nombres et calculs",
+    title: "Vocabulaire sur un entier n & Calcul littéral",
+    rule: "Pour un entier n : double = 2n, triple = 3n, moitié = n/2, prédécesseur = n - 1, successeur = n + 1, carré = n².\nDévelopper : k(a + b) = ka + kb. Factoriser : ka + kb = k(a + b).",
+    example: "Exemple : 3(x + 4) = 3x + 12.  Factoriser 5x + 15 = 5(x + 3)."
+  },
+  {
+    cat: "Nombres et calculs",
+    title: "Résoudre une équation simple & Droite graduée",
+    rule: "• Équation ax = c → x = c ÷ a.\n• Équation ax + b = c → ax = c - b puis x = (c - b) ÷ a.\n• Sur une droite graduée, les nombres négatifs sont à gauche de 0.",
+    example: "Exemple : 2x + 5 = 13 → 2x = 8 → x = 8 ÷ 2 = 4."
+  },
+  {
+    cat: "Espace et géométrie",
+    title: "Coordonnées dans un repère orthogonal",
+    rule: "Un point M se repère par (abscisse x ; ordonnée y). On lit toujours l'axe horizontal (x) en premier, puis l'axe vertical (y).",
+    example: "Exemple : Pour M(3 ; 2), on avance de 3 horizontalement et on monte de 2 verticalement."
+  },
+  {
+    cat: "Espace et géométrie",
+    title: "Codages, Angles et Somme des angles d'un triangle",
+    rule: "• Angle droit = 90°, angle plat = 180°, angles opposés par le sommet = égaux.\n• La somme des 3 angles d'un triangle vaut toujours 180°.",
+    example: "Exemple : Si deux angles d'un triangle mesurent 70° et 50°, le 3e vaut 180° - (70° + 50°) = 60°."
+  },
+  {
+    cat: "Espace et géométrie",
+    title: "Conversions d'unités & Solides",
+    rule: "• 1 m = 100 cm ; 1 km = 1 000 m ; 1 kg = 1 000 g ; 1 L = 100 cL = 1 000 mL.\n• Correspondance à connaître : 1 dm³ = 1 L et 1 m³ = 1 000 L.",
+    example: "Exemple : 3,5 m = 350 cm. Un cube de volume 4 dm³ contient exactement 4 Litres."
+  },
+  {
+    cat: "Espace et géométrie",
+    title: "Périmètres, Aires et Volumes",
+    rule: "• Périmètre disque = 2 × π × R. Aire disque = π × R².\n• Aire rectangle = L × l. Aire triangle = (Base × Hauteur) ÷ 2.\n• Volume pavé = L × l × h. Volume prisme ou cylindre = Aire(base) × hauteur.",
+    example: "Exemple : Triangle de base 8 cm et hauteur 5 cm → Aire = (8 × 5) ÷ 2 = 20 cm²."
+  },
+  {
+    cat: "Espace et géométrie",
+    title: "Théorèmes de Pythagore, de Thalès et Cosinus",
+    rule: "• Pythagore (triangle rectangle en A) : BC² = AB² + AC².\n• Thalès ((MN)//(BC)) : AM/AB = AN/AC = MN/BC.\n• Cosinus d'un angle aigu = Côté adjacent / Hypoténuse.",
+    example: "Exemple : Si AB = 4 cm et AC = 3 cm (rectangle en A), alors BC² = 4² + 3² = 16 + 9 = 25 donc BC = 5 cm."
+  },
+  {
+    cat: "Espace et géométrie",
+    title: "Symétrie axiale, Symétrie centrale et Translation",
+    rule: "Ces transformations conservent toutes les longueurs, les mesures d'angles, l'alignement et les aires (la figure ne change pas de taille).",
+    example: "Exemple : L'image d'une figure d'aire 12 cm² par translation a aussi une aire de 12 cm²."
+  },
+  {
+    cat: "Données et fonctions",
+    title: "Probabilités et Fréquences",
+    rule: "• Probabilité = Nombre d'issues favorables / Nombre total d'issues.\n• Fréquence en % = (Effectif ÷ Effectif total) × 100.",
+    example: "Exemple : 6 élèves sur 20 portent des lunettes → Fréquence = 6/20 = 30/100 = 30 %."
+  },
+  {
+    cat: "Données et fonctions",
+    title: "Moyenne et Médiane d'une série statistique",
+    rule: "• Moyenne = Somme de toutes les valeurs ÷ Nombre de valeurs.\n• Médiane : on range d'abord les valeurs dans l'ordre croissant, puis on prend la valeur centrale.",
+    example: "Exemple : Série 14 ; 6 ; 18 ; 9 ; 11 → Triée : 6 ; 9 ; 11 ; 14 ; 18 → Médiane = 11."
+  },
+  {
+    cat: "Données et fonctions",
+    title: "Proportionnalité, Pourcentages d'évolution et Graphiques",
+    rule: "• Pour baisser un prix de 10 %, on calcule 10 % du prix puis on le soustrait.\n• Sur la courbe d'une fonction f, f(x) se lit sur l'axe vertical (ordonnées) à partir de x sur l'axe horizontal.",
+    example: "Exemple : Article à 50 € soldé à -10 % → Remise = 5 €, nouveau prix = 50 - 5 = 45 €."
+  },
+  {
+    cat: "Algorithmique",
+    title: "Programmes de calcul et Scripts de déplacement",
+    rule: "On applique chaque instruction dans l'ordre étape par étape. Pour une boucle « Répéter 4 fois (Avancer, Tourner de 90°) », on obtient un carré.",
+    example: "Exemple : Choisir 3 → Ajouter 4 (3+4=7) → Multiplier par 2 (7×2=14)."
+  }
+];
+
+/* ===== 3. Culture d'origine ===== */
+const FACT_TYPES = {
+  sci:   ["🔬", "Fait scientifique",  "#ccfbf1", "#0f766e", "#14b8a6"],
+  math:  ["🧮", "Le monde des maths", "#e0e7ff", "#4338ca", "#6366f1"],
+  who:   ["👤", "Grands noms",        "#fce7f3", "#be185d", "#ec4899"],
+  quote: ["💬", "Citation",           "#fef3c7", "#b45309", "#f59e0b"],
+  boost: ["💪", "Encouragement",      "#dcfce7", "#166534", "#22c55e"]
+};
+const FACTS = [
+  ["math","N","Le mot « algorithme » vient du nom du savant perse Al-Khwârizmî (IXe siècle). Le mot « algèbre » vient aussi de l'un de ses livres, Al-jabr."],
+  ["math","N","Le zéro est né en Inde : en 628, le mathématicien Brahmagupta a été l'un des premiers à donner des règles pour calculer avec lui."],
+  ["math","N","Tes chiffres « arabes » (0, 1, 2, 3…) viennent d'Inde. Ils sont arrivés en Europe grâce aux savants arabes, puis à Fibonacci, qui les a fait connaître en 1202."],
+  ["math","N","Un « googol » est le nombre 10 puissance 100 (un 1 suivi de 100 zéros). Ce nom a été inventé dans les années 1920 par un enfant de 9 ans, Milton Sirotta."],
+  ["sci","N","La lumière du Soleil met environ 8 minutes pour nous arriver. Le Soleil est à environ 1,5 × 10⁸ km, soit 150 millions de kilomètres."],
+  ["sci","N","Un atome mesure environ 10⁻¹⁰ m. La notation scientifique permet d'écrire aussi bien des nombres minuscules que des nombres géants."],
+  ["sci","N","Une année-lumière, c'est la distance que parcourt la lumière en un an : environ 9,46 × 10¹² km, soit près de 9 460 milliards de kilomètres."],
+  ["math","N","Les Égyptiens de l'Antiquité écrivaient presque toutes leurs fractions comme des sommes de fractions avec 1 au numérateur. Le papyrus Rhind (vers 1650 av. J.-C.) en est la preuve."],
+  ["who","N","On raconte que le jeune Carl Friedrich Gauss a calculé 1 + 2 + 3 + … + 100 en quelques secondes : il a groupé les nombres par paires de somme 101, soit 50 × 101 = 5 050 !","Une légende célèbre sur Gauss"],
+  ["math","N","Les Babyloniens comptaient en base 60, il y a près de 4 000 ans. Nous en avons gardé les 60 minutes d'une heure et les 60 secondes d'une minute."],
+  ["math","N","Le signe « = » a été inventé en 1557 par Robert Recorde, un mathématicien gallois : pour lui, rien n'était plus égal que deux traits parallèles."],
+  ["sci","N","Ton cœur bat environ 100 000 fois par jour, soit plus de 36 millions de battements par an."],
+  ["sci","N","Si on dépliait l'ADN d'une seule de tes cellules, il mesurerait environ 2 mètres de long !"],
+  ["math","N","Les plus grands nombres premiers connus ont plus de 40 millions de chiffres. Ils sont trouvés par ordinateur, grâce à des projets où des volontaires partagent la puissance de leurs machines."],
+  ["sci","N","Le kilogramme a longtemps été défini par un cylindre de platine gardé près de Paris. Depuis 2019, il est défini grâce à une constante de la physique, la constante de Planck."],
+  ["who","N","Au XVIIe siècle, René Descartes a pris l'habitude de noter les inconnues avec les dernières lettres de l'alphabet (x, y, z). C'est pour ça qu'on cherche encore « x » aujourd'hui !"],
+  ["math","N","À Rome, l'empereur Auguste faisait payer une taxe de 1/100 sur certaines ventes : une sorte de « pourcentage » avant l'heure !"],
+  ["sci","N","En 1999, la sonde Mars Climate Orbiter de la NASA s'est perdue à cause d'une confusion d'unités : une équipe utilisait des unités anglo-saxonnes, l'autre des unités métriques. Les conversions, c'est sérieux !"],
+  ["math","G","Selon la tradition, Thalès a mesuré la hauteur d'une pyramide en comparant son ombre à celle d'un bâton. C'est l'idée de ton théorème de Thalès !"],
+  ["math","G","Le théorème de Pythagore était déjà utilisé par les Babyloniens il y a près de 4 000 ans, bien avant Pythagore. La tablette Plimpton 322 en est un témoin."],
+  ["sci","G","Le GPS te localise grâce à la géométrie : ton téléphone calcule sa distance à plusieurs satellites (au moins 4) pour trouver où tu es."],
+  ["sci","G","Vers 240 av. J.-C., Ératosthène a calculé la taille de la Terre en mesurant l'angle de l'ombre d'un bâton à Alexandrie. Son résultat est étonnamment proche de la réalité !"],
+  ["math","G","On pense que les 360° d'un tour complet viennent des Babyloniens. 360 a beaucoup de diviseurs (2, 3, 4, 5, 6, 8, 9, 10, 12…) : c'est pratique pour partager un cercle."],
+  ["sci","G","Les flocons de neige ont presque toujours 6 branches, à cause de la forme hexagonale des cristaux de glace."],
+  ["sci","G","Les abeilles construisent leurs alvéoles en hexagones : c'est la forme qui utilise le moins de cire pour couvrir une surface. Les mathématiciens l'ont prouvé en 1999."],
+  ["math","G","Le mètre est né sous la Révolution française : il a été défini comme la dix-millionième partie de la distance entre le pôle Nord et l'équateur. Delambre et Méchain l'ont mesurée entre 1792 et 1799."],
+  ["sci","G","Aujourd'hui, le mètre est défini grâce à la vitesse de la lumière : c'est la distance parcourue par la lumière en 1/299 792 458 de seconde."],
+  ["who","G","Hipparque, astronome grec du IIe siècle av. J.-C., est considéré comme le père de la trigonométrie (celle du cosinus et du sinus). Il en avait besoin pour étudier les étoiles."],
+  ["who","G","Archimède aurait crié « Eurêka ! » en comprenant, dans son bain, comment mesurer le volume d'une couronne en or. Il a aussi trouvé les formules du volume de la sphère et du cylindre.","Tradition antique"],
+  ["math","G","Pi (π) est le rapport entre le périmètre et le diamètre de n'importe quel cercle. Il vaut environ 3,14159… et ses décimales ne s'arrêtent jamais et ne se répètent pas."],
+  ["sci","G","Le Pi Day se fête le 14 mars (3/14 en écriture américaine). C'est aussi la date de naissance d'Albert Einstein, en 1879."],
+  ["sci","G","La foudre chauffe l'air autour d'elle jusqu'à environ 30 000 °C, bien plus que la surface du Soleil (environ 5 500 °C)."],
+  ["who","G","Euclide a écrit « Les Éléments » vers 300 av. J.-C. : ce livre de géométrie a été étudié pendant plus de 2 000 ans !"],
+  ["math","G","En 1736, Euler a prouvé qu'on ne peut pas traverser les 7 ponts de Königsberg une seule fois chacun. Ce problème est à l'origine de la théorie des graphes, utilisée pour les itinéraires GPS."],
+  ["sci","G","1 litre, c'est 1 dm³ : le volume d'un cube de 10 cm d'arête."],
+  ["who","D","Les probabilités sont nées en 1654 d'échanges de lettres entre Blaise Pascal et Pierre de Fermat, pour résoudre un problème de jeu de hasard."],
+  ["math","D","Au Loto, la probabilité de trouver les 5 bons numéros et le numéro chance est d'environ 1 sur 19 millions. Gagner est vraiment très rare !"],
+  ["who","D","Florence Nightingale, infirmière anglaise, a utilisé des diagrammes colorés pour montrer que la maladie tuait plus de soldats que les combats. Les statistiques ont sauvé des vies !"],
+  ["math","D","Pile ou face : même après 5 « pile » d'affilée, la probabilité d'obtenir pile au tirage suivant reste 1/2. La pièce n'a pas de mémoire !"],
+  ["math","D","La médiane coupe une série en deux groupes de même taille. On l'utilise pour les salaires : quelques très hauts salaires font monter la moyenne, mais pas la médiane."],
+  ["sci","D","Un sondage interroge environ 1 000 personnes pour représenter des millions d'habitants. Cela fonctionne si l'échantillon est choisi au hasard."],
+  ["math","D","La proportionnalité est partout : recettes de cuisine, vitesse, échelle d'une carte… quand une grandeur double, l'autre double aussi."],
+  ["math","D","Sur une carte à l'échelle 1/100 000, 1 cm sur la carte représente 100 000 cm, soit 1 km sur le terrain."],
+  ["sci","D","La suite de Fibonacci (1, 1, 2, 3, 5, 8, 13…) se retrouve dans les spirales des tournesols et des pommes de pin. Chaque nombre est la somme des deux précédents."],
+  ["sci","D","Un guépard peut courir à environ 100 km/h sur de courtes distances, soit près de 28 mètres par seconde !"],
+  ["sci","D","Le corps d'un adulte contient environ 60 % d'eau. Pour une personne de 50 kg, cela fait environ 30 kg d'eau."],
+  ["who","A","En 1843, Ada Lovelace a écrit ce qui est considéré comme le premier programme informatique de l'histoire, pour une machine qui n'a jamais été construite à l'époque."],
+  ["who","A","Margaret Hamilton dirigeait l'équipe qui a écrit les programmes de bord d'Apollo 11, qui ont aidé les astronautes à se poser sur la Lune en 1969."],
+  ["sci","A","En 1947, une équipe a trouvé un papillon de nuit coincé dans un relais de l'ordinateur Harvard Mark II et l'a collé dans son journal. Le mot « bug » existait déjà, mais l'anecdote est restée célèbre !"],
+  ["sci","A","Les robots sur Mars reçoivent leurs instructions de la Terre, mais le signal met plusieurs minutes à arriver. Les ingénieurs écrivent donc des suites d'instructions très précises, comme un programme de calcul."],
+  ["math","A","Un programme de calcul est comme une recette : si les étapes sont dans le bon ordre, on obtient toujours le même résultat. C'est la base de tout algorithme."],
+  ["math","A","Les ordinateurs n'utilisent que deux chiffres : 0 et 1. Ce système binaire a été décrit par Leibniz en 1703."],
+  ["who","A","Alan Turing a imaginé dès 1936 une machine théorique capable d'exécuter n'importe quelle suite d'instructions : l'idée de base de nos ordinateurs."],
+  ["quote","*","« Je n'ai pas de talent particulier, je suis seulement passionnément curieux. »","Albert Einstein, 1952"],
+  ["quote","*","« Je pense, donc je suis. »","René Descartes, 1637"],
+  ["quote","*","« Donnez-moi un point d'appui et je soulèverai le monde. »","Archimède (citation rapportée par Pappus)"],
+  ["quote","*","« Les mathématiques sont la reine des sciences. »","Attribuée à Carl Friedrich Gauss"],
+  ["quote","*","« Rien ne se perd, rien ne se crée, tout se transforme. »","Formule souvent attribuée à Lavoisier"],
+  ["boost","*","Chaque erreur est une information : elle te montre exactement ce qu'il faut revoir. C'est comme ça qu'on progresse !"],
+  ["boost","*","Un automatisme se construit par la répétition : 10 minutes par jour valent mieux qu'une heure une fois par mois."],
+  ["boost","*","Les plus grands mathématiciens se sont trompés des centaines de fois avant de trouver. Continue !"],
+  ["boost","*","À chaque fois que tu t'entraînes, ton cerveau crée de nouvelles connexions. Tu deviens vraiment plus fort(e) !"],
+  ["boost","*","Pas besoin d'être « fort(e) en maths » : il faut surtout s'entraîner régulièrement et ne pas lâcher."],
+  ["boost","*","Relire l'énoncé, utiliser le brouillon, essayer : c'est exactement la méthode des chercheurs. Bravo !"],
+  ["boost","*","Chaque question réussie te rapproche du brevet. Tu avances, continue comme ça !"]
+];
+/* ===== 4. Empreinte SHA-256 (JavaScript natif) ===== */
+function sha256hex(msg) {
+  const bytes = new TextEncoder().encode(msg), len = bytes.length;
+  const K = [], H = [];
+  for (let n = 2, c = 0; c < 64; n++) {
+    let prime = true;
+    for (let d = 2; d * d <= n; d++) if (n % d === 0) { prime = false; break; }
+    if (!prime) continue;
+    if (c < 8) H[c] = (Math.sqrt(n) % 1) * 4294967296 | 0;
+    K[c++] = (Math.cbrt(n) % 1) * 4294967296 | 0;
+  }
+  const total = (((len + 8) >> 6) + 1) * 64, buf = new Uint8Array(total);
+  buf.set(bytes); buf[len] = 0x80;
+  const dv = new DataView(buf.buffer);
+  dv.setUint32(total - 4, (len * 8) >>> 0);
+  dv.setUint32(total - 8, Math.floor(len * 8 / 4294967296));
+  const rr = (x, n) => (x >>> n) | (x << (32 - n));
+  let h = H.slice();
+  for (let off = 0; off < total; off += 64) {
+    const w = new Array(64);
+    for (let i = 0; i < 16; i++) w[i] = dv.getUint32(off + i * 4) | 0;
+    for (let i = 16; i < 64; i++) {
+      const s0 = rr(w[i - 15], 7) ^ rr(w[i - 15], 18) ^ (w[i - 15] >>> 3);
+      const s1 = rr(w[i - 2], 17) ^ rr(w[i - 2], 19) ^ (w[i - 2] >>> 10);
+      w[i] = (w[i - 16] + s0 + w[i - 7] + s1) | 0;
+    }
+    let [a, b, c, d, e, f, g, hh] = h;
+    for (let i = 0; i < 64; i++) {
+      const S1 = rr(e, 6) ^ rr(e, 11) ^ rr(e, 25), ch = (e & f) ^ (~e & g);
+      const t1 = (hh + S1 + ch + K[i] + w[i]) | 0;
+      const S0 = rr(a, 2) ^ rr(a, 13) ^ rr(a, 22), mj = (a & b) ^ (a & c) ^ (b & c);
+      const t2 = (S0 + mj) | 0;
+      hh = g; g = f; f = e; e = (d + t1) | 0; d = c; c = b; b = a; a = (t1 + t2) | 0;
+    }
+    h = h.map((v, i) => (v + [a, b, c, d, e, f, g, hh][i]) | 0);
+  }
+  return h.map(v => (v >>> 0).toString(16).padStart(8, "0")).join("");
+}
+/* ==========================================================================
+   AUTOMATISMES CHALLENGE — cœur de l'application
+   Banque pédagogique : GEN (60 automatismes originaux + 12 ajouts, ids 61-72)
+   Expérience & gamification : reprises de POURCENTAGES CHALLENGE V7
+   ========================================================================== */
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const strip=h=>String(h).replace(/<br>/g,' ').replace(/<[^>]+>/g,'').replace(/&gt;/g,'>').replace(/&lt;/g,'<');
+const tm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const ld=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const shf=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+
+/* ===== Constantes pédagogiques ===== */
+const CL=["#ff8a1f","#2f80ed","#1fa971","#d9482b","#7b4fd6"];
+const DOMS=["Nombres et calculs","Espace et géométrie","Données et fonctions","Algorithmique et programmation"];
+const DIFN=["Facile","Moyen","Difficile"];
+const LV=[
+ {n:"Je maîtrise les bases",e:"🧮",d:"Les bases dans les 4 domaines : calcul mental, mesures, lecture de données, premiers scripts."},
+ {n:"J'applique le cours",e:"🔄",d:"Application directe : équations simples, conversions, proportionnalité, boucles et conditions."},
+ {n:"Je gagne en autonomie",e:"📐",d:"Exercices intermédiaires : fractions, aires et volumes, pourcentages, statistiques, scripts."},
+ {n:"Je résous des problèmes",e:"📊",d:"Exercices plus complexes : Pythagore, Thalès, probabilités, vitesses, scripts avec conditions."},
+ {n:"Je relève le défi du brevet",e:"🎯",d:"Exercices exigeants, préparation approfondie au brevet : équations, trigonométrie, algorithmes."}];
+/* Niveau de progression (1 à 5) des 60 automatismes originaux, dans l'ordre de la banque */
+const L5="11111111"+"222"+"1"+"33333"+"1"+"44"+"1"+"22222"+"4"+"1"+"2"+"1"+"3"+"2222"+"1"+"33333"+"2"+"33333333"+"444"+"4444"+"2"+"55";
+/* Ajouts : [titre, domaine, niveau de progression, difficulté] */
+const EXT=[["Priorités opératoires",0,1,1],["Puissances d'un nombre",0,2,2],["Fonction linéaire : image et antécédent",2,4,2],["Fonction affine : image et antécédent",2,4,3],
+ ["Algorithmique : boucle « répéter »",3,5,2],["Algorithmique : condition « si… sinon »",3,5,2],["Programme de calcul à l'envers",3,5,3],["Problème : prix HT et TTC",0,5,2],
+ ["Problème : vitesse, distance, durée",2,5,3],["Problème : l'échelle et Pythagore",1,5,3],["Problème : échelle d'une carte",2,5,2],["Problème : moyenne pondérée",2,5,3]];
+const REG=EX_TITLES.map((t,i)=>({id:i+1,title:t,dom:{N:0,G:1,D:2,P:2,A:3}[EX_CATS[i]],lv:+L5[i],df:Math.floor(i/20)+1,gen:GEN.Q[i]}))
+ .concat(EXT.map((e,i)=>({id:61+i,title:e[0],dom:e[1],lv:e[2],df:e[3],gen:GEN.X[i],ext:1})));
+const NEWX=[["Équation ax + b = cx + d", 0, 5, 3], ["Additionner deux fractions (dénominateurs différents)", 0, 5, 3], ["Lire un tableau d'effectifs", 2, 1, 1], ["Étendue d'une série", 2, 1, 1], ["Probabilité avec un dé", 2, 2, 1], ["Événement contraire et « ou » en probabilités", 2, 4, 2], ["Convertir une vitesse (km/h et m/s)", 2, 4, 2], ["Fonction affine : coefficient directeur", 2, 5, 3], ["Taux d'évolution en pourcentage", 2, 5, 3], ["Médiane d'une série (effectif pair)", 2, 5, 3], ["Moyenne : trouver la note manquante", 2, 5, 3], ["Deux évolutions successives", 2, 5, 3], ["Aire d'une figure composée", 1, 3, 2], ["Réciproque de Pythagore", 1, 4, 3], ["Trigonométrie : trouver un angle", 1, 5, 3], ["Agrandissement et réduction", 1, 5, 3], ["Réciproque de Thalès", 1, 5, 3], ["Programme de calcul à deux étapes", 3, 1, 1], ["Suivre les variables d'un script", 3, 1, 1], ["Boucle « répéter » : pas parcourus", 3, 1, 1], ["Condition « si… sinon » : que dit le programme ?", 3, 1, 1], ["Script de tracé : angle de rotation", 3, 1, 1], ["Boucle « pour » avec compteur", 3, 2, 2], ["Programme de calcul avec un carré", 3, 2, 2], ["Boucle « tant que » : doublements", 3, 3, 2], ["Script avec tarif (si… sinon)", 3, 3, 2], ["Programme de calcul en fonction de x", 3, 3, 2], ["Boucle, condition et compteur", 3, 4, 2], ["Script de tracé : longueur du contour", 3, 4, 2], ["Boucle « tant que » : nombre de tours", 3, 4, 3], ["Script avec condition (valeur plancher)", 3, 4, 3], ["Retrouver le nombre de départ", 3, 4, 3], ["Programme de calcul : forme développée", 3, 5, 3], ["Script répété : suite de Syracuse", 3, 5, 3], ["Boucles imbriquées : compter les points", 3, 5, 3], ["Script « tant que » : soustractions successives", 3, 5, 3], ["Script répétitif : valeur finale", 3, 5, 3]];
+/* Répartition V2.1 : [domaine, niveau, difficulté] des 72 automatismes d'origine (4 domaines dans chacun des 5 niveaux) */
+const ASG={1:[0,1,1],2:[0,1,1],3:[0,1,1],4:[0,2,1],5:[2,1,1],6:[0,1,1],7:[0,2,1],8:[0,1,1],9:[0,2,2],10:[0,2,1],11:[0,2,1],12:[0,1,1],13:[1,1,1],14:[1,1,1],15:[1,1,1],16:[1,1,1],17:[1,1,1],18:[1,1,1],19:[2,1,1],20:[2,1,1],21:[0,3,2],22:[0,3,2],23:[0,3,2],24:[0,3,2],25:[0,3,2],26:[0,4,2],27:[2,3,2],28:[0,3,2],29:[0,5,3],30:[0,4,2],31:[1,2,1],32:[0,4,2],33:[0,4,3],34:[0,5,3],35:[0,4,3],36:[0,2,2],37:[1,2,2],38:[1,2,1],39:[1,2,2],40:[1,2,2],41:[1,3,2],42:[0,5,3],43:[1,3,2],44:[1,4,3],45:[1,4,2],46:[1,4,3],47:[1,4,2],48:[1,5,3],49:[1,3,2],50:[1,3,2],51:[2,3,2],52:[2,2,2],53:[2,3,2],54:[2,2,2],55:[2,2,1],56:[2,3,2],57:[2,1,1],58:[0,5,3],59:[3,2,1],60:[3,3,2],61:[0,1,1],62:[0,4,3],63:[2,2,1],64:[2,4,3],65:[3,2,1],66:[3,2,1],67:[3,3,2],68:[2,4,2],69:[2,3,2],70:[1,5,3],71:[2,4,2],72:[2,4,3]};
+REG.push(...NEWX.map((e,i)=>({id:73+i,title:e[0],dom:e[1],lv:e[2],df:e[3],gen:GEN.Y[i],ext:1})));
+REG.forEach(m=>{const a=ASG[m.id];if(a){m.dom=a[0];m.lv=a[1];m.df=a[2]}});
+const BYID={};REG.forEach(m=>BYID[m.id]=m);
+const ids=f=>REG.filter(f).map(m=>m.id);
+
+/* ===== Badges (médailles V7) ===== */
+const BD={a:['🌱','Premier pas','Réussir une première question'],c:['✨','Série de 5','5 réussites de suite, du premier coup et sans indice'],b:['🔥','Série de 10','10 réussites de suite, du premier coup et sans indice'],
+ d:['🧮','As du calcul mental','15 réussites au niveau 1'],e:['🔢','Roi des fractions','10 réussites sur les fractions'],f:['📐','Géomètre en herbe','12 réussites en géométrie'],
+ g:['📏','Maître de Pythagore','6 réussites sur Pythagore'],h:['📊','Expert des statistiques','10 réussites en statistiques et probabilités'],i:['💻','Apprenti codeur','8 réussites en algorithmique'],
+ k:['📝','Testeur','Terminer un test sur 20'],j:['🎯','Champion du brevet','15/20 ou plus à un test'],l:['🏆','Expert des automatismes','Valider 40 automatismes différents'],
+ m:['💎','Sans faute','Terminer un défi de 10 questions sans erreur'],n:['📅','Régulier','S’entraîner 3 jours différents'],p:['🥈','Niveau 2 débloqué','Débloquer le niveau 2'],q:['🚀','Niveau 3 débloqué','Débloquer le niveau 3'],
+ r:['🧭','Niveau 4 débloqué','Débloquer le niveau 4'],s:['🧩','Niveau 5 débloqué','Débloquer le niveau 5'],t:['⭐','500 XP','Gagner 500 XP'],u:['👑','Légende du brevet','80 % de réussite ou plus dans chacun des 5 niveaux (10 questions minimum par niveau)']};
+const MDX={a:['bronze','c'],c:['silver','c'],b:['gold','c'],d:['blue','h'],e:['pink','h'],f:['silver','s'],g:['gold','s'],h:['blue','s'],i:['violet','h'],k:['bronze','s'],j:['gold','h'],l:['gold','c'],m:['blue','c'],n:['silver','c'],p:['silver','s'],q:['violet','s'],r:['blue','c'],s:['pink','s'],t:['gold','h'],u:['gold','h']};
+const MD=MDX,RIM={'bronze': '#8f4421', 'silver': '#566684', 'gold': '#b56f0b', 'blue': '#0f6aa8', 'pink': '#b13a77', 'violet': '#5b34a8'},
+SH={c:'<circle cx="60" cy="49" r="25" fill="url(#g-@)" stroke="RIMC" stroke-width="3"/><circle cx="60" cy="49" r="19" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>',
+s:'<path d="M60 21 L83 30 V52 C83 67 71 75 60 80 C49 75 37 67 37 52 V30 Z" fill="url(#g-@)" stroke="RIMC" stroke-width="3" stroke-linejoin="round"/><path d="M60 27 L78 34 V52 C78 63 69 69 60 73 C51 69 42 63 42 52 V34 Z" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>',
+h:'<polygon points="60,21 83,34 83,62 60,75 37,62 37,34" fill="url(#g-@)" stroke="RIMC" stroke-width="3" stroke-linejoin="round"/><polygon points="60,27 78,37 78,59 60,69 42,59 42,37" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>'};
+const WG='<path d="M40 44 C32 26 14 20 3 26 C9 30 9 34 15 36 C12 41 17 45 22 46 C21 51 28 53 34 55 C38 55 41 52 40 44Z" fill="url(#gw)" stroke="#b9c6dc" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 36 C22 36 30 40 36 48 M22 46 C27 46 31 49 34 55" fill="none" stroke="#b9c6dc" stroke-width="1.2" stroke-linecap="round"/>';
+function medal(k,on){const[c,sh]=MD[k]||['gold','c'],b=BD[k];return`<div class="bdg ${on?'on':'off'}" title="${b[1]} — ${b[2]}"><svg viewBox="0 0 120 90" role="img" aria-label="${b[1]}${on?'':' (non obtenu)'}">${WG}<g transform="translate(120 0) scale(-1 1)">${WG}</g>${SH[sh].replace(/@/g,c).replace(/RIMC/g,RIM[c])}<ellipse cx="50" cy="35" rx="11" ry="5" fill="#fff" fill-opacity=".35" transform="rotate(-25 50 35)"/><polygon points="60.0,36.0 63.3,44.5 72.4,45.0 65.3,50.7 67.6,59.5 60.0,54.6 52.4,59.5 54.7,50.7 47.6,45.0 56.7,44.5" fill="#fff" fill-opacity=".55" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" stroke-linejoin="round" transform="translate(0 .8)"/></svg><span class="bdn">${b[0]} ${b[1]}</span></div>`}
+
+/* ===== Sauvegarde versionnée (clé propre à AUTOMATISMES CHALLENGE) ===== */
+const KEY='automatismes_challenge_v1',VER=1;   /* clé conservée volontairement : la progression des élèves de la V1 est reprise telle quelle */
+const DEF=()=>({ver:VER,nom:'',cl:'',xp:0,tot:0,ok:0,st:0,best:0,time:0,un:1,days:[],bd:{},tr:{},ex:{},tests:[],seen:{},errs:[],defis:0,defiPerfect:0,aband:0,tflag:0});
+function load(){let o={};try{o=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}
+ const s=Object.assign(DEF(),o);
+ /* Migrations futures : if((o.ver||0)<2){ ...adapter s... } */
+ if(s.tflag){s.aband=(s.aband||0)+1;s.tflag=0}   // test interrompu (page quittée) : incident conservé
+ s.ver=VER;return s}
+let PROF=false,S=load(),S0=null,P={},T=null,ACT=false,MT=0,SEAL=null,TI=null;
+function save(){if(PROF)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+window.addEventListener('beforeunload',save);
+setInterval(()=>{if(ACT&&!PROF&&!document.hidden){S.time++;if(S.time%10==0)save()}},1000);   // temps d'entraînement
+document.addEventListener('visibilitychange',()=>{if(T&&!T.done&&document.hidden)T.out++});
+
+/* ===== Statistiques ===== */
+const exo=id=>S.ex[id]||(S.ex[id]={n:0,ok:0,v:0,pf:0});
+function agg(f){let n=0,ok=0;REG.forEach(m=>{const e=S.ex[m.id];if(e&&f(m)){n+=e.n;ok+=e.ok}});return{n,ok,p:n?Math.round(ok/n*100):null}}
+function lvStat(k){const L=REG.filter(m=>m.lv==k),v=L.filter(m=>(S.ex[m.id]||{}).v>0).length;return Object.assign({tot:L.length,val:v},agg(m=>m.lv==k))}
+const solved=idl=>idl.reduce((a,i)=>a+((S.ex[i]||{}).v||0),0);
+const legend=()=>[1,2,3,4,5].every(k=>{const s=lvStat(k);return s.n>=10&&s.p>=80});
+const rankOf=x=>["Apprenti","Calculateur","Stratège","Pro des maths","Expert","Maître","Légende"][Math.min(Math.floor(x/150),6)];
+const BR={a:()=>S.tot>=1,c:()=>S.best>=5,b:()=>S.best>=10,d:()=>solved(ids(m=>m.lv==1))>=15,e:()=>solved([1,4,21,22,24,25,26])>=10,f:()=>solved(ids(m=>m.dom==1))>=12,g:()=>solved([45,46,70])>=6,
+ h:()=>solved([19,20,51,52,53,57])>=10,i:()=>solved(ids(m=>m.dom==3))>=8,k:()=>S.tests.length>=1,j:()=>S.tests.some(t=>t.s>=15),l:()=>REG.filter(m=>(S.ex[m.id]||{}).v>0).length>=40,
+ m:()=>S.defiPerfect>=1,n:()=>S.days.length>=3,p:()=>S.un>=2,q:()=>S.un>=3,r:()=>S.un>=4,s:()=>S.un>=5,t:()=>S.xp>=500,u:legend};
+const TRN=k=>k=='tl'?['👑','Trophée Légende du brevet']:['🏆','Trophée niveau '+k+' — '+LV[k-1].n];
+function trOk(k){if(k=='tl')return legend();const s=lvStat(+k);return s.val==s.tot&&s.p>=70}
+function toast(msg,k){const z=$('tz'),t=document.createElement('div');t.className='toast '+(k||'');t.textContent=msg;z.appendChild(t);setTimeout(()=>t.remove(),4200)}
+/* Déblocage des niveaux, badges et trophées : appelé après chaque progression */
+function progress(){
+ for(let k=1;k<5;k++){const s=lvStat(k);if(s.val/s.tot>=.6&&S.un<=k){S.un=k+1;toast('🔓 Niveau '+(k+1)+' débloqué : '+LV[k].n,'lv')}}
+ let d=0;Object.keys(BR).forEach(k=>{if(!S.bd[k]&&BR[k]()){S.bd[k]=1;setTimeout(()=>toast(BD[k][0]+' Nouveau badge : '+BD[k][1],'bd'),400+d*700);d++}});
+ ['1','2','3','4','5','tl'].forEach(k=>{if(!S.tr[k]&&trOk(k)){S.tr[k]=1;setTimeout(()=>toast(TRN(k)[0]+' '+TRN(k)[1]+' obtenu !','lv'),400+d*700);d++}});
+ save();const e=$('xpc');if(e)e.innerHTML=xpH()}
+function xpH(){const l=Math.floor(S.xp/150)+1,i=S.xp%150;return`<b>⭐ ${S.xp} XP</b> · Niveau ${l} · ${rankOf(S.xp)} ${S.st>=2?`<span class="chip wr">🔥 Série ×${S.st}</span>`:''}<div class="bar"><i style="width:${Math.max(2,i/150*100)}%"></i></div><small>${150-i} XP avant le niveau ${l+1}</small>`}
+
+/* ===== Génération d'un exercice (variante aléatoire) ===== */
+function mk(m){const g=m.gen(),qcm=g.t=='c';return{m,g,id:m.id,q:g.q,qcm,ch:qcm?g.o.map(String):null,ans:GEN.ans(g),unit:g.suf||'',pre:g.pre||'',h:[g.h[0],g.h[1]||g.h[0]],svg:g.s||null}}
+const judge=(x,v)=>GEN.chk(x.g,v);
+function vis(x){if(x.svg)return`<div class="vis">${x.svg}</div>`;const mm=x.q.match(/<b>(.*?)<\/b>/)||x.q.match(/<i>(.*?)<\/i>/);
+ return`<div class="vis card"><div class="big">${mm?mm[1].replace(/<[^>]+>/g,''):esc(x.m.title)}</div><small>${DOMS[x.m.dom]}</small></div>`}
+const corr=x=>{const a=x.ans+(x.unit?' '+x.unit:''),h0=x.h[0],h1=x.h[1]!=x.h[0]?x.h[1]:'';return`<div class="cor cs"><b>✅ Correction pas à pas</b><div class="qq">${x.q.replace(/<br>/g,' ')}</div><ol class="stl"><li><b>Je repère la règle.</b> ${h0}</li>${h1?`<li><b>Je calcule avec les nombres de l’énoncé.</b> ${h1}</li>`:''}<li><b>Je conclus.</b> <span class="rsl">${a}</span></li></ol><small>🔎 Vérification : relis la question et contrôle que ${x.qcm?'la proposition choisie correspond bien à l’énoncé':'ton résultat '+a+' répond à ce qui est demandé (unité comprise)'}.</small></div>`};
+function show(h){ACT=false;$('m').innerHTML=(PROF?'<div class="profban">🛠️ <b>MODE PROF actif</b> — rien n’est enregistré dans la progression des élèves <button class="ghost" onclick="profQuit()">Quitter le mode prof</button></div>':'')+h;
+ ['hbm','hbd'].forEach(i=>{const b=$(i);if(b)b.hidden=!!T});scrollTo(0,0)}
+
+/* ===== Accueil ===== */
+function home(){if(PROF)return profHome();
+ const nb=Object.keys(BD).filter(k=>S.bd[k]).length;
+ show(`<div class="screen"><section class="hero"><i class="fl f1">π</i><i class="fl f2">√</i><i class="fl f3">x²</i><i class="fl f4">÷</i>
+ <div class="hl"><svg class="ill" viewBox="0 0 320 150" aria-hidden="true"><rect class="br" x="12" y="70" width="30" height="72" rx="5" fill="#2f80ed"/><rect class="br" x="50" y="48" width="30" height="94" rx="5" fill="#1fa971"/><rect class="br" x="88" y="26" width="30" height="116" rx="5" fill="#ffc933"/><g class="tg"><path d="M150 18h96l26 32-26 32h-96z" fill="#ff8a1f"/><circle cx="164" cy="50" r="6" fill="#fff"/><text x="215" y="59" font-size="22" font-weight="900" fill="#0f2a43" text-anchor="middle">√81 = 9</text></g><g class="cn"><circle cx="262" cy="118" r="24" fill="#ffc933" stroke="#e0a800" stroke-width="4"/><text x="262" y="128" font-size="26" font-weight="900" fill="#0f2a43" text-anchor="middle">π</text></g></svg>
+ <p class="kick">Mathématiques · Préparation au brevet</p><h1 class="title">AUTOMATISMES <span class="ac">CHALLENGE</span></h1><p class="sub">Entraîne-toi, progresse et deviens imbattable en mathématiques !</p><p class="sig">✍️ Créé par <b>@MARIR.A</b></p>
+ <button class="big" onclick="startFree({})">🚀 Commencer</button></div>
+ <div class="panel"><h3>👤 Ma fiche</h3><label class="f">Nom et prénom<input type="text" value="${esc(S.nom)}" onchange="S.nom=this.value;save()" placeholder="DUPONT Léa"></label>
+ <label class="f">Classe<input type="text" value="${esc(S.cl)}" onchange="S.cl=this.value;save()" placeholder="3e Prépa-Métiers"></label>
+ <div id="xpc">${xpH()}</div></div></section>
+ <h2 class="sec">🎯 Mes 5 niveaux de progression</h2><div class="lvls">${LV.map((l,i)=>{const s=lvStat(i+1),ok=S.un>i,pc=Math.round(s.val/s.tot*100);
+ return`<div class="lc ${ok?'':'lock'}"><div class="hd" style="background:${CL[i]}"><span>Niveau ${i+1}</span><i>${l.e}</i></div><div class="bd2"><b>${l.n}</b><small>${l.d}</small>
+ <small>Validés : ${s.val} / ${s.tot} · Réussite : ${s.p==null?'–':s.p+' %'}</small><div class="bar"><i style="width:${pc}%"></i></div>
+ ${ok?`<button style="background:${CL[i]};color:#fff" onclick="startFree({lv:${i+1}})">Jouer ➜</button><button class="ghost" onclick="startDefi(${i+1})">⚡ Défi de 10</button>${i==4?'<button class="navy" onclick="startDefi(0)">🎲 Défi mélangé</button>':''}`:'<small>🔒 Valide 60 % des automatismes du niveau précédent</small>'}</div></div>`}).join('')}</div>
+ <h2 class="sec">🧭 Travailler par domaine</h2><div>${DOMS.map((d,i)=>`<button class="ghost" onclick="startFree({dom:${i}})">${['🔢','📐','📊','💻'][i]} ${d}</button>`).join('')}</div>
+ <div class="two" style="margin-top:16px"><div class="panel"><h2>📝 Test sur 20</h2><p>20 questions mélangées sur les 4 domaines, difficulté progressive, sans indice, sans mémo. Nom verrouillé, bilan avec empreinte à envoyer au professeur.</p>
+ <button class="navy" onclick="testSetup()">Lancer le test</button><button class="ghost" onclick="dash()">📈 Tableau de bord</button><button class="ghost" onclick="memo()">📘 Mémo</button></div>
+ <div class="panel bdpanel"><h2>🏅 Badges <small>${nb} / ${Object.keys(BD).length}</small></h2><div class="bgrid">${Object.keys(BD).map(k=>medal(k,!!S.bd[k])).join('')}</div></div></div></div>`)}
+function menu(){if(T)return toast('Un test est en cours : termine-le ou abandonne-le.');if(PROF)return profHome();home()}
+
+/* ===== Entraînement libre ===== */
+function startFree(f){P={mode:'ent',f:Object.assign({dom:-1,lv:0,df:0},f)};buildList();P.i=Math.max(0,P.list.findIndex(m=>!(S.ex[m.id]||{}).v));play()}
+function buildList(){const f=P.f;P.list=REG.filter(m=>(f.dom<0||m.dom==f.dom)&&(!f.lv||m.lv==f.lv)&&(!f.df||m.df==f.df)&&(PROF||S.un>=m.lv)).sort((a,b)=>a.lv-b.lv||a.df-b.df||a.id-b.id)}
+function resetF(){P.f={dom:-1,lv:0,df:0};buildList();P.i=Math.max(0,P.list.findIndex(m=>!(S.ex[m.id]||{}).v));play()}
+function filtBar(){return`<div class="panel tbn inl"><button class="navy" onclick="goHome()">🏠 Accueil</button><select onchange="fset('dom',this.value)"><option value="-1">Tous les domaines</option>${DOMS.map((d,i)=>`<option value="${i}" ${P.f.dom==i?'selected':''}>${d}</option>`).join('')}</select>\n <select onchange="fset('lv',this.value)"><option value="0">Tous les niveaux</option>${LV.map((l,i)=>`<option value="${i+1}" ${P.f.lv==i+1?'selected':''} ${!PROF&&S.un<=i?'disabled':''}>Niveau ${i+1}</option>`).join('')}</select>\n <select onchange="fset('df',this.value)"><option value="0">Toutes difficultés</option>${DIFN.map((d,i)=>`<option value="${i+1}" ${P.f.df==i+1?'selected':''}>${d}</option>`).join('')}</select>\n <b>Ex. ${P.list.length?P.i+1:0} / ${P.list.length}</b><button class="ghost" onclick="grille()">📋 Grille</button></div>`}
+function emptyList(){const f=P.f,lock=!PROF&&f.lv&&S.un<f.lv;
+ show(`<div class="screen">${filtBar()}<div class="panel" style="text-align:center"><h2>🔍 Aucun exercice pour cette sélection</h2><p>${lock?`Le niveau ${f.lv} n’est pas encore débloqué.`:`Il n’y a pas d’exercice qui réunit à la fois : ${f.dom<0?'tous les domaines':'le domaine « '+DOMS[f.dom]+' »'}, ${f.lv?'le niveau '+f.lv:'tous les niveaux'} et ${f.df?'la difficulté « '+DIFN[f.df-1]+' »':'toutes les difficultés'}.`}</p><p><small>Change un filtre (domaine, niveau ou difficulté) ou réinitialise la sélection.</small></p><button class="big" onclick="resetF()">↺ Réinitialiser les filtres</button></div></div>`)}
+function fset(k,v){P.f[k]=+v;buildList();P.i=0;play()}
+function nav(d){if(!P.list.length)return;P.i=(P.i+d+P.list.length)%P.list.length;play()}
+function grille(){const gd=(P&&P.mode=='ent'&&P.f&&P.f.dom>=0)?P.f.dom:-1,lv=k=>`<h3 style="color:${CL[k-1]}">Niveau ${k} — ${LV[k-1].n}</h3><div class="gr">${REG.filter(m=>m.lv==k&&(gd<0||m.dom==gd)).map(m=>{const e=S.ex[m.id]||{},lk=!PROF&&S.un<k;return`<button class="${lk?'lk':e.pf?'p':e.v?'v':''}" ${lk?'disabled':''} title="${esc(m.title)}" onclick="goEx(${m.id})">${m.id}${e.pf?'★':e.v?'✓':''}</button>`}).join('')}</div>`;
+ const d=document.createElement('div');d.className='mdl';d.id='mdl';d.innerHTML=`<div class="panel"><h2>📋 Choisir un exercice${gd>=0?' — '+DOMS[gd]:''}</h2><small>✓ réussi · ★ réussi sans erreur ni indice · grisé = niveau verrouillé</small>${[1,2,3,4,5].map(lv).join('')}<button class="ghost" onclick="this.closest('.mdl').remove()">Fermer</button></div>`;document.body.appendChild(d)}
+function goEx(id){const m=BYID[id],f0=(P&&P.mode=='ent'&&P.f)?P.f:null;$('mdl')&&$('mdl').remove();P={mode:'ent',f:Object.assign({dom:-1,lv:0,df:0},f0||{})};buildList();let i=P.list.indexOf(m);
+ if(i<0){P.f={dom:f0&&f0.dom==m.dom?f0.dom:-1,lv:0,df:0};buildList();i=P.list.indexOf(m)}
+ if(i<0){P.f={dom:-1,lv:0,df:0};buildList();i=P.list.indexOf(m)}
+ P.i=Math.max(0,i);play()}
+
+/* ===== Défi de 10 questions ===== */
+function startDefi(lv){let pool=REG.filter(m=>(lv?m.lv==lv:S.un>=m.lv)&&(PROF||S.un>=m.lv)),L=[];while(L.length<10)L=L.concat(shf(pool));
+ P={mode:'defi',lv,list:L.slice(0,10),i:0,ok:0,errT:0};play()}
+function defiEnd(){P.fin=1;let b=10,msg='';const perfect=P.errT==0&&P.ok==10;if(!PROF){S.defis++;S.xp+=b;if(perfect){S.xp+=30;S.defiPerfect++}progress()}
+ show(`<div class="screen"><div class="panel pop" style="text-align:center"><div class="note">${P.ok} / 10</div><h2>${perfect?'💎 Défi sans faute !':P.ok>=7?'Beau défi !':'Courage, retente le défi !'}</h2>
+ <p>Erreurs commises : <b>${P.errT}</b></p><p><span class="xpg">+${b} XP bonus défi${perfect?' +30 XP sans erreur':''}</span></p><button class="big" onclick="startDefi(${P.lv})">⚡ Rejouer un défi</button><button class="ghost" onclick="home()">🏠 Accueil</button></div></div>`)}
+
+/* ===== Question (entraînement, défi, test, prof) ===== */
+function play(keep){if(P.mode=='ent'&&!P.list.length)return emptyList();const m=P.mode=='test'?T.qs[T.i]:P.list[P.i],ev=P.mode=='test',df=P.mode=='defi';
+ if(!keep)P.x=mk(m);const x=P.x;P.hn=0;P.hu=0;P.err=0;P.done=0;P.cnt=0;P.sel=null;
+ const c=ev?'#0f2a43':CL[m.lv-1],tools=ev?`<button class="navy" onclick="ck()">${T.i<T.qs.length-1?'Valider et question suivante →':'Valider et terminer le test ✔'}</button>`:
+ `<button onclick="hint()" id="bh">💡 Indice (1/2)</button><button class="green" onclick="ck()">✔ Vérifier</button><button class="ghost" onclick="play()">↻ Autres nombres</button><button class="ghost" onclick="$('sp').hidden=!$('sp').hidden">✏️ Brouillon</button>${P.mode=='ent'?'<button class="ghost" onclick="nav(-1)">◀</button><button class="ghost" onclick="nav(1)">▶</button>':''}<button class="navy" id="bn" hidden onclick="nxt()">Suivant ➜</button>`;
+ const bar=ev?`<div class="panel tbn">🔒 <b>${esc(T.name)}</b> · Question ${T.i+1} / ${T.qs.length} · ⏱ <span id="tt">${tm(Math.round((Date.now()-T.t0)/1000))}</span><div class="bar"><i style="width:${(T.i+1)/T.qs.length*100}%"></i></div><button class="ghost" id="bq" onclick="tquit()">Abandonner le test</button></div>`:
+ df?`<div class="panel tbn"><button class="navy" style="float:right" onclick="goHome()">🏠 Accueil</button>⚡ Défi — question ${P.i+1} / 10 · réussies : ${P.ok} · erreurs : ${P.errT}<div class="bar"><i style="width:${(P.i+1)*10}%"></i></div></div>`:
+ P.mode=='ent'?filtBar():'';
+ show(`<div class="screen">${bar}<div class="qs"><div><div class="panel"><div class="stps"><span class="stp on" id="s1">1 Observe</span><span class="stp" id="s2">2 Réponds</span><span class="stp" id="s3">3 Corrige</span></div>
+ <span class="qtag" style="background:${c}">${ev?'📝 Test':'Niveau '+m.lv}</span> <span class="dif d${m.df}">${DIFN[m.df-1]}</span> <small>${DOMS[m.dom]}</small><h3 style="margin:8px 0 0">${esc(m.title)}</h3>
+ ${vis(x)}<div class="qbox">${x.q}</div>${ansH(x)}<div id="fb"></div><div class="tools">${tools}</div></div></div>
+ <div>${ev?'':`<div class="panel" id="xpc">${xpH()}</div><div class="panel" id="hs" hidden></div><div class="panel" id="sp" hidden><b>✏️ Brouillon</b><textarea class="txa" rows="5" placeholder="Pose tes calculs ici…"></textarea></div><div class="panel" id="fact"></div>`}${PROF?profPanel(x):''}</div></div></div>`);
+ ACT=!PROF;const inp=$('in');if(inp){inp.focus();inp.addEventListener('input',()=>{$('s1').className='stp ok';$('s2').className='stp on'});inp.addEventListener('keydown',e=>{if(e.key=='Enter')ck()})}
+ if(!ev)showFact(m,0)}
+function ansH(x){if(x.qcm)return`<div class="ans">${x.ch.map((c,j)=>`<button class="opt" id="o${j}" onclick="pick(${j})">${c}</button>`).join('')}</div>`;
+ return`<div class="inl">${x.pre?`<b>${x.pre}</b>`:''}<input type="text" class="big" id="in" autocomplete="off" placeholder="Ta réponse" aria-label="Ta réponse"><b>${x.unit}</b></div>
+ <div class="kp">${["x","²","/","(",")",";","−",",","⌫"].map(k=>`<button type="button" onmousedown="event.preventDefault()" onclick="key('${k}')">${k}</button>`).join('')}</div>`}
+function pick(j){if(P.done&&P.mode!='test')return;P.sel=j;document.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel'));$('o'+j).classList.add('sel');$('s1').className='stp ok';$('s2').className='stp on'}
+function key(ch){const i=$('in');if(!i)return;i.focus();const a=i.selectionStart??i.value.length,b=i.selectionEnd??a;
+ if(ch=='⌫'){if(a!=b)i.setRangeText('',a,b,'end');else if(a>0)i.setRangeText('',a-1,a,'end')}else i.setRangeText(ch,a,b,'end');i.dispatchEvent(new Event('input',{bubbles:true}))}
+const fb=h=>{const e=$('fb');if(e)e.innerHTML=h};
+function hint(){if(P.done)return;const x=P.x;P.hu=1;if(P.hn<2)P.hn++;const e=$('hs');e.hidden=false;e.innerHTML='<b>💡 Indices</b>'+x.h.slice(0,P.hn).map((h,i)=>`<div class="cor"><b>Indice ${i+1}.</b> ${h}</div>`).join('');$('bh').textContent=P.hn>=2?'💡 Plus d’indice':'💡 Indice (2/2)'}
+const OKM=["Bravo, bien joué !","Excellent, continue comme ça !","Tu progresses vite !","Exact, quel automatisme !","Parfait, tu maîtrises !"],KOM=["Pas tout à fait, regarde l’indice et réessaie.","Ce n’est pas grave : chaque erreur t’apprend quelque chose.","Courage, relis bien l’énoncé !"];
+const pk=a=>a[rnd(0,a.length-1)];
+function ck(){const x=P.x,ev=P.mode=='test';if(P.done&&!ev)return;let v=P.sel;if(!x.qcm)v=$('in').value.trim();
+ if(v===null||v===''){fb('<div class="cor">✍️ Écris ou choisis d’abord une réponse.</div>');return}
+ const r=judge(x,v),ok=r===1,m=x.m;
+ if(ev){T.hist.push({n:T.i+1,id:m.id,k:ok?'':errType(x,v,r),title:m.title,dom:DOMS[m.dom],mine:(x.qcm?x.ch[v]:v)+(!x.qcm&&x.unit?' '+x.unit:''),exp:x.ans+(x.unit?' '+x.unit:''),ok});T.i++;if(T.i<T.qs.length)play();else testEnd();return}
+ const e=exo(m.id);
+ if(!P.cnt){P.cnt=1;e.n++;S.tot++;if(ok){e.ok++;S.ok++}else S.st=0}
+ if(ok){P.done=1;$('s2').className='stp ok';$('s3').className='stp on';const perfect=!P.err&&!P.hu,fe=!(e.v>0);
+  let g=0,det='';if(!PROF){const base=[0,10,15,20][m.df];g=fe?base:Math.max(3,Math.round(base*.4));det=`${g} réussite`;let tot=g;
+   if(!P.hu){const b=fe?5:2;tot+=b;det+=` + ${b} sans indice`}
+   if(perfect){S.st++;S.best=Math.max(S.best,S.st);if(S.st>=3){const sb=Math.min(S.st-2,5);tot+=sb;det+=` + ${sb} série 🔥`}}else S.st=0;
+   if(!S.days.includes(ld())){S.days.push(ld());tot+=10;det+=' + 10 régularité 📅'}
+   S.xp+=tot;e.v++;if(perfect)e.pf++;g=tot}
+  if(P.mode=='defi'&&!P.err)P.ok++;
+  fb(`<div class="cor" style="background:#e4f7ee;border-color:var(--green)">✔ ${perfect?'Réponse exacte du premier coup et sans indice ★':'Bonne réponse !'} ${pk(OKM)}${PROF?'':` <span class="xpg">+${g} XP</span> <small>(${det})</small>`}</div>`+corr(x));
+  showFact(m,1);const n=$('bn');if(n)n.hidden=false;progress()}
+ else{P.err++;P.errT=(P.errT||0)+1;S.errs.unshift({id:m.id,q:strip(x.q).slice(0,110),mine:String(x.qcm?x.ch[v]:v),ans:x.ans+(x.unit?' '+x.unit:''),k:errType(x,v,r),d:ld()});S.errs=S.errs.slice(0,40);
+  let h=r===2?'✘ Ta valeur est juste, mais ta fraction n’est pas simplifiée : simplifie-la au maximum.':'✘ '+pk(KOM);
+  if(P.err>=1&&P.hn<Math.min(P.err,2)&&r!==2){P.hn=Math.min(P.err,2)-1;hint()}   // retour sur l'erreur : coup de pouce automatique
+  if(P.err>=3){h+=` La réponse attendue était <b>${x.ans}${x.unit?' '+x.unit:''}</b>.`;P.done=1;const n=$('bn');if(n)n.hidden=false;fb(`<div class="cor" style="background:#fdeae6;border-color:var(--red)">${h}</div>`+corr(x))}
+  else fb(`<div class="cor" style="background:#fdeae6;border-color:var(--red)">${h}</div>`);save()}}
+function nxt(){if(P.mode=='defi'){P.i++;P.i>=10?defiEnd():play()}else nav(1)}
+
+/* ===== Culture « Le savais-tu ? » ===== */
+let RF=[];
+function showFact(m,rw){const dom='NGDA'[m.dom];let pool=FACTS.map((_,i)=>i).filter(i=>!RF.includes(i));const r=Math.random();
+ if(rw&&r<.3){const b=pool.filter(i=>['boost','quote'].includes(FACTS[i][0]));if(b.length)pool=b}else if(r<.75){const d=pool.filter(i=>FACTS[i][1]==dom);if(d.length)pool=d}
+ const un=pool.filter(i=>!S.seen[i]);if(un.length&&Math.random()<.85)pool=un;const i=pool[rnd(0,pool.length-1)];RF.push(i);if(RF.length>16)RF.shift();
+ const f=FACTS[i],t=FACT_TYPES[f[0]],e=$('fact');if(!e)return;S.seen[i]=1;
+ e.innerHTML=`<div class="fact" style="border-color:${t[4]};background:${t[2]};color:${t[3]}"><b>${rw?'🎉 Bravo ! Découverte débloquée':'💡 Le savais-tu ?'}</b> <small>${t[0]} ${t[1]}</small><p style="margin:6px 0">${f[2]}</p>${f[3]?`<small>— ${f[3]}</small>`:''}</div><small>🧠 Culture : ${Object.keys(S.seen).length} découverte(s) sur ${FACTS.length}</small> <button class="ghost" onclick="showFact(P.x.m,0)">↻ Autre</button>`}
+
+/* ===== Mode test (/20) ===== */
+const FPS="AUTOMATISMES-CHALLENGE-clé-2026-@MARIR.A",FPA="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+const normName=n=>String(n).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase().replace(/[^A-Z0-9]+/g," ").trim().split(" ").filter(Boolean).sort().join(" ");
+function fpMake(name,score,code,date,trame){const hex=sha256hex(`${FPS}|${normName(name)}|${score}|${code}|${date}|${trame}`);let c='';for(let i=0;i<9;i++)c+=FPA[parseInt(hex.substr(i*2,2),16)%32];return`AC-${c.slice(0,4)}-${c.slice(4)}`}
+function pickTest(){const out=[];[[1,7],[2,7],[3,6]].forEach(([df,n])=>{const by=shf([0,1,2,3]).map(d=>shf(REG.filter(m=>m.df==df&&m.dom==d)));let k=0,g=0;const sel=[];
+ while(sel.length<n&&g++<200){const L=by[k++%4];if(L.length)sel.push(L.shift())}out.push(...shf(sel))});return out}   // 7+7+6, domaines équilibrés, difficulté croissante
+function testSetup(){if(T)return;const p=S.nom.trim().split(/\s+/);
+ show(`<div class="screen"><div class="panel" style="max-width:560px;margin:20px auto"><h2>📝 Test sur 20</h2><ul><li>20 questions, <b>aucun indice</b>, <b>aucun accès au mémo</b>, pas de retour en arrière.</li><li>Ton nom sera <b>verrouillé</b> et figurera sur le bilan avec ton empreinte numérique.</li></ul>
+ <label class="f">Nom<input id="tn" type="text" value="${esc(p[0]||'')}" placeholder="DUPONT"></label><label class="f">Prénom<input id="tp" type="text" value="${esc(p.slice(1).join(' '))}" placeholder="Léa"></label><label class="f">Classe<input id="tc" type="text" value="${esc(S.cl)}"></label><div id="fb"></div>
+ <button class="navy big" onclick="testStart()">Commencer le test</button><button class="ghost" onclick="home()">Annuler</button></div></div>`)}
+function testStart(){const n=$('tn').value.trim(),p=$('tp').value.trim();if(!n||!p){fb('<div class="cor">Renseigne ton nom ET ton prénom pour commencer.</div>');return}
+ let code='';for(let i=0;i<6;i++)code+=FPA[rnd(0,31)];
+ T={nom:n.toUpperCase(),name:p+' '+n.toUpperCase(),cl:$('tc').value.trim(),code,qs:pickTest(),i:0,hist:[],t0:Date.now(),out:0,done:0};
+ if(!PROF){S.nom=n.toUpperCase()+' '+p;S.cl=T.cl;S.tflag=1;save()}
+ P={mode:'test'};clearInterval(TI);TI=setInterval(()=>{const e=$('tt');if(e&&T)e.textContent=tm(Math.round((Date.now()-T.t0)/1000))},1000);play()}
+function tquit(){const b=$('bq');if(b.dataset.c!='1'){b.dataset.c='1';b.textContent='Confirmer l’abandon ?';return}
+ clearInterval(TI);T=null;if(!PROF){S.tflag=0;S.aband=(S.aband||0)+1;save()}home()}
+function testEnd(){clearInterval(TI);T.done=1;const sc=T.hist.filter(h=>h.ok).length,tr=T.hist.map(h=>h.ok?1:0).join(''),date=new Date().toLocaleDateString('fr-FR'),
+ hr=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}),sec=Math.round((Date.now()-T.t0)/1000),fp=fpMake(T.name,sc,T.code,date,tr);
+ const rec={nom:T.nom,name:T.name,cl:T.cl,s:sc,code:T.code,date,hr,sec,fp,tr,hist:T.hist,out:T.out,ab:S.aband||0};let xp=0;
+ if(!PROF){xp=sc*3+(sc>=10?20:0);S.xp+=xp;S.tests.push({d:date,s:sc,code:T.code,fp,t:sec,nm:T.name});S.tflag=0;progress()}
+ rec.xp=xp;T=null;bilan(rec)}
+function bilan(r){LASTB=r;const p=Math.round(r.s/20*100);
+ show(`<div class="screen"><div class="panel" id="bilan"><span class="chip inf">Bilan officiel — AUTOMATISMES CHALLENGE</span><div class="two"><div><h2 id="bn1">${esc(r.name)}</h2><p>${r.cl?'Classe : '+esc(r.cl)+' · ':''}Date : <b>${r.date}</b> à ${r.hr} · Durée : ${tm(r.sec)}</p>
+ <p>Bonnes réponses : <b>${r.s} / 20</b> · Réussite : <b>${p} %</b></p><p>Code de session : <b>${r.code}</b></p><p>Trame : <code>${r.tr}</code></p><p>🔐 Empreinte numérique :<br><b style="font-size:1.4rem;letter-spacing:2px">${r.fp}</b></p></div>
+ <div style="text-align:center"><div class="note">${r.s} / 20</div><p>${r.s>=15?'Excellent travail !':r.s>=10?'Bien joué, continue !':'Courage : reprends le mémo et retravaille les automatismes.'}</p>${r.xp?`<span class="xpg">+${r.xp} XP</span>`:''}</div></div>
+ ${r.out||r.ab?`<p class="chip wr">⚠ Sorties de l’onglet : ${r.out} · tests interrompus avant celui-ci : ${r.ab}</p>`:''}
+ <div style="overflow-x:auto"><table class="t5"><tr><th>#</th><th>Automatisme</th><th>Ta réponse</th><th>Attendu</th><th></th></tr>${r.hist.map(h=>`<tr class="${h.ok?'':'bad'}"><td>${h.n}</td><td>${esc(h.title)}<br><small>${h.dom}</small></td><td>${esc(h.mine)}</td><td>${esc(h.exp)}</td><td>${h.ok?'✔ 1 pt':'✘ 0 pt'}</td></tr>`).join('')}</table></div></div>
+ <div class="panel">📸 <b>Consigne :</b> fais une <b>capture d’écran</b> de l’encadré ci-dessus (nom, note, code de session, empreinte et détail) et envoie-la à ton professeur via l’ENT.<br><button class="green" onclick="dlPNG()">🖼️ Télécharger mon bilan en PNG</button><button onclick="home()">🏠 Accueil</button><div id="pngmsg"></div></div>${bilanAn(r)}</div>`);
+ const el=$('bilan'),h0=el.innerHTML;if(SEAL)SEAL.disconnect();   // protection de l'intégrité du bilan affiché
+ SEAL=new MutationObserver(()=>{SEAL.disconnect();el.innerHTML=h0;el.insertAdjacentHTML('afterbegin','<p class="chip wr">⚠ Modification détectée : le bilan a été restauré.</p>')});SEAL.observe(el,{childList:true,subtree:true,characterData:true,attributes:true})}
+
+/* ===== Outil de vérification (professeur) ===== */
+function verifyScreen(){show(`<div class="screen"><div class="panel" style="max-width:700px;margin:10px auto"><h2>🔐 Vérifier une capture</h2>
+ <p class="chip inf">L’empreinte est calculée dans le navigateur, avec un secret présent dans le fichier : elle détecte les incohérences et complique les falsifications simples, mais ce n’est pas une protection cryptographique inviolable.</p>
+ <label class="f">Nom et prénom (tels qu’affichés)<input id="vn"></label><div class="r2"><label class="f">Bonnes réponses (0-20)<input id="vs" type="number" min="0" max="20"></label><label class="f">Code de session<input id="vc"></label></div>
+ <div class="r2"><label class="f">Date (jj/mm/aaaa)<input id="vd" placeholder="18/11/2026"></label><label class="f">Empreinte<input id="vf" placeholder="AC-XXXX-XXXXX"></label></div>
+ <label class="f">Trame (20 chiffres 0/1, affichée sur le bilan)<input id="vt"></label><label class="f">Liste de classe (un nom par ligne, facultatif)<textarea class="txa" id="vr" rows="3"></textarea></label>
+ <button class="navy" onclick="runVerify()">Vérifier</button><button class="ghost" onclick="profHome()">Retour</button><div id="vres"></div></div></div>`);try{$('vr').value=localStorage.getItem('ac_roster')||''}catch(e){}}
+function runVerify(){const name=$('vn').value.trim(),sr=$('vs').value.trim(),sc=Number(sr),code=$('vc').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,''),date=$('vd').value.trim(),
+ tr=$('vt').value.trim(),fp=$('vf').value.trim().toUpperCase(),out=(k,t,x)=>$('vres').innerHTML=`<div class="cor" style="border-color:${k=='ok'?'var(--green)':k=='ko'?'var(--red)':'var(--yellow)'}"><b>${t}</b><br>${x}</div>`;
+ try{localStorage.setItem('ac_roster',$('vr').value)}catch(e){}
+ if(!name||sr===''||!Number.isInteger(sc)||sc<0||sc>20||!code||!date||!fp||!/^[01]{20}$/.test(tr))return out('warn','Informations incomplètes','Renseigne tous les champs (trame de 20 chiffres 0/1).');
+ if(tr.split('1').length-1!==sc)return out('ko','✘ Incohérence détectée',`La trame contient <b>${tr.split('1').length-1}</b> réussite(s) alors que la note affichée est <b>${sc} / 20</b>.`);
+ if(fpMake(name,sc,code,date,tr)===fp)return out('ok','✔ Capture authentique',`Nom, note, code, date et trame concordent avec l’empreinte <b>${fp}</b>.`);
+ for(let s=0;s<=20;s++)if(s!==sc&&fpMake(name,s,code,date,tr)===fp)return out('ko','✘ Note retouchée',`L’empreinte correspond à ${s} / 20 pour ce nom.`);
+ for(const who of $('vr').value.split('\n').map(x=>x.trim()).filter(Boolean))for(let s=0;s<=20;s++)if(fpMake(who,s,code,date,tr)===fp)return out('ko','✘ Capture d’un camarade',`Cette empreinte appartient à <b>${esc(who)}</b>.`);
+ out('ko','✘ Capture non conforme','Aucune combinaison ne correspond : nom, code, date ou trame modifiés, ou empreinte falsifiée. Vérifie d’abord la recopie.')}
+
+/* ===== Mémo ===== */
+const MC=['c1','c2','c3','c4'],DM={"Nombres et calculs":0,"Espace et géométrie":1,"Données et fonctions":2,"Algorithmique":3};
+const nz=s=>String(s).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
+function memo(){if(T){return toast('Mémo indisponible pendant le test.')}
+ show(`<div class="screen"><div class="panel mm"><div class="mh"><span class="chev"></span><h2>Mémo mathématique</h2></div><div id="mt">${['Tous',...DOMS].map((d,i)=>`<button class="tab ${i==MT?'on':''}" onclick="MT=${i};memo()">${d}</button>`).join('')}</div>
+ <label class="f">🔎 Recherche par mot-clé<input id="mq" oninput="memoR()" placeholder="ex. Pythagore, fraction, médiane…"></label><div class="mg mx" id="mg"></div><button onclick="${P.x?'play(1)':'home()'}">${P.x?'↩ Retour à l’exercice':'🏠 Accueil'}</button> <button class="ghost" onclick="home()">🏠 Accueil</button></div></div>`);memoR()}
+function memoR(){const q=nz($('mq').value.trim());const L=MEMO_ITEMS.map((m,i)=>Object.assign({i,s:MS[i]},m,MX[i]||{})).filter(m=>(!MT||DM[m.cat]==MT-1)&&(!q||nz([m.title,m.rule,m.example,m.cat,(m.f||[]).join(' '),(m.ex||[]).join(' '),(m.er||[]).join(' ')].join(' ')).includes(q)));
+ $('mg').innerHTML=L.length?L.map(m=>`<div class="mc ${MC[DM[m.cat]]}" style="margin-top:18px"><h3>${esc(m.title)}</h3><small>${m.cat}</small><p>${esc(m.rule).replace(/\n/g,'<br>')}</p>${(m.f||[]).map(f=>`<div class="fm">${esc(f)}</div>`).join('')}${m.s?`<div class="vis">${m.s}</div>`:''}<div class="exm"><b>${esc(m.example)}</b>${m.ex?`<ol class="stl">${m.ex.map(e=>`<li>${esc(e)}</li>`).join('')}</ol>`:''}</div>${m.er?`<div class="erb"><b>⚠️ Erreurs fréquentes</b><ul>${m.er.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>`:''}</div>`).join(''):'<p>Aucune fiche ne correspond à cette recherche.</p>'}
+
+/* ===== Tableau de bord ===== */
+function dash(){if(PROF)return profHome();if(T)return toast('Tableau de bord indisponible pendant le test.');
+ const pc=S.tot?Math.round(S.ok/S.tot*100):0,l=Math.floor(S.xp/150)+1,dm=DOMS.map((d,i)=>Object.assign({d,i},agg(m=>m.dom==i))),
+ stt=p=>p==null?['⚪','À découvrir']:p>=80?['✅','Maîtrisé']:p>=60?['🟡','En progrès']:['🔴','À retravailler'],nb=Object.keys(BD).filter(k=>S.bd[k]).length,tk=['1','2','3','4','5','tl'];
+ const bar=(p,c)=>`<div class="bar"><i style="width:${p||0}%${c?';background:'+c:''}"></i></div>`;
+ show(`<div class="screen"><h2 class="sec">📈 Tableau de bord${S.nom?' — '+esc(S.nom):''}</h2>
+ <div class="stats"><div class="sc"><b>${S.tot}</b><span>Questions réalisées</span></div><div class="sc"><b>${S.ok}</b><span>Bonnes réponses (1er essai)</span></div><div class="sc"><b>${pc} %</b><span>Taux de réussite</span></div><div class="sc"><b>${S.xp}</b><span>XP · niveau ${l} · ${rankOf(S.xp)}</span></div><div class="sc"><b>${tm(S.time)}</b><span>Temps d’entraînement</span></div></div>
+ <div class="stats"><div class="sc"><b>🔥 ${S.st} / ${S.best}</b><span>Série actuelle / meilleure</span></div><div class="sc"><b>${nb} / ${Object.keys(BD).length}</b><span>Badges</span></div><div class="sc"><b>${tk.filter(k=>S.tr[k]).length} / 6</b><span>Trophées</span></div><div class="sc"><b>${S.days.length}</b><span>Jours d’entraînement</span></div><div class="sc"><b>${S.tests.length}</b><span>Tests (meilleur : ${S.tests.length?Math.max(...S.tests.map(t=>t.s)):'–'}/20)</span></div></div>
+ <div class="two"><div class="panel"><h3>🎯 Progression dans les 5 niveaux</h3>${LV.map((x,i)=>{const s=lvStat(i+1);return`<div class="rw"><span>${x.e} Niveau ${i+1}${S.un>i?'':' 🔒'}</span>${bar(Math.round(s.val/s.tot*100),CL[i])}<b>${s.val}/${s.tot}</b></div><small>Réussite : ${s.p==null?'–':s.p+' %'} (${s.n} questions)</small>`}).join('')}</div>
+ <div class="panel"><h3>🧭 Domaines</h3>${dm.map(x=>{const t=stt(x.n<5?null:x.p);return`<div class="rw"><span>${x.d}</span>${bar(x.p,x.p>=80?'#1fa971':x.p>=60?'#ffc933':'#d9482b')}<b>${x.p==null?'–':x.p+' %'}</b></div><small>${t[0]} ${t[1]}</small>`}).join('')}
+ <p><b>💪 Points forts :</b> ${dm.filter(x=>x.n>=5&&x.p>=80).map(x=>x.d).join(', ')||'à construire !'}</p><p><b>🔧 À retravailler :</b> ${dm.filter(x=>x.n>=5&&x.p<60).map(x=>x.d).join(', ')||'rien d’urgent'}</p>
+ ${dm.some(x=>x.n>=5&&x.p<60)?`<button onclick="startFree({dom:${dm.find(x=>x.n>=5&&x.p<60).i}})">Retravailler maintenant ➜</button>`:''}</div></div>
+ <div class="panel bdpanel"><h2>🏅 Badges <small>${nb} / ${Object.keys(BD).length}</small></h2><div class="bgrid">${Object.keys(BD).map(k=>medal(k,!!S.bd[k])).join('')}</div></div>
+ <div class="panel"><h3>🏆 Trophées</h3><div class="mast">${tk.map(k=>`<div class="sc tro" style="${S.tr[k]?'':'opacity:.45;filter:grayscale(1)'}"><b>${TRN(k)[0]}</b><span>${TRN(k)[1]}</span></div>`).join('')}</div><small>Trophée de niveau : tous les automatismes du niveau validés et 70 % de réussite.</small></div>
+ ${anaPanel()}
+ <div class="two"><div class="panel"><h3>🔁 Mes dernières erreurs</h3>${S.errs.length?`<table class="t5"><tr><th>Question</th><th>Ma réponse</th><th>Attendu</th></tr>${S.errs.slice(0,6).map(e=>`<tr><td>${esc(e.q)}</td><td>${esc(e.mine)}</td><td>${esc(e.ans)}</td></tr>`).join('')}</table>`:'<p>Aucune erreur enregistrée. 👏</p>'}</div>
+ <div class="panel"><h3>📝 Mes tests</h3>${S.tests.length?`<table class="t5"><tr><th>Date</th><th>Note</th><th>Code</th></tr>${S.tests.slice(-6).reverse().map(t=>`<tr><td>${t.d}</td><td>${t.s} / 20</td><td>${t.code}</td></tr>`).join('')}</table>`:'<p>Aucun test réalisé.</p>'}</div></div>
+ <div class="panel"><button class="ghost" onclick="home()">🏠 Accueil</button> <button class="red" id="br" onclick="resetS()">🗑 Effacer ma progression</button></div></div>`)}
+function resetS(){const b=$('br');if(b.dataset.c!='1'){b.dataset.c='1';b.textContent='⚠ Confirmer l’effacement définitif ?';return}S=DEF();save();home()}
+
+/* ===== Mode professeur ===== */
+const PU='',PW='';   // à modifier par l'enseignant
+function profLogin(){if(PROF)return profHome();if(T)return toast('Test en cours.');show(`<div class="screen"><div class="panel" style="max-width:480px;margin:30px auto"><h2>🔑 MODE PROF</h2><p>Accès réservé à l’enseignant : tous les niveaux, réponses, corrections, outils de vérification. Aucune donnée élève n’est modifiée.</p>
+ <label class="f">Mot de passe<input id="pw" type="password"></label><div id="fb"></div><button class="navy" onclick="profGo()">Entrer</button><button class="ghost" onclick="home()">Annuler</button></div></div>`)}
+function profGo(){if(ProfSite.ok){S0=S;S=DEF();PROF=true;profHome()}else fb('<div class="cor">Identifiants incorrects.</div>')}
+function profQuit(){PROF=false;S=S0;S0=null;T=null;home()}
+function profHome(){T=null;show(`<div class="screen"><h2 class="sec">🛠️ MODE PROF — tous les automatismes</h2><div>
+ <button class="navy" onclick="startFree({})">▶ Parcourir les ${REG.length} automatismes</button><button onclick="autoTest()">🧪 Autotest des générateurs</button><button class="ghost" onclick="verifyScreen()">🔐 Vérifier une capture</button><button class="ghost" onclick="testSetup()">📝 Aperçu du test /20</button><button class="ghost" onclick="memo()">📘 Mémo</button><button class="ghost" onclick="startDefi(0)">⚡ Aperçu d’un défi</button></div>
+ ${[1,2,3,4,5].map(k=>`<h3 style="color:${CL[k-1]}">Niveau ${k} — ${LV[k-1].n}</h3><div class="gr">${REG.filter(m=>m.lv==k).map(m=>`<button title="${esc(m.title)}" onclick="goEx(${m.id})">${m.id}</button>`).join('')}</div>`).join('')}</div>`)}
+function profPanel(x){return`<div class="pbar"><b>🛠️ Commandes PROF</b><br>Exercice n°${x.id}${x.m.ext?' (ajout)':''} · difficulté ${x.m.df}<br><b>Réponse attendue :</b> ${x.ans}${x.unit?' '+x.unit:''}<br><b>Indice 1 :</b> ${x.h[0]}<br><b>Indice 2 :</b> ${x.h[1]}${corr(x)}<button class="navy" onclick="play()">↻ Nouvelle variante</button><button class="ghost" onclick="profHome()">☰ Liste</button></div>`}
+function autoTest(){const rows=REG.map(m=>{let bad=0,ex='';for(let k=0;k<300;k++){let x;try{x=mk(m)}catch(e){bad++;ex='exception';break}const g=x.g;let v,why='';
+  if(x.qcm){v=g.a;if(!(g.a>=0&&g.a<g.o.length)||new Set(g.o.map(String)).size!=g.o.length)why='QCM'}else if(g.t=='t')v=g.a.replace(';',' ; ');else if(g.t=='f'||g.t=='e')v=g.d||g.a;else v=String(GEN.ans(g)).replace(',','.');
+  if(!why&&judge(x,v)!==1)why='réponse refusée';if(!why&&(/undefined|NaN/.test(x.q)||!g.h||!g.h[0]))why='énoncé/indice';if(why){bad++;ex=why;break}}
+  return`<tr class="${bad?'bad':''}"><td>${m.id}</td><td>${esc(m.title)}</td><td>${m.lv}</td><td>${bad?'✘ '+ex:'✔ 300/300'}</td></tr>`});
+ show(`<div class="screen"><div class="panel"><h2>🧪 Autotest : ${REG.length} générateurs × 300 tirages</h2><p>Vérifie que chaque réponse attendue est acceptée, que les QCM sont cohérents et que énoncés et indices existent.</p><div style="overflow-x:auto"><table class="t5"><tr><th>#</th><th>Automatisme</th><th>Niv.</th><th>Résultat</th></tr>${rows.join('')}</table></div><button onclick="profHome()">Retour</button></div></div>`)}
+
+/* ===== V2 : navigation ===== */
+function goHome(){if(P&&P.mode=='defi'&&P.i>0&&!P.fin&&!confirm('Quitter le défi en cours ? Ta progression (XP, badges, séries) est conservée, mais ce défi sera arrêté.'))return;home()}
+
+/* ===== V2 : analyse des erreurs (fondée sur les réponses réellement données) ===== */
+let LASTB=null;
+const ETY={signe:['↕️','Erreur de signe','Écris le signe avant de calculer et revois la règle des signes.'],virgule:['🔢','Virgule ou puissance de 10 mal placée','Vérifie l’ordre de grandeur : ton résultat est-il beaucoup trop grand ou trop petit ?'],proche:['🧮','Étourderie de calcul (résultat proche)','Refais l’opération posée, étape par étape, sur ton brouillon.'],frac:['➗','Fraction non simplifiée','Cherche un diviseur commun au numérateur et au dénominateur.'],inv:['🔀','Abscisse et ordonnée inversées','On lit toujours l’abscisse (axe horizontal) en premier.'],forme:['✏️','Écriture de l’expression','Relis la consigne : développer, factoriser et simplifier n’ont pas le même but.'],choix:['☑️','Mauvais choix de réponse','Relis chaque proposition et élimine celles qui sont impossibles.'],autre:['❓','Méthode à revoir','Relis l’indice et la correction, puis refais un exercice similaire.']};
+function errType(x,v,r){try{if(x.qcm)return'choix';const g=x.g,t=g.t||'n';if(t=='f')return r===2?'frac':'autre';if(t=='e')return'forme';
+ if(t=='t'){const s=String(v).replace(/[()\s]/g,'').replace(/−/g,'-').replace(',',';').split(';');return s.length==2&&s[1]+';'+s[0]==g.a?'inv':'autre'}
+ const a=+g.a,b=parseFloat(String(v).replace(/\s/g,'').replace(',','.').replace('−','-'));if(isNaN(a)||isNaN(b))return'autre';
+ if(a!==0&&b===-a)return'signe';if(a&&b&&[10,100,1000,.1,.01,.001].some(k=>Math.abs(b/a-k)<1e-6))return'virgule';
+ return Math.abs(b-a)<=Math.max(2,Math.abs(a)*.1)?'proche':'autre'}catch(e){return'autre'}}
+const pcol=p=>p>=80?'#1fa971':p>=60?'#ffc933':'#d9482b';
+function anaHtml(dm,ty,wk,title,empty){
+ if(!dm.length)return`<div class="panel"><h3>${title}</h3><p>${empty}</p></div>`;
+ const fo=dm.filter(x=>x.p>=80),fa=dm.filter(x=>x.p<60),tk=Object.keys(ty).sort((a,b)=>ty[b]-ty[a]);
+ return`<div class="panel"><h3>${title}</h3>${dm.map(x=>`<div class="rw"><span>${x.d} <small>(${x.n} q.)</small></span><div class="bar"><i style="width:${x.p}%;background:${pcol(x.p)}"></i></div><b>${x.p} %</b></div>`).join('')}
+ <p><b>💪 Points forts :</b> ${fo.map(x=>x.d).join(', ')||'à construire, continue !'}</p><p><b>🔧 Points à travailler :</b> ${fa.map(x=>x.d).join(', ')||'rien d’urgent'}</p>
+ ${tk.length?`<p><b>🔍 Types d’erreurs les plus fréquents :</b></p><ul>${tk.slice(0,3).map(k=>`<li>${ETY[k][0]} ${ETY[k][1]} (${ty[k]}) — ${ETY[k][2]}</li>`).join('')}</ul>`:''}
+ <p><b>🎯 Recommandation :</b> ${fa.length?`refais quelques exercices en <i>${fa[0].d}</i>, puis relis la fiche du mémo correspondante.`:'garde le rythme : 10 minutes par jour suffisent.'}</p>
+ ${wk.length?`<p><b>🔁 Automatismes à retravailler</b> (nouveaux nombres à chaque fois) :</p>${wk.map(w=>`<button class="ghost" onclick="goEx(${w.m.id})">N°${w.m.id} · ${esc(w.m.title)} (${w.p==null?'à refaire':w.p+' %'})</button>`).join('')}`:''}</div>`}
+function anaPanel(){const dm=DOMS.map((d,i)=>Object.assign({d,i},agg(m=>m.dom==i))).filter(x=>x.n>=3);const ty={};S.errs.forEach(e=>{if(e.k)ty[e.k]=(ty[e.k]||0)+1});
+ const wk=REG.map(m=>{const e=S.ex[m.id]||{n:0,ok:0};return{m,n:e.n,p:e.n?Math.round(e.ok/e.n*100):100}}).filter(w=>w.n>=2&&w.p<70).sort((a,b)=>a.p-b.p||b.n-a.n).slice(0,4);
+ return anaHtml(dm,ty,wk,'🔍 Analyse de mes erreurs','Fais au moins 3 questions dans un domaine : l’analyse sera calculée à partir de tes vraies réponses.')}
+function bilanAn(r){const dm=DOMS.map((d,i)=>{const L=r.hist.filter(h=>h.dom==d);return{d,i,n:L.length,p:L.length?Math.round(L.filter(h=>h.ok).length/L.length*100):0}}).filter(x=>x.n);
+ const ty={};r.hist.forEach(h=>{if(!h.ok&&h.k)ty[h.k]=(ty[h.k]||0)+1});
+ const wk=r.hist.filter(h=>!h.ok&&BYID[h.id]&&(PROF||S.un>=BYID[h.id].lv)).slice(0,5).map(h=>({m:BYID[h.id],p:null}));
+ return anaHtml(dm,ty,wk,'🔍 Analyse de mon test','')}
+
+/* ===== V2 : export PNG du bilan (canvas, sans serveur) ===== */
+function dlPNG(){const r=LASTB,msg=$('pngmsg');if(!r||!msg)return;
+ try{const W=1240,H=1500,k=2,c=document.createElement('canvas');c.width=W*k;c.height=H*k;const g=c.getContext('2d');g.scale(k,k);
+  const F='"Segoe UI",Arial,sans-serif',rr=(x,y,w,h,ra,f,st)=>{g.beginPath();g.moveTo(x+ra,y);g.arcTo(x+w,y,x+w,y+h,ra);g.arcTo(x+w,y+h,x,y+h,ra);g.arcTo(x,y+h,x,y,ra);g.arcTo(x,y,x+w,y,ra);g.closePath();g.fillStyle=f;g.fill();if(st){g.strokeStyle=st;g.lineWidth=3;g.stroke()}},
+  tx=(t,x,y,s,col,w,al)=>{g.font=`${w||400} ${s}px ${F}`;g.fillStyle=col;g.textAlign=al||'left';g.fillText(t,x,y)},
+  wrap=(t,x,y,mw,lh,s,col)=>{let l='';t.split(' ').forEach(w=>{const n=l?l+' '+w:w;tx('',0,0,s,col,600);if(g.measureText(n).width>mw&&l){tx(l,x,y,s,col,600);y+=lh;l=w}else l=n});tx(l,x,y,s,col,600)};
+  const p=Math.round(r.s/20*100),dm=DOMS.map(d=>{const L=r.hist.filter(h=>h.dom==d);return{d,n:L.length,ok:L.filter(h=>h.ok).length}}).filter(x=>x.n);
+  rr(0,0,W,H,0,'#eef3f8');rr(0,0,W,150,0,'#0f2a43');g.beginPath();g.arc(90,75,44,0,7);g.fillStyle='#ff8a1f';g.fill();tx('π',90,98,64,'#0f2a43',900,'center');
+  tx('AUTOMATISMES',160,82,46,'#fff',800);const w1=g.measureText('AUTOMATISMES ').width;tx('CHALLENGE',160+w1,82,46,'#ffc933',800);tx('Bilan du test sur 20',160,125,24,'#dbe7f3',400);
+  rr(50,190,1140,290,24,'#fff',' #d5dee8'.trim());tx(r.name,90,255,42,'#0f2a43',800);tx(r.cl?'Classe : '+r.cl:'Classe : non renseignée',90,305,26,'#5b6b7c',600);tx('Date : '+r.date+' à '+r.hr,90,345,26,'#5b6b7c',600);tx('Durée du test : '+tm(r.sec),90,385,26,'#5b6b7c',600);
+  tx('Code '+r.code+' · Empreinte '+r.fp,90,445,22,'#1b4167',700);tx(r.s+' / 20',1130,370,130,'#ff8a1f',900,'right');
+  [['Bonnes réponses',r.s,'#1fa971'],['Mauvaises réponses',20-r.s,'#d9482b'],['Réussite',p+' %','#2f80ed'],['Durée',tm(r.sec),'#7b4fd6']].forEach((b,i)=>{const x=50+i*291;rr(x,510,267,120,20,'#fff','#d5dee8');tx(String(b[1]),x+133,575,52,b[2],900,'center');tx(b[0],x+133,613,20,'#5b6b7c',600,'center')});
+  tx('Résultats par domaine',50,700,34,'#0f2a43',800);
+  dm.forEach((x,i)=>{const y=730+i*78,q=Math.round(x.ok/x.n*100);rr(50,y,1140,64,16,'#fff','#d5dee8');tx(x.d,76,y+41,24,'#14263a',700);rr(560,y+22,460,20,10,'#e3eaf2');rr(560,y+22,Math.max(20,4.6*q),20,10,pcol(q));tx(x.ok+'/'+x.n+' · '+q+' %',1160,y+41,24,'#0f2a43',800,'right')});
+  const ey=730+dm.length*78+30,msgT=r.s>=16?'Excellent travail ! Tu maîtrises très bien les automatismes. Continue sur ta lancée et prépare le brevet avec confiance.':r.s>=12?'Très bon résultat ! Tu as de solides bases. Retravaille les domaines en orange ou en rouge pour progresser encore.':r.s>=8?'Tu es sur la bonne voie. Chaque erreur t’aide à progresser : reprends le mémo et entraîne-toi un peu chaque jour.':'Ne te décourage pas : les automatismes se construisent par la répétition. Reprends le mémo, entraîne-toi 10 minutes par jour et tu vas progresser vite.';
+  rr(50,ey,1140,200,24,'#fff7e0','#ffc933');tx('💬 Message d’encouragement',80,ey+50,28,'#c76a0c',800);wrap(msgT,80,ey+95,1080,36,26,'#14263a');
+  tx('© 2026 @MARIR.A — Application créée pour la classe de 3e prépa-métiers',W/2,H-40,20,'#5b6b7c',600,'center');
+  const nm=a=>String(a||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]/g,''),fn=(nm(r.nom||r.name)||'ELEVE')+(nm(r.cl)?'_'+nm(r.cl):'')+'.png';
+  const alt=()=>{try{msg.innerHTML='<p class="ko">⚠ Le téléchargement automatique a échoué. Enregistre l’image ci-dessous (clic droit ou appui long), ou fais une capture d’écran du bilan.</p><img alt="Bilan" style="max-width:100%;border:2px solid var(--line);border-radius:12px" src="'+c.toDataURL('image/png')+'">'}catch(e2){msg.innerHTML='<p class="ko">⚠ Image impossible à générer : fais une capture d’écran du bilan.</p>'}};
+  c.toBlob(b=>{if(!b)return alt();try{const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=fn;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);msg.innerHTML='<p class="okp">✔ '+fn+' téléchargé.</p>'}catch(e){alt()}},'image/png')
+ }catch(e){msg.innerHTML='<p class="ko">⚠ Image impossible à générer : fais une capture d’écran du bilan.</p>'}}
+
+/* ===== V2 : mémo enrichi (schémas SVG intégrés, hors connexion) ===== */
+const sv=(h,b)=>`<svg viewBox="0 0 300 ${h}" width="100%" style="max-width:320px" role="img" aria-hidden="true">${b}</svg>`,
+tt=(x,y,t,o='')=>`<text x="${x}" y="${y}" font-size="13" text-anchor="middle" fill="#0f2a43" ${o}>${t}</text>`,
+fbar=(n,d,col,y=20)=>Array.from({length:d},(_,i)=>`<rect x="${10+i*280/d}" y="${y}" width="${280/d}" height="36" fill="${i<n?col:'#fff'}" stroke="#0f2a43" stroke-width="2"/>`).join(''),
+dline=(m,M,pts)=>{const X=v=>20+(v-m)*260/(M-m);let s='<line x1="10" y1="50" x2="290" y2="50" stroke="#0f2a43" stroke-width="2"/>';for(let v=m;v<=M;v++)s+=`<line x1="${X(v)}" y1="45" x2="${X(v)}" y2="55" stroke="#0f2a43"/>`+tt(X(v),72,v<0?'−'+-v:v);return s+pts.map(([v,c])=>`<circle cx="${X(v)}" cy="50" r="6" fill="${c}"/>`).join('')},
+rowb=(y,t,c)=>`<rect x="40" y="${y}" width="220" height="34" rx="9" fill="#fff" stroke="${c}" stroke-width="2"/>`+tt(150,y+22,t,'font-weight="700"'),
+MS={
+0:sv(90,fbar(3,4,'#ff8a1f')+tt(150,82,'3/4 = 3 ÷ 4 = 0,75','font-weight="700"')),
+1:sv(115,dline(-6,6,[[-5,'#d9482b'],[3,'#1fa971']])+'<path d="M42 40 Q128 0 215 40" fill="none" stroke="#ff8a1f" stroke-width="3"/>'+tt(128,20,'+ 8','font-weight="700"')+tt(150,100,'−5 + 8 = +3','font-weight="700"')),
+2:sv(135,fbar(15,20,'#2f80ed',8)+tt(150,62,'15/20')+fbar(3,4,'#2f80ed',72)+tt(150,126,'3/4 : même quantité, écriture simplifiée','font-weight="700"')),
+3:sv(100,fbar(1,4,'#1fa971',12)+tt(150,72,'25 % = 1/4','font-weight="700"')+tt(150,92,'25 % de 40 € = 40 ÷ 4 = 10 €')),
+5:sv(150,Array.from({length:16},(_,i)=>`<rect x="${90+(i%4)*30}" y="${5+Math.floor(i/4)*30}" width="30" height="30" fill="#ffc933" stroke="#0f2a43"/>`).join('')+tt(150,142,'4² = 4 × 4 = 16 carreaux','font-weight="700"')),
+7:sv(160,rowb(8,'2x + 5 = 13','#2f80ed')+rowb(58,'− 5 des deux côtés : 2x = 8','#d9482b')+rowb(108,'÷ 2 des deux côtés : x = 4','#1fa971')),
+8:sv(150,'<line x1="30" y1="125" x2="250" y2="125" stroke="#0f2a43" stroke-width="2"/><line x1="30" y1="125" x2="30" y2="10" stroke="#0f2a43" stroke-width="2"/>'+[1,2,3,4,5].map(i=>tt(30+i*40,140,i)).join('')+[1,2,3].map(i=>tt(20,129-i*40,i)).join('')+'<line x1="150" y1="125" x2="150" y2="45" stroke="#ff8a1f" stroke-dasharray="4"/><line x1="30" y1="45" x2="150" y2="45" stroke="#ff8a1f" stroke-dasharray="4"/><circle cx="150" cy="45" r="6" fill="#d9482b"/>'+tt(185,40,'M(3 ; 2)','font-weight="700"')+tt(150,12,'abscisse → horizontal','font-size="11"')),
+9:sv(135,'<polygon points="40,100 260,100 150,15" fill="#e8f1ff" stroke="#0f2a43" stroke-width="2"/>'+tt(75,95,'70°')+tt(228,95,'50°')+tt(150,45,'60°')+tt(150,125,'70° + 50° + 60° = 180°','font-weight="700"')),
+10:sv(110,['km','hm','dam','m','dm','cm','mm'].map((u,i)=>`<rect x="${10+i*40}" y="30" width="38" height="30" fill="${u=='m'?'#ffc933':'#e3eaf2'}" stroke="#0f2a43"/>`+tt(29+i*40,50,u)).join('')+tt(150,20,'→ chaque case vers la droite : × 10','font-size="12"')+tt(150,85,'3,5 m = 350 cm  (3 cases : × 10 × 10)','font-weight="700"')+tt(150,102,'1 dm³ = 1 L',' font-size="12"')),
+11:sv(125,'<rect x="20" y="20" width="120" height="60" fill="#e8f1ff" stroke="#0f2a43" stroke-width="2"/>'+tt(80,15,'L')+tt(12,54,'l')+tt(80,100,'P = 2 × (L + l)')+tt(80,118,'A = L × l')+'<circle cx="225" cy="50" r="34" fill="#fff7e0" stroke="#0f2a43" stroke-width="2"/><line x1="225" y1="50" x2="259" y2="50" stroke="#d9482b" stroke-width="2"/>'+tt(242,44,'r')+tt(225,100,'P = 2 × π × r')+tt(225,118,'A = π × r²')),
+12:sv(135,'<polygon points="30,110 30,30 110,110" fill="#e8f1ff" stroke="#0f2a43" stroke-width="2"/><path d="M30 98h12v12" fill="none" stroke="#0f2a43"/>'+tt(15,75,'3')+tt(70,126,'4')+tt(82,62,'BC = ?','fill="#d9482b"')+'<text x="140" y="45" font-size="13" fill="#0f2a43">BC² = AB² + AC²</text><text x="140" y="68" font-size="13" fill="#0f2a43">BC² = 3² + 4² = 9 + 16</text><text x="140" y="91" font-size="13" font-weight="700" fill="#127a50">BC² = 25 → BC = 5</text>'),
+13:sv(120,'<line x1="150" y1="5" x2="150" y2="115" stroke="#d9482b" stroke-width="2" stroke-dasharray="6"/><polygon points="50,100 120,100 70,25" fill="#e8f1ff" stroke="#0f2a43" stroke-width="2"/><polygon points="250,100 180,100 230,25" fill="#fff7e0" stroke="#0f2a43" stroke-width="2"/>'+tt(150,0+14,'axe','fill="#d9482b"')),
+14:sv(95,Array.from({length:5},(_,i)=>`<circle cx="${50+i*50}" cy="32" r="18" fill="${i<2?'#d9482b':'#2f80ed'}"/>`).join('')+tt(150,82,'P(rouge) = 2 favorables / 5 possibles = 2/5','font-weight="700"')),
+15:sv(150,[6,9,11,14,18].map((v,i)=>`<rect x="${35+i*48}" y="${115-v*5}" width="34" height="${v*5}" fill="${i==2?'#ff8a1f':'#2f80ed'}"/>`+tt(52+i*48,110-v*5,v)).join('')+'<line x1="25" y1="115" x2="275" y2="115" stroke="#0f2a43"/>'+tt(150,138,'Série rangée : médiane = valeur centrale = 11','font-weight="700"')),
+16:'<table><tr><th>Quantité</th><td>2</td><td>5</td></tr><tr><th>Prix (€)</th><td>6</td><td>15</td></tr></table><small>Coefficient : 6 ÷ 2 = 15 ÷ 5 = 3 → proportionnel</small>'+sv(150,'<line x1="40" y1="130" x2="260" y2="130" stroke="#0f2a43" stroke-width="2"/><line x1="40" y1="130" x2="40" y2="10" stroke="#0f2a43" stroke-width="2"/><line x1="40" y1="130" x2="200" y2="18" stroke="#2f80ed" stroke-width="3"/><line x1="160" y1="130" x2="160" y2="46" stroke="#ff8a1f" stroke-dasharray="4"/><line x1="40" y1="46" x2="160" y2="46" stroke="#ff8a1f" stroke-dasharray="4"/><circle cx="160" cy="46" r="5" fill="#d9482b"/>'+tt(205,45,'f(3) = 6','font-weight="700"')+tt(150,146,'f(x) = 2x : une droite qui passe par l’origine')),
+17:sv(80,[['Choisir 3',10],['+ 4  →  7',108],['× 2  →  14',206]].map(([t,x])=>`<rect x="${x}" y="20" width="84" height="38" rx="9" fill="#e8f1ff" stroke="#2f80ed" stroke-width="2"/>`+tt(x+42,44,t,'font-weight="700"')).join('')+tt(98,44,'›')+tt(196,44,'›'))
+},
+MX=[
+{f:['a/b = a ÷ b'],ex:['3/4 = 3 ÷ 4','1/4 = 0,25 donc 3/4 = 3 × 0,25','3/4 = 0,75'],er:['Écrire 1/2 = 0,2 : la moitié, c’est 0,5.','Écrire 3/4 = 3,4 : une fraction n’est pas un nombre à virgule écrit tel quel.']},
+{f:['Entiers → dixièmes → centièmes'],ex:['Compare 14,2 et 14,18.','Même partie entière : 14.','Dixièmes : 2 > 1, donc 14,2 > 14,18.'],er:['Croire que 14,18 > 14,2 parce que 18 > 2.','Avec −5 + 8 : on avance de 8 vers la droite (on ne s’arrête pas à 5).']},
+{f:['a/b = (a ÷ k)/(b ÷ k)','a/d + b/d = (a + b)/d'],ex:['15/20 : 5 divise 15 et 20.','15 ÷ 5 = 3 et 20 ÷ 5 = 4.','15/20 = 3/4.'],er:['Additionner aussi les dénominateurs : 2/7 + 3/7 = 5/7 (pas 5/14).','S’arrêter trop tôt : 12/16 = 6/8, mais il faut aller jusqu’à 3/4.']},
+{f:['1/n d’un nombre = nombre ÷ n','p % de N = N × p ÷ 100'],ex:['25 % de 40 €.','25 % = le quart : 40 ÷ 4.','25 % de 40 € = 10 €.'],er:['Multiplier au lieu de diviser pour « le tiers de ».','Confondre 10 % (÷ 10) et 1 % (÷ 100).']},
+{f:['a × 10ⁿ avec 1 ≤ a < 10'],ex:['4 500 : on place la virgule après le 4.','4,5 : on a décalé de 3 rangs.','4 500 = 4,5 × 10³.'],er:['Écrire 45 × 10² : a doit être entre 1 et 10.','Compter les rangs dans le mauvais sens.']},
+{f:['n² = n × n','Divisible par 3 ou 9 : somme des chiffres'],ex:['63 est-il divisible par 9 ?','6 + 3 = 9, dans la table de 9.','Oui, 63 = 9 × 7.'],er:['Croire que 7² = 14 : 7² = 7 × 7 = 49.','Critère de 5 : le dernier chiffre est 0 ou 5.']},
+{f:['k(a + b) = ka + kb','ka + kb = k(a + b)'],ex:['Développe 3(x + 4).','3 × x = 3x et 3 × 4 = 12.','3(x + 4) = 3x + 12.'],er:['Oublier de multiplier le 2e terme : 3(x + 4) ≠ 3x + 4.','Se tromper de signe : 2(x − 5) = 2x − 10.']},
+{f:['ax + b = c  ⇒  x = (c − b) ÷ a'],ex:['Résous 2x + 5 = 13.','On retire 5 des deux côtés : 2x = 8.','On divise par 2 : x = 4. Vérif. : 2 × 4 + 5 = 13 ✔'],er:['Retirer 5 d’un seul côté.','Diviser seulement x par 2 au lieu des deux côtés.']},
+{f:['M(abscisse ; ordonnée)'],ex:['Place M(3 ; 2).','On part de O, on avance de 3 vers la droite.','Puis on monte de 2.'],er:['Inverser les deux nombres : (2 ; 3) est un autre point.','Oublier qu’à gauche de O ou en dessous, le nombre est négatif.']},
+{f:['Somme des angles d’un triangle = 180°','Complémentaires : 90° · Supplémentaires : 180°'],ex:['Angles 70° et 50°.','70 + 50 = 120.','180 − 120 = 60° pour le 3e angle.'],er:['Prendre 90° au lieu de 180° pour un triangle.','Oublier de soustraire à 180.']},
+{f:['1 m = 100 cm','1 dm³ = 1 L'],ex:['3,5 m en cm.','1 m = 100 cm.','3,5 × 100 = 350 cm.'],er:['Multiplier par 10 pour des aires : m² → dm² c’est × 100.','Pour les volumes : m³ → dm³ c’est × 1 000.']},
+{f:['P = 2 × (L + l) · A = L × l','A = b × h ÷ 2 · A = π × r²','V = L × l × h · V = aire base × hauteur'],ex:['Triangle : base 8 cm, hauteur 5 cm.','A = 8 × 5 ÷ 2.','A = 20 cm².'],er:['Oublier le ÷ 2 pour le triangle.','Confondre périmètre (cm) et aire (cm²).']},
+{f:['BC² = AB² + AC²','AM/AB = MN/BC','cos B = adjacent ÷ hypoténuse'],ex:['AB = 3 cm, AC = 4 cm (rectangle en A).','BC² = 3² + 4² = 9 + 16 = 25.','BC = 5 cm (car 5² = 25).'],er:['Additionner alors qu’on cherche un côté de l’angle droit : on soustrait.','Oublier la racine carrée à la fin.']},
+{f:['Symétrie axiale : (x ; y) → (−x ; y) pour l’axe des ordonnées','Symétrie centrale en O : (x ; y) → (−x ; −y)'],ex:['A(2 ; 3), symétrique par rapport à O.','On change les deux signes.','A′(−2 ; −3).'],er:['Changer un seul signe pour la symétrie centrale.','Croire que la figure change de taille : les longueurs se conservent.']},
+{f:['P = cas favorables ÷ cas possibles','fréquence = effectif ÷ total'],ex:['Sac : 2 boules rouges sur 5.','Favorables : 2. Possibles : 5.','P(rouge) = 2/5.'],er:['Mettre le total au numérateur.','Oublier de × 100 pour avoir un pourcentage.']},
+{f:['moyenne = somme ÷ nombre de valeurs','médiane = valeur centrale (série rangée)'],ex:['Série : 14 ; 6 ; 18 ; 9 ; 11.','On range : 6 ; 9 ; 11 ; 14 ; 18.','5 valeurs : la 3e est la médiane = 11.'],er:['Prendre la valeur du milieu sans ranger d’abord.','Diviser par un mauvais nombre de valeurs.']},
+{f:['y = k × x (k = coefficient)','Baisse de p % : × (1 − p/100)'],ex:['Article à 50 € soldé de 10 %.','10 % de 50 = 5 €.','Nouveau prix : 50 − 5 = 45 €.'],er:['Retirer 10 € au lieu de 10 %.','Croire qu’un tableau est proportionnel sans vérifier y ÷ x.']},
+{f:['Exécuter les instructions dans l’ordre'],ex:['Choisir 3.','Ajouter 4 → 7.','Multiplier par 2 → 14.'],er:['Changer l’ordre des étapes.','Oublier le nombre de départ quand le programme le redemande.']}
+];
+
+/* ===== Signature de l'auteur (rétablie si supprimée) ===== */
+const SIG="@MARIR.A",NOTICE=`© 2026 ${SIG} — Application créée pour la classe de 3e prépa-métiers. Tous droits réservés. Toute reproduction ou modification sans l’autorisation de l’auteur est interdite.`;
+function sigGuard(){const f=$('sigf');if(!f||f.textContent.trim()!==NOTICE||f.hidden||getComputedStyle(f).display=='none'){if(f)f.remove();const n=document.createElement('footer');n.id='sigf';n.className='foot';n.textContent=NOTICE;document.body.appendChild(n)}}
+new MutationObserver(sigGuard).observe(document.body,{childList:true});setInterval(sigGuard,3000);
+console.log('%c'+SIG+' © 2026 — AUTOMATISMES CHALLENGE','background:#ffc933;padding:3px 10px;border-radius:6px;font-weight:700');
+home();
+
+</script><script>
+/* Mode prof du site : un seul mot de passe, et entrée directe si le mode prof est déjà actif */
+(function () {
+  const entrer = profGo, connexion = profLogin;
+  window.profGo = async function () {
+    const c = document.getElementById("pw");
+    ProfSite.ok = await ProfSite.verifier(c ? c.value : "");
+    if (ProfSite.ok) ProfSite.activer();
+    try { entrer(); } finally { ProfSite.ok = false; }
+  };
+  window.profLogin = function (m) {
+    let enTest = false; try { enTest = !!T && !PROF; } catch (e) {}
+    if (!PROF && !enTest && ProfSite.actif()) { ProfSite.ok = true; try { entrer(); } finally { ProfSite.ok = false; } return; }
+    return connexion(m);
+  };
+  const quitter = profQuit;
+  window.profQuit = function () { ProfSite.quitter(); return quitter.apply(this, arguments); };
+})();
+</script>
+</body></html>

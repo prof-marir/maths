@@ -1,0 +1,215 @@
+/* Comptes élèves du site (Firebase) : connexion, progression sauvegardée en ligne, présence.
+   Chaque page l'inclut ainsi :
+     <script src="compte/firebase.js"></script>
+     <script src="compte/compte.js" data-app="appli-3pm"></script>
+   En mode prof (prof.js), rien n'est demandé ni enregistré. */
+(function () {
+  "use strict";
+  const CONFIG = {
+    apiKey: "AIzaSyA2VWZu-okzMXoxUrABe4LNBlxErARBc0w",
+    authDomain: "maths-lp.firebaseapp.com",
+    projectId: "maths-lp",
+    storageBucket: "maths-lp.firebasestorage.app",
+    messagingSenderId: "537435382853",
+    appId: "1:537435382853:web:8bf902d84ff7bd0b032f2c",
+  };
+  const DOMAINE = "eleves.maths-lp.fr";           // identifiant 3pm-07 → 3pm-07@eleves.maths-lp.fr
+  const PRESENCE_S = 120;                          // présence et temps passé : toutes les 2 min
+  const SYNC_S = 30;                               // progression : envoyée au plus toutes les 30 s si elle a changé
+
+  /* Données de chaque application dans le navigateur (clés localStorage) et leur résumé pour le prof */
+  const APPS = {
+    "appli-3pm": { nom: "Maths 3PM avec Algo", cles: ["maths3pm-eleve", "maths3pm-brouillon", "maths3pm-brouillon-pos"],
+      resume: d => { const s = lireJSON(d["maths3pm-eleve"]); if (!s) return "";
+        const prog = s.prog || {}, ch = Object.keys(prog).length;
+        const ex = Object.values(prog).reduce((n, p) => n + Object.keys((p && p.items) || {}).length, 0);
+        return `${ch} chapitre${ch > 1 ? "s" : ""} commencé${ch > 1 ? "s" : ""} · ${ex} exercice${ex > 1 ? "s" : ""} tenté${ex > 1 ? "s" : ""}`; } },
+    "cap-brevet": { nom: "Cap sur le Brevet", prefixes: ["csb_"],
+      resume: d => { const s = lireJSON(d.csb_v1); return s ? `${s.xp || 0} XP · ${Object.keys(s.st || {}).length} chapitres travaillés` : ""; } },
+    "talents-valmont-1": { nom: "Talents de Valmont 1", cles: ["tdv_v1"],
+      resume: d => { const s = lireJSON(d.tdv_v1); return s ? `${s.xp || 0} XP · ${Object.keys(s.ms || {}).length} missions` : ""; } },
+    "talents-valmont-2": { nom: "Talents de Valmont 2", cles: ["tdv_s2"],
+      resume: d => { const s = lireJSON(d.tdv_s2); return s ? `${s.xp || 0} XP · ${Object.keys(s.ms || {}).length} missions` : ""; } },
+    "automatismes-challenge": { nom: "Automatismes Challenge", cles: ["automatismes_challenge_v1"],
+      resume: d => { const s = lireJSON(d.automatismes_challenge_v1); return s ? `${s.xp || 0} XP · niveau ${s.un || 1} · ${s.ok || 0}/${s.tot || 0} réussies` : ""; } },
+    "pourcentages-challenge": { nom: "Pourcentages Challenge", cles: ["pcc_v1"],
+      resume: d => { const s = lireJSON(d.pcc_v1); return s ? `${s.xp || 0} XP · niveau ${s.un || 1}` : ""; } },
+    "3pm": { nom: "Fiches 3e" }, "1re": { nom: "Fiches 1re" }, "terminale": { nom: "Fiches Terminale" },
+    "accueil": { nom: "Accueil" },
+  };
+
+  const balise = document.currentScript;
+  const APP = (balise && balise.dataset.app) || "accueil";
+  const DEF = APPS[APP] || { nom: APP };
+  const LS = window.localStorage;
+  const lireJSON = t => { try { return JSON.parse(t); } catch (e) { return null; } };
+  const enProf = () => !!(window.ProfSite && ProfSite.actif());
+  const clesDe = def => {
+    if (!def.cles && !def.prefixes) return [];
+    const out = new Set(def.cles || []);
+    for (let i = 0; i < LS.length; i++) { const k = LS.key(i); if ((def.prefixes || []).some(p => k.startsWith(p))) out.add(k); }
+    return [...out];
+  };
+  const instantane = def => { const d = {}; clesDe(def).forEach(k => { const v = LS.getItem(k); if (v != null) d[k] = v; }); return d; };
+  const effacerLocal = def => clesDe(def).forEach(k => LS.removeItem(k));
+  const META = "compte:local";                     // { proprio: uid, maj: { app: horodatage } }
+  const meta = () => lireJSON(LS.getItem(META)) || { proprio: null, maj: {} };
+  const ecrireMeta = m => LS.setItem(META, JSON.stringify(m));
+  const versMail = id => String(id).trim().toLowerCase().replace(/\s+/g, "") + "@" + DOMAINE;
+
+  const app = FB.initializeApp(CONFIG);
+  const auth = FB.getAuth(app);
+  const db = FB.getFirestore(app);
+  let eleve = null, uid = null, pret = false, dernierEnvoi = null, minuteurs = [];
+
+  /* ---------- Interface ---------- */
+  const css = `
+  .cpt-voile{position:fixed;inset:0;z-index:2147483000;background:rgba(253,248,240,.97);display:flex;align-items:center;justify-content:center;padding:20px;font-family:'Poppins',system-ui,-apple-system,sans-serif;color:#1d1b33}
+  .cpt-carte{background:#fff;border:2px solid #7048e8;border-radius:20px;box-shadow:0 8px 0 #ece6ff;padding:28px;width:100%;max-width:400px}
+  .cpt-carte h2{margin:0 0 4px;font-size:1.45rem}.cpt-carte p{margin:0 0 18px;color:#6b6f8a;font-size:.95rem;line-height:1.45}
+  .cpt-carte label{display:block;font-weight:600;font-size:.9rem;margin:12px 0 6px}
+  .cpt-carte input{width:100%;box-sizing:border-box;font:inherit;font-size:1.1rem;padding:12px 14px;border:2px solid #e6e1f0;border-radius:12px}
+  .cpt-carte input:focus{outline:none;border-color:#7048e8}
+  .cpt-err{color:#d6336c;font-size:.9rem;min-height:1.3em;margin:10px 0 4px}
+  .cpt-btn{width:100%;font:600 1.05rem 'Poppins',system-ui,sans-serif;border:0;border-radius:12px;padding:13px;background:#7048e8;color:#fff;cursor:pointer}
+  .cpt-btn[disabled]{opacity:.6}
+  .cpt-prof{display:block;text-align:center;margin-top:16px;font-size:.88rem;color:#6b6f8a;background:none;border:0;cursor:pointer;text-decoration:underline;font-family:inherit}
+  .cpt-puce{position:fixed;left:12px;bottom:12px;z-index:2147482000;font:600 .82rem 'Poppins',system-ui,sans-serif;background:#fff;color:#1d1b33;border:2px solid #7048e8;border-radius:99px;padding:6px 6px 6px 12px;display:flex;gap:8px;align-items:center;box-shadow:0 3px 10px rgba(0,0,0,.08)}
+  .cpt-puce button{font:inherit;border:0;border-radius:99px;background:#ece6ff;color:#7048e8;padding:4px 10px;cursor:pointer}
+  @media print{.cpt-puce,.cpt-voile{display:none!important}}`;
+  function quandPret(f) { if (document.body) f(); else document.addEventListener("DOMContentLoaded", f); }
+  quandPret(() => { const s = document.createElement("style"); s.textContent = css; document.head.appendChild(s); });
+
+  function ecranConnexion(message) {
+    quandPret(() => {
+      if (document.querySelector(".cpt-voile")) return;
+      const v = document.createElement("div");
+      v.className = "cpt-voile";
+      v.innerHTML = `<form class="cpt-carte" autocomplete="on">
+        <h2>👋 Connexion</h2><p>Entre l'identifiant et le mot de passe donnés par ton professeur. Ta progression sera enregistrée.</p>
+        <label for="cpt-id">Identifiant</label><input id="cpt-id" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ex. 3pm-07">
+        <label for="cpt-mdp">Mot de passe</label><input id="cpt-mdp" type="password" autocomplete="current-password">
+        <div class="cpt-err" id="cpt-err">${message || ""}</div>
+        <button class="cpt-btn" type="submit">Se connecter</button>
+        <button class="cpt-prof" type="button" id="cpt-prof">Je suis l'enseignant</button></form>`;
+      document.body.appendChild(v);
+      const f = v.querySelector("form"), err = v.querySelector("#cpt-err"), b = v.querySelector(".cpt-btn");
+      v.querySelector("#cpt-id").focus();
+      v.querySelector("#cpt-prof").onclick = () => {
+        if (APP === "accueil" && document.getElementById("btnProf")) { v.remove(); document.getElementById("btnProf").click(); }
+        else location.href = "index.html";
+      };
+      f.onsubmit = async e => {
+        e.preventDefault();
+        const id = v.querySelector("#cpt-id").value, mdp = v.querySelector("#cpt-mdp").value;
+        if (!id.trim() || !mdp) { err.textContent = "Remplis les deux cases."; return; }
+        b.disabled = true; err.textContent = "";
+        try { await FB.signInWithEmailAndPassword(auth, versMail(id), mdp); }
+        catch (x) {
+          b.disabled = false;
+          err.textContent = /network/i.test(x.code || "") ? "Pas de connexion internet." :
+            /too-many/i.test(x.code || "") ? "Trop d'essais : attends quelques minutes." : "Identifiant ou mot de passe incorrect.";
+        }
+      };
+    });
+  }
+  const fermerConnexion = () => document.querySelectorAll(".cpt-voile").forEach(x => x.remove());
+
+  function puce() {
+    quandPret(() => {
+      document.querySelectorAll(".cpt-puce").forEach(x => x.remove());
+      const p = document.createElement("div");
+      p.className = "cpt-puce";
+      p.innerHTML = `<span>👤 ${esc(eleve.id)}</span><button type="button">Se déconnecter</button>`;
+      p.querySelector("button").onclick = deconnecter;
+      document.body.appendChild(p);
+    });
+  }
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* ---------- Progression : récupération puis envoi ---------- */
+  async function recuperer() {
+    const m = meta();
+    const autreEleve = m.proprio && m.proprio !== uid;
+    if (autreEleve) { Object.values(APPS).forEach(effacerLocal); m.maj = {}; }
+    m.proprio = uid;
+    if (!DEF.cles && !DEF.prefixes) { ecrireMeta(m); return false; }
+    const snap = await FB.getDoc(FB.doc(db, "eleves", uid, "apps", APP));
+    if (snap.exists()) {
+      const c = snap.data(), majCloud = c.majLocal || 0;
+      if (autreEleve || majCloud > (m.maj[APP] || 0)) {
+        effacerLocal(DEF);
+        Object.entries(c.data || {}).forEach(([k, v]) => LS.setItem(k, v));
+        m.maj[APP] = majCloud; ecrireMeta(m);
+        dernierEnvoi = JSON.stringify(c.data || {});
+        return true;                                   // la page doit se recharger pour lire ces données
+      }
+    } else if (autreEleve) { ecrireMeta(m); return true; }
+    ecrireMeta(m);
+    return autreEleve;
+  }
+
+  async function envoyer() {
+    if (!uid || !pret || enProf() || (!DEF.cles && !DEF.prefixes)) return;
+    const d = instantane(DEF), j = JSON.stringify(d);
+    if (j === dernierEnvoi) return;
+    const maintenant = Date.now();
+    let res = ""; try { res = DEF.resume ? DEF.resume(d) : ""; } catch (e) {}
+    try {
+      await FB.setDoc(FB.doc(db, "eleves", uid, "apps", APP), { data: d, majLocal: maintenant, maj: FB.serverTimestamp() });
+      await FB.updateDoc(FB.doc(db, "eleves", uid), { [`apps.${APP}.maj`]: FB.serverTimestamp(), [`apps.${APP}.resume`]: res });
+      dernierEnvoi = j;
+      const m = meta(); m.maj[APP] = maintenant; ecrireMeta(m);
+    } catch (e) { console.warn("Compte : envoi impossible", e); }
+  }
+
+  async function presence(ajouterTemps) {
+    if (!uid || enProf()) return;
+    const maj = { vu: FB.serverTimestamp(), app: APP, page: document.title.slice(0, 80) };
+    if (ajouterTemps && APP !== "accueil") maj[`apps.${APP}.temps`] = FB.increment(PRESENCE_S);
+    try { await FB.updateDoc(FB.doc(db, "eleves", uid), maj); } catch (e) { console.warn("Compte : présence impossible", e); }
+  }
+
+  async function deconnecter() {
+    await envoyer();
+    try { await FB.updateDoc(FB.doc(db, "eleves", uid), { vu: FB.serverTimestamp(), app: "", page: "" }); } catch (e) {}
+    Object.values(APPS).forEach(effacerLocal);
+    LS.removeItem(META);
+    await FB.signOut(auth);
+    location.reload();
+  }
+
+  /* ---------- Démarrage ---------- */
+  FB.onAuthStateChanged(auth, async u => {
+    minuteurs.forEach(clearInterval); minuteurs = [];
+    if (!u) { uid = eleve = null; if (!enProf()) ecranConnexion(); return; }
+    if (u.email && !u.email.endsWith("@" + DOMAINE)) return;   // compte enseignant (tableau de bord) : rien à faire ici
+    uid = u.uid;
+    let fiche;
+    try { fiche = await FB.getDoc(FB.doc(db, "eleves", uid)); }
+    catch (e) { console.warn("Compte : lecture impossible", e); fermerConnexion(); return; }
+    if (!fiche.exists() || fiche.data().actif === false) {
+      await FB.signOut(auth);
+      ecranConnexion(fiche.exists() ? "Ce compte est désactivé : vois avec ton professeur." : "Ce compte n'est pas encore prêt : vois avec ton professeur.");
+      return;
+    }
+    eleve = Object.assign({ id: u.email.split("@")[0] }, fiche.data());
+    if (enProf()) return;
+    try {
+      if (await recuperer() && !sessionStorage.getItem("cpt-recharge")) {
+        sessionStorage.setItem("cpt-recharge", "1"); location.reload(); return;
+      }
+    } catch (e) { console.warn("Compte : récupération impossible", e); }
+    sessionStorage.removeItem("cpt-recharge");
+    if (dernierEnvoi === null) dernierEnvoi = "";
+    pret = true;
+    fermerConnexion(); puce();
+    presence(false); envoyer();
+    minuteurs.push(setInterval(() => { if (document.visibilityState === "visible") presence(true); }, PRESENCE_S * 1000));
+    minuteurs.push(setInterval(envoyer, SYNC_S * 1000));
+  });
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") envoyer(); });
+  window.addEventListener("pagehide", envoyer);
+
+  window.Compte = { eleve: () => eleve, deconnecter, envoyer, APPS };
+})();

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tableau de bord prof</title>
+<script src="prof.js"></script>
+<script src="compte/firebase.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --fond: #fdf8f0; --texte: #1d1b33; --doux: #6b6f8a; --bord: #e6e1f0; --violet: #7048e8; --violet-l: #ece6ff; --vert: #2f9e44; --rose: #d6336c; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font-family: 'Poppins', system-ui, -apple-system, sans-serif; }
+  header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 18px 24px; border-bottom: 1px solid var(--bord); background: #fff; position: sticky; top: 0; z-index: 5; }
+  header h1 { font-size: 1.25rem; margin: 0; flex: 1; }
+  header a { color: var(--doux); font-size: .9rem; }
+  main { max-width: 1180px; margin: 0 auto; padding: 24px; }
+  .btn { font: 600 .95rem 'Poppins', system-ui, sans-serif; border: 2px solid var(--texte); background: #fff; color: var(--texte); border-radius: 12px; padding: 9px 16px; cursor: pointer; }
+  .btn.plein { background: var(--texte); color: #fff; }
+  .btn.violet { background: var(--violet); border-color: var(--violet); color: #fff; }
+  .btn[disabled] { opacity: .5; cursor: default; }
+  .carte { background: #fff; border: 1px solid var(--bord); border-radius: 18px; padding: 22px; margin-bottom: 22px; }
+  .carte h2 { margin: 0 0 6px; font-size: 1.2rem; }
+  .carte p.sous { margin: 0 0 16px; color: var(--doux); font-size: .93rem; line-height: 1.5; }
+  .connexion { max-width: 420px; margin: 60px auto; }
+  label { display: block; font-weight: 600; font-size: .88rem; margin: 12px 0 6px; }
+  input, select { font: inherit; font-size: 1rem; padding: 10px 12px; border: 2px solid var(--bord); border-radius: 12px; background: #fff; }
+  input:focus, select:focus { outline: none; border-color: var(--violet); }
+  .connexion input { width: 100%; }
+  .err { color: var(--rose); font-size: .9rem; min-height: 1.3em; margin: 10px 0; }
+  .onglets { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+  .onglets button { font: 600 .95rem 'Poppins', system-ui, sans-serif; border: 0; background: transparent; color: var(--doux); padding: 9px 16px; border-radius: 99px; cursor: pointer; }
+  .onglets button.actif { background: var(--violet-l); color: var(--violet); }
+  .barre { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; margin-bottom: 14px; }
+  .chiffres { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .chiffre { background: #fff; border: 1px solid var(--bord); border-radius: 14px; padding: 12px 18px; min-width: 150px; }
+  .chiffre b { display: block; font-size: 1.6rem; }
+  .chiffre span { color: var(--doux); font-size: .85rem; }
+  table { width: 100%; border-collapse: collapse; background: #fff; border-radius: 14px; overflow: hidden; font-size: .9rem; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--bord); vertical-align: top; }
+  th { background: #f7f5fc; font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; color: var(--doux); }
+  tr:last-child td { border-bottom: 0; }
+  .pastille { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #d4d0e2; margin-right: 6px; }
+  .pastille.on { background: var(--vert); box-shadow: 0 0 0 3px #d3f0d9; }
+  .doux { color: var(--doux); }
+  .progr div { margin: 2px 0; }
+  .progr b { font-weight: 600; }
+  .mdp { font-family: ui-monospace, Menlo, monospace; background: #f7f5fc; padding: 2px 8px; border-radius: 6px; }
+  .ligne-form { display: flex; gap: 14px; flex-wrap: wrap; align-items: flex-end; }
+  .ligne-form > div { display: flex; flex-direction: column; }
+  pre.regles { background: #1d1b33; color: #e9e6ff; padding: 16px; border-radius: 12px; overflow: auto; font-size: .82rem; line-height: 1.45; }
+  .ok { color: var(--vert); }
+  .cache { display: none !important; }
+  .imprimer { display: none; }
+  @media print {
+    header, .onglets, .ecran, .cpt-puce { display: none !important; }
+    body { background: #fff; }
+    main { padding: 0; }
+    .imprimer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .ticket { border: 1.5px dashed #999; border-radius: 10px; padding: 12px; font-size: 11pt; break-inside: avoid; }
+    .ticket b { font-family: ui-monospace, Menlo, monospace; font-size: 12pt; }
+  }
+</style>
+</head>
+<body>
+<header class="ecran">
+  <h1>👩‍🏫 Tableau de bord prof</h1>
+  <a href="index.html">← Retour au site</a>
+  <button class="btn cache" id="btnDeco" type="button">Se déconnecter</button>
+</header>
+
+<main>
+  <!-- Connexion enseignant -->
+  <form class="carte connexion ecran cache" id="vueConnexion">
+    <h2>Connexion enseignant</h2>
+    <p class="sous">Avec le compte enseignant créé dans Firebase (Authentication → Utilisateurs).</p>
+    <label for="mail">Adresse e-mail</label><input id="mail" type="email" autocomplete="username">
+    <label for="mdp">Mot de passe</label><input id="mdp" type="password" autocomplete="current-password">
+    <div class="err" id="errConnexion"></div>
+    <button class="btn violet" type="submit" style="width:100%">Se connecter</button>
+  </form>
+
+  <!-- Installation des règles de sécurité -->
+  <section class="carte ecran cache" id="vueRegles">
+    <h2>Dernière étape : les règles de sécurité</h2>
+    <p class="sous">La base de données refuse encore l'accès. Dans la console Firebase, ouvre <b>Firestore Database → Règles</b>, remplace tout le texte par celui-ci, puis clique sur <b>Publier</b>. Recharge ensuite cette page.</p>
+    <pre class="regles" id="texteRegles"></pre>
+    <div class="barre"><button class="btn plein" type="button" id="copierRegles">Copier les règles</button><span class="doux" id="infoRegles"></span></div>
+  </section>
+
+  <!-- Espace prof -->
+  <div class="cache ecran" id="vueProf">
+    <nav class="onglets">
+      <button type="button" class="actif" data-onglet="suivi">Suivi des élèves</button>
+      <button type="button" data-onglet="comptes">Comptes et mots de passe</button>
+      <button type="button" data-onglet="creer">Créer des comptes</button>
+    </nav>
+
+    <section data-vue="suivi">
+      <div class="barre"><label for="filtreClasse" style="margin:0">Classe</label><select id="filtreClasse"></select><span class="doux">Mise à jour en direct · « en ligne » = actif il y a moins de 5 minutes</span></div>
+      <div class="chiffres" id="chiffres"></div>
+      <div style="overflow:auto"><table><thead><tr><th>Élève</th><th>Classe</th><th>Dernière activité</th><th>Où ?</th><th>Progression par application</th></tr></thead><tbody id="corpsSuivi"></tbody></table></div>
+    </section>
+
+    <section data-vue="comptes" class="cache">
+      <div class="barre"><label for="filtreClasse2" style="margin:0">Classe</label><select id="filtreClasse2"></select><button class="btn" type="button" id="btnImprimer">🖨 Imprimer les identifiants</button></div>
+      <div style="overflow:auto"><table><thead><tr><th>Identifiant</th><th>Mot de passe</th><th>Classe</th><th>État</th><th></th></tr></thead><tbody id="corpsComptes"></tbody></table></div>
+    </section>
+
+    <section data-vue="creer" class="cache">
+      <div class="carte">
+        <h2>Créer les comptes d'une classe</h2>
+        <p class="sous">Les identifiants sont anonymes (aucun nom en ligne) : garde de ton côté la liste qui relie chaque identifiant à un élève. Les mots de passe sont générés automatiquement et restent consultables dans l'onglet « Comptes ».</p>
+        <div class="ligne-form">
+          <div><label for="cClasse">Nom de la classe</label><input id="cClasse" placeholder="3PM A" size="12"></div>
+          <div><label for="cPrefixe">Début des identifiants</label><input id="cPrefixe" placeholder="3pma" size="10"></div>
+          <div><label for="cDebut">À partir du n°</label><input id="cDebut" type="number" min="1" value="1" style="width:90px"></div>
+          <div><label for="cNombre">Nombre d'élèves</label><input id="cNombre" type="number" min="1" max="40" value="24" style="width:90px"></div>
+          <div><button class="btn violet" type="button" id="btnCreer">Créer les comptes</button></div>
+        </div>
+        <p class="doux" id="apercu" style="margin:14px 0 0"></p>
+        <div class="err" id="errCreer"></div>
+        <div id="journal" class="doux"></div>
+      </div>
+    </section>
+  </div>
+
+  <div class="imprimer" id="zoneImpression"></div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  const CONFIG = {
+    apiKey: "AIzaSyA2VWZu-okzMXoxUrABe4LNBlxErARBc0w",
+    authDomain: "maths-lp.firebaseapp.com",
+    projectId: "maths-lp",
+    storageBucket: "maths-lp.firebasestorage.app",
+    messagingSenderId: "537435382853",
+    appId: "1:537435382853:web:8bf902d84ff7bd0b032f2c",
+  };
+  const DOMAINE = "eleves.maths-lp.fr";
+  const NOMS = { "appli-3pm": "Maths 3PM", "cap-brevet": "Cap sur le Brevet", "talents-valmont-1": "Valmont 1", "talents-valmont-2": "Valmont 2",
+    "automatismes-challenge": "Automatismes", "pourcentages-challenge": "Pourcentages", "3pm": "Fiches 3e", "1re": "Fiches 1re", "terminale": "Fiches Tle", "accueil": "Accueil" };
+  const MOTS = ["lapin", "tigre", "soleil", "nuage", "pomme", "fusee", "robot", "dauphin", "volcan", "cactus", "planete", "girafe", "orange", "guitare",
+    "banane", "comete", "pirate", "chateau", "olive", "koala", "panda", "zebre", "citron", "requin", "ballon", "cerise", "mouette", "renard", "tortue", "flocon"];
+
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const app = FB.initializeApp(CONFIG), auth = FB.getAuth(app), db = FB.getFirestore(app);
+  let eleves = [], secrets = {}, arret = null;
+
+  const vue = n => ["vueConnexion", "vueRegles", "vueProf"].forEach(v => $(v).classList.toggle("cache", v !== n));
+
+  /* ---------- Connexion ---------- */
+  $("vueConnexion").onsubmit = async e => {
+    e.preventDefault();
+    $("errConnexion").textContent = "";
+    try { await FB.signInWithEmailAndPassword(auth, $("mail").value.trim(), $("mdp").value); }
+    catch (x) { $("errConnexion").textContent = /network/.test(x.code) ? "Pas de connexion internet." : "Adresse ou mot de passe incorrect."; }
+  };
+  $("btnDeco").onclick = async () => { if (window.ProfSite) ProfSite.quitter(); await FB.signOut(auth); location.reload(); };
+
+  FB.onAuthStateChanged(auth, u => {
+    if (arret) { arret(); arret = null; }
+    $("btnDeco").classList.toggle("cache", !u);
+    if (!u) return vue("vueConnexion");
+    if (u.email && u.email.endsWith("@" + DOMAINE)) { FB.signOut(auth); $("errConnexion").textContent = "Ce compte est un compte élève."; return vue("vueConnexion"); }
+    if (window.ProfSite) ProfSite.activer();
+    demarrer(u);
+  });
+
+  function regles(uid) {
+    return `rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function estProf() { return request.auth != null && request.auth.uid == "${uid}"; }
+    function moi(uid) { return request.auth != null && request.auth.uid == uid; }
+
+    // Fiche de chaque élève : créée par le prof ; l'élève ne modifie que sa présence et ses résumés
+    match /eleves/{uid} {
+      allow read: if estProf() || moi(uid);
+      allow create, delete: if estProf();
+      allow update: if estProf() || (moi(uid) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['vu', 'app', 'page', 'apps']));
+
+      // Progression détaillée de chaque application
+      match /apps/{app} {
+        allow read, write: if estProf() || moi(uid);
+      }
+    }
+
+    // Mots de passe des élèves : lisibles par le prof seulement
+    match /secrets/{uid} {
+      allow read, write: if estProf();
+    }
+  }
+}`;
+  }
+
+  function demarrer(u) {
+    arret = FB.onSnapshot(FB.collection(db, "eleves"), snap => {
+      eleves = snap.docs.map(d => Object.assign({ uid: d.id }, d.data())).sort((a, b) => String(a.id).localeCompare(String(b.id), "fr", { numeric: true }));
+      vue("vueProf");
+      majClasses(); afficherSuivi(); afficherComptes();
+    }, err => {
+      console.warn(err);
+      $("texteRegles").textContent = regles(u.uid);
+      $("infoRegles").textContent = err.code === "permission-denied" ? "" : "Si l'erreur persiste après avoir publié les règles, vérifie que la base Firestore est bien créée (Firestore Database → Créer une base de données).";
+      vue("vueRegles");
+    });
+    FB.getDocs(FB.collection(db, "secrets")).then(s => { secrets = {}; s.forEach(d => (secrets[d.id] = d.data().mdp)); afficherComptes(); }).catch(() => {});
+  }
+  $("copierRegles").onclick = () => navigator.clipboard.writeText($("texteRegles").textContent).then(() => ($("copierRegles").textContent = "✓ Copié"));
+
+  /* ---------- Onglets ---------- */
+  document.querySelectorAll("[data-onglet]").forEach(b => b.onclick = () => {
+    document.querySelectorAll("[data-onglet]").forEach(x => x.classList.toggle("actif", x === b));
+    document.querySelectorAll("[data-vue]").forEach(s => s.classList.toggle("cache", s.dataset.vue !== b.dataset.onglet));
+  });
+
+  /* ---------- Suivi ---------- */
+  const ms = t => (t && t.toMillis ? t.toMillis() : 0);
+  const enLigne = e => Date.now() - ms(e.vu) < 5 * 60e3 && !!e.app;
+  function depuis(t) {
+    const m = ms(t); if (!m) return "jamais";
+    const s = (Date.now() - m) / 1000;
+    if (s < 90) return "à l'instant";
+    if (s < 3600) return `il y a ${Math.round(s / 60)} min`;
+    if (s < 86400) return `il y a ${Math.round(s / 3600)} h`;
+    return new Date(m).toLocaleDateString("fr-FR", { day: "numeric", month: "short" }) + " à " + new Date(m).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  }
+  const duree = s => { s = Math.round((s || 0) / 60); return s < 60 ? `${s} min` : `${Math.floor(s / 60)} h ${String(s % 60).padStart(2, "0")}`; };
+
+  function majClasses() {
+    const cl = [...new Set(eleves.map(e => e.classe || "Sans classe"))].sort();
+    ["filtreClasse", "filtreClasse2"].forEach(id => {
+      const s = $(id), v = s.value;
+      s.innerHTML = `<option value="">Toutes</option>` + cl.map(c => `<option>${esc(c)}</option>`).join("");
+      if (cl.includes(v)) s.value = v;
+    });
+  }
+  const filtre = id => eleves.filter(e => !$(id).value || (e.classe || "Sans classe") === $(id).value);
+
+  function afficherSuivi() {
+    const l = filtre("filtreClasse").filter(e => e.actif !== false);
+    const jour = l.filter(e => Date.now() - ms(e.vu) < 86400e3).length;
+    const total = l.reduce((n, e) => n + Object.values(e.apps || {}).reduce((m, a) => m + (a.temps || 0), 0), 0);
+    $("chiffres").innerHTML = `<div class="chiffre"><b>${l.filter(enLigne).length}</b><span>en ligne maintenant</span></div>
+      <div class="chiffre"><b>${jour}</b><span>actifs ces 24 h</span></div>
+      <div class="chiffre"><b>${l.length}</b><span>élèves</span></div>
+      <div class="chiffre"><b>${duree(total)}</b><span>de travail au total</span></div>`;
+    $("corpsSuivi").innerHTML = l.map(e => {
+      const apps = Object.entries(e.apps || {}).sort((a, b) => ms(b[1].maj) - ms(a[1].maj));
+      return `<tr><td><span class="pastille ${enLigne(e) ? "on" : ""}"></span><b>${esc(e.id)}</b></td><td>${esc(e.classe)}</td>
+        <td>${depuis(e.vu)}</td><td>${enLigne(e) ? esc(NOMS[e.app] || e.app) + (e.page ? `<div class="doux">${esc(e.page)}</div>` : "") : `<span class="doux">—</span>`}</td>
+        <td class="progr">${apps.length ? apps.map(([k, a]) => `<div><b>${esc(NOMS[k] || k)}</b> · ${duree(a.temps)}${a.resume ? ` · ${esc(a.resume)}` : ""}</div>`).join("") : `<span class="doux">pas encore d'activité</span>`}</td></tr>`;
+    }).join("") || `<tr><td colspan="5" class="doux">Aucun élève. Crée des comptes dans l'onglet « Créer des comptes ».</td></tr>`;
+  }
+  $("filtreClasse").onchange = afficherSuivi;
+  setInterval(() => { if (!$("vueProf").classList.contains("cache")) afficherSuivi(); }, 30e3);
+
+  /* ---------- Comptes ---------- */
+  function afficherComptes() {
+    const l = filtre("filtreClasse2");
+    $("corpsComptes").innerHTML = l.map(e => `<tr><td><b>${esc(e.id)}</b></td><td><span class="mdp">${esc(secrets[e.uid] || "?")}</span></td><td>${esc(e.classe)}</td>
+      <td>${e.actif === false ? `<span class="doux">désactivé</span>` : `<span class="ok">actif</span>`}</td>
+      <td><button class="btn" type="button" data-bascule="${e.uid}">${e.actif === false ? "Réactiver" : "Désactiver"}</button></td></tr>`).join("")
+      || `<tr><td colspan="5" class="doux">Aucun compte pour l'instant.</td></tr>`;
+    $("zoneImpression").innerHTML = l.filter(e => e.actif !== false).map(e => `<div class="ticket">Maths : Cours et activités<br>ali59155.github.io/maths<br><br>Identifiant : <b>${esc(e.id)}</b><br>Mot de passe : <b>${esc(secrets[e.uid] || "")}</b></div>`).join("");
+  }
+  $("filtreClasse2").onchange = afficherComptes;
+  $("corpsComptes").onclick = async ev => {
+    const b = ev.target.closest("[data-bascule]"); if (!b) return;
+    const e = eleves.find(x => x.uid === b.dataset.bascule);
+    await FB.updateDoc(FB.doc(db, "eleves", e.uid), { actif: e.actif === false });
+  };
+  $("btnImprimer").onclick = () => window.print();
+
+  /* ---------- Création des comptes ---------- */
+  const nettoie = s => String(s).trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9-]/g, "");
+  function ids() {
+    const p = nettoie($("cPrefixe").value), d = Math.max(1, +$("cDebut").value || 1), n = Math.min(40, Math.max(1, +$("cNombre").value || 0));
+    return p ? Array.from({ length: n }, (_, i) => `${p}-${String(d + i).padStart(2, "0")}`) : [];
+  }
+  const apercu = () => { const l = ids(); $("apercu").textContent = l.length ? `Identifiants : ${l[0]}${l.length > 1 ? " … " + l[l.length - 1] : ""} (${l.length} comptes)` : ""; };
+  ["cPrefixe", "cDebut", "cNombre"].forEach(id => $(id).addEventListener("input", apercu));
+  const motDePasse = () => { const a = new Uint32Array(2); crypto.getRandomValues(a); return MOTS[a[0] % MOTS.length] + String(10 + (a[1] % 90)); };
+
+  $("btnCreer").onclick = async () => {
+    const classe = $("cClasse").value.trim(), liste = ids();
+    $("errCreer").textContent = "";
+    if (!classe || !liste.length) { $("errCreer").textContent = "Indique le nom de la classe et le début des identifiants."; return; }
+    if (!confirm(`Créer ${liste.length} comptes pour la classe « ${classe} » ?`)) return;
+    $("btnCreer").disabled = true; $("journal").innerHTML = "";
+    const app2 = FB.initializeApp(CONFIG, "creation-" + Date.now()), auth2 = FB.getAuth(app2);
+    await FB.setPersistence(auth2, FB.inMemoryPersistence);
+    let ok = 0;
+    for (const id of liste) {
+      const mdp = motDePasse();
+      try {
+        const c = await FB.createUserWithEmailAndPassword(auth2, `${id}@${DOMAINE}`, mdp);
+        await FB.setDoc(FB.doc(db, "eleves", c.user.uid), { id, classe, actif: true, cree: FB.serverTimestamp(), apps: {} });
+        await FB.setDoc(FB.doc(db, "secrets", c.user.uid), { id, mdp });
+        secrets[c.user.uid] = mdp; ok++;
+        $("journal").innerHTML += `<div class="ok">✓ ${esc(id)}</div>`;
+        await FB.signOut(auth2);
+      } catch (x) {
+        $("journal").innerHTML += `<div class="err">✗ ${esc(id)} : ${x.code === "auth/email-already-in-use" ? "cet identifiant existe déjà" : x.code === "auth/too-many-requests" ? "trop de créations d'un coup, réessaie dans une heure" : esc(x.message)}</div>`;
+        if (x.code === "auth/too-many-requests") break;
+      }
+    }
+    await FB.deleteApp(app2);
+    $("btnCreer").disabled = false;
+    $("journal").innerHTML += `<p><b>${ok} compte${ok > 1 ? "s" : ""} créé${ok > 1 ? "s" : ""}.</b> Retrouve-les dans l'onglet « Comptes et mots de passe » pour les imprimer.</p>`;
+    afficherComptes();
+  };
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  POURCENTAGES CHALLENGE — V4
+  Auteur : @MARIR.A
+  © 2026 @MARIR.A — Application créée pour la classe de 3e prépa-métiers.
+  Tous droits réservés.
+  Propriété intellectuelle : cette application est une œuvre de son auteur.
+  Toute reproduction, modification ou réutilisation sans son autorisation
+  est interdite. Cette mention identifie l'auteur et vise à décourager les
+  réutilisations non autorisées ; elle n'empêche pas techniquement la copie.
+  ============================================================
+-->
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="author" content="@MARIR.A"><meta name="copyright" content="© 2026 @MARIR.A — Tous droits réservés">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>POURCENTAGES CHALLENGE</title>
+<style>
+:root{--navy:#0f2a43;--navy2:#1b4167;--orange:#ff8a1f;--yellow:#ffc933;--green:#1fa971;--red:#d9482b;--blue:#2f80ed;--bg:#eef3f8;--card:#fff;--ink:#14263a;--mut:#5b6b7c;--line:#d5dee8;--r:16px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45;min-height:100vh}
+button,input{font:inherit}:focus-visible{outline:3px solid var(--blue);outline-offset:2px}[hidden]{display:none!important}
+header.top{display:flex;align-items:center;gap:10px;padding:8px 18px;background:var(--navy);color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 2px 10px #0003}
+.brand{font-weight:800;letter-spacing:.5px;font-size:1.1rem;display:flex;align-items:center;gap:10px;background:none;border:0;color:#fff;cursor:pointer;padding:4px 6px;margin:0}
+.brand,.hbtn{box-shadow:none!important;transform:none!important}.brand svg{width:36px;height:36px}.brand b{color:var(--yellow)}.sp{flex:1}
+.hbtn{background:#ffffff1a;color:#fff;border:1px solid #ffffff40;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.9rem;margin:0}.hbtn:hover{background:#ffffff33}
+main{max-width:1280px;margin:0 auto;padding:18px 18px 50px}
+.screen{animation:rise .4s both}@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+h1,h2,h3{margin:.2em 0;line-height:1.2}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--orange);color:#14263a;border:0;border-radius:12px;padding:10px 18px;font-weight:700;cursor:pointer;box-shadow:0 3px 0 #c76a0c;margin:4px;transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-2px);box-shadow:0 5px 0 #c76a0c}button:active{transform:translateY(1px);box-shadow:0 1px 0 #c76a0c}
+button.navy{background:var(--navy);color:#fff;box-shadow:0 3px 0 #06131f}button.green{background:var(--green);color:#fff;box-shadow:0 3px 0 #127a50}
+button.ghost{background:#fff;border:2px solid var(--line);box-shadow:none;color:var(--ink)}button.red{background:var(--red);color:#fff;box-shadow:0 3px 0 #9a2f19}
+button.big{font-size:1.2rem;padding:14px 30px;border-radius:14px}
+.panel{background:var(--card);border-radius:20px;padding:20px;border:1px solid var(--line);box-shadow:0 6px 20px #0f2a4311;margin-bottom:16px}
+.hero{position:relative;display:grid;grid-template-columns:1.4fr 1fr;gap:20px;align-items:center;border-radius:22px;overflow:hidden;padding:28px;margin-bottom:18px;background:linear-gradient(135deg,#bfe0ff,#e8f4ff 60%,#fff7e0);box-shadow:0 10px 30px #0f2a4333}
+.hero .panel{margin:0;position:relative;z-index:2}.hl{position:relative;z-index:2;text-align:center}
+.fl{position:absolute;font-style:normal;font-weight:900;color:#2f80ed33;font-size:5rem;animation:fl 6s ease-in-out infinite}
+.f1{left:3%;top:8%}.f2{left:38%;bottom:4%;color:#1fa97133;font-size:3rem;animation-delay:-2s}.f3{left:55%;top:6%;color:#ff8a1f44;font-size:3rem;animation-delay:-4s}.f4{left:20%;bottom:6%;font-size:4rem;animation-delay:-1s}
+@keyframes fl{50%{transform:translateY(-16px) rotate(6deg)}}
+.kick{margin:0;color:var(--navy2);font-weight:600;letter-spacing:.06em;text-transform:uppercase;font-size:.85rem}
+.title{font-size:clamp(1.8rem,4.6vw,3.6rem);font-weight:900;margin:.15em 0;color:var(--navy);text-shadow:0 3px 0 #fff8}.title .ac{color:var(--orange);display:block}
+.sub{color:var(--navy2);font-size:1.1rem;margin:.2em 0 .8em}
+label.f{display:block;font-weight:600;font-size:.9rem;margin:6px 0}label.f input{display:block;width:100%;margin-top:3px;padding:9px 11px;border:2px solid var(--line);border-radius:10px}label.f input:focus{border-color:var(--blue);outline:none}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sec{font-size:1.3rem;margin:14px 0 8px}.lvls{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.lc{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 4px 14px #0f2a4311;display:flex;flex-direction:column;transition:transform .2s}.lc:hover{transform:translateY(-4px)}
+.lc .hd{padding:14px;color:#fff;font-weight:800;display:flex;justify-content:space-between;align-items:center}.lc .hd i{font-style:normal;font-size:2rem}
+.lc .bd2{padding:14px;flex:1;display:flex;flex-direction:column;gap:6px}.lc.lock{opacity:.55;filter:grayscale(.5)}
+.bar{height:11px;background:#e3eaf2;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--green));transition:width .5s}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.bd{display:inline-block;margin:4px;padding:6px 12px;background:#e3eaf2;border-radius:20px;opacity:.55}.bd.on{background:#fff7e0;border:2px solid var(--yellow);opacity:1;font-weight:700}
+.qs{display:grid;grid-template-columns:1.7fr 1fr;gap:18px;align-items:start}
+.qtag{display:inline-block;color:#fff;font-weight:700;border-radius:999px;padding:4px 14px;font-size:.9rem}
+.qtext{font-size:clamp(1.3rem,2.4vw,2rem);margin:14px 0;color:var(--navy)}
+.ans{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0}
+.opt{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 3px 0 var(--line);justify-content:flex-start;text-align:left;font-size:1.05rem;padding:14px;margin:0}.opt:hover{border-color:var(--blue)}
+.good{background:#e4f7ee!important;border-color:var(--green)!important}.bad{background:#fdeae6!important;border-color:var(--red)!important}
+input[type=text].big{font-size:1.6rem;padding:12px 14px;border:3px solid var(--line);border-radius:12px;width:200px;max-width:100%}
+.tools{margin-top:10px;display:flex;flex-wrap:wrap}.chip{display:inline-block;background:#e3eaf2;border-radius:999px;padding:5px 12px;font-weight:700;margin:3px;font-variant-numeric:tabular-nums}
+.cor{background:#fff7e0;border:2px solid var(--yellow);border-radius:var(--r);padding:12px 16px;margin:12px 0}
+.ok{color:var(--green)}.ko{color:var(--red)}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.cg button{margin:0;background:#e3eaf2;box-shadow:0 2px 0 var(--line);padding:9px}
+#cd{background:var(--navy);color:#fff;border-radius:10px;padding:10px;font-size:1.5rem;text-align:right;min-height:48px;margin-bottom:8px;font-variant-numeric:tabular-nums}
+.mm h3{color:var(--orange);margin:10px 0 2px}.mm p{margin:2px 0}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:16px}.sc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;text-align:center;box-shadow:0 4px 14px #0f2a4311}.sc b{display:block;font-size:1.9rem;color:var(--navy)}.sc span{color:var(--mut);font-size:.9rem}
+.note{font-size:4.5rem;font-weight:900;color:var(--orange);line-height:1}
+.mast{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);font-size:.92rem;text-align:left}th{background:#f3f7fb}
+.pop{animation:pp .6s}@keyframes pp{50%{transform:scale(1.04)}}
+.chip.wr{background:#fdeae6;color:var(--red)}.chip.okc{background:#e4f7ee;color:#127a50}
+.ill{width:100%;max-width:340px;height:auto}.ill .br{transform-box:fill-box;transform-origin:bottom;animation:gr 3s ease-in-out infinite}.ill .br:nth-child(2){animation-delay:.3s}.ill .br:nth-child(3){animation-delay:.6s}.ill .tg{transform-box:fill-box;transform-origin:20% 0;animation:sw 3.5s ease-in-out infinite}.ill .cn{transform-box:fill-box;transform-origin:center;animation:fl 3s ease-in-out infinite}
+@keyframes gr{50%{transform:scaleY(.72)}}@keyframes sw{50%{transform:rotate(-7deg)}}
+.vb{display:flex;gap:14px;align-items:flex-end;height:190px;padding-top:8px}.vb div{flex:1;text-align:center;font-size:.8rem;display:flex;flex-direction:column;justify-content:flex-end;height:100%}.vb i{display:block;border-radius:10px 10px 0 0;min-height:4px;transition:height .6s}.vb b{font-size:.95rem}
+tr.best td{background:#fff7e0}
+.mh{display:flex;align-items:center;gap:10px;margin-bottom:30px}.mh h2{margin:0;font-size:1.7rem}.chev{width:36px;height:36px;background:#4c9a52;clip-path:polygon(0 0,60% 0,100% 50%,60% 100%,0 100%,40% 50%)}
+.mg{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.mc{border:2px solid var(--navy);border-radius:10px;padding:10px;background:#fff;position:relative}.mc h3{margin:-22px 0 6px;background:#fff;border:2px dashed var(--line);padding:3px 6px;text-align:center;font-size:1rem;color:var(--ink)}
+.mc>b{display:block;text-align:center;margin:4px 0}.mc ul{padding-left:18px;margin:6px 0}.mc li{margin:4px 0}
+.fm{border:2px solid var(--navy);border-radius:6px;padding:4px 8px;text-align:center;margin:6px auto;width:max-content;max-width:100%;color:var(--ink);font-style:italic}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;font-size:.8em;line-height:1.1}.fr i{font-style:normal;padding:0 3px}.fr i:first-child{border-bottom:2px solid currentColor}
+.c1>b,.c1 li{color:#2f80ed}.c2>b,.c2 li{color:#d9482b}.c3>b,.c3 li{color:#1a8f5d}.c4>b,.c4 li{color:#c76a0c}
+.sig{display:block;width:max-content;max-width:100%;margin:2px auto 12px;font-size:.85rem;background:#ffffffb0;border:1px solid var(--line);border-radius:999px;padding:3px 14px;color:var(--navy2)}.sig b{color:var(--orange)}
+.foot{margin-top:22px;background:var(--navy);color:#dbe7f3;text-align:center;padding:12px 16px;border-radius:14px;font-size:.85rem;line-height:1.4}
+.chip.inf{background:#e8f1ff;color:#1b4167}
+#cal.sci{background:#0f2a43;border-color:#0b1f33;color:#fff}.sci h3{color:#fff;margin-top:0}
+.scr{background:#dfeee6;border-radius:12px;padding:8px 12px;margin-bottom:10px;box-shadow:inset 0 2px 6px #0004;text-align:right}
+#ce{min-height:22px;color:#4a6a5a;font-size:.95rem;overflow-x:auto;white-space:nowrap}
+#cal .scr #cd{background:transparent;color:#0f2a43;font-size:1.9rem;font-weight:700;padding:0;margin:0;min-height:40px;overflow-x:auto;white-space:nowrap}
+.cg5{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}.k{margin:0!important;padding:11px 0;border-radius:12px;font-weight:700;color:#fff;box-shadow:0 3px 0 #0006;font-size:1rem}
+.k.num{background:#2a4d73}.k.fn{background:#1b4167;font-size:.88rem}.k.op{background:#3b6ea5}.k.red{background:#d9482b}.k.eq{background:#ff8a1f;color:#14263a}
+@media(max-width:900px){.hero,.two,.qs{grid-template-columns:1fr}.lvls,.stats{grid-template-columns:1fr 1fr}.ans,.mast{grid-template-columns:1fr}}
+@media(max-width:520px){.brand span{display:none}.hbtn{padding:6px 10px;font-size:.8rem}header.top{padding:6px 10px}.lvls,.stats{grid-template-columns:1fr}main{padding:10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media print{header.top,button,input{display:none}body{background:#fff}.panel,.sc{box-shadow:none}}
+.lvls{grid-template-columns:repeat(5,1fr)}.c5>b,.c5 li{color:#7b4fd6}
+.exm{background:#f1f9f5;border:2px solid var(--green);border-radius:12px;padding:8px 12px;margin:8px 0;font-size:.95rem}
+.dif{display:inline-block;font-size:.7em;padding:2px 10px;border-radius:999px;color:#fff;vertical-align:middle;margin-right:6px;background:#1fa971}.dif.d1{background:#2f80ed}.dif.d2{background:#ff8a1f}.dif.d3{background:#d9482b}
+.ctx{background:#f7f4ff;border:2px solid #cdbcf5;border-radius:14px;padding:12px 16px;margin:10px 0;font-size:1.05rem;line-height:1.55}
+.stps{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.stp{padding:6px 14px;border-radius:999px;background:#e3eaf2;color:var(--mut);font-weight:700;font-size:.9rem}.stp.on{background:#7b4fd6;color:#fff}.stp.ok{background:var(--green);color:#fff}
+.stbox{border:2px solid #7b4fd6;border-radius:14px;padding:12px 16px;margin:12px 0;background:#fff}.stbox h3{margin:0 0 4px;color:#7b4fd6}.qq{font-style:italic;color:var(--navy2);margin:2px 0 8px}
+.t5{border-collapse:collapse;width:100%;margin:8px 0}.t5 th,.t5 td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}.t5 th{background:#f1ecff}
+label.ck{display:block;padding:6px 8px;border-radius:8px;margin:3px 0;cursor:pointer}label.ck.good{background:#e3f6ec}label.ck.bad{background:#fdeae6}
+.sub{margin:10px 0}.sub>label{font-weight:700;display:block;margin-bottom:4px}.inl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input.sin{width:9em;font-size:1.1rem;padding:8px 10px;border:2px solid var(--line);border-radius:10px}input.sin.good{border-color:var(--green);background:#e3f6ec}input.sin.bad{border-color:var(--red);background:#fdeae6}
+textarea.txa{width:100%;font:inherit;padding:10px;border:2px solid var(--line);border-radius:10px;margin:6px 0}.okp{color:#127a50;font-weight:700}.ko{color:var(--red);font-weight:700}
+@media(max-width:900px){.lvls{grid-template-columns:1fr 1fr}input.sin{width:7em}}
+
+.rtn{display:block;font-style:normal;font-size:.8rem;color:#7b4fd6;font-weight:700}.rtn2{display:block;color:#7b4fd6;margin:6px 0 0}
+.rp{border:2px dashed #cdbcf5;border-radius:12px;padding:8px 12px;margin:8px 0;background:#faf8ff}.rp summary{cursor:pointer;font-weight:800;color:#7b4fd6}.rq{margin:8px 0}.rq>span:first-child{display:block;font-weight:600;margin-bottom:4px}.ro{display:flex;gap:6px;flex-wrap:wrap}
+.rpo{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 2px 0 var(--line);padding:6px 12px;margin:0;font-size:.95rem}.rpo.good{background:#e3f6ec;border-color:var(--green)}.rpo.bad{background:#fdeae6;border-color:var(--red);opacity:.7}
+.sens{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.sens span{padding:6px 14px;border-radius:999px;background:#eef3f8;font-weight:700;border:2px solid var(--line)}.sens .up.on{background:#e3f6ec;border-color:var(--green);color:#127a50}.sens .dn.on{background:#fdeae6;border-color:var(--red);color:#b13a21}
+.rit{border:2px solid var(--green);border-radius:12px;padding:6px 12px;margin:10px 0;background:#f1f9f5}.rit summary{cursor:pointer;font-weight:800;color:#127a50}
+.profban{background:#7b4fd6;color:#fff;padding:8px 14px;border-radius:12px;margin:8px 0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.profban button{margin:0}
+.pbar{border:2px dashed #7b4fd6;border-radius:12px;padding:10px;margin-top:12px;background:#faf8ff}.profbtn{font-size:.85rem;opacity:.8}
+
+/* ===== V7 ===== */
+.qbox{font-size:clamp(1.15rem,2.1vw,1.45rem);font-weight:400;line-height:1.5;margin:14px 0;color:var(--navy)}
+.qbox b,.qbox strong{font-weight:700}
+.bdpanel{background:linear-gradient(160deg,#10294a,#1d4378);border-color:#2a4f86}.bdpanel h2,.bdpanel h3{color:#fff}.bdpanel small{font-size:.6em;color:#9fb8d9;font-weight:600;margin-left:6px}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:14px 10px;margin-top:10px}
+.bdg{display:flex;flex-direction:column;align-items:center;text-align:center}.bdg svg{width:100%;max-width:130px;height:auto;filter:drop-shadow(0 4px 4px #0006)}
+.bdn{margin-top:4px;font-size:.82rem;font-weight:700;color:#fff;line-height:1.25}
+.bdg.off svg{filter:grayscale(1) brightness(.8);opacity:.4}.bdg.off .bdn{color:#8fa3bd;font-weight:600}
+@media(max-width:520px){.bgrid{grid-template-columns:repeat(3,1fr);gap:10px 6px}.bdn{font-size:.72rem}.hbtn{white-space:nowrap;padding:6px 8px;font-size:.72rem}header.top{gap:5px;padding:6px 8px}}
+/* ===== Ajustement V7.1 : badges compacts sur la page d'accueil uniquement ===== */
+.two > .bdpanel .bgrid{
+  grid-template-columns:repeat(auto-fill,minmax(82px,1fr));
+  gap:10px 8px;
+}
+.two > .bdpanel .bdg svg{
+  width:50%;
+  max-width:65px;
+}
+.two > .bdpanel .bdn{
+  font-size:.72rem;
+  margin-top:3px;
+}
+@media(max-width:520px){
+  .two > .bdpanel .bgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 5px}
+  .two > .bdpanel .bdg svg{width:50%;max-width:65px}
+  .two > .bdpanel .bdn{font-size:.68rem}
+}
+</style><script src="prof.js"></script>
+<script src="compte/firebase.js"></script>
+<script src="compte/compte.js" data-app="pourcentages-challenge"></script>
+</head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d5deee"/></linearGradient><linearGradient id="g-bronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b27a"/><stop offset="1" stop-color="#c8683a"/></linearGradient><linearGradient id="g-silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6d3e8"/><stop offset="1" stop-color="#7f90ad"/></linearGradient><linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe07e"/><stop offset="1" stop-color="#f5a31a"/></linearGradient><linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe0ff"/><stop offset="1" stop-color="#1e9be0"/></linearGradient><linearGradient id="g-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc0e0"/><stop offset="1" stop-color="#ee63a8"/></linearGradient><linearGradient id="g-violet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3b8ff"/><stop offset="1" stop-color="#8a5ce0"/></linearGradient></defs></svg><header class="top"><button class="brand" onclick="menu()" aria-label="Accueil"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#ff8a1f"/><text x="22" y="31" text-anchor="middle" font-size="26" font-weight="900" fill="#0f2a43">%</text></svg><span>POURCENTAGES <b>CHALLENGE</b></span></button><span class="sp"></span><button class="hbtn" id="hbm" onclick="hm()">📘 Mémo</button><button class="hbtn" onclick="dash()">📈 Tableau de bord</button><button class="hbtn" onclick="profLogin()">🔑 MODE PROF</button></header><main id="m"></main>
+<script>
+/* ===== Données et état (sauvegarde automatique dans localStorage) ===== */
+const KEY='pcc_v1';
+const LV=[
+ {m:'Je repère et j’applique',n:'Appliquer un pourcentage',e:'🧮',er:'Erreur fréquente : oublier de diviser par 100.'},
+ {m:'Je repère et je choisis',n:'Hausse et baisse',e:'🏷️',er:'Erreur fréquente : ajouter au lieu de soustraire (ou l’inverse).'},
+ {m:'Je distingue la partie et le total',n:'Déterminer un pourcentage',e:'📊',er:'Erreur fréquente : diviser le total par la partie.'},
+ {m:'J’organise ma démarche',n:'Pour aller plus loin',e:'🚀',er:'Erreur fréquente : calculer le pourcentage sur la mauvaise base (100 % = prix de départ).'},
+ {m:'Je réfléchis avant de calculer',n:'Situations réelles et défis',e:'🧩',er:'Erreur fréquente : s’arrêter au calcul sans relire la question ni écrire une phrase-réponse avec l’unité.'}];
+const DEF={xp:0,hist:[],bd:{},un:1,days:[],sess:null,nom:'',cl:'',gr:'',rot:{},mth:{rpok:0,rpt:0},ver:6};
+function load(){let o={};try{o=JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){}const s=Object.assign(JSON.parse(JSON.stringify(DEF)),o);s.rot=s.rot&&typeof s.rot=='object'?s.rot:{};s.mth=Object.assign({rpok:0,rpt:0},s.mth||{});s.ver=6;return s}
+function save(){if(PROF)return;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let S=load(),T=null,LR=null;
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),P=a=>a[R(0,a.length-1)];
+const r2=x=>Math.round(x*100)/100,fr=x=>String(r2(x)).replace('.',','),$=id=>document.getElementById(id);
+const CL=["#ff8a1f","#2f80ed","#1fa971","#d9482b","#7b4fd6"];
+const sh=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(v=>v[1]);
+const tm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+
+
+const RP=(q,a,...w)=>({q,o:[a,...w]}),RPP=(q,a,...w)=>({q,o:[a,...w],ty:'p'});
+const ok3=x=>Math.abs(x*1000-Math.round(x*1000))<1e-6,Rn=x=>Math.round(x*10)/10;
+function until(f,c){let r;for(let i=0;i<80;i++){r=f();if(c(r))return r}return r}
+const C1=[
+['école',(n,p)=>`Dans un collège de ${n} élèves, ${p} % sont demi-pensionnaires. Combien d’élèves mangent à la cantine ?`,[200,240,300,400,500,600,800],[10,20,25,40,45,60,75,80],'élèves',1],
+['menuiserie',(n,p)=>`Un menuisier découpe ${p} % d’une planche de ${n} cm. Quelle longueur a-t-il découpée ?`,[80,120,150,200,240,250],[10,20,25,30,40,50,60,75],'cm',0],
+['énergie',(n,p)=>`Dans une maison, ${p} % des ${nb(n)} kWh consommés en un an servent au chauffage. Combien de kWh cela représente-t-il ?`,[2000,3000,4500,6000,8000],[15,20,25,35,40,60,65],'kWh',0],
+['sport',(n,p)=>`Un cycliste doit parcourir ${n} km. Il en a déjà fait ${p} %. Quelle distance a-t-il parcourue ?`,[40,60,80,120,150,200],[15,25,30,35,40,45,60,75],'km',0],
+['budget',(n,p)=>`Sur un salaire de ${nb(n)} €, Inès met ${p} % de côté chaque mois. Quelle somme épargne-t-elle ?`,[1200,1400,1500,1600,1800,2000],[5,8,10,12,15,20],'€',0],
+['recette',(n,p)=>`Une recette de brioche demande ${nb(n)} g de pâte. ${p} % de cette masse est du beurre. Quelle est la masse de beurre ?`,[400,500,600,750,800,1000],[10,12,15,20,25,30],'g',0],
+['population',(n,p)=>`Une ville compte ${nb(n)} habitants. ${p} % ont moins de 20 ans. Combien de jeunes cela représente-t-il ?`,[8000,12000,15000,25000,40000],[15,20,22,25,30,35],'habitants',1],
+['transport',(n,p)=>`Un autocar de ${n} places est rempli à ${p} %. Combien de places sont occupées ?`,[40,50,60,80],[25,40,50,60,75,80,90],'places',1],
+['peinture',(n,p)=>`Un peintre prépare ${n} L de mélange. ${p} % du mélange est du pigment. Quel volume de pigment utilise-t-il ?`,[10,12,20,25,40],[5,10,15,20,25,30],'L',0],
+['entreprise',(n,p)=>`Une entreprise du bâtiment emploie ${n} salariés. ${p} % sont des ouvriers qualifiés. Combien d’ouvriers qualifiés cela fait-il ?`,[40,60,80,120,200,240],[10,25,30,40,45,60,75],'salariés',1]];
+const D1=[[(n,p)=>`Un joueur gagne ${nb(n)} € au loto. Il fait don de ${fr(p)} % de cette somme. Quel est le montant du don (en €) ?`,[250000,120000,80000,40000],[3.5,2.5,1.5,4]],
+[(n,p)=>`Un vendeur de voitures touche une commission de ${fr(p)} % sur une vente de ${nb(n)} €. Quel est le montant de sa commission (en €) ?`,[8000,12000,15000,20000,24000],[2.5,3.5,4,5]],
+[(n,p)=>`Au restaurant, l’addition est de ${nb(n)} €. Julien laisse un pourboire de ${fr(p)} %. Quel est le montant du pourboire (en €) ?`,[40,60,80,120,150],[5,7.5,10,12.5,15]]];
+const C2h=[
+[(n,p)=>`Le loyer de Julie est de ${n} € par mois. Il augmente de ${p} %. Quel sera son nouveau loyer ?`,[420,480,550,650,720,820],'€','loyer',0,0],
+[(n,p)=>`Un abonnement de salle de sport coûte ${n} € par an. Le tarif augmente de ${p} %. Quel est le nouveau tarif annuel ?`,[120,180,240,300,360],'€','sport',0,0],
+[(n,p)=>`Léo gagne ${nb(n)} € par mois. Son employeur lui accorde ${p} % d’augmentation. Quel est son nouveau salaire mensuel ?`,[1270,1450,1620,1800,2000],'€','salaire',0,0],
+[(n,p)=>`Une facture d’électricité de ${n} € subit une hausse de ${p} %. Quel est le montant de la nouvelle facture ?`,[85,110,145,180,230,310],'€','énergie',0,0],
+[(n,p)=>`Le plein d’essence coûte ${n} €. Le prix du carburant augmente de ${p} %. Combien coûte désormais le plein ?`,[60,65,70,75,80,85],'€','carburant',0,0],
+[(n,p)=>`Une entreprise emploie ${n} salariés. Elle recrute et son effectif augmente de ${p} %. Combien de salariés compte-t-elle maintenant ?`,[40,60,80,120,200,240],'salariés','effectif',0,1],
+[(n,p)=>`Un abonnement de téléphone passe de ${n} € à un nouveau tarif en augmentant de ${p} %. Quel est le nouveau tarif ?`,[20,25,30,40,50],'€','abonnement',0,0]];
+const C2b=[
+[(n,p)=>`Une paire de baskets coûte ${n} €. Pendant les soldes, elle est vendue avec ${p} % de réduction. Quel est son prix soldé ?`,[60,80,90,120,150],'€','soldes',0,0],
+[(n,p)=>`Un parfum coûte ${n} €. Il est soldé de ${p} %. Quel est le nouveau prix ?`,[45,60,75,90],'€','parfum',0,0],
+[(n,p)=>`Une TV coûte ${nb(n)} €. Son prix baisse de ${p} %. Quel est son nouveau prix ?`,[499,349,799,599,299],'€','TV',0,0],
+[(n,p)=>`Un bijou en or coûte ${nb(n)} €. Il est soldé à ${p} %. Quel est son nouveau prix ?`,[1290,890,2400,1500],'€','bijou',0,0],
+[(n,p)=>`Le forfait mobile d’Amir coûte ${n} € par mois. Il obtient une baisse de ${p} %. Quel est son nouveau forfait ?`,[20,25,30,40,50],'€','forfait',0,0],
+[(n,p)=>`Une famille consomme ${nb(n)} kWh par an. Elle réduit sa consommation de ${p} %. Quelle est sa nouvelle consommation ?`,[2400,3000,3600,4500,6000],'kWh','énergie',0,0],
+[(n,p)=>`Une entreprise emploie ${n} salariés. Elle réduit ses effectifs de ${p} %. Combien de salariés compte-t-elle maintenant ?`,[40,60,80,120,200,240],'salariés','effectif',0,1],
+[(n,p)=>`Un outil de chantier coûte ${n} €. Le fournisseur accorde ${p} % de remise à un artisan. Quel est le prix payé ?`,[60,90,120,150,200],'€','artisan',0,0]];
+const C3=[
+['sport',(t,x)=>`Dans un groupe de ${t} personnes, ${x} pratiquent un sport. Quelle proportion cela représente-t-il (en %) ?`,[20,25,30,40,50,60,120],'personnes qui font du sport','personnes du groupe'],
+['langue',(t,x)=>`Parmi ${t} touristes, ${x} parlent anglais. Quel est le pourcentage de touristes anglophones ?`,[20,40,80,120,200,366],'touristes anglophones','touristes'],
+['billes',(t,x)=>`Dans une boîte de ${t} billes, ${x} sont bleues. Quel est le pourcentage de billes bleues ?`,[20,25,40,50,80],'billes bleues','billes'],
+['atelier',(t,x)=>`Un atelier a fabriqué ${t} pièces. ${x} sont défectueuses. Quel est le pourcentage de pièces défectueuses ?`,[50,80,120,200,250],'pièces défectueuses','pièces'],
+['basket',(t,x)=>`Un joueur de basket a tenté ${t} lancers et en a réussi ${x}. Quel est son pourcentage de réussite ?`,[20,25,40,50],'lancers réussis','lancers'],
+['absences',(t,x)=>`Sur ${t} élèves d’un lycée professionnel, ${x} sont absents un lundi matin. Quel est le pourcentage d’absents ?`,[40,60,120,200,300],'élèves absents','élèves'],
+['énergie',(t,x)=>`Sur ${t} kWh produits, ${x} kWh viennent du solaire. Quelle part représente le solaire, en % ?`,[50,80,100,250,400],'kWh solaires','kWh produits'],
+['budget',(t,x)=>`Sur un budget mensuel de ${t} €, ${x} € sont consacrés à l’alimentation. Quel est le pourcentage du budget consacré à l’alimentation ?`,[800,1000,1200,1500,2000],'€ d’alimentation','€ de budget'],
+['apprentis',(t,x)=>`Une entreprise compte ${t} salariés dont ${x} apprentis. Quelle est la proportion d’apprentis, en % ?`,[20,25,40,50,60,80],'apprentis','salariés']];
+const C3t=[[(a,b)=>`Dans un tiroir il y a ${a} paires de chaussettes à pois et ${b} paires à rayures.`,'paires à pois','paires à rayures'],
+[(a,b)=>`Une classe compte ${a} garçons et ${b} filles.`,'garçons','filles'],
+[(a,b)=>`Un contrôle qualité trouve ${a} pièces conformes et ${b} pièces défectueuses.`,'pièces conformes','pièces défectueuses'],
+[(a,b)=>`Une boutique a vendu ${a} T-shirts et ${b} pulls en une journée.`,'T-shirts','pulls'],
+[(a,b)=>`Un chantier emploie ${a} hommes et ${b} femmes.`,'hommes','femmes']];
+const C3m=[[(s,e)=>`Dans un verre, on mélange ${s} cl de sirop et ${e} cl d’eau.`,'sirop','cl','eau'],
+[(s,e)=>`Un peintre mélange ${s} L de pigment et ${e} L de diluant.`,'pigment','L','diluant'],
+[(s,e)=>`Pour nettoyer un sol, on dilue ${s} cl de produit dans ${e} cl d’eau.`,'produit','cl','eau']];
+
+/* ===== Générateurs d'exercices (réponses calculées automatiquement) ===== */
+const G={
+1(){const f=R(0,7),EX='<b>Exemple :</b> 15 % de 40 = 15 ÷ 100 × 40 = 6. Le mot « de » se remplace par ×.',WHY='💡 Pourquoi ÷ 100 ? Parce que « p % » signifie « p pour 100 », donc p % = p ÷ 100.';
+ const B=until(()=>{let p,n,q,u='',k,cx='',ex=EX,c;
+  if(f==0){p=P([5,10,12,15,23,25,30,35,40,45,60,75]);n=P([12,14,50,126,0.6,342,8,64.5,200,17,2.5,85]);q=P([`Calculer ${p} % de ${fr(n)}.`,`Quel est ${p} % de ${fr(n)} ?`,`Détermine ${p} % de ${fr(n)}.`,`Combien vaut ${p} % de ${fr(n)} ?`]);k='1a'}
+  else if(f<=2){c=P(C1);n=P(c[2]);p=P(c[3]);u=c[4];q=c[1](n,p);k='1b';cx=c[0]}
+  else if(f==3){p=P([10,15,20,25,30,40]);n=P([29.9,45,64.5,80,120,59.9,34.5,15.9]);u='€';q=P([`${P(['Un pull','Une veste','Une paire de baskets','Un casque audio'])} qui coûte ${fr(n)} € est soldé à ${p} %. Quel est le montant de la diminution (en €) ?`,`Sur une étiquette de ${fr(n)} €, on lit « −${p} % ». De combien d’euros le prix diminue-t-il ?`]);k='1c'}
+  else if(f==4){const d=P(D1);p=P(d[2]);n=P(d[1]);u='€';q=d[0](n,p);k='1d';cx='don'}
+  else if(f==5){p=P([120,150,200,250]);n=P([34,18,45,60,2.5,12,40]);q=P([`Calculer ${p} % de ${fr(n)}.`,`Un objet est revendu à ${p} % de son prix d’achat de ${fr(n)} €. Quel est son prix de revente (en €) ?`]);if(/revendu/.test(q))u='€';k='1e';ex+=' Un pourcentage peut dépasser 100 %.'}
+  else return{qcm:1,p:P([5,8,10,12,15,20,25,30,35,40,45,50,60,75,80]),n:P([30,40,60,75,80,90,120,150,160,200,250,300,360,400]),w:R(0,1)};
+  return{p,n,q,u,k,ex,cx,c}},r=>r.qcm?1:(r.c?(Number.isInteger(r.n*r.p/100)||!r.c[5]):1)&&ok3(r.p*r.n/100));
+ if(B.qcm){const{p,n,w}=B;if(w==0)return{t:'q',k:'1f',ex:EX,q:`Quelle opération permet de calculer ${p} % de ${n} ?`,o:[`${n} × ${p} ÷ 100`,`${n} ÷ ${p}`,`${n} + ${p}`,`${n} × ${p}`],a:`${n} × ${p} ÷ 100`,s:`${p} % de ${n} = ${p} ÷ 100 × ${n} = <b>${n} × ${p} ÷ 100</b>.<br>${WHY}`,h:['« de » se remplace par ×.','p % = p ÷ 100.'],r:'Calculer p % d’une quantité : multiplier la quantité par p/100.',rp:[RP('Quelle est la quantité de départ ?',String(n),`${p} %`,'On ne la connaît pas'),RP('Quel est le pourcentage ?',`${p} %`,String(n),`${p+n} %`)],v:'Le résultat est un nombre plus petit que '+n+' (car '+p+' % < 100 %).'};
+  const L=P([[25,'un quart (1/4)'],[50,'la moitié (1/2)'],[75,'trois quarts (3/4)'],[10,'un dixième (1/10)'],[20,'un cinquième (1/5)'],[40,'deux cinquièmes (2/5)'],[60,'trois cinquièmes (3/5)'],[80,'quatre cinquièmes (4/5)'],[30,'trois dixièmes (3/10)'],[5,'un vingtième (1/20)']]),W=sh(['un tiers (1/3)','le double','un huitième (1/8)','un dixième (1/10)','la moitié (1/2)','un quart (1/4)','trois quarts (3/4)','un cinquième (1/5)','deux tiers (2/3)'].filter(x=>x!=L[1]));
+  return{t:'q',k:'1g',ex:EX,q:P([`${L[0]} % d’une quantité, c’est…`,`Calculer ${L[0]} % d’une quantité revient à en prendre…`,`Quelle fraction d’une quantité représente ${L[0]} % ?`]),o:[L[1],...W.slice(0,3)],a:L[1],s:`${L[0]} % = ${L[0]} ÷ 100 = ${fr(L[0]/100)} : c’est <b>${L[1]}</b> de la quantité.`,h:[`${L[0]} % = ${L[0]} pour 100.`],r:'p % = p ÷ 100 : on cherche la partie « p pour 100 ».',rp:[RP('Que signifie le symbole % ?','« pour cent » (÷ 100)','« fois cent »','« moins cent »')],v:'Le résultat est une partie de la quantité.'}}
+ const{p,n,q,u,k,ex,cx}=B,a=Math.round(p*n*10)/1000,uu=u?' '+u:'';
+ return{q,k,cx,ex,a,tol:.01,u,s:`${fr(p)} % de ${fr(n)} = ${fr(p)} ÷ 100 × ${fr(n)} = <b>${fx(a)}${uu}</b><br>${WHY}`,h:['Dans « p % de », le mot « de » se remplace par ×.',`Calcule ${fr(p)} ÷ 100, puis multiplie par ${fr(n)}.`],r:'Calculer p % d’une quantité : multiplier la quantité par p/100.',
+  rp:[RP('Quelle est la quantité de départ ?',fr(n)+uu,`${fr(p)} %`,'Le résultat que je cherche'),RP('Quel est le pourcentage ?',`${fr(p)} %`,fr(n),`${fr(p/10)} %`),RPP('Quelle opération dois-je faire ?',`${fr(p)} ÷ 100 × ${fr(n)}`,`${fr(n)} ÷ ${fr(p)}`,`${fr(n)} + ${fr(p)}`)],
+  v:`Le résultat doit être ${p<100?'plus petit':'plus grand'} que ${fr(n)} (car ${fr(p)} % ${p<100?'< 100 %':'> 100 %'}).`}},
+2(){const f=R(0,9),EX='<b>Exemple :</b> un sac à 40 € est soldé de 25 % → baisse : 25 ÷ 100 × 40 = 10 € ; nouveau prix : 40 − 10 = 30 €.',pS=[5,10,15,20,25,30];
+ const sg=h=>h?'📈 Hausse : on ajoute':'📉 Baisse : on soustrait';
+ if(f==0){const u=R(0,1),p=P(pS),a=fr(u?1+p/100:1-p/100);return{t:'q',k:'2a',sens:u?'h':'b',ex:EX,q:P([`Pour appliquer une ${u?'hausse':'baisse'} de ${p} %, par quel nombre multiplie-t-on ?`,`Un prix ${u?'augmente':'baisse'} de ${p} %. Quel est le coefficient multiplicateur ?`]),o:[fr(1+p/100),fr(1-p/100),fr(p/100),String(p)],a,s:`Coefficient = 1 ${u?'+':'−'} ${p}/100 = <b>${a}</b>`,h:['Hausse : 1 + x/100. Baisse : 1 − x/100.'],r:'Hausse de x % : × (1 + x/100). Baisse de x % : × (1 − x/100).',rp:[RP('Est-ce une hausse ou une baisse ?',sg(u),sg(!u))],v:`Hausse : le coefficient est supérieur à 1. Baisse : inférieur à 1.`}}
+ if(f==1){const u=R(0,1),k=P([1.2,1.05,1.1,1.5,0.8,0.9,0.95,0.75]),h=k>1,p=Math.round(Math.abs(k-1)*100),a=`${h?'Une hausse':'Une baisse'} de ${p} %`;return{t:'q',k:'2b',sens:h?'h':'b',ex:EX,q:`Un prix est multiplié par ${fr(k)}. Cela correspond à…`,o:[a,`${h?'Une baisse':'Une hausse'} de ${p} %`,`${h?'Une hausse':'Une baisse'} de ${Math.round(k*100)} %`,`${h?'Une baisse':'Une hausse'} de ${Math.round(k*100)} %`],a,s:`${fr(k)} = 1 ${h?'+':'−'} ${fr(Math.abs(k-1))} → ${h?'hausse':'baisse'} de <b>${p} %</b>.`,h:['Compare le coefficient à 1.'],r:'Coefficient > 1 : hausse. Coefficient < 1 : baisse.',rp:[RP('Le coefficient est-il plus grand ou plus petit que 1 ?',`Plus ${h?'grand':'petit'} que 1`,`Plus ${h?'petit':'grand'} que 1`)],v:'Coefficient > 1 : le prix augmente.'}}
+ if(f<=4){const u=R(0,1),c=P(u?C2h:C2b),p=P(pS),n=P(c[1]);if(c[5]&&!Number.isInteger(n*p/100))return G[2]();const m=r2(n*p/100),a=r2(u?n+m:n-m),o=u?'+':'−',am=f==4,uu=c[2]?' '+c[2]:'';
+  const q=am?c[0](n,p).replace(/Quel est le nouveau.*|Quelle sera.*|Combien.*|Quelle est.*$/,'')+`Quel est le montant de ${u?'l’augmentation':'la diminution'} ?`:c[0](n,p),A=am?m:a;
+  return{q,k:am?'2d':'2c',cx:c[3],sens:u?'h':'b',ex:EX,a:A,tol:.01,u:c[2],s:am?`${p} ÷ 100 × ${fx(n)} = <b>${fr(m)}${uu}</b> (montant de ${u?'la hausse':'la baisse'}).`:`${u?'Hausse':'Baisse'} : ${p} ÷ 100 × ${fx(n)} = ${fr(m)}${uu}<br>Nouvelle valeur : ${fx(n)} ${o} ${fr(m)} = <b>${fr(a)}${uu}</b><br>Avec le coefficient : ${fx(n)} × ${fr(u?1+p/100:1-p/100)} = ${fr(a)}`,
+   h:[u?'C’est une hausse : on ajoute.':'C’est une baisse : on soustrait.',`Calcule d’abord ${p} % de ${fx(n)}.`],r:'Nouvelle valeur = ancienne valeur ± (p % de l’ancienne valeur).',
+   rp:[RP('Quelle est la valeur de départ ?',fx(n)+uu,`${p} %`,fr(m)+uu),RP('Hausse ou baisse ?',sg(u),sg(!u)),RPP('Que dois-je calculer ?',am?`${p} % de ${fx(n)}`:`${p} % de ${fx(n)}, puis ${u?'l’ajouter':'le soustraire'}`,am?`${fx(n)} ${o} ${p}`:`${p} % de ${fx(n)} seulement`,`${fx(n)} ÷ ${p}`)],
+   v:am?`Le montant est une petite partie de ${fx(n)} (${p} % < 100 %).`:`Le résultat doit être ${u?'plus grand':'plus petit'} que ${fx(n)}.`}}
+ if(f==5){const n=P([40,55,60,80,340,120]),a1=P([10,20]),b=P([10,20]),h1=R(0,1),a2=a1,k1=h1?1+a1/100:1-a1/100,k2=1+b/100,a=r2(n*k1*k2),m1=r2(n*k1);return{q:`Un article qui coûte ${n} € ${h1?'augmente de':'est soldé à'} ${a1} %, puis son prix augmente de ${b} %. Quel est le montant du dernier prix (en €) ?`,k:'2e',sens:'h',ex:EX,a,tol:.01,u:'€',s:`Étape 1 : ${n} × ${fr(k1)} = ${fr(m1)} €<br>Étape 2 : ${fr(m1)} × ${fr(k2)} = <b>${fr(a)} €</b>`,h:['Fais deux calculs successifs : la 2e évolution s’applique au prix obtenu après la 1re.','Calcule d’abord le prix après la première évolution.'],r:'Évolutions successives : chaque pourcentage s’applique au prix obtenu juste avant.',rp:[RP('Quel est le sens de la 1re évolution ?',sg(h1),sg(!h1)),RPP('Combien de calculs dois-je faire ?','Deux calculs, l’un après l’autre','Un seul : j’additionne les pourcentages','Un seul : je les soustrais')],v:'Le dernier prix est proche du prix de départ.'}}
+ if(f==6){const n=P([30,45,80,120,50]),d=R(0,1),a=d?n*2:n/2;return{q:P([`Un prix de ${n} € est ${d?'augmenté de 100':'diminué de 50'} %. Quel est le montant du nouveau prix (en €) ?`,`Un artisan ${d?'double':'divise par deux'} son prix de ${n} €. Quelle évolution en pourcentage ? Donne le nouveau prix (en €).`]),k:'2f',sens:d?'h':'b',ex:EX,a,tol:.01,u:'€',s:`${d?'100':'50'} % de ${n} = ${fr(n/2*(d?2:1))} €<br>Nouveau prix : ${n} ${d?'+':'−'} ${fr(n/2*(d?2:1))} = <b>${fr(a)} €</b>`,h:[d?'100 % de n, c’est n lui-même.':'50 %, c’est la moitié.'],r:'Hausse de 100 % : le prix double. Baisse de 50 % : le prix est divisé par 2.',rp:[RP('Hausse ou baisse ?',sg(d),sg(!d))],v:d?'Le prix double : le résultat est plus grand.':'Le prix est divisé par 2 : le résultat est plus petit.'}}
+ if(f==7){const u=R(0,1),p=P([5,10,15,20,25,30,40,50]),a=r2(u?1+p/100:1-p/100);return{q:`Quel est le coefficient multiplicateur d’une ${u?'hausse':'baisse'} de ${p} % ?`,k:'2g',sens:u?'h':'b',ex:EX,a,tol:.0011,s:`1 ${u?'+':'−'} ${p} ÷ 100 = <b>${fr(a)}</b>`,h:[`${p} % = ${fr(p/100)}.`,u?'Hausse : on ajoute à 1.':'Baisse : on retire de 1.'],r:'Hausse de x % : × (1 + x/100). Baisse de x % : × (1 − x/100).',rp:[RP('Hausse ou baisse ?',sg(u),sg(!u))],v:u?'Le coefficient d’une hausse est supérieur à 1.':'Le coefficient d’une baisse est inférieur à 1.'}}
+ if(f==8){const n=P([1270,1450,1620,1800,2000]),p=P([2,3,4,5,6]),m=r2(n*p/100),a=r2(12*(n+m));return{q:`Un salarié gagne ${nb(n)} € par mois. Son salaire augmente de ${p} %. Quel est son nouveau salaire annuel (12 mois), en € ?`,k:'2h',sens:'h',ex:EX,a,tol:.05,u:'€',s:`Hausse : ${p} ÷ 100 × ${nb(n)} = ${fr(m)} €<br>Nouveau salaire mensuel : ${nb(n)} + ${fr(m)} = ${fr(n+m)} €<br>Salaire annuel : ${fr(n+m)} × 12 = <b>${fr(a)} €</b>`,h:['Calcule d’abord le nouveau salaire mensuel.','Une année = 12 mois.'],r:'Nouvelle valeur = ancienne + p % de l’ancienne. 1 an = 12 mois.',rp:[RP('Hausse ou baisse ?',sg(1),sg(0)),RPP('Dans quel ordre calculer ?','Nouveau salaire mensuel, puis × 12',`× 12 d’abord, puis j’ajoute ${p}`,`Je retire ${p} % puis × 12`)],v:`Le salaire annuel dépasse ${nb(n*12)} € (c’est une hausse).`}}
+ const n=P([8000,12000,20000,25000,40000]),p=P([2,4,5,10]),u=R(0,1),m=n*p/100,a=u?n+m:n-m;return{q:`Une commune compte ${nb(n)} habitants. Sa population ${u?'augmente':'baisse'} de ${p} %. Combien d’habitants compte-t-elle maintenant ?`,k:'2c',cx:'pop',sens:u?'h':'b',ex:EX,a,tol:.5,u:'habitants',s:`${p} ÷ 100 × ${nb(n)} = ${nb(m)}<br>${nb(n)} ${u?'+':'−'} ${nb(m)} = <b>${nb(a)} habitants</b>`,h:[u?'Hausse : on ajoute.':'Baisse : on soustrait.',`Calcule ${p} % de ${nb(n)}.`],r:'Nouvelle valeur = ancienne valeur ± (p % de l’ancienne valeur).',rp:[RP('Hausse ou baisse ?',sg(u),sg(!u)),RPP('Que dois-je calculer ?',`${p} % de ${nb(n)}, puis ${u?'l’ajouter':'le soustraire'}`,`${p} % de ${nb(n)} seulement`,`${nb(n)} ÷ ${p}`)],v:`Le résultat est ${u?'plus grand':'plus petit'} que ${nb(n)}.`}},
+3(){const f=R(0,8),EX='<b>Exemple :</b> 10 garçons dans une classe de 25 élèves → 10 ÷ 25 = 0,4 = 40 %. On divise la <b>partie</b> par le <b>total</b>.',FORM='<br>📐 <b>Pourcentage = partie ÷ total × 100</b>';
+ const pt=(x,t,P1,T1,tot)=>[RP('Quelle est la partie ?',`${x} ${P1}`,`${t} ${T1}`,'Le pourcentage cherché'),RP('Quel est le total ?',`${t} ${T1}`,`${x} ${P1}`,`${x+t}`),RPP('Le total est-il donné ?',tot?'Non : je dois l’additionner':'Oui : je le lis dans l’énoncé',tot?'Oui : il est donné':'Non : je dois l’additionner')];
+ if(f==0){const A=P([['divise la partie par le total (puis × 100)','multiplie la partie par le total','soustrait la partie au total','divise le total par la partie'],['partie ÷ total × 100','total ÷ partie × 100','partie × total ÷ 100','partie − total']]);return{t:'q',k:'3a',ex:EX,q:P(['Pour trouver le pourcentage que représente une partie dans un total, on…','Quelle est la bonne méthode pour calculer une proportion en % ?']),o:A.slice(),a:A[0],s:`Il faut <b>${A[0]}</b>.`+FORM,h:['Exemple du cours : 12 filles sur 28 élèves → 12 ÷ 28.'],r:'Pourcentage = partie ÷ total × 100.',rp:[RP('Qui est le plus grand : la partie ou le total ?','Le total','La partie')],v:'Une partie est plus petite que le total : le résultat est inférieur à 100 %.'}}
+ if(f==1||f==2){const c=P(C3),t=P(c[2]),x=R(1,t-1),a=Rn(x/t*100);return{q:c[1](t,x)+' (arrondi à 0,1 si besoin)',k:'3b',cx:c[0],ex:EX,a,tol:.101,u:'%',s:`Partie : ${x} ; total : ${t}<br>${x} ÷ ${t} ≈ ${(x/t).toFixed(4).replace('.',',')} ; × 100 ≈ <b>${fr(a)} %</b>`+FORM,h:[`Quelle est la partie ? Quel est le total ?`,`Divise ${x} par ${t}, puis multiplie par 100.`],r:'On divise le nombre de cas (la partie) par le total, puis × 100.',rp:pt(x,t,c[3],c[4],0),v:`Le résultat est inférieur à 100 % car ${x} < ${t}.`}}
+ if(f==3){const c=P(C3t),a1=R(5,25),b=R(5,25),tot=a1+b,w=R(0,1),x=w?b:a1,a=Rn(x/tot*100),nm=w?c[2]:c[1];return{q:`${c[0](a1,b)} Quel est le pourcentage de ${nm} (arrondi à 0,1 si besoin) ?`,k:'3c',cx:c[1],ex:EX,a,tol:.101,u:'%',s:`Total : ${a1} + ${b} = ${tot}<br>Partie : ${x} ${nm}<br>${x} ÷ ${tot} × 100 ≈ <b>${fr(a)} %</b>`+FORM,h:['Le total n’est pas donné : additionne les deux quantités.',`Divise ${x} par le total.`],r:'Le total n’est pas toujours donné : il faut parfois l’additionner avant de diviser.',rp:pt(x,tot,nm,'au total',1),v:`Le résultat est inférieur à 100 %.`}}
+ if(f==4){const c=P(C3m),s=P([10,15,20,25]),e=P([60,75,85,100,120]),a=Rn(s/(s+e)*100);return{q:`${c[0](s,e)} Quel est le pourcentage de ${c[1]} dans le mélange (arrondi à 0,1 si besoin) ?`,k:'3d',cx:c[1],ex:EX,a,tol:.101,u:'%',s:`Volume total : ${s} + ${e} = ${s+e} ${c[2]}<br>${s} ÷ ${s+e} × 100 ≈ <b>${fr(a)} %</b>`+FORM,h:[`Le total, c’est ${c[1]} + ${c[3]}.`,`Divise ${s} par ${s+e}.`],r:'Concentration en % = quantité de produit ÷ quantité totale du mélange × 100.',rp:pt(s,s+e,c[2]+' de '+c[1],c[2]+' de mélange',1),v:'Le résultat est inférieur à 100 % : le produit n’est qu’une partie du mélange.'}}
+ if(f==5){const g=P([['3eA','3eB','filles','élèves'],['l’atelier cuisine','l’atelier vente','apprentis en alternance','élèves']]),n1=P([20,40]),p1=P([10,20,25,40]),n2=P([16,24,28,32]),p2=P([25,50,75]),f1=n1*p1/100,f2=n2*p2/100,a=Rn((f1+f2)/(n1+n2)*100);return{q:`${cap5(g[0])} compte ${n1} ${g[3]} dont ${p1} % de ${g[2]}. ${g[1]} compte ${n2} ${g[3]} dont ${p2} % de ${g[2]}. Quel est le pourcentage de ${g[2]} sur l’ensemble des deux groupes (arrondi à 0,1 si besoin) ?`,k:'3e',ex:EX,a,tol:.101,u:'%',s:`Partie : ${fr(f1)} + ${fr(f2)} = ${fr(f1+f2)} ${g[2]}<br>Total : ${n1} + ${n2} = ${n1+n2}<br>${fr(f1+f2)} ÷ ${n1+n2} × 100 ≈ <b>${fr(a)} %</b>`+FORM,h:['Calcule d’abord le nombre dans chaque groupe.','Additionne les parties, additionne les totaux, puis divise.'],r:'Pour réunir des groupes : on additionne les parties et les totaux, puis on divise.',rp:[RP('Quelle est la partie ?',`${fr(f1+f2)} ${g[2]} (à calculer)`,`${p1+p2} %`,`${n1+n2} ${g[3]}`),RP('Quel est le total ?',`${n1+n2} ${g[3]} (à additionner)`,`${n1} ${g[3]}`,`${p1+p2} ${g[3]}`),RPP('Le total est-il donné ?','Non : je dois l’additionner','Oui : il est donné')],v:'Le résultat est compris entre les deux pourcentages de départ.'}}
+ if(f==6){let n1,k1,n2,k2;do{n1=P([20,25,30,40]);k1=R(5,n1-5);n2=P([24,28,32,50]);k2=R(5,n2-5)}while(k1*n2==k2*n1);const w=P([['La classe A','La classe B','filles'],['Le groupe A','Le groupe B','fumeurs']]),a=k1*n2>k2*n1?w[0]:w[1];return{t:'q',k:'3f',ex:EX,q:`${w[0]} : ${k1} ${w[2]} sur ${n1}. ${w[1]} : ${k2} ${w[2]} sur ${n2}. Où la proportion de ${w[2]} est-elle la plus grande ?`,o:[w[0],w[1],'Elle est égale'],a,s:`A : ${k1} ÷ ${n1} ≈ ${fr(Rn(k1/n1*100))} % ; B : ${k2} ÷ ${n2} ≈ ${fr(Rn(k2/n2*100))} %<br>La plus grande proportion : <b>${a.toLowerCase()}</b>`+FORM,h:['Compare des pourcentages, pas des nombres seuls.','Calcule le pourcentage de chaque groupe.'],r:'Pour comparer des proportions, on calcule chaque pourcentage (partie ÷ total).',rp:[RP('Que faut-il comparer ?','Des pourcentages (partie ÷ total)','Seulement les parties','Seulement les totaux')],v:'Les deux résultats sont des pourcentages inférieurs à 100 %.'}}
+ if(f==7){const x=P([6,9,12,15]),t1=P([20,30]),t2=P([40,60]),w=R(0,1),a=w?'Le petit groupe':'Le grand groupe';return{t:'q',k:'3g',ex:EX,q:`Dans deux groupes différents, ${x} personnes pratiquent le même sport : le groupe A compte ${t1} personnes, le groupe B en compte ${t2}. Dans quel groupe le pourcentage de pratiquants est-il le plus grand ?`,o:[`Le groupe A (${t1} personnes)`,`Le groupe B (${t2} personnes)`,'Le même pourcentage'],a:`Le groupe A (${t1} personnes)`,s:`A : ${x} ÷ ${t1} ≈ ${fr(Rn(x/t1*100))} % ; B : ${x} ÷ ${t2} ≈ ${fr(Rn(x/t2*100))} %.<br>La même partie représente un plus grand pourcentage dans le <b>plus petit total</b> : <b>le résultat dépend du rapport partie ÷ total</b>, pas de la partie seule.`+FORM,h:['La partie est la même : regarde le total.','Calcule les deux pourcentages.'],r:'Le pourcentage dépend du rapport partie ÷ total, pas de la partie seule.',rp:[RP('Quelle est la partie dans chaque groupe ?',`${x} pratiquants (la même)`,`${t1} personnes`,`${t2} personnes`)],v:'Plus le total est grand, plus le pourcentage est petit.'}}
+ let t,x;do{t=P([20,25,30,40,50,60,80]);x=R(2,t-2)}while(x*2==t);const a=Rn((t-x)/t*100),c=P([['crayons','cassés','en bon état'],['pièces','défectueuses','conformes'],['lampes','grillées','qui fonctionnent']]);return{q:`Dans un lot de ${t} ${c[0]}, ${x} sont ${c[1]}. Quel est le pourcentage de ${c[0]} ${c[2]} (arrondi à 0,1 si besoin) ?`,k:'3h',cx:c[0],ex:EX,a,tol:.101,u:'%',s:`Partie cherchée : ${t} − ${x} = ${t-x} ${c[0]} ${c[2]}<br>${t-x} ÷ ${t} × 100 ≈ <b>${fr(a)} %</b>`+FORM,h:[`La partie n’est pas ${x} : on cherche les ${c[0]} ${c[2]}.`,`Calcule d’abord ${t} − ${x}.`],r:'Lis bien quelle partie est demandée : elle peut être à calculer (total − autre partie).',rp:[RP('Quelle est la partie recherchée ?',`Les ${c[0]} ${c[2]} (${t-x}, à calculer)`,`Les ${c[0]} ${c[1]} (${x})`,`Le total (${t})`),RP('Quel est le total ?',`${t} ${c[0]}`,`${x} ${c[0]}`,`${t-x} ${c[0]}`)],v:'Le résultat est inférieur à 100 %.'}},
+4(){const f=R(0,9),EX0='',BASE='Tableau de proportionnalité : l’ancien prix correspond à 100 %.',cs=(q,pl,sm)=>RPP(q,...pl);
+ const cohe=(g)=>RP('Mon résultat sera-t-il…',g?'plus grand que la valeur donnée':'plus petit que la valeur donnée',g?'plus petit que la valeur donnée':'plus grand que la valeur donnée');
+ if(f==0){const p=P([10,20,25,30,40,50]),o=R(4,40)*5,v=r2(o*(100-p)/100),c=P([['Après une réduction de P %, un article coûte V €. Quel était son prix avant réduction (en €) ?','l’article'],['Un blouson est soldé de P % : il est vendu V €. Quel était son prix avant les soldes (en €) ?','le blouson'],['Le prix d’un outil a baissé de P %. Il coûte maintenant V €. Quel était son ancien prix (en €) ?','l’outil']]);
+  return{q:c[0].replace('P',p).replace('V',fr(v)),k:'4a',ex:EX0,a:o,tol:.01,u:'€',s:`Tableau : ? € ↔ 100 % ; ${fr(v)} € ↔ ${100-p} %<br>${fr(v)} × 100 ÷ ${100-p} = <b>${fr(o)} €</b>`,h:[`Après −${p} %, le prix représente ${100-p} % de l’ancien prix.`,'Utilise un tableau de proportionnalité (produit en croix).'],r:BASE,rp:[RP('Quelle valeur correspond à 100 % ?','L’ancien prix (inconnu)',`Le prix donné (${fr(v)} €)`),RPP('Que dois-je faire ?',`Diviser ${fr(v)} par ${fr(1-p/100)}`,`Ajouter ${p} % à ${fr(v)}`,`Soustraire ${p} à ${fr(v)}`),cohe(1)],v:`L’ancien prix est plus grand que ${fr(v)} € (il y a eu une baisse).`}}
+ if(f==1){const u=R(0,1),p=P([5,10,15,20,25,50]),o=P([20,40,50,80,100,200]),v=r2(o*(u?1+p/100:1-p/100)),c=P([['Le prix d’un article passe de O € à V €','article'],['Le loyer d’un studio passe de O € à V €','loyer'],['Le salaire de Samir passe de O € à V €','salaire']]);
+  return{q:`${c[0].replace('O',o).replace('V',fr(v))}. Quel est le pourcentage de ${u?'hausse':'baisse'} ?`,k:'4b',ex:EX0,a:p,tol:.01,u:'%',s:`Tableau : ${o} € ↔ 100 % ; ${fr(v)} € ↔ ? %<br>${fr(v)} × 100 ÷ ${o} = ${fr(v/o*100)} %, soit ${u?'une hausse':'une baisse'} de <b>${p} %</b>`,h:[`Le prix de départ ${o} € correspond à 100 %.`,'Produit en croix : nouveau prix × 100 ÷ ancien prix.'],r:'L’ancien prix correspond à 100 % : taux = variation ÷ valeur de départ × 100.',rp:[RP('Quelle valeur correspond à 100 % ?',`La valeur de départ (${o} €)`,`La valeur d’arrivée (${fr(v)} €)`),RPP('Que dois-je faire ?',`Calculer l’écart, puis ÷ ${o}, puis × 100`,`Calculer l’écart, puis ÷ ${fr(v)}`,`Additionner ${o} et ${fr(v)}`),RP('Mon résultat sera…','un pourcentage (en %)','une somme en euros (en €)')],v:`Le pourcentage est ${u?'positif : l’évolution est une hausse':'celui d’une baisse'}.`}}
+ if(f==2){const p=P([10,20]),n=P([1000,2000]),h=R(0,1),a1=r2(n*(h?1+p/100:1-p/100)),a2=r2(a1*(h?1-p/100:1+p/100)),A=`Non, il est ${a2<n?'inférieur':'supérieur'} à ${nb(n)} €`;return{t:'q',k:'4c',ex:EX0,q:`Un salaire de ${nb(n)} € ${h?'augmente':'baisse'} de ${p} % puis ${h?'baisse':'augmente'} de ${p} %. Retrouve-t-il sa valeur de départ ?`,o:[`Oui, il revient à ${nb(n)} €`,A,`Non, il est ${a2<n?'supérieur':'inférieur'} à ${nb(n)} €`],a:A,s:`${nb(n)} × ${fr(h?1+p/100:1-p/100)} = ${fr(a1)} € ; ${fr(a1)} × ${fr(h?1-p/100:1+p/100)} = <b>${fr(a2)} €</b> : ${a2<n?'inférieur':'supérieur'} à ${nb(n)} €.`,h:['La 2e évolution s’applique au nouveau prix, pas au prix de départ.'],r:'Hausse puis baisse du même pourcentage ne s’annulent pas : la base de calcul change.',rp:[RP('Sur quelle valeur s’applique la 2e évolution ?','Sur la valeur obtenue après la 1re','Sur la valeur de départ'),RPP('Que dois-je faire ?','Calculer les deux évolutions l’une après l’autre','Additionner les deux pourcentages')],v:'Le résultat final est proche de la valeur de départ mais pas égal.'}}
+ if(f==3){const n=P([40,60,80,120,200,340]),p1=P([10,20,25,30]),p2=P([10,20]),h2=R(0,1),k1=1-p1/100,k2=h2?1+p2/100:1-p2/100;if(!h2&&false)return G[4]();const a1=r2(n*k1),a=r2(a1*k2),inu=P(['Le magasin ouvre à 9 h.','L’article est vendu en rayon bricolage.','Le vendeur s’appelle Sofiane.']);
+  return{q:`Un article coûte ${n} € en rayon. ${inu} Il est d’abord soldé à ${p1} %, puis le magasin ${h2?'augmente':'baisse'} le prix soldé de ${p2} %. Quel est le prix final (en €) ?`,k:'4d',ex:EX0,a,tol:.01,u:'€',s:`Après la solde : ${n} × ${fr(k1)} = ${fr(a1)} €<br>Prix final : ${fr(a1)} × ${fr(k2)} = <b>${fr(a)} €</b>`,h:[`Informations inutiles : « ${inu} ».`,'Calcule d’abord le prix soldé, puis la 2e évolution sur ce prix.'],r:'Évolutions successives : chaque pourcentage s’applique au prix obtenu juste avant.',rp:[RP('Quelle information est inutile ?',inu.replace('.',''),`Le prix de départ (${n} €)`,`Les pourcentages (${p1} % et ${p2} %)`),RP('Sur quelle valeur s’applique la 2e évolution ?','Sur le prix soldé','Sur le prix de départ'),RPP('Dans quel ordre calculer ?','Le prix soldé, puis le prix final','Le prix final, puis le prix soldé')],v:'Le prix final doit être proche de '+n+' €.'}}
+ if(f==4){const p=P([10,20,25,50]),o=P([100,200,250,400,500,1200,1500]),v=o*(1+p/100),c=P([['Après une augmentation de P %, le loyer de Samia est de V €.','Quel était son loyer avant l’augmentation (en €) ?'],['Après une hausse de P %, un abonnement coûte V € par an.','Quel était son prix avant la hausse (en €) ?'],['Une ville a gagné P % d’habitants et compte maintenant V habitants.','Combien d’habitants comptait-elle avant (en nombre) ?']]);
+  return{q:`${c[0].replace('P',p).replace('V',nb(v))} ${c[1]}`,k:'4e',ex:EX0,a:o,tol:.01,s:`Valeur d’arrivée = ${100+p} % de la valeur de départ.<br>${nb(v)} ÷ ${fr(1+p/100)} = <b>${nb(o)}</b><br>Piège : retirer ${p} % de ${nb(v)} est faux, la base n’est pas la même.`,h:[`Après +${p} %, la valeur vaut départ × ${fr(1+p/100)}.`,'Pour revenir en arrière, on divise par le coefficient.'],r:'Retrouver la valeur de départ : on divise par le coefficient (1 + p/100).',rp:[RP('Quelle valeur correspond à 100 % ?','La valeur de départ (inconnue)','La valeur donnée'),RPP('Que dois-je faire ?',`Diviser par ${fr(1+p/100)}`,`Retirer ${p} % de la valeur donnée`,`Multiplier par ${fr(1+p/100)}`),cohe(0)],v:'La valeur de départ est plus petite que la valeur donnée (il y a eu une hausse).'}}
+ if(f==5){const L=P([[10,20],[20,50],[50,10],[10,10],[20,20],[50,100],[25,20]]),a=r2((1+L[0]/100)*(1+L[1]/100));return{q:`Une quantité augmente de ${L[0]} % puis de ${L[1]} %. Par quel nombre faut-il multiplier la quantité de départ pour obtenir directement la quantité finale ?`,k:'4f',ex:EX0,a,tol:.0011,s:`${fr(1+L[0]/100)} × ${fr(1+L[1]/100)} = <b>${fr(a)}</b><br>Ce n’est pas ${fr(1+(L[0]+L[1])/100)} : les pourcentages ne s’additionnent pas.`,h:['Multiplie les deux coefficients.',`Coefficients : ${fr(1+L[0]/100)} et ${fr(1+L[1]/100)}.`],r:'Coefficient global = produit des coefficients.',rp:[RPP('Que dois-je faire ?','Multiplier les deux coefficients','Additionner les deux pourcentages')],v:'Le coefficient global est supérieur à 1 (deux hausses).'}}
+ if(f==6){const t=R(0,1),r=P([20,10]),ht=P([40,60,100,150,250,400,1200]),ttc=r2(ht*(1+r/100)),inu=P(['Le chantier dure trois jours.','Le client est un particulier.','La facture est datée du 12 mars.']);
+  if(t==0)return{q:`Un plombier facture ${nb(ht)} € hors taxes. ${inu} La TVA est de ${r} %. Quel est le prix toutes taxes comprises (TTC), en € ?`,k:'4g',cx:'TVA',ex:EX0,a:ttc,tol:.01,u:'€',s:`TVA : ${r} ÷ 100 × ${nb(ht)} = ${fr(ht*r/100)} €<br>TTC : ${nb(ht)} + ${fr(ht*r/100)} = <b>${fr(ttc)} €</b>`,h:[`Information inutile : « ${inu} ».`,`TVA = ${r} % du prix hors taxes.`],r:'Prix TTC = prix HT × (1 + taux de TVA).',rp:[RP('Quelle information est inutile ?',inu.replace('.',''),`Le prix hors taxes (${nb(ht)} €)`,`Le taux de TVA (${r} %)`),RP('Quelle valeur correspond à 100 % ?','Le prix hors taxes',`Le prix TTC`),RPP('Que dois-je faire ?',`${nb(ht)} × ${fr(1+r/100)}`,`${nb(ht)} ÷ ${fr(1+r/100)}`,`${nb(ht)} − ${r} %`)],v:'Le prix TTC est plus grand que le prix HT.'};
+  return{q:`Une facture d’électricien affiche ${fr(ttc)} € TTC, avec ${r} % de TVA. ${inu} Quel est le prix hors taxes (HT), en € ?`,k:'4g',cx:'HT',ex:EX0,a:ht,tol:.01,u:'€',s:`Le prix TTC représente ${100+r} % du prix HT.<br>${fr(ttc)} ÷ ${fr(1+r/100)} = <b>${nb(ht)} €</b>`,h:[`Information inutile : « ${inu} ».`,`TTC = HT × ${fr(1+r/100)}.`],r:'Retrouver le prix HT : on divise le prix TTC par (1 + taux de TVA).',rp:[RP('Quelle valeur correspond à 100 % ?','Le prix hors taxes (inconnu)','Le prix TTC (donné)'),RPP('Que dois-je faire ?',`Diviser ${fr(ttc)} par ${fr(1+r/100)}`,`Retirer ${r} % de ${fr(ttc)}`,`Multiplier ${fr(ttc)} par ${fr(1+r/100)}`),cohe(0)],v:'Le prix HT est plus petit que le prix TTC.'}}
+ if(f==7){const n=P([20000,40000,50000]),p=P([2,3,5,10]),h=R(0,1),k1=h?1+p/100:1-p/100,k2=h?1-p/100:1+p/100,a1=n*k1,a=r2(n*k1*k2);return{q:`Une commune de ${nb(n)} habitants voit sa population ${h?'augmenter':'diminuer'} de ${p} % en 2020, puis ${h?'diminuer':'augmenter'} de ${p} % en 2021. Combien d’habitants compte-t-elle à la fin de 2021 ?`,k:'4h',cx:'pop',ex:EX0,a,tol:.6,u:'habitants',s:`2020 : ${nb(n)} × ${fr(k1)} = ${nb(a1)}<br>2021 : ${nb(a1)} × ${fr(k2)} = <b>${fr(a)} habitants</b>`,h:['La 2e évolution s’applique à la population de fin 2020.','Calcule deux étapes.'],r:'Évolutions successives : la base de calcul change à chaque étape.',rp:[RP('Sur quelle valeur s’applique la 2e évolution ?','Sur la population obtenue en 2020','Sur la population de départ'),RPP('Dans quel ordre calculer ?','2020, puis 2021','2021, puis 2020')],v:`Le résultat est proche de ${nb(n)} mais n’est pas égal.`}}
+ if(f==8){const p=P([10,20,25,50]),v=P([30,60,120,300]),h=R(0,1),a=h?`${v} ÷ ${fr(1+p/100)}`:`${v} ÷ ${fr(1-p/100)}`,W=h?[`${v} × ${fr(1-p/100)}`,`${v} − ${p} % de ${v}`,`${v} × ${fr(1+p/100)}`]:[`${v} × ${fr(1+p/100)}`,`${v} + ${p} % de ${v}`,`${v} × ${fr(1-p/100)}`];return{t:'q',k:'4i',ex:EX0,q:`Après ${h?'une hausse':'une baisse'} de ${p} %, un prix vaut ${v} €. Quel calcul donne le prix de départ ?`,o:[a,...W],a,s:`Le prix final = départ × ${fr(h?1+p/100:1-p/100)}. Pour retrouver le départ : <b>${a}</b>.`,h:['Pour « revenir en arrière », on fait l’opération inverse.'],r:'Retrouver la valeur de départ : on divise par le coefficient.',rp:[RP('Quelle valeur correspond à 100 % ?','La valeur de départ','La valeur donnée')],v:'On divise : l’opération inverse d’une multiplication.'}}
+ const n=P([60,80,120,150,240]),p1=P([10,20,25]),p2=P([10,20]),k=(1-p1/100)*(1+p2/100),a=r2(n*k),ev=r2(a-n);return{q:`Un article à ${n} € est soldé de ${p1} %, puis son prix augmente de ${p2} %. De combien d’euros le prix final diffère-t-il du prix de départ (valeur absolue, en €) ?`,k:'4j',ex:EX0,a:Math.abs(ev),tol:.01,u:'€',s:`Prix final : ${n} × ${fr(1-p1/100)} × ${fr(1+p2/100)} = ${fr(a)} €<br>Écart : |${fr(a)} − ${n}| = <b>${fr(Math.abs(ev))} €</b>`,h:['Calcule d’abord le prix final.','Compare-le au prix de départ.'],r:'Évolutions successives : on calcule le prix final, puis on compare au prix de départ.',rp:[RP('Sur quelle valeur s’applique la 2e évolution ?','Sur le prix soldé','Sur le prix de départ'),RPP('Dans quel ordre calculer ?','Prix final, puis écart avec le départ','Écart d’abord, puis prix final')],v:'L’écart est petit par rapport au prix de départ.'}}
+,5(d){d=d==null?R(0,3):d;const i=R(0,B5[d].length-1),q=B5[d][i]();q.fk='5.'+d+'.'+i;q.cx=q.ti;return q}
+};
+function make(l,d){const q=G[l](d);q.lv=l;if(q.o)q.o=sh(q.o);return q}
+
+/* ===== Niveau 5 : situations réelles (banque de problèmes) ===== */
+const e2=x=>{const r=r2(x);return(Number.isInteger(r)?String(r):r.toFixed(2)).replace('.',',')},nb=x=>String(Math.round(x)).replace(/\B(?=(\d{3})+(?!\d))/g,' '),fx=x=>String(Math.round(x*1000)/1000).replace('.',','),R1=x=>Math.round(x*10)/10;
+const DN=['Débutant','Intermédiaire','Avancé','Expert'],EU=/€|euro/i,PC=/%|pour ?cent/i;
+const SB=(q,a,u,s,h,t)=>({q,a:Math.round(a*100)/100,u,s,h,t:t==null?.01:t});
+const RX=r=>[r.source,r.flags];
+const PB=(d,ti,ctx,g,k,pl,su,c,r,tab)=>(c.u=RX(c.u),c.kw&&(c.kw=[RX(c.kw[0]),c.kw[1]]),{t:'p',lv:5,d,ti,ctx,tab:tab||'',g,k,pl,subs:su,c,r,q:`<span class="dif d${d}">${DN[d]}</span> ${ti}`,h:[]});
+const TB=(hd,rows)=>`<div style="overflow-x:auto"><table class="t5"><tr>${hd.map(x=>`<th>${x}</th>`).join('')}</tr>${rows.map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const B5=[[
+()=>{const n=P([36,44,52,68,75]),p=P([20,25,30,50]),w=P(['un billet de train','une place de concert','un abonnement de bus']),m=n*p/100,a=n-m;
+ return PB(0,'🎟️ Carte jeune',`Lina, 17 ans, achète ${w} à <b>${n} €</b>. Sa carte jeune lui donne <b>${p} %</b> de réduction.<br><b>1)</b> Quel prix paie-t-elle ?`,
+ [`Prix : ${n} €`,`Réduction : ${p} %`,'~Lina a 17 ans'],['Le prix payé après réduction','~Le prix de la carte jeune'],
+ [`Calculer ${p} % de ${n} €, puis le soustraire à ${n} €`,`Calculer ${p} % de ${n} €, puis l’ajouter à ${n} €`,`Soustraire ${p} à ${n}`],
+ [SB('1) Prix payé :',a,'€',`Réduction : ${p} ÷ 100 × ${n} = ${e2(m)} €<br>Prix payé : ${n} − ${e2(m)} = <b>${e2(a)} €</b>`,[`Calcule d’abord ${p} % de ${n}.`,'Une réduction se soustrait au prix.'])],
+ {v:a,u:EU,m:`Lina paie ${e2(a)} € après la réduction de ${p} %.`},'Réduction : on calcule p % du prix, puis on le soustrait.')},
+()=>{const n=P([1200,1500,1800,2400,3000]),p=P([5,10,12,15,20]),a=n*p/100,px=P([0.2,0.25]);
+ return PB(0,'💡 Consommation d’énergie',`Une famille consomme <b>${nb(n)} kWh</b> d’électricité par an. Après avoir changé ses ampoules, sa consommation <b>baisse de ${p} %</b>. Le kWh coûte ${fr(px)} €.<br><b>1)</b> De combien de kWh la consommation baisse-t-elle ?`,
+ [`Consommation : ${nb(n)} kWh`,`Baisse : ${p} %`,`~Prix du kWh : ${fr(px)} €`],['La baisse en kWh','~Le coût de la facture'],
+ [`Calculer ${p} % de ${nb(n)}`,`Diviser ${nb(n)} par ${p}`,`Calculer ${nb(n)} × ${fr(px)}`],
+ [SB('1) Baisse :',a,'kWh',`${p} ÷ 100 × ${nb(n)} = <b>${nb(a)} kWh</b>`,[`La baisse est ${p} % de ${nb(n)}.`,'« de » se remplace par ×.'])],
+ {v:a,u:/kwh/i,m:`La consommation baisse de ${nb(a)} kWh par an.`},'p % d’une quantité : quantité × p ÷ 100.')},
+()=>{const n=P([120,140,200,240,300,460]),p=P([10,20,25,30,40,60,75]),a=n*p/100,o=P(['Une entreprise du bâtiment','Un supermarché','Une usine','Un garage automobile']),f=P(['sont des femmes','sont des apprentis']);
+ return PB(0,'🏢 Effectifs d’une entreprise',`${o} emploie <b>${n} salariés</b>. <b>${p} %</b> d’entre eux ${f}.<br><b>1)</b> Combien de salariés cela représente-t-il ?`,
+ [`Effectif : ${n} salariés`,`Proportion : ${p} %`,'~L’entreprise a ouvert en 1998'],['Le nombre de salariés concernés','~Le pourcentage de salariés'],
+ [`Calculer ${p} % de ${n}`,`Diviser ${n} par ${p}`,`Calculer ${n} + ${p}`],
+ [SB('1) Nombre de salariés :',a,'salariés',`${p} ÷ 100 × ${n} = <b>${nb(a)} salariés</b>`,[`On cherche ${p} % de ${n}.`,`Calcule ${p} ÷ 100 puis × ${n}.`])],
+ {v:a,u:/salari|femme|apprenti|personne/i,m:`${nb(a)} salariés ${f}.`},'p % d’une quantité : quantité × p ÷ 100.')},
+()=>{const t=P([20,25,40,50]),x=R(Math.ceil(t*.4),t-2),a=R1(x/t*100),c=P([['Nolan','lancers francs','réussi'],['Inès','tirs au but','marqué']]);
+ return PB(0,'🏀 Statistiques sportives',`${c[0]} a tenté <b>${t} ${c[1]}</b> pendant la saison et en a ${c[2]} <b>${x}</b>.<br><b>1)</b> Quel est son pourcentage de réussite (arrondi à 0,1 près) ?`,
+ [`Tentés : ${t}`,`Réussis : ${x}`,'~Le match a lieu le samedi'],['Le pourcentage de réussite','~Le nombre de ratés'],
+ [`Diviser ${x} par ${t}, puis multiplier par 100`,`Diviser ${t} par ${x}`,`Multiplier ${x} par ${t}`],
+ [SB('1) Pourcentage de réussite :',a,'%',`${x} ÷ ${t} = ${(x/t).toFixed(3).replace('.',',')} ; × 100 ≈ <b>${fr(a)} %</b>`,['On divise la partie (réussis) par le total (tentés).','Multiplie le quotient par 100.'],.101)],
+ {v:a,t:.101,u:PC,m:`${c[0]} a un pourcentage de réussite d’environ ${fr(a)} %.`},'Pourcentage = partie ÷ total × 100.')},
+()=>{const m=P([400,500,600,800]),p=P([50,60,75]),a=m*p/100,w=P(['pâte à pizza','pâte à crêpes','gâteau au yaourt']);
+ return PB(0,'🍳 Recette',`Une recette de ${w} a une masse totale de <b>${m} g</b>. Elle contient <b>${p} %</b> de farine.<br><b>1)</b> Quelle masse de farine faut-il ?`,
+ [`Masse totale : ${m} g`,`Farine : ${p} %`,'~Cuisson : 25 minutes'],['La masse de farine','~La masse de sucre'],
+ [`Calculer ${p} % de ${m} g`,`Calculer ${m} ÷ ${p}`,`Calculer ${m} − ${p}`],
+ [SB('1) Masse de farine :',a,'g',`${p} ÷ 100 × ${m} = <b>${nb(a)} g</b>`,[`La farine, c’est ${p} % de la masse totale.`,'Multiplie par p ÷ 100.'])],
+ {v:a,u:/\d\s*g\b|gramme/i,m:`Il faut ${nb(a)} g de farine.`},'p % d’une quantité : quantité × p ÷ 100.')}
+],[
+()=>{const n=P([40,60,80,120,150,200]),p=P([10,15,20,25,30]),it=P(['une perceuse','une paire de baskets','un casque audio','un blouson de travail']),m=n*p/100,a=n-m;
+ return PB(1,'🏷️ Les soldes',`Pendant les soldes, ${it} affichée <b>${n} €</b> est <b>soldée à ${p} %</b>. Le magasin ouvre à 9 h.<br><b>1)</b> Quel est le montant de la réduction ?<br><b>2)</b> Quel est le nouveau prix ?`,
+ [`Prix de départ : ${n} €`,`Solde : ${p} %`,'~Ouverture à 9 h'],['Le montant de la réduction','Le nouveau prix'],
+ [`Calculer la réduction (${p} % de ${n}), puis la soustraire au prix`,`Calculer la réduction, puis l’ajouter au prix`,`Soustraire ${p} à ${n}`],
+ [SB('1) Réduction :',m,'€',`${p} ÷ 100 × ${n} = <b>${e2(m)} €</b>`,[`La réduction est ${p} % de ${n}.`,'« de » se remplace par ×.']),SB('2) Nouveau prix :',a,'€',`${n} − ${e2(m)} = <b>${e2(a)} €</b>`,['Une solde fait baisser le prix : on soustrait.','Prix de départ − réduction.'])],
+ {v:a,u:EU,m:`Après une réduction de ${p} %, ${it} passe de ${n} € à ${e2(a)} €.`},'Nouveau prix = prix de départ − réduction.')},
+()=>{const n=P([36,44,52,60]),p=P([25,30,50]),k=P([2,3,4]),b=n*(1-p/100),t=b*k;
+ return PB(1,'🚆 Voyager en train',`${k} amis veulent aller à Paris en train. Le billet plein tarif coûte <b>${n} €</b> par personne. Ils ont une carte de réduction de <b>${p} %</b>.<br><b>1)</b> Quel est le prix d’un billet avec la carte ?<br><b>2)</b> Quel est le prix total payé par les ${k} amis ?`,
+ [`Billet : ${n} € par personne`,`Réduction : ${p} %`,`Nombre de voyageurs : ${k}`],['Le prix d’un billet réduit','Le prix total du groupe'],
+ [`Prix d’un billet réduit, puis × ${k}`,`Prix de ${k} billets, puis réduction de ${p} €`,`Ajouter ${p} % au prix, puis × ${k}`],
+ [SB('1) Un billet réduit :',b,'€',`${n} × (1 − ${p}/100) = ${n} × ${fr(1-p/100)} = <b>${e2(b)} €</b>`,[`Réduction : ${p} % de ${n}.`,'Soustrais-la au prix du billet.']),SB('2) Total :',t,'€',`${e2(b)} × ${k} = <b>${e2(t)} €</b>`,['Il faut payer un billet par personne.',`Multiplie le prix d’un billet par ${k}.`])],
+ {v:t,u:EU,m:`Les ${k} amis paient ${e2(t)} € au total.`},'On calcule d’abord le prix réduit d’un billet, puis on multiplie par le nombre de personnes.')},
+()=>{const n=P([20,25,30,40,50,60]),p=P([5,10,20,25]),w=P(['d’un abonnement de téléphone','d’un abonnement internet','d’une salle de sport']),a=n*(1+p/100),y=a*12;
+ return PB(1,'📱 Abonnement',`Le prix mensuel ${w} est de <b>${n} €</b>. Il <b>augmente de ${p} %</b>. Le client est abonné depuis 2 ans.<br><b>1)</b> Quel est le nouveau prix mensuel ?<br><b>2)</b> Combien paiera-t-il sur une année (12 mois) ?`,
+ [`Prix actuel : ${n} € par mois`,`Hausse : ${p} %`,'~Abonné depuis 2 ans'],['Le nouveau prix mensuel','Le coût sur 12 mois'],
+ [`Calculer le nouveau prix mensuel, puis × 12`,`Calculer ${n} × 12, puis retirer ${p} %`,`Soustraire ${p} % à ${n}, puis × 12`],
+ [SB('1) Nouveau prix par mois :',a,'€',`Hausse : ${p} ÷ 100 × ${n} = ${e2(n*p/100)} €<br>${n} + ${e2(n*p/100)} = <b>${e2(a)} €</b>`,['Une augmentation : on ajoute.',`Calcule ${p} % de ${n}.`]),SB('2) Coût sur 12 mois :',y,'€',`${e2(a)} × 12 = <b>${e2(y)} €</b>`,['1 an = 12 mois.','Utilise le nouveau prix mensuel.'])],
+ {v:y,u:EU,m:`Après la hausse, le client paiera ${e2(a)} € par mois, soit ${e2(y)} € par an.`},'Hausse : prix + (p % du prix). Une année = 12 mois.')},
+()=>{const pop=P([8000,12500,20000,36000,45000]),p=P([2,4,5,10]),a=pop*p/100;
+ return PB(1,'🏘️ Évolution de population',`Une commune compte <b>${nb(pop)} habitants</b>. Grâce à un nouveau quartier, sa population <b>augmente de ${p} %</b>.<br><b>1)</b> Combien d’habitants supplémentaires cela représente-t-il ?<br><b>2)</b> Quelle est la nouvelle population ?`,
+ [`Population : ${nb(pop)} habitants`,`Hausse : ${p} %`],['Le nombre d’habitants en plus','La nouvelle population'],
+ [`Calculer ${p} % de la population, puis l’ajouter`,`Calculer ${p} % de la population, puis la soustraire`,`Ajouter ${p} à la population`],
+ [SB('1) Habitants en plus :',a,'habitants',`${p} ÷ 100 × ${nb(pop)} = <b>${nb(a)}</b>`,[`On cherche ${p} % de ${nb(pop)}.`,'« de » se remplace par ×.']),SB('2) Nouvelle population :',pop+a,'habitants',`${nb(pop)} + ${nb(a)} = <b>${nb(pop+a)} habitants</b>`,['Une augmentation : on ajoute.','Ancienne population + habitants en plus.'])],
+ {v:pop+a,u:/habitant|personne/i,m:`La commune compte maintenant ${nb(pop+a)} habitants.`},'Nouvelle valeur = ancienne valeur + (p % de l’ancienne valeur).')},
+()=>{const s=P([12,15,20,25,30]),pm=P([18,22,25,30,36]),p=P([10,15,20]),t=s*pm,a=t*(1-p/100);
+ return PB(1,'🧱 Métier : carreleur',`Un carreleur doit poser <b>${s} m²</b> de carrelage à <b>${pm} € le m²</b>. Son fournisseur lui accorde une remise de <b>${p} %</b> sur la facture.<br><b>1)</b> Quel est le prix du carrelage avant remise ?<br><b>2)</b> Quel est le prix à payer après la remise ?`,
+ [`Surface : ${s} m²`,`Prix : ${pm} € le m²`,`Remise : ${p} %`],['Le prix avant remise','Le prix après remise'],
+ [`Calculer ${s} × ${pm}, puis appliquer la remise`,`Appliquer ${p} % à ${pm}, puis ajouter ${s}`,`Calculer ${s} + ${pm}, puis la remise`],
+ [SB('1) Prix avant remise :',t,'€',`${s} × ${pm} = <b>${nb(t)} €</b>`,['Prix total = surface × prix au m².']),SB('2) Prix après remise :',a,'€',`Remise : ${p} ÷ 100 × ${t} = ${e2(t*p/100)} €<br>${t} − ${e2(t*p/100)} = <b>${e2(a)} €</b>`,[`Calcule ${p} % de ${t}.`,'La remise se soustrait.'])],
+ {v:a,u:EU,m:`Le carreleur paiera ${e2(a)} € après la remise de ${p} %.`},'On calcule d’abord le prix sans remise, puis la remise, puis le prix final.')}
+],[
+()=>{let s,p;do{s=P([1270,1380,1620,1840,2100]);p=P([2,3,4,5])}while(Math.abs((s*p/100)%1-.5)<1e-9);
+ const m=s*p/100,n=Math.round(s*(1+p/100)),y=12*n;
+ return PB(2,'💼 Une augmentation de salaire',`Un salarié gagne <b>${nb(s)} €</b> par mois. Son salaire est <b>augmenté de ${p} %</b>. Il travaille depuis 3 ans dans l’entreprise.<br><b>1)</b> Calculer le montant de l’augmentation.<br><b>2)</b> Calculer son nouveau salaire mensuel (arrondi à l’euro).<br><b>3)</b> Calculer son nouveau salaire annuel (12 mois, à partir du salaire arrondi).`,
+ [`Salaire : ${nb(s)} € par mois`,`Augmentation : ${p} %`,'Arrondi à l’euro, 12 mois','~Ancienneté : 3 ans'],['Le montant de l’augmentation','Le nouveau salaire mensuel','Le nouveau salaire annuel'],
+ [`Augmentation (${p} % de ${nb(s)}), nouveau salaire, puis × 12`,`${nb(s)} × 12, puis ajouter ${p} %`,`Soustraire ${p} % à ${nb(s)}, puis × 12`],
+ [SB('1) Montant de l’augmentation :',m,'€',`${p} ÷ 100 × ${nb(s)} = <b>${e2(m)} €</b>`,[`C’est ${p} % de ${nb(s)}.`,'« de » se remplace par ×.']),SB('2) Nouveau salaire mensuel :',n,'€',`${nb(s)} + ${e2(m)} = ${e2(s+m)} → arrondi : <b>${nb(n)} €</b>`,['Salaire + augmentation.','Arrondis à l’euro près.'],.51),SB('3) Nouveau salaire annuel :',y,'€',`${nb(n)} × 12 = <b>${nb(y)} €</b>`,['1 an = 12 mois.','Utilise le salaire mensuel arrondi.'],6)],
+ {v:y,t:6,u:EU,m:`Le salarié gagne maintenant ${nb(n)} € par mois, soit ${nb(y)} € par an.`},'Augmentation : calculer p %, l’ajouter, puis passer à l’année (× 12).')},
+()=>{const S0=P([['une tablette de chocolat',['Noisettes','Cacao','Sucre','Lait']],['un paquet de muesli',['Flocons d’avoine','Raisins secs','Noix','Miel']]]),M=P([100,150,200,250,300]),pc=[P([10,12,15,18,20]),P([20,25,30,32,35]),P([8,10,12,15]),P([14,16,20,21])],rest=100-pc.reduce((x,y)=>x+y),m=i=>M*pc[i]/100,N=S0[1];
+ return PB(2,'🍫 Composition d’un produit',`Sur ${S0[0]} de <b>${M} g</b>, on lit les ingrédients suivants : ${N.map((x,i)=>`${x} : <b>${pc[i]} %</b>`).join(' ; ')}.<br><b>1)</b> Calculer la masse de ${N[0].toLowerCase()}.<br><b>2)</b> Calculer la masse de ${N[1].toLowerCase()}.<br><b>3)</b> Quel pourcentage représentent les autres ingrédients (non indiqués) ?<br><b>4)</b> Calculer leur masse.`,
+ [`Masse totale : ${M} g`,'Pourcentage de chaque ingrédient indiqué','Le total fait 100 %','~Le produit est vendu en supermarché'],['Les masses des ingrédients','Le pourcentage manquant','~Le prix de la tablette'],
+ [`Masse = % × ${M} ; le % manquant = 100 − somme des %`,`Masse = ${M} ÷ % ; le % manquant = somme des %`,`Masse = ${M} − % ; le % manquant = 100 + somme`],
+ [SB(`1) Masse de ${N[0].toLowerCase()} :`,m(0),'g',`${pc[0]} ÷ 100 × ${M} = <b>${fx(m(0))} g</b>`,[`${pc[0]} % de ${M} g.`,'« de » = ×']),SB(`2) Masse de ${N[1].toLowerCase()} :`,m(1),'g',`${pc[1]} ÷ 100 × ${M} = <b>${fx(m(1))} g</b>`,[`${pc[1]} % de ${M} g.`,'« de » = ×']),
+ SB('3) Pourcentage des autres ingrédients :',rest,'%',`Somme : ${pc.join(' + ')} = ${100-rest} %<br>100 − ${100-rest} = <b>${rest} %</b>`,['Additionne tous les pourcentages indiqués.','Le total d’un produit est 100 %.']),SB('4) Masse des autres ingrédients :',M*rest/100,'g',`${rest} ÷ 100 × ${M} = <b>${fx(M*rest/100)} g</b>`,['Utilise le pourcentage trouvé à la question 3.',`Calcule ${rest} % de ${M}.`])],
+ {v:M*rest/100,u:/\d\s*g\b|gramme/i,kw:[/autres?|manqu|restan/i,'Tu parles des autres ingrédients'],m:`Les autres ingrédients représentent ${rest} % du produit, soit ${fx(M*rest/100)} g.`},'Un total vaut 100 % : le pourcentage manquant = 100 − la somme des pourcentages connus.')},
+()=>{const C=P([['accidents du travail',['BTP','Intérim et activités de soin','Activités tertiaires','Industrie','Commerce'],2018,2019,20000,95000],['élèves inscrits en CAP',['Maçonnerie','Coiffure','Cuisine','Électricité','Vente'],2022,2023,120,480]]),ns=sh(C[1]).slice(0,3),N=ns.map(()=>R(C[4],C[5])),E=sh([-0.3,-1.5,-2.2,1.3,2.5,4,-0.8,3.2,-3.4]).slice(0,3),V=N.map((x,i)=>Math.round(x*(1+E[i]/100))),T=V[0]+V[1]+V[2],sg=e=>(e<0?'−':'+')+' '+fr(Math.abs(e))+' %';
+ return PB(2,'📊 Statistiques professionnelles',`Voici l’évolution du nombre d’${C[0]} entre ${C[2]} et ${C[3]}.<br><b>1) 2) 3)</b> Calculer le nombre en ${C[3]} pour chaque ligne (arrondi à l’unité).<br><b>4)</b> Calculer le total en ${C[3]} pour les trois lignes.`,
+ [`Nombres en ${C[2]}`,'Évolutions en pourcentage',`~Les chiffres de l’année ${C[3]-2}`],[`Les nombres en ${C[3]}`,`Le total en ${C[3]}`,`~Le pourcentage en ${C[2]}`],
+ [`Nombre × (1 ± p/100) pour chaque ligne, puis additionner`,`Nombre ÷ (1 ± p/100) pour chaque ligne, puis additionner`,`Additionner les pourcentages`],
+ [...ns.map((x,i)=>SB(`${i+1}) ${x} en ${C[3]} :`,V[i],'',`${nb(N[i])} × (1 ${E[i]<0?'−':'+'} ${fr(Math.abs(E[i]))} ÷ 100) = ${fx(N[i]*(1+E[i]/100))} ≈ <b>${nb(V[i])}</b>`,[E[i]<0?'Une baisse : on multiplie par 1 − p/100.':'Une hausse : on multiplie par 1 + p/100.',`Coefficient : ${fr(1+E[i]/100)}.`],.6)),SB(`4) Total en ${C[3]} :`,T,'',`${V.map(nb).join(' + ')} = <b>${nb(T)}</b>`,['Additionne les trois résultats arrondis.'],1.5)],
+ {v:T,t:1.5,u:/accident|élève|inscrit/i,kw:[/total|ensemble|trois/i,'Tu indiques qu’il s’agit du total'],m:`En ${C[3]}, le total est d’environ ${nb(T)} (${C[0]}).`},'Évolution de x % : on multiplie par (1 + x/100) si c’est une hausse, par (1 − x/100) si c’est une baisse.',
+ TB(['Ligne',`En ${C[2]}`,'Évolution'],ns.map((x,i)=>[x,nb(N[i]),sg(E[i])])))},
+()=>{const m=P([1200,1450,1600,1800,2000]),a=P([30,35,40]),b=P([15,20,25]),c=P([5,8,10]),L=[m*a/100,m*b/100,m*c/100],r=m-L[0]-L[1]-L[2],w=P(['Camille, électricienne','Karim, cuisinier','Sarah, aide-soignante']);
+ return PB(2,'💶 Budget mensuel',`${w}, touche <b>${nb(m)} €</b> nets par mois. Elle consacre <b>${a} %</b> de son salaire au loyer, <b>${b} %</b> à l’alimentation et <b>${c} %</b> aux transports.<br><b>1)</b> Montant du loyer ? <b>2)</b> Montant de l’alimentation ? <b>3)</b> Montant des transports ?<br><b>4)</b> Combien lui reste-t-il pour le reste du mois ?`,
+ [`Salaire net : ${nb(m)} €`,`Loyer : ${a} %`,`Alimentation : ${b} %`,`Transports : ${c} %`,'~Elle a 24 ans'],['Les 3 montants dépensés','L’argent qui reste'],
+ [`Calculer chaque % de ${nb(m)}, puis soustraire le total des dépenses`,`Additionner ${a}, ${b} et ${c}, puis ajouter ${nb(m)}`,`Calculer ${nb(m)} ÷ 100, puis × 3`],
+ [SB('1) Loyer :',L[0],'€',`${a} ÷ 100 × ${nb(m)} = <b>${e2(L[0])} €</b>`,[`${a} % de ${nb(m)}.`]),SB('2) Alimentation :',L[1],'€',`${b} ÷ 100 × ${nb(m)} = <b>${e2(L[1])} €</b>`,[`${b} % de ${nb(m)}.`]),SB('3) Transports :',L[2],'€',`${c} ÷ 100 × ${nb(m)} = <b>${e2(L[2])} €</b>`,[`${c} % de ${nb(m)}.`]),
+ SB('4) Reste :',r,'€',`Dépenses : ${e2(L[0])} + ${e2(L[1])} + ${e2(L[2])} = ${e2(m-r)} €<br>${nb(m)} − ${e2(m-r)} = <b>${e2(r)} €</b>`,['Additionne les trois dépenses.','Soustrais ce total au salaire.'])],
+ {v:r,u:EU,m:`Il lui reste ${e2(r)} € après le loyer, l’alimentation et les transports.`},'Budget : on calcule chaque dépense (p % du salaire), on les additionne, puis on soustrait au salaire.')},
+()=>{let n,p1,p2;do{n=P([40,60,80,120,200,340]);p1=P([10,20,25,30]);p2=P([10,20])}while(p2>p1);
+ const a1=n*(1-p1/100),a2=a1*(1+p2/100),d=n-a2;
+ return PB(2,'🔁 Soldes puis hausse',`Un article coûte <b>${n} €</b>. Il est <b>soldé à ${p1} %</b>, puis son prix <b>augmente de ${p2} %</b>.<br><b>1)</b> Quel est le prix après la solde ?<br><b>2)</b> Quel est le dernier prix ?<br><b>3)</b> Quel est l’écart entre le prix de départ et le dernier prix ?`,
+ [`Prix de départ : ${n} €`,`Solde : ${p1} %`,`Hausse : ${p2} %`],['Le prix après la solde','Le dernier prix','L’écart avec le prix de départ'],
+ [`Appliquer la baisse de ${p1} %, puis la hausse de ${p2} % sur le nouveau prix`,`Appliquer −${p1} % et +${p2} % tous les deux sur ${n} €`,`Soustraire ${p1-p2} % à ${n} €`],
+ [SB('1) Prix après la solde :',a1,'€',`${n} × (1 − ${p1}/100) = ${n} × ${fr(1-p1/100)} = <b>${e2(a1)} €</b>`,[`Calcule ${p1} % de ${n} et soustrais.`]),SB('2) Dernier prix :',a2,'€',`${e2(a1)} × (1 + ${p2}/100) = ${e2(a1)} × ${fr(1+p2/100)} = <b>${e2(a2)} €</b>`,['La hausse s’applique au prix soldé, pas au prix de départ.']),SB('3) Écart :',d,'€',`${n} − ${e2(a2)} = <b>${e2(d)} €</b>`,['Prix de départ − dernier prix.'])],
+ {v:a2,u:EU,m:`Après la solde puis la hausse, le dernier prix est ${e2(a2)} €, soit ${e2(d)} € de moins que le prix de départ.`},'Évolutions successives : chaque pourcentage s’applique au prix obtenu juste avant.')},
+()=>{const ab=P([8,10,12,15]),c=P([120,150,200,250,300]),px=P([0.15,0.2,0.25]),pa=P([10,20,50]),co=c*px,t=ab+co,f=t*(1-pa/100);
+ return PB(2,'⚡ Facture d’énergie',`Une facture d’électricité comprend un abonnement fixe de <b>${ab} €</b> et la consommation : <b>${c} kWh</b> à <b>${fr(px)} € le kWh</b>. Le foyer compte 4 personnes. Une aide de <b>${pa} %</b> est déduite du montant total.<br><b>1)</b> Quel est le coût de la consommation ?<br><b>2)</b> Quel est le montant total avant aide ?<br><b>3)</b> Quel montant reste à payer après l’aide ?`,
+ [`Abonnement : ${ab} €`,`Consommation : ${c} kWh à ${fr(px)} €`,`Aide : ${pa} % du total`,'~Le foyer compte 4 personnes'],['Le coût de la consommation','Le total avant aide','Le montant à payer'],
+ [`Consommation, + abonnement, puis retirer ${pa} % du total`,`Retirer ${pa} % de la consommation seulement`,`Multiplier ${ab} par ${c}`],
+ [SB('1) Coût de la consommation :',co,'€',`${c} × ${fr(px)} = <b>${e2(co)} €</b>`,['Coût = nombre de kWh × prix du kWh.']),SB('2) Total avant aide :',t,'€',`${ab} + ${e2(co)} = <b>${e2(t)} €</b>`,['Ajoute l’abonnement.']),SB('3) Montant à payer :',f,'€',`Aide : ${pa} % de ${e2(t)} = ${e2(t*pa/100)} €<br>${e2(t)} − ${e2(t*pa/100)} = <b>${e2(f)} €</b>`,[`L’aide s’applique sur le total (${e2(t)} €).`,'Une aide se soustrait.'])],
+ {v:f,u:EU,m:`Après l’aide de ${pa} %, il reste ${e2(f)} € à payer.`},'Facture : on additionne d’abord, puis on applique le pourcentage sur le total demandé.')}
+],[
+()=>{let n,p,X;do{n=P([60,80,90,120,150]);p=P([10,15,20,25]);X=P([8,10,12,15,16,20,24])}while(X>=n||Math.abs(X-n*p/100)<.01);
+ const A=n*(1-p/100),B=n-X,w=A<B?'A':'B',it=P(['un blouson','des chaussures de sécurité','un téléphone','un casque de chantier']);
+ return PB(3,'🛒 Quelle promotion choisir ?',`Deux magasins vendent ${it} au même prix de <b>${n} €</b>.<br>• <b>Magasin A</b> : réduction de <b>${p} %</b>.<br>• <b>Magasin B</b> : réduction de <b>${X} €</b>.<br><b>1)</b> Prix final au magasin A ? <b>2)</b> Prix final au magasin B ? <b>3)</b> Quel est l’écart de prix entre les deux offres ?<br><b>4)</b> Dans la conclusion, indique quel magasin est le plus intéressant.`,
+ [`Prix initial : ${n} €`,`Magasin A : −${p} %`,`Magasin B : −${X} €`],['Le prix final dans chaque magasin','Le magasin le plus avantageux','~Le magasin le plus proche'],
+ [`Convertir chaque offre en prix final, puis comparer`,`Comparer directement ${p} et ${X}`,`Additionner les deux réductions`],
+ [SB('1) Prix au magasin A :',A,'€',`${p} % de ${n} = ${e2(n*p/100)} €<br>${n} − ${e2(n*p/100)} = <b>${e2(A)} €</b>`,[`Calcule ${p} % de ${n}, puis soustrais.`]),SB('2) Prix au magasin B :',B,'€',`${n} − ${X} = <b>${e2(B)} €</b>`,['Ici la réduction est déjà en euros.']),SB('3) Écart :',Math.abs(A-B),'€',`${e2(Math.max(A,B))} − ${e2(Math.min(A,B))} = <b>${e2(Math.abs(A-B))} €</b>`,['Soustrais le plus petit prix au plus grand.'])],
+ {v:Math.abs(A-B),u:EU,kw:[new RegExp('magasin\\s*'+w,'i'),`Tu nommes le magasin le plus intéressant (magasin ${w})`],m:`Le magasin ${w} est le plus intéressant : il coûte ${e2(Math.abs(A-B))} € de moins (A : ${e2(A)} €, B : ${e2(B)} €).`},'Pour comparer deux offres, on calcule chaque prix final : on ne compare jamais des % avec des €.')},
+()=>{let n,p1,p2,p3,V1,V2;do{n=P([180,204,240,260]);p1=P([10,15]);p2=P([5,10]);p3=P([15,20,25]);V1=n*(1-p1/100)*(1-p2/100);V2=n*(1-p3/100)}while(Math.abs(V1-V2)<.01);
+ const a1=n*(1-p1/100),w=V1<V2?1:2,best=Math.min(V1,V2);
+ return PB(3,'✈️ Voyage à Londres',`Julia et Alexia, 18 ans, veulent partir à Londres. Deux offres, prix initial <b>${n} €</b> par personne :<br>• <b>Voyage 1</b> (train + 3 nuits d’hôtel) : <b>−${p1} %</b> puis <b>−${p2} %</b> supplémentaires pour les moins de 25 ans.<br>• <b>Voyage 2</b> (vol + 3 nuits d’hôtel) : <b>−${p3} %</b>.<br><b>1)</b> Voyage 1 : prix après la première réduction ? <b>2)</b> Voyage 1 : prix final ? <b>3)</b> Voyage 2 : prix final ? <b>4)</b> Quel est le prix total des deux amies avec l’offre la plus avantageuse ?`,
+ [`Prix initial : ${n} € par personne`,`Voyage 1 : −${p1} % puis −${p2} %`,`Voyage 2 : −${p3} %`,'Elles sont deux'],['Le prix final de chaque voyage','L’offre la moins chère','Le prix pour deux personnes'],
+ [`Appliquer les réductions l’une après l’autre, comparer, puis × 2`,`Additionner ${p1} % et ${p2} %, puis comparer`,`Comparer ${p1} % et ${p3} %`],
+ [SB('1) Voyage 1, après la 1re réduction :',a1,'€',`${n} × ${fr(1-p1/100)} = <b>${e2(a1)} €</b>`,[`Calcule ${p1} % de ${n}, puis soustrais.`]),SB('2) Voyage 1, prix final :',V1,'€',`${e2(a1)} × ${fr(1-p2/100)} = <b>${e2(V1)} €</b>`,['La 2e réduction s’applique au prix déjà réduit.']),SB('3) Voyage 2, prix final :',V2,'€',`${n} × ${fr(1-p3/100)} = <b>${e2(V2)} €</b>`,[`Une seule réduction de ${p3} %.`]),SB('4) Prix pour les deux amies :',2*best,'€',`Meilleure offre : voyage ${w} à ${e2(best)} €<br>${e2(best)} × 2 = <b>${e2(2*best)} €</b>`,['Choisis le prix le plus bas.','Multiplie par 2 personnes.'])],
+ {v:2*best,u:EU,kw:[new RegExp('voyage\\s*'+w,'i'),`Tu nommes l’offre choisie (voyage ${w})`],m:`Le voyage ${w} est le moins cher : les deux amies paieront ${e2(2*best)} € au total.`},'Deux réductions successives ne s’additionnent pas : la 2e s’applique au prix déjà réduit.')},
+()=>{const C=P([['3eA','3eB','Deux classes de 3e prépa-métiers','filles'],['l’atelier cuisine','l’atelier vente','Deux ateliers de formation','garçons']]),n1=P([20,40]),p1=P([10,20,30,40,60]),n2=P([16,24,28,32]),p2=P([25,50,75]),f1=n1*p1/100,f2=n2*p2/100,g=R1((f1+f2)/(n1+n2)*100);
+ return PB(3,'👥 Plusieurs groupes réunis',`${C[2]} : <b>${C[0]}</b> compte <b>${n1} élèves</b> dont <b>${p1} %</b> de ${C[3]} ; <b>${C[1]}</b> compte <b>${n2} élèves</b> dont <b>${p2} %</b> de ${C[3]}.<br><b>1)</b> Nombre de ${C[3]} dans ${C[0]} ? <b>2)</b> Nombre de ${C[3]} dans ${C[1]} ? <b>3)</b> Nombre total de ${C[3]} ?<br><b>4)</b> Quel est le pourcentage de ${C[3]} sur l’ensemble des deux groupes (arrondi à 0,1) ?`,
+ [`${C[0]} : ${n1} élèves, ${p1} %`,`${C[1]} : ${n2} élèves, ${p2} %`],[`Le nombre de ${C[3]} dans chaque groupe`,'Le pourcentage global','~La moyenne des deux pourcentages'],
+ [`Calculer chaque nombre, les additionner, puis diviser par ${n1+n2}`,`Faire la moyenne de ${p1} % et ${p2} %`,`Additionner ${p1} % et ${p2} %`],
+ [SB(`1) ${C[3]} dans ${C[0]} :`,f1,'',`${p1} ÷ 100 × ${n1} = <b>${fx(f1)}</b>`,[`${p1} % de ${n1}.`]),SB(`2) ${C[3]} dans ${C[1]} :`,f2,'',`${p2} ÷ 100 × ${n2} = <b>${fx(f2)}</b>`,[`${p2} % de ${n2}.`]),SB(`3) Total de ${C[3]} :`,f1+f2,'',`${fx(f1)} + ${fx(f2)} = <b>${fx(f1+f2)}</b>`,['Additionne les deux résultats.']),SB('4) Pourcentage global :',g,'%',`Total d’élèves : ${n1} + ${n2} = ${n1+n2}<br>${fx(f1+f2)} ÷ ${n1+n2} × 100 ≈ <b>${fr(g)} %</b>`,['Total d’élèves = n₁ + n₂.','On divise la partie (total de '+C[3]+') par le total d’élèves.'],.101)],
+ {v:g,t:.101,u:PC,kw:[/ensemble|total|deux/i,'Tu précises que le résultat concerne l’ensemble des deux groupes'],m:`Sur l’ensemble des deux groupes, il y a environ ${fr(g)} % de ${C[3]}.`},'Pour réunir des groupes, on ne fait pas la moyenne des pourcentages : on additionne les parties et les totaux.')},
+()=>{let s1,e1,s2,e2_,c1,c2;do{s1=P([10,15,20,25]);e1=P([60,75,85,100]);s2=P([15,20,25,30]);e2_=P([80,100,120]);c1=R1(s1/(s1+e1)*100);c2=R1(s2/(s2+e2_)*100)}while(Math.abs(c1-c2)<1);
+ const w=c1>c2?'A':'B',d=R1(Math.abs(c1-c2));
+ return PB(3,'🥤 Quel mélange est le plus concentré ?',`Pour préparer une boisson, on mélange du sirop et de l’eau.<br>• <b>Verre A</b> : ${s1} cl de sirop et ${e1} cl d’eau.<br>• <b>Verre B</b> : ${s2} cl de sirop et ${e2_} cl d’eau.<br><b>1)</b> Pourcentage de sirop dans le verre A (arrondi à 0,1) ? <b>2)</b> Dans le verre B ? <b>3)</b> Quel est l’écart entre les deux pourcentages ?<br><b>4)</b> Dans ta conclusion, indique le verre le plus concentré.`,
+ [`Verre A : ${s1} cl de sirop, ${e1} cl d’eau`,`Verre B : ${s2} cl de sirop, ${e2_} cl d’eau`],['Le pourcentage de sirop de chaque verre','Le verre le plus concentré'],
+ [`Pourcentage = sirop ÷ (sirop + eau) × 100, pour chaque verre`,`Pourcentage = sirop ÷ eau × 100`,`Comparer directement ${s1} et ${s2}`],
+ [SB('1) Verre A :',c1,'%',`Total : ${s1} + ${e1} = ${s1+e1} cl<br>${s1} ÷ ${s1+e1} × 100 ≈ <b>${fr(c1)} %</b>`,['Le total est sirop + eau.'],.101),SB('2) Verre B :',c2,'%',`Total : ${s2} + ${e2_} = ${s2+e2_} cl<br>${s2} ÷ ${s2+e2_} × 100 ≈ <b>${fr(c2)} %</b>`,['Le total est sirop + eau.'],.101),SB('3) Écart :',d,'points',`${fr(Math.max(c1,c2))} − ${fr(Math.min(c1,c2))} = <b>${fr(d)} points</b>`,['Soustrais les deux pourcentages.'],.21)],
+ {v:d,t:.21,u:PC,kw:[new RegExp('verre\\s*'+w,'i'),`Tu nommes le verre le plus concentré (verre ${w})`],m:`Le verre ${w} est le plus concentré en sirop (A : ${fr(c1)} %, B : ${fr(c2)} %), avec un écart de ${fr(d)} points.`},'Pour comparer des mélanges, on compare des pourcentages calculés sur le total (produit + eau).')},
+()=>{const o=P([1200,1400,1500,1600,1800]),p=P([2,5,10,20]),v=o*(1+p/100),g=v-o;
+ return PB(3,'🔎 Retrouver le salaire de départ',`Après une <b>augmentation de ${p} %</b>, le salaire mensuel de Karim est de <b>${nb(v)} €</b>.<br><b>1)</b> Quel était son salaire avant l’augmentation ? <b>2)</b> Quel est le montant de l’augmentation mensuelle ? <b>3)</b> Combien gagne-t-il en plus sur une année ?`,
+ [`Nouveau salaire : ${nb(v)} €`,`Hausse : ${p} %`,'12 mois dans une année'],['Le salaire avant la hausse','Le montant de l’augmentation','Le gain sur un an'],
+ [`Diviser ${nb(v)} par ${fr(1+p/100)}, puis faire la différence`,`Retirer ${p} % de ${nb(v)}`,`Multiplier ${nb(v)} par ${fr(1+p/100)}`],
+ [SB('1) Salaire avant :',o,'€',`Le nouveau salaire représente ${100+p} % de l’ancien : ${nb(v)} ÷ ${fr(1+p/100)} = <b>${nb(o)} €</b>`,[`Après +${p} %, le salaire vaut ancien × ${fr(1+p/100)}.`,'Pour revenir en arrière, on divise.']),SB('2) Augmentation mensuelle :',g,'€',`${nb(v)} − ${nb(o)} = <b>${e2(g)} €</b>`,['Nouveau salaire − ancien salaire.']),SB('3) Gain sur un an :',12*g,'€',`${e2(g)} × 12 = <b>${e2(12*g)} €</b>`,['1 an = 12 mois.'])],
+ {v:12*g,u:EU,m:`Avant l’augmentation, Karim gagnait ${nb(o)} € ; il gagne ${e2(g)} € de plus par mois, soit ${e2(12*g)} € par an.`},'Retrouver la valeur de départ : on divise par le coefficient (1 + p/100). Retirer p % de la valeur finale est une erreur.')},
+()=>{const n1=P([20000,40000,50000]),p=P([2,3,5,8,10]),u=R(0,1),k=u?1+p/100:1-p/100,n2=n1*k,n3=n2*k,d=Math.abs(n2-n1),w=P(['Une ville','Une commune de montagne']);
+ return PB(3,'🏙️ Évolution d’une population',`${w} comptait <b>${nb(n1)} habitants</b> en 2015 et <b>${nb(n2)} habitants</b> en 2020, soit ${u?'une hausse':'une baisse'}.<br><b>1)</b> Quelle est la ${u?'hausse':'baisse'} du nombre d’habitants ? <b>2)</b> Quel est le pourcentage de ${u?'hausse':'baisse'} (sans signe) ? <b>3)</b> Si la même évolution se reproduit entre 2020 et 2025, combien d’habitants aura-t-on en 2025 ?`,
+ [`2015 : ${nb(n1)} habitants`,`2020 : ${nb(n2)} habitants`,'Même évolution en 2025'],['La variation du nombre d’habitants','Le pourcentage d’évolution','La population en 2025'],
+ [`Différence, puis différence ÷ valeur de départ × 100, puis appliquer ce % à la population de 2020`,`Différence ÷ valeur d’arrivée × 100`,`Additionner les deux populations`],
+ [SB('1) Variation :',d,'habitants',`|${nb(n2)} − ${nb(n1)}| = <b>${nb(d)} habitants</b>`,['Soustrais le plus petit nombre au plus grand.']),SB('2) Pourcentage d’évolution :',p,'%',`${nb(d)} ÷ ${nb(n1)} × 100 = <b>${p} %</b> (on divise par la valeur de <u>départ</u>)`,['La base (100 %) est la valeur de 2015.','Variation ÷ valeur de départ × 100.']),SB('3) Population en 2025 :',n3,'habitants',`${nb(n2)} × ${fr(k)} = <b>${nb(n3)} habitants</b>`,[`Coefficient : ${fr(k)}.`,'Applique-le à la population de 2020.'])],
+ {v:n3,u:/habitant|personne/i,kw:[u?/augment|hausse|croiss/i:/baiss|diminu|perd/i,`Tu précises qu’il s’agit d’une ${u?'hausse':'baisse'}`],m:`Avec une ${u?'hausse':'baisse'} de ${p} % tous les 5 ans, la population serait de ${nb(n3)} habitants en 2025.`},'Un pourcentage d’évolution se calcule toujours par rapport à la valeur de départ.')}
+]];
+
+/* ===== V6 : problèmes supplémentaires niveau 5 ===== */
+B5[0].push(
+()=>{const ht=P([100,150,200,250,400,500]),r=P([10,20]),a=ht*r/100,w=P(['un électricien','un plombier','un peintre en bâtiment']);
+ return PB(0,'🧾 Facture d’artisan',`${cap5(w)} facture un chantier <b>${nb(ht)} € hors taxes</b>. La TVA est de <b>${r} %</b>. Le chantier est situé à Lille.<br><b>1)</b> Quel est le montant de la TVA ?`,
+ [`Prix hors taxes : ${nb(ht)} €`,`TVA : ${r} %`,'~Le chantier est à Lille'],['Le montant de la TVA','~Le prix de l’outillage'],
+ [`Calculer ${r} % de ${nb(ht)} €`,`Diviser ${nb(ht)} par ${r}`,`Calculer ${nb(ht)} + ${r}`],
+ [SB('1) Montant de la TVA :',a,'€',`${r} ÷ 100 × ${nb(ht)} = <b>${e2(a)} €</b>`,[`La TVA est ${r} % du prix hors taxes.`,'« de » se remplace par ×.'])],
+ {v:a,u:EU,m:`La TVA s’élève à ${e2(a)} €.`},'La TVA est un pourcentage du prix hors taxes.')},
+()=>{const N=P([200,250,400,500,800]),k=R(Math.ceil(N*.1),Math.floor(N*.5)),a=R1(k/N*100),f=P(['CAP cuisine','bac pro commerce','CAP électricien']);
+ return PB(0,'🎓 Statistiques de formation',`Un lycée professionnel compte <b>${N} élèves</b>. <b>${k}</b> élèves sont inscrits en ${f}. Le lycée a été ouvert en 1975.<br><b>1)</b> Quel est le pourcentage d’élèves inscrits en ${f} (arrondi à 0,1) ?`,
+ [`Total : ${N} élèves`,`Inscrits en ${f} : ${k}`,'~Ouverture en 1975'],['Le pourcentage d’inscrits','~Le nombre d’élèves par classe'],
+ [`Diviser ${k} par ${N}, puis × 100`,`Diviser ${N} par ${k}`,`Calculer ${k} − ${N}`],
+ [SB('1) Pourcentage :',a,'%',`${k} ÷ ${N} = ${(k/N).toFixed(3).replace('.',',')} ; × 100 ≈ <b>${fr(a)} %</b>`,['La partie, ce sont les inscrits ; le total, tous les élèves.','Multiplie le quotient par 100.'],.101)],
+ {v:a,t:.101,u:PC,m:`${fr(a)} % des élèves sont inscrits en ${f}.`},'Pourcentage = partie ÷ total × 100.')});
+B5[1].push(
+()=>{const n=P([40,60,80,120,150,200]),p=P([10,15,20,25]),F=P([4.9,5.9,7.5]),a1=n*(1-p/100),a2=a1+F,it=P(['une paire de gants de sécurité','une mallette d’outils','un sac à dos']);
+ return PB(1,'📦 Commande en ligne',`Un client commande ${it} à <b>${n} €</b> sur un site qui offre <b>${p} %</b> de remise. La livraison coûte <b>${fr(F)} €</b>, payés en plus.<br><b>1)</b> Quel est le prix après remise ?<br><b>2)</b> Quel est le total à payer, livraison comprise ?`,
+ [`Prix : ${n} €`,`Remise : ${p} %`,`Livraison : ${fr(F)} €`],['Le prix après remise','Le total avec livraison'],
+ [`Appliquer la remise au prix, puis ajouter la livraison`,`Ajouter la livraison, puis appliquer la remise sur le total`,`Ajouter ${p} % au prix`],
+ [SB('1) Prix après remise :',a1,'€',`${n} × ${fr(1-p/100)} = <b>${e2(a1)} €</b>`,[`Calcule ${p} % de ${n}, puis soustrais.`]),SB('2) Total :',a2,'€',`${e2(a1)} + ${fr(F)} = <b>${e2(a2)} €</b>`,['La remise ne concerne pas la livraison.','Ajoute la livraison au prix remisé.'])],
+ {v:a2,u:EU,m:`Le client paiera ${e2(a2)} € au total, livraison comprise.`},'La remise s’applique au prix de l’article, pas à la livraison.')},
+()=>{const N=P([60,80,100,120,200]),p=P([55,60,65,70,75,80,85]),a=N*p/100;if(!Number.isInteger(a))return B5[1][6]();
+ const f=P(['CAP','brevet professionnel','bac pro']);
+ return PB(1,'🏅 Résultats d’un examen',`Pour le ${f}, <b>${N} candidats</b> se sont présentés. Le taux de réussite est de <b>${p} %</b>.<br><b>1)</b> Combien de candidats ont réussi ?<br><b>2)</b> Combien de candidats ont échoué ?`,
+ [`Candidats : ${N}`,`Réussite : ${p} %`],['Le nombre de reçus','Le nombre d’échecs'],
+ [`Calculer ${p} % de ${N}, puis soustraire au total`,`Calculer ${p} % de ${N}, puis l’ajouter`,`Soustraire ${p} à ${N}`],
+ [SB('1) Candidats reçus :',a,'candidats',`${p} ÷ 100 × ${N} = <b>${nb(a)}</b>`,[`On cherche ${p} % de ${N}.`]),SB('2) Candidats recalés :',N-a,'candidats',`${N} − ${nb(a)} = <b>${nb(N-a)}</b>`,['Total − reçus.'])],
+ {v:N-a,u:/candidat|élève|personne/i,m:`${nb(a)} candidats ont réussi et ${nb(N-a)} candidats ont échoué.`},'Une partie + le reste = le total.')});
+B5[2].push(
+()=>{const th=P([10,12,14,16]),m=P([25,50]),h=P([4,6,8]),B=P([1500,1650,1800]),tm=th*(1+m/100),hs=tm*h,T=B+hs;
+ return PB(2,'⏱️ Heures supplémentaires',`Un salarié est payé <b>${th} € de l’heure</b>. Chaque heure supplémentaire est majorée de <b>${m} %</b>. Ce mois-ci, il fait <b>${h} heures supplémentaires</b>. Son salaire de base est de <b>${nb(B)} €</b>. Il a 8 ans d’ancienneté.<br><b>1)</b> Quel est le tarif d’une heure supplémentaire ?<br><b>2)</b> Combien gagne-t-il avec les ${h} heures supplémentaires ?<br><b>3)</b> Quel est son salaire total du mois ?`,
+ [`Taux horaire : ${th} €`,`Majoration : ${m} %`,`${h} heures supplémentaires`,`Salaire de base : ${nb(B)} €`,'~Ancienneté : 8 ans'],['Le tarif d’une heure supplémentaire','Le gain des heures supplémentaires','Le salaire total'],
+ [`Tarif majoré, × ${h}, puis ajouter au salaire de base`,`${th} × ${h}, puis retirer ${m} %`,`Ajouter ${m} à ${th}, puis × ${h}`],
+ [SB('1) Tarif majoré :',tm,'€',`${th} × ${fr(1+m/100)} = <b>${e2(tm)} €</b>`,[`Majoration = hausse de ${m} %.`]),SB('2) Gain des heures supp. :',hs,'€',`${e2(tm)} × ${h} = <b>${e2(hs)} €</b>`,['Tarif majoré × nombre d’heures.']),SB('3) Salaire total :',T,'€',`${nb(B)} + ${e2(hs)} = <b>${e2(T)} €</b>`,['Salaire de base + gain des heures supp.'])],
+ {v:T,u:EU,m:`Son salaire total du mois est de ${e2(T)} €.`},'Une majoration est une hausse : taux × (1 + p/100).')},
+()=>{const p0=P([8,10,12,15,20,25]),m=P([20,25,30,40,50]),N=P([20,30,40,50]),pv=p0*(1+m/100),rec=N*pv,ben=rec-N*p0,w=P(['Une pâtissière','Un commerçant','Une fleuriste']);
+ return PB(2,'🏪 Marge d’un commerçant',`${w} achète <b>${N} articles</b> à <b>${p0} €</b> l’unité. Elle les revend avec une marge de <b>${m} %</b> sur le prix d’achat.<br><b>1)</b> Quel est le prix de vente d’un article ?<br><b>2)</b> Quelle est la recette si tout est vendu ?<br><b>3)</b> Quel est le bénéfice total ?`,
+ [`${N} articles`,`Prix d’achat : ${p0} €`,`Marge : ${m} %`],['Le prix de vente unitaire','La recette','Le bénéfice'],
+ [`Prix de vente, × ${N}, puis soustraire le coût d’achat total`,`Retirer ${m} % au prix d’achat`,`Multiplier ${p0} par ${m}`],
+ [SB('1) Prix de vente :',pv,'€',`${p0} × ${fr(1+m/100)} = <b>${e2(pv)} €</b>`,[`Marge = hausse de ${m} % sur le prix d’achat.`]),SB('2) Recette :',rec,'€',`${e2(pv)} × ${N} = <b>${e2(rec)} €</b>`,['Prix de vente × nombre d’articles.']),SB('3) Bénéfice :',ben,'€',`Coût d’achat : ${p0} × ${N} = ${nb(p0*N)} €<br>${e2(rec)} − ${nb(p0*N)} = <b>${e2(ben)} €</b>`,['Bénéfice = recette − coût d’achat.'])],
+ {v:ben,u:EU,m:`Le bénéfice total est de ${e2(ben)} €.`},'Bénéfice = recette − coût d’achat.')});
+B5[3].push(
+()=>{const oA=P([80,100,120,150,200]),p=P([10,20,25,30]),d=P([-30,-20,-10,10,20,30]),oB=oA+d,vA=oA*(1-p/100),w=oA<oB?'A':'B',ec=Math.abs(oA-oB),pB=oB*(1-p/100);
+ return PB(3,'🔁 Avant les soldes',`Le magasin A vend un article soldé de <b>${p} %</b> à <b>${e2(vA)} €</b>. Le magasin B vendait le même article <b>${oB} €</b> avant ses propres soldes.<br><b>1)</b> Quel était le prix initial au magasin A ?<br><b>2)</b> Quel est l’écart de prix initial entre les deux magasins ?<br><b>3)</b> Si B applique les mêmes ${p} % de solde, quel sera son prix ?<br><b>4)</b> Dans ta conclusion, indique quel magasin était le moins cher avant les soldes.`,
+ [`Magasin A : −${p} %, prix soldé ${e2(vA)} €`,`Magasin B : prix initial ${oB} €`],['Le prix initial de A','L’écart avant soldes','Le prix de B soldé'],
+ [`Diviser le prix soldé de A par ${fr(1-p/100)}, comparer, puis appliquer ${p} % à B`,`Ajouter ${p} % au prix soldé de A`,`Comparer directement ${e2(vA)} et ${oB}`],
+ [SB('1) Prix initial de A :',oA,'€',`${e2(vA)} ÷ ${fr(1-p/100)} = <b>${oA} €</b>`,['Le prix soldé représente '+(100-p)+' % du prix initial.','On divise par le coefficient.']),SB('2) Écart :',ec,'€',`|${oA} − ${oB}| = <b>${ec} €</b>`,['Soustrais le plus petit au plus grand.']),SB('3) Prix de B soldé :',pB,'€',`${oB} × ${fr(1-p/100)} = <b>${e2(pB)} €</b>`,['Applique la baisse sur le prix initial de B.'])],
+ {v:ec,u:EU,kw:[new RegExp('magasin\\s*'+w,'i'),`Tu nommes le magasin le moins cher avant les soldes (magasin ${w})`],m:`Avant les soldes, le magasin ${w} était le moins cher, avec ${ec} € d’écart (A : ${oA} €, B : ${oB} €).`},'Pour retrouver un prix initial, on divise par le coefficient (1 − p/100).')});
+const cap5=s=>s[0].toUpperCase()+s.slice(1);
+
+function show(h){ACT=false;clearInterval(T);$('m').innerHTML=(PROF?profBan():'')+h;const hb=$('hbm');if(hb)hb.hidden=!!(S.sess&&S.sess.mode=='eval');scrollTo(0,0)}
+
+/* ===== Accueil ===== */
+/* V7 : médailles SVG intégrées */
+const BD={a:['🌱','Premier pas'],k:['🥉','Niveau 1 débloqué'],l:['🥈','Niveau 2 débloqué'],b:['🔥','Série de 5'],c:['💎','Sans faute'],d:['📅','Régulier (3 jours)'],e:['🏆','Expert (éval. ≥ 15/20)'],f:['🚀','Niveau 4 débloqué'],g:['⭐','200 XP'],h:['🧩','Niveau 5 débloqué'],i:['🧠','Méthode complète'],j:['🧭','Bon repérage (15 repérages)']};
+const MD={a:['bronze','c'],k:['bronze','s'],l:['silver','s'],b:['gold','c'],c:['blue','h'],d:['silver','c'],e:['gold','s'],f:['violet','s'],g:['gold','h'],h:['pink','s'],i:['violet','h'],j:['blue','c']},RIM={'bronze': '#8f4421', 'silver': '#566684', 'gold': '#b56f0b', 'blue': '#0f6aa8', 'pink': '#b13a77', 'violet': '#5b34a8'},
+SH={c:'<circle cx="60" cy="49" r="25" fill="url(#g-@)" stroke="RIMC" stroke-width="3"/><circle cx="60" cy="49" r="19" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>',
+s:'<path d="M60 21 L83 30 V52 C83 67 71 75 60 80 C49 75 37 67 37 52 V30 Z" fill="url(#g-@)" stroke="RIMC" stroke-width="3" stroke-linejoin="round"/><path d="M60 27 L78 34 V52 C78 63 69 69 60 73 C51 69 42 63 42 52 V34 Z" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>',
+h:'<polygon points="60,21 83,34 83,62 60,75 37,62 37,34" fill="url(#g-@)" stroke="RIMC" stroke-width="3" stroke-linejoin="round"/><polygon points="60,27 78,37 78,59 60,69 42,59 42,37" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/>'};
+const WG='<path d="M40 44 C32 26 14 20 3 26 C9 30 9 34 15 36 C12 41 17 45 22 46 C21 51 28 53 34 55 C38 55 41 52 40 44Z" fill="url(#gw)" stroke="#b9c6dc" stroke-width="1.5" stroke-linejoin="round"/><path d="M14 36 C22 36 30 40 36 48 M22 46 C27 46 31 49 34 55" fill="none" stroke="#b9c6dc" stroke-width="1.2" stroke-linecap="round"/>';
+function medal(k,on){const[c,sh]=MD[k]||['gold','c'],b=BD[k];return`<div class="bdg ${on?'on':'off'}" title="${b[1]}"><svg viewBox="0 0 120 90" role="img" aria-label="${b[1]}${on?'':' (non obtenu)'}">${WG}<g transform="translate(120 0) scale(-1 1)">${WG}</g>${SH[sh].replace(/@/g,c).replace(/RIMC/g,RIM[c])}<ellipse cx="50" cy="35" rx="11" ry="5" fill="#fff" fill-opacity=".35" transform="rotate(-25 50 35)"/><polygon points="60.0,36.0 63.3,44.5 72.4,45.0 65.3,50.7 67.6,59.5 60.0,54.6 52.4,59.5 54.7,50.7 47.6,45.0 56.7,44.5" fill="#fff" fill-opacity=".55" stroke="#fff" stroke-opacity=".7" stroke-width="1.2" stroke-linejoin="round" transform="translate(0 .8)"/></svg><span class="bdn">${b[0]} ${b[1]}</span></div>`}
+
+function home(){if(PROF)return profHome();
+ const lvl=Math.floor(S.xp/100)+1,rs=S.sess,st=lvStats();
+ show(`<div class="screen"><section class="hero"><i class="fl f1">%</i><i class="fl f2">+5 %</i><i class="fl f3">−20 %</i><i class="fl f4">×</i>
+ <div class="hl"><svg class="ill" viewBox="0 0 320 150" aria-hidden="true"><rect class="br" x="12" y="70" width="30" height="72" rx="5" fill="#2f80ed"/><rect class="br" x="50" y="48" width="30" height="94" rx="5" fill="#1fa971"/><rect class="br" x="88" y="26" width="30" height="116" rx="5" fill="#ffc933"/><g class="tg"><path d="M150 18h96l26 32-26 32h-96z" fill="#ff8a1f"/><circle cx="164" cy="50" r="6" fill="#fff"/><text x="213" y="60" font-size="28" font-weight="900" fill="#0f2a43" text-anchor="middle">−20 %</text></g><g class="cn"><circle cx="262" cy="118" r="24" fill="#ffc933" stroke="#e0a800" stroke-width="4"/><text x="262" y="128" font-size="26" font-weight="900" fill="#0f2a43" text-anchor="middle">%</text></g></svg><p class="kick">Mathématiques · Pourcentages</p><h1 class="title">POURCENTAGES <span class="ac">CHALLENGE</span></h1><p class="sub">Entraîne-toi, débloque les niveaux et gagne des badges !</p><p class="sig">✍️ Créé par <b>@MARIR.A</b></p>
+ ${rs?`<button class="green big" onclick="resume()">▶ Reprendre (${rs.mode=='eval'?'évaluation':'entraînement'}, question ${rs.i+1}/${rs.qs.length})</button>`:`<button class="big" onclick="start('ent',1)">🚀 Commencer</button>`}</div>
+ <div class="panel"><h3>👤 Ma fiche</h3><label class="f">Nom et prénom (nom en premier)<input type="text" value="${esc(S.nom)}" onchange="S.nom=this.value;save()" placeholder="DUPONT Léa"></label>
+ <div class="r2"><label class="f">Classe<input type="text" value="${esc(S.cl)}" onchange="S.cl=this.value;save()" placeholder="Classe"></label><label class="f">Groupe<input type="text" value="${esc(S.gr)}" onchange="S.gr=this.value;save()" placeholder="Groupe"></label></div>
+ <p><b>⭐ ${S.xp} XP</b> · Rang ${lvl}</p><div class="bar"><i style="width:${S.xp%100}%"></i></div><small>${100-S.xp%100} XP avant le rang suivant</small></div></section>
+ <h2 class="sec">🎯 Entraînement par niveau</h2><div class="lvls">${LV.map((l,i)=>`<div class="lc ${S.un>i?'':'lock'}"><div class="hd" style="background:${CL[i]}"><span>Niveau ${i+1}</span><i>${l.e}</i></div><div class="bd2"><b>${l.n}</b><em class="rtn">${l.m}</em><small>Maîtrise : ${st[i]==null?'–':st[i]+' %'}</small><div class="bar"><i style="width:${st[i]||0}%"></i></div>${S.un>i?`<button style="background:${CL[i]};color:#fff" onclick="start('ent',${i+1})">Jouer ➜</button>`:'<small>🔒 Obtiens 60 % au niveau précédent</small>'}</div></div>`).join('')}</div>
+ <div class="two" style="margin-top:16px"><div class="panel"><h2>📝 Évaluation sur 20</h2><p>10 questions mélangées, sans indice, sans retour en arrière, chronométrées.</p><button class="navy" onclick="start('eval')">Lancer l’évaluation</button><button class="ghost" onclick="dash()">📈 Tableau de bord</button>${rs&&rs.mode=='eval'?'':'<button class="ghost" onclick="hm()">📘 Mémo</button>'}</div>
+ <div class="panel bdpanel"><h2>🏅 Badges <small>${Object.keys(BD).filter(k=>S.bd[k]).length} / ${Object.keys(BD).length}</small></h2><div class="bgrid">${Object.keys(BD).map(k=>medal(k,!!S.bd[k])).join('')}</div></div></div><footer class="foot">© 2026 @MARIR.A — Application créée pour la classe de 3e prépa-métiers. Tous droits réservés.</footer></div>`)}
+function menu(){if(PROF)return profHome();if(S.sess&&S.sess.mode=='eval')addInc('Pause volontaire / retour à l’accueil','n');if(S.sess)save();home()}
+function resume(){play()}
+
+/* ===== Session ===== */
+function start(mode,lv){let qs=[];const used=new Set();
+ if(mode=='eval'){[[1,2],[2,2],[3,2],[4,2],[5,2]].forEach(([l,c])=>{for(let i=0;i<c;i++)qs.push(pick(l,l==5?i+1:undefined,used))});qs=sh(qs)}
+ else if(lv==5)[0,0,1,1,2,3].forEach(d=>qs.push(pick(5,d,used)));else for(let i=0;i<8;i++)qs.push(pick(lv,undefined,used));
+ S.sess={x0:S.xp,mode,lv:lv||0,qs,i:0,sc:0,el:0,rs:[],st:0,mx:0};save();play()}
+function play(){const s=S.sess;if(s.i>=s.qs.length){if(PROF&&s.mode=='ent')s.qs.push(pick(s.lv,undefined,new Set(s.qs.map(q=>q.e))));else return fin()}
+ const q=s.qs[s.i],ev=s.mode=='eval',c=ev?'#0f2a43':CL[s.lv-1];s.at=0;s.hn=0;s.lk=0;s.qt=s.el;if(s.mq!==s.i){s.mq=s.i;s.mm=0}CE='';CR='';FR=0;SEC=0;
+ show(`<div class="screen qs"><div><div class="panel"><span class="qtag" style="background:${c}">${ev?'📝 Évaluation':LV[s.lv-1].e+' Niveau '+s.lv+' · '+LV[s.lv-1].n}</span>${q.t=='p'?`<h2 class="qtext">${q.q}</h2>`:`<div class="ctx qbox">${q.q}</div>`}${rpH(q,ev)}
+ ${q.t=='p'?'<div id="p5"></div>':q.o?`<div class="ans">${q.o.map((o,j)=>`<button class="opt" onclick="ck(${j})">${o}</button>`).join('')}</div>`:`<input type="text" class="big" id="in" inputmode="decimal" autocomplete="off" onkeydown="if(event.key=='Enter')ck()"> <button class="green" onclick="ck()">Valider ✔</button>`}
+ <div class="tools">${ev?'':'<button class="navy" onclick="hint()">💡 Indice</button>'}<button class="ghost" onclick="tg('cal')">🧮 Calculatrice</button>${ev?'':'<button class="ghost" onclick="memoTg()">📘 Mémo (XP −50 %)</button>'}<button class="ghost" onclick="menu()">⏸ Pause</button></div><div id="fb"></div>${PROF?profBar(q):''}</div></div>
+ <aside><div class="panel"><b>Question ${s.i+1} / ${s.qs.length}</b><div class="bar" style="margin:8px 0"><i style="width:${s.i/s.qs.length*100}%"></i></div><span class="chip" id="tm">⏱ ${tm(s.el)}</span><span class="chip">🔥 ${s.st}</span><span class="chip">⭐ ${S.xp} XP</span>${ev?'<span class="chip" id="inc"></span>':''}</div>
+ <div class="panel sci" id="cal" hidden><h3>🧮 Calculatrice scientifique</h3><div class="scr"><div id="ce"></div><div id="cd">0</div></div><div class="cg5">${KS.map((k,i)=>`<button class="k ${k[3]}" onclick="cb(${i})">${kl(k)}</button>`).join('')}</div><button class="green" style="width:100%;margin:8px 0 0" onclick="copyRes()">↳ Recopier le résultat dans ma réponse</button><small id="cm" style="color:#cfe0f0"></small></div>
+ ${ev?'':`<div class="panel mm" id="mem" hidden>${MEMO}<small>⚠️ Mémo consulté : les XP de cette question sont réduits de moitié.</small></div>`}</aside></div>`);
+ T=setInterval(()=>{s.el++;if(s.el%10==0)save();const e=$('tm');if(e)e.textContent='⏱ '+tm(s.el)},1000);
+ ACT=ev;updInc();if(q.t=='p')p5init();if($('in'))$('in').focus()}
+const fb=h=>{$('fb').innerHTML=h};
+function hint(){const s=S.sess,q=s.qs[s.i];if(q.t=='p')return p5hint();fb('<div class="cor">💡 '+q.h[Math.min(s.hn++,q.h.length-1)]+'</div>')}
+function ck(j){const s=S.sess,q=s.qs[s.i],ev=s.mode=='eval';if(s.lk)return;let ok,v;
+ if(q.o){ok=q.o[j]==q.a}
+ else{v=parseFloat($('in').value.replace(/\s/g,'').replace(',','.'));if(isNaN(v))return fb('<p class="ko">Entre un nombre (la virgule est acceptée).</p>');ok=Math.abs(v-q.a)<=q.tol}
+ s.at++;
+ if(!ok&&!ev&&s.at<2){s.st=0;save();if(q.o){const b=document.querySelectorAll('.opt')[j];b.classList.add('bad');b.disabled=true}return fb('<p class="ko">Pas tout à fait… relis la consigne, utilise l’indice 💡 puis réessaie.</p>')}
+ s.lk=1;if(!ev){if(q.o)document.querySelectorAll('.opt').forEach((b,i)=>{b.disabled=true;if(q.o[i]==q.a)b.classList.add('good');else if(i==j)b.classList.add('bad')});else $('in').classList.add(ok?'good':'bad')}const g=ok?(s.at==1?1:.5):0;s.sc+=g;s.st=ok?s.st+1:0;s.mx=Math.max(s.mx,s.st);
+ let x=ok?(s.at==1?10:5)+Math.min(s.st,5):2;if(s.mm)x=Math.max(1,Math.ceil(x/2));S.xp+=x;s.rs.push({lv:q.lv,g,t:s.el-s.qt,mm:s.mm?1:0,rp:rpS()});s.i++;save();
+ if(ev)return play();
+ fb(`<div class="cor pop"><b class="${ok?'ok':'ko'}">${ok?'✅ Bravo !':'❌ Pas cette fois.'} +${x} XP${s.mm?' (réduits : mémo consulté)':''}</b><br>${q.s}<br><i>📘 Cours : ${q.r}</i>${ok?'':'<br>⚠️ '+LV[q.lv-1].er}${rit(q,q.lv<=2)}</div><button onclick="play()">Suivant ➜</button>`);updMst(3,q)}
+
+
+/* ===== Niveau 5 : méthode « Je réfléchis avant de calculer » ===== */
+let PS=null;
+const gain=x=>{if(!PS||PS.rst||x<=0)return 0;const s=S.sess;if(s.mm)x=Math.max(1,Math.ceil(x/2));S.xp+=x;PS.x+=x;return x};
+function p5init(rst){const s=S.sess,q=s.qs[s.i];if(rst==null)rst=s.p5s===s.i?1:0;s.p5s=s.i;save();
+ PS={q,st:1,g1:null,at1:0,sel:{g:{},k:{}},G:sh(q.g.map(t=>({t:t.replace(/^~/,''),u:t[0]!='~'}))),K:sh(q.k.map(t=>({t:t.replace(/^~/,''),u:t[0]!='~'}))),f1:'',pld:0,gp:0,atp:0,bad:{},PL:sh(q.pl.map((t,i)=>({t,ok:i==0}))),sub:q.subs.map(()=>({at:0,done:0,g:0,hn:0,f:'',v:''})),g3:null,at3:0,tx:'',f3:'',sk:0,hn:[0,0,0],x:0,rst:rst?1:0,fin:0};p5draw()}
+function p5draw(){const q=PS.q,ev=S.sess.mode=='eval',el=$('p5');if(!el)return;const np=q.subs.length,tt=np+3,st=PS.st,
+ dn=(PS.g1!=null||PS.sk?1:0)+(PS.pld||PS.sk?1:0)+PS.sub.filter(x=>x.done).length+(PS.g3!=null?1:0),
+ chip=(n,l)=>`<span class="stp ${st==n?'on':st>n?'ok':''}">${st>n?'✔':n} · ${l}</span>`,
+ ck=(kd,i,o)=>{const c=!!PS.sel[kd][i],d=PS.g1!=null;return`<label class="ck ${d?(c==o.u?'good':'bad'):''}"><input type="checkbox" ${c?'checked':''} ${d?'disabled':''} onchange="PS.sel['${kd}'][${i}]=this.checked"> ${o.t}${d&&!o.u?' <i>(inutile ici)</i>':''}</label>`};
+ let h=`<div class="ctx">${q.ctx}${q.tab}</div><div class="stps">${chip(1,'Je repère')}${chip(2,'Je calcule')}${chip(3,'Je conclus')}</div><div class="bar" style="margin:6px 0"><i style="width:${dn/tt*100}%"></i></div><small>Progression dans le problème : ${dn} / ${tt}</small>`;
+ if(st==1){h+=`<div class="stbox"><h3>🔎 Étape 1 – Je repère les informations</h3><p class="qq">« Qu’est-ce que je sais ? Qu’est-ce que je cherche ? »</p><div style="overflow-x:auto"><table class="t5"><tr><th>Informations données<br><small>(coche celles qui servent)</small></th><th>Ce que je cherche<br><small>(coche ce que demande l’énoncé)</small></th></tr><tr><td>${PS.G.map((o,i)=>ck('g',i,o)).join('')}</td><td>${PS.K.map((o,i)=>ck('k',i,o)).join('')}</td></tr></table></div>${PS.f1}
+  ${PS.g1==null?`<button class="green" onclick="p5v1()">Vérifier mon repérage ✔</button>${q.d==0?'<button class="ghost" onclick="p5skip()">Passer directement aux calculs ➜</button>':'<small>Étape fortement conseillée pour ce niveau de difficulté.</small>'}`:'<button onclick="PS.st=2;p5draw()">Étape 2 ➜</button>'}</div>`}
+ if(st==2){h+=`<div class="stbox"><h3>🧮 Étape 2 – Je choisis mes calculs</h3><p class="qq">« Quelle opération dois-je effectuer ? Dans quel ordre ? »</p>`;
+  if(!PS.sk)h+=`<p><b>Quel est le bon plan de calcul ?</b></p><div class="ans">${PS.PL.map((o,i)=>`<button class="opt ${PS.pld&&o.ok?'good':PS.bad[i]?'bad':''}" ${PS.pld||PS.bad[i]?'disabled':''} onclick="p5pl(${i})">${o.t}</button>`).join('')}</div>`;
+  if(PS.pld||PS.sk){h+='<p><b>Je calcule (résultats intermédiaires) :</b></p>'+q.subs.map((b,i)=>{const x=PS.sub[i];return`<div class="sub"><label for="si${i}">${b.q}</label><span class="inl"><input type="text" class="sin ${x.done?(x.g>0?'good':'bad'):''}" id="si${i}" inputmode="decimal" autocomplete="off" value="${esc(x.v)}" ${x.done?'disabled':''} oninput="PS.sub[${i}].v=this.value" onkeydown="if(event.key=='Enter')p5ck(${i})"> <span class="u">${b.u}</span> ${x.done?'':`<button class="green" onclick="p5ck(${i})">Valider ✔</button>`}</span>${x.f}</div>`}).join('');
+   if(PS.sub.every(x=>x.done))h+='<button onclick="PS.st=3;p5draw()">Étape 3 ➜</button>'}
+  h+='</div>'}
+ if(st==3){h+=`<div class="stbox"><h3>✍️ Étape 3 – Je rédige ma réponse</h3><p class="qq">« Que signifie mon résultat ? »</p><p>Écris une phrase de conclusion complète : <b>résultat + unité + réponse à la question posée</b>.</p><textarea id="tx" rows="3" class="txa" ${PS.g3!=null?'disabled':''} oninput="PS.tx=this.value" placeholder="Ex. : Après une réduction de 20 %, le prix de l’article passe de 80 € à 64 €.">${esc(PS.tx)}</textarea>${PS.f3}${PS.g3==null?'<button class="green" onclick="p5v3()">Valider ma conclusion ✔</button>':''}</div>`}
+ h+=`<div class="tools">${ev||PS.fin?'':'<button class="ghost" onclick="if(confirm(\'Recommencer ce problème ? (XP et note limités)\'))p5rst()">🔄 Recommencer ce problème</button>'}</div>`;el.innerHTML=h}
+function p5skip(){PS.sk=1;PS.g1=0;PS.st=2;p5draw()}
+function p5rst(){S.xp=Math.max(0,S.xp-PS.x);p5init(1);fb('<div class="cor">🔄 Nouvelle tentative : les XP et la note de ce problème sont limités.</div>')}
+function p5v1(){const ev=S.sess.mode=='eval',a=[...PS.G.map((o,i)=>!!PS.sel.g[i]==o.u),...PS.K.map((o,i)=>!!PS.sel.k[i]==o.u)],ok=a.every(Boolean),fr_=a.filter(Boolean).length/a.length;PS.at1++;
+ if(ok){PS.g1=PS.at1==1?1:.5;PS.f1='<p class="okp">✅ Bien repéré ! Tu as séparé les informations utiles des informations inutiles.</p>';gain(Math.round(4*PS.g1))}
+ else if(!ev&&PS.at1<2){PS.f1='<p class="ko">Pas tout à fait… relis l’énoncé : certaines informations ne servent à aucun calcul. Utilise l’indice 💡 puis corrige.</p>'}
+ else{PS.g1=ev?fr_*.4:fr_*.3;PS.f1=ev?'':'<p class="ko">Voici la correction : les cases vertes sont bien classées, les rouges sont à revoir. Une information inutile (âge, horaire, nom…) ne sert pas aux calculs.</p>';gain(1)}
+ p5draw()}
+function p5pl(i){const ev=S.sess.mode=='eval';PS.atp++;
+ if(PS.PL[i].ok){PS.pld=1;PS.gp=PS.atp==1?1:.5;gain(Math.round(3*PS.gp))}else{PS.bad[i]=1;if(ev||PS.atp>=2){PS.pld=1;PS.gp=0;gain(1)}else fb('<p class="ko">Ce plan ne mène pas au bon résultat. Réfléchis à l’ordre des calculs, puis réessaie.</p>')}
+ if(PS.pld)fb('');p5draw()}
+function p5ck(i){const ev=S.sess.mode=='eval',b=PS.q.subs[i],x=PS.sub[i],inp=$('si'+i);if(inp)x.v=inp.value;if(x.done)return;
+ const v=parseFloat(String(x.v).replace(/\s/g,'').replace(',','.'));if(isNaN(v)){x.f='<p class="ko">Entre un nombre (la virgule est acceptée).</p>';return p5draw()}
+ const ok=Math.abs(v-b.a)<=b.t;x.at++;
+ if(ev){x.done=1;x.g=ok?1:0;x.f='<small>Réponse enregistrée.</small>'}
+ else if(ok){x.done=1;x.g=x.at==1?1:.5;const g=gain(x.at==1?6:3);x.f=`<div class="cor pop"><b class="ok">✅ Bravo ! +${g} XP</b><br>${b.s}</div>`}
+ else if(x.at<2)x.f='<p class="ko">Pas tout à fait… utilise l’indice 💡 puis réessaie.</p>';
+ else{x.done=1;x.g=0;gain(1);x.f=`<div class="cor"><b class="ko">❌ Voici la correction :</b><br>${b.s}</div>`}
+ p5draw()}
+function p5v3(){const ev=S.sess.mode=='eval',c=PS.q.c,tx=($('tx')||{value:PS.tx}).value;PS.tx=tx;
+ const nums=(tx.replace(/(\d)[\s\u00a0\u202f](?=\d{3}(\D|$))/g,'$1').replace(/,/g,'.').match(/\d+(?:\.\d+)?/g)||[]).map(Number),
+ C=[[nums.some(v=>Math.abs(v-c.v)<=(c.t||.01)),'Le résultat numérique est juste et cohérent'],[new RegExp(...c.u).test(tx),'L’unité est présente'],...(c.kw?[[new RegExp(...c.kw[0]).test(tx),c.kw[1]]]:[]),[tx.trim().split(/\s+/).length>=5,'C’est une phrase de réponse complète']],
+ n=C.filter(x=>x[0]).length;PS.at3++;const g=n/C.length,L=C.map(x=>`<li>${x[0]?'✅':'❌'} ${x[1]}</li>`).join('');
+ if(ev||n==C.length||PS.at3>=2){PS.g3=PS.at3==1?g:g*.8;gain(Math.round(8*PS.g3));PS.f3=ev?'':`<div class="cor"><b>Vérification de ta conclusion :</b><ul>${L}</ul><b>Exemple de rédaction :</b> « ${c.m} »</div>`;PS.C=C;p5draw();p5end()}
+ else{PS.f3=`<div class="cor"><b>Vérification :</b><ul>${L}</ul>Améliore ta phrase puis valide à nouveau.</div>`;p5draw()}}
+function p5end(){const s=S.sess,q=PS.q,ev=s.mode=='eval',W=[PS.sk?0:.15,PS.sk?0:.1,.5,.25],G=[PS.g1||0,PS.gp||0,PS.sub.reduce((a,x)=>a+x.g,0)/PS.sub.length,PS.g3||0];
+ let g=0,w=0;W.forEach((a,i)=>{g+=a*G[i];w+=a});g=Math.round(g/w*100)/100;if(PS.rst)g=Math.min(g,.5);
+ const ok=g>=.7;s.sc+=g;s.st=ok?s.st+1:0;s.mx=Math.max(s.mx,s.st);const bo=ok?Math.min(s.st,5):0;gain(bo);
+ s.rs.push({lv:5,g,t:s.el-s.qt,mm:s.mm?1:0,sk:PS.sk,d:q.d,m:[PS.g1,PS.gp,G[2],PS.g3]});s.i++;PS.fin=1;save();if(ev)return play();
+ const sm=(l,v)=>`<li>${v>=.99?'✅':v>0?'🟡':'❌'} ${l} : ${Math.round(v*100)} %</li>`;
+ $('p5').innerHTML+=`<div class="cor pop"><h3>📋 Bilan de ta démarche : ${Math.round(g*100)} %${PS.rst?' (plafonné : problème recommencé)':''}</h3><ul>${PS.sk?'':sm('Je repère les informations',G[0])+sm('Je choisis mes calculs',G[1])}${sm('Je calcule',G[2])}${sm('Je conclus',G[3])}</ul><b>⭐ +${PS.x} XP</b> (la démarche rapporte autant que le résultat)<hr><b>Correction détaillée :</b><br>${q.subs.map(b=>`<p><b>${b.q}</b><br>${b.s}</p>`).join('')}<p><b>Conclusion :</b> « ${q.c.m} »</p><i>📘 Cours : ${q.r}</i><br>⚠️ ${LV[4].er}${rit({v:'Je relis la question : mon résultat y répond-il et a-t-il du sens dans la situation ?',u:(q.subs[q.subs.length-1]||{}).u},0)}</div><button onclick="play()">Suivant ➜</button>`;
+ document.querySelectorAll('#p5 .tools').forEach(e=>e.remove());$('p5').lastChild.scrollIntoView({behavior:'smooth'})}
+function p5hint(){const q=PS.q,H1=['Repère d’abord les nombres, les pourcentages et les unités.','Relis la dernière phrase : elle dit ce que l’on cherche.','Une information qui ne sert à aucun calcul est inutile (âge, horaire, nom…).'],H3=['Ta phrase doit contenir le résultat, l’unité et répondre à la question.','Commence par « Après … , on obtient … » ou « Au total, … ».'];let t;
+ if(PS.st==1)t=H1[Math.min(PS.hn[0]++,2)];
+ else if(PS.st==2){const i=PS.sub.findIndex(x=>!x.done);if(!PS.sk&&!PS.pld)t='Quelle opération faire en premier ? Souviens-toi : « de » se remplace par ×, et une hausse s’ajoute, une baisse se soustrait.';else if(i<0)t='Tout est calculé : passe à l’étape 3.';else{const b=q.subs[i];t=b.h[Math.min(PS.sub[i].hn++,b.h.length-1)]}}
+ else t=H3[Math.min(PS.hn[2]++,1)];fb('<div class="cor">💡 '+t+'</div>')}
+
+/* ===== V6 : renouvellement des questions (anti-répétition) ===== */
+function hs(s){let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)}
+function pick(l,d,used){const R0=(S.rot=S.rot||{}),H=(R0[l]=R0[l]||[]),pos={};H.forEach((e,i)=>pos[e]=i);
+ const rk=H.slice(-40).map(e=>e.split('~')[0]),rc=H.slice(-60).map(e=>e.split('~').slice(0,2).join('~'));let best=null,bs=1e9;
+ for(let t=0;t<90;t++){const q=G[l](d);q.lv=l;if(q.o)q.o=sh(q.o);const K=q.fk||q.k||('x'+l),kc=K+'~'+(q.cx||''),e=kc+'~'+hs(l+q.q+(q.ctx||'')+(q.o?'|'+q.a:''));
+  if(used.has(e))continue;const U=[...used],sc=(pos[e]!=null?1000+pos[e]:0)+U.filter(x=>x.split('~')[0]==K).length*100+U.filter(x=>x.split('~').slice(0,2).join('~')==kc).length*40+rk.filter(x=>x==K).length*3+rc.filter(x=>x==kc).length*2+Math.random();
+  q.e=e;if(sc<bs){bs=sc;best=q}if(sc<1)break}
+ if(!best){best=G[l](d);best.lv=l;if(best.o)best.o=sh(best.o);best.e='dup~~'+Math.random()}
+ used.add(best.e);H.push(best.e);if(H.length>500)H.splice(0,H.length-500);return best}
+/* ===== V6 : méthode « Je repère – Je calcule – Je conclus » aux niveaux 1 à 4 ===== */
+let RPS=null;
+const mstH=(ph,q)=>{const c=(n,l)=>`<span class="stp ${ph==n?'on':ph>n?'ok':''}">${ph>n?'✔ ':''}${l}</span>`;return`<b class="rtn2">${LV[q.lv-1].m}</b><div class="stps">${c(1,'🔎 Je repère')}${c(2,'🧮 Je calcule')}${c(3,'✍️ Je conclus')}</div>`};
+function updMst(ph,q){const e=$('mst');if(!e||!q)return;e.innerHTML=mstH(ph,q);if(ph==3&&q.sens){const x=document.querySelector('#sens .'+(q.sens=='h'?'up':'dn'));if(x)x.classList.add('on')}}
+function rpH(q,ev){RPS={opts:[],n:[],done:[],ok:[0,0,0,0],xp:0,q};if(ev||q.t=='p')return'';
+ let h=`<div class="mst" id="mst">${mstH(q.rp&&q.rp.length?1:2,q)}</div>`;
+ if(q.sens)h+='<div class="sens" id="sens"><span class="up">📈 Hausse : on ajoute</span><span class="dn">📉 Baisse : on soustrait</span></div>';
+ if(q.rp&&q.rp.length){h+=`<details class="rp" open><summary>🔎 Je repère <small>(facultatif, +1 XP par bonne réponse)</small></summary>`+q.rp.map((r,i)=>{RPS.opts[i]=sh(r.o.map((t,j)=>({t,ok:j==0})));return`<div class="rq"><span>${r.q}</span><span class="ro">${RPS.opts[i].map((o,j)=>`<button class="rpo" id="rp${i}_${j}" onclick="rpc(${i},${j})">${o.t}</button>`).join('')}</span></div>`}).join('')+'</details>'}
+ return h}
+function rpc(i,j){if(!RPS||RPS.done[i])return;const q=RPS.q,r=q.rp[i],o=RPS.opts[i][j],ty=r.ty=='p'?2:0,first=!RPS.n[i];RPS.n[i]=(RPS.n[i]||0)+1;
+ if(first){RPS.ok[ty+1]++;S.mth.rpt++}const b=$('rp'+i+'_'+j);
+ if(o.ok){RPS.done[i]=1;b.classList.add('good');RPS.opts[i].forEach((x,k)=>$('rp'+i+'_'+k).disabled=true);if(first){RPS.ok[ty]++;S.mth.rpok++;if(RPS.xp<3){S.xp+=1;RPS.xp++}save()}
+  if(q.rp.every((x,k)=>RPS.done[k]))updMst(2,q)}
+ else{b.classList.add('bad');b.disabled=true}}
+const rpS=()=>RPS&&(RPS.ok[1]||RPS.ok[3])?RPS.ok.slice():undefined;
+function rit(q,open){return''}
+/* ===== V6 : indicateur de progression dans la méthode ===== */
+function methOf(h){let a=[0,0,0,0],n5=0,g1=0,gp=0,gc=0,c3=0,n5c=0;(h.rs||[]).forEach(r=>{if(r.rp){a[0]+=r.rp[0];a[1]+=r.rp[1];a[2]+=r.rp[2];a[3]+=r.rp[3]}if(r.lv==5&&r.m){n5c++;gc+=r.m[2]||0;c3+=r.m[3]||0;if(!r.sk){n5++;g1+=r.m[0]||0;gp+=r.m[1]||0}}});
+ const pc=(x,y)=>y?Math.round(x/y*100):'';return[pc(a[0]+g1,a[1]+n5),pc(a[2]+gp,a[3]+n5),pc(c3,n5c)]}
+function methPanel(){const t=[0,0,0],n=[0,0,0];S.hist.forEach(h=>{const a=methOf(h);let a0=0,a1=0,a2=0;(h.rs||[]).forEach(r=>{if(r.rp){a0+=r.rp[1];a1+=r.rp[3]}if(r.lv==5&&r.m){a2++;if(!r.sk){a0++;a1++}}});[[0,a0],[1,a1],[2,a2]].forEach(([i,w])=>{if(a[i]!==''&&w){t[i]+=a[i]*w;n[i]+=w}})});
+ const v=i=>n[i]?Math.round(t[i]/n[i]):null,L=[['🔎 Je repère',v(0)],['🧮 Je choisis et organise mes calculs',v(1)],['✍️ Je conclus',v(2)]];
+ return`<div class="panel"><h3>🧠 Progression dans la méthode de raisonnement</h3>${L.map(x=>`<div style="margin:6px 0"><b>${x[0]} : ${x[1]==null?'–':x[1]+' %'}</b><div class="bar"><i style="width:${x[1]||0}%"></i></div></div>`).join('')}<small>Repérage : questions « Je repère » (niveaux 1 à 4) et étape 1 du niveau 5 · Choix des calculs : plan de calcul · Conclusion : niveau 5.</small></div>`}
+/* ===== V7 (base V6) : MODE PROF (état séparé, jamais enregistré) ===== */
+let PROF=false,S0=null,PROFS=null;
+const PU='',PW='';
+const profBan=()=>'<div class="profban">🛠️ <b>MODE PROF actif</b> — rien n’est enregistré dans la progression des élèves <button class="ghost" onclick="profHome()">Choix des niveaux</button><button class="red" onclick="profQuit()">Quitter le mode PROF</button></div>';
+function profLogin(msg){show(`<div class="screen"><div class="panel" style="max-width:480px;margin:30px auto"><h2>🔑 MODE PROF</h2><p>Accès réservé à l’enseignant pour tester les exercices. Aucune donnée d’élève n’est modifiée.</p><label class="f">Mot de passe<input type="password" id="pw" onkeydown="if(event.key=='Enter')profGo()"></label>${msg?`<p class="ko">${msg}</p>`:''}<button class="green" onclick="profGo()">Se connecter</button><button class="ghost" onclick="home()">🏠 Retour à l’accueil</button></div></div>`)}
+function profGo(){if(ProfSite.ok){if(S.sess)clearInterval(T);S0=S;PROFS=PROFS||Object.assign(JSON.parse(JSON.stringify(DEF)),{nom:'PROF',un:5,rot:{},mth:{rpok:0,rpt:0}});PROFS.sess=null;S=PROFS;PROF=true;profHome()}else profLogin('Identifiant ou mot de passe incorrect.')}
+function profQuit(){clearInterval(T);PROF=false;S=S0;S0=null;home()}
+function profHome(){clearInterval(T);S.sess=null;show(`<div class="screen"><h2 class="sec">🛠️ MODE PROF — choix du niveau</h2><p>Tous les niveaux sont ouverts. Tu peux passer les questions, afficher les corrections et les réponses attendues. Rien n’est enregistré.</p><div class="lvls">${LV.map((l,i)=>`<div class="lc"><div class="hd" style="background:${CL[i]}"><span>Niveau ${i+1}</span><i>${l.e}</i></div><div class="bd2"><b>${l.n}</b><em class="rtn">${l.m}</em><button style="background:${CL[i]};color:#fff" onclick="profStart(${i+1})">Tester ➜</button><button class="ghost" onclick="profList(${i+1})">📋 Aperçu de 15 questions</button></div></div>`).join('')}</div><div class="panel"><button class="navy" onclick="profEval()">📝 Évaluation test (10 questions)</button><button class="red" onclick="profQuit()">🚪 Quitter le mode PROF</button></div></div>`)}
+function profStart(l){S.sess=null;start('ent',l)}
+function profEval(){S.sess=null;start('eval')}
+function profList(l){const u=new Set(),L=[];for(let i=0;i<15;i++)L.push(l==5?pick(5,i%4,u):pick(l,undefined,u));
+ const tx=h=>String(h).replace(/<br>/g,' ').replace(/<[^>]+>/g,'');
+ show(`<div class="screen"><h2 class="sec">📋 Niveau ${l} — aperçu de 15 questions</h2><div style="overflow-x:auto"><table class="t5"><tr><th>#</th><th>Famille</th><th>Énoncé</th><th>Réponse attendue</th></tr>${L.map((q,i)=>`<tr><td>${i+1}</td><td>${q.fk||q.k}${q.cx?' · '+q.cx:''}</td><td>${tx(q.q)}${q.t=='p'?'<br><small>'+tx(q.ctx)+'</small>':''}</td><td>${q.t=='p'?q.subs.map(b=>fr(b.a)+' '+b.u).join(' ; '):q.o?q.a:fr(q.a)+(q.u?' '+q.u:'')}</td></tr>`).join('')}</table></div><button onclick="profHome()">🧭 Retour au choix des niveaux</button><button class="ghost" onclick="profList(${l})">🔁 Nouvel aperçu</button></div>`)}
+function profBar(q){return`<div class="pbar"><b>🛠️ Commandes PROF</b><br><button class="navy" onclick="profNext()">⏭ Question suivante</button><button class="ghost" onclick="profNext()">⤼ Passer cette question</button><button class="green" onclick="profAns()">👁 Voir la correction</button><button class="ghost" onclick="profRe()">🔄 Recommencer la question</button>${q.t=='p'?'<button class="ghost" onclick="profStep()">➡ Étape suivante</button>':''}<button class="ghost" onclick="profHome()">🧭 Revenir au choix des niveaux</button><button class="red" onclick="profQuit()">🚪 Quitter le mode PROF</button></div>`}
+function profNext(){const s=S.sess;s.i++;play()}
+function profRe(){const q=S.sess.qs[S.sess.i];if(q.t=='p'){p5init(0);fb('')}else play()}
+function profAns(){const s=S.sess,q=s.qs[s.i];let h;
+ if(q.t=='p'){const gi=q.g.filter(x=>x[0]!='~'),gu=q.g.filter(x=>x[0]=='~').map(x=>x.slice(1)),ki=q.k.filter(x=>x[0]!='~');
+  h=`<div class="cor"><b>🛠️ Réponses attendues (niveau 5)</b><br><b>Étape 1 – informations utiles :</b> ${gi.join(' ; ')}<br><b>Informations inutiles :</b> ${gu.join(' ; ')||'aucune'}<br><b>Je cherche :</b> ${ki.join(' ; ')}<br><b>Étape 2 – plan de calcul correct :</b> ${q.pl[0]}<br>${q.subs.map(b=>`<b>${b.q}</b> ${fr(b.a)} ${b.u} <small>(tolérance ±${b.t})</small><br><i>${b.s}</i><br><small>Indices : ${b.h.join(' | ')}</small>`).join('<br>')}<br><b>Étape 3 – conclusion attendue :</b> « ${q.c.m} »<br>📘 ${q.r}</div>`}
+ else h=`<div class="cor"><b>🛠️ Réponse attendue : ${q.o?q.a:fr(q.a)+(q.u?' '+q.u:'')}</b>${q.o?'':` <small>(tolérance ±${q.tol})</small>`}<br>${q.s}<br>📘 ${q.r}<br><small>Indices : ${q.h.join(' | ')}</small>${q.rp?'<br><small>Repérage : '+q.rp.map(r=>r.q+' → '+r.o[0]).join(' ; ')+'</small>':''}<br><small>Empreinte : ${q.e}</small></div>`;
+ fb(h)}
+function profStep(){if(!PS||PS.q!==S.sess.qs[S.sess.i])return;
+ if(PS.st==1){PS.G.forEach((o,i)=>PS.sel.g[i]=o.u);PS.K.forEach((o,i)=>PS.sel.k[i]=o.u);PS.g1=1;PS.f1='<p class="okp">🛠️ Bonnes réponses affichées (mode PROF).</p>';PS.st=2}
+ else if(PS.st==2){PS.pld=1;PS.gp=1;PS.sub.forEach((x,i)=>{if(!x.done){x.done=1;x.g=1;x.v=String(PS.q.subs[i].a).replace('.',',');x.f=`<div class="cor">${PS.q.subs[i].s}</div>`}});PS.st=3}
+ else PS.tx=PS.q.c.m;
+ p5draw()}
+
+/* ===== Fin de session ===== */
+function fin(){const s=S.sess,n=s.qs.length,ev=s.mode=='eval',pct=s.sc/n,note=Math.round(pct*40)/2,sus=ev&&s.el<n*3;
+ const day=ld();if(!S.days.includes(day))S.days.push(day);
+ if(!ev&&pct>=.6&&s.lv<5)S.un=Math.max(S.un,s.lv+1);if(ev&&pct>=.6)S.un=5;
+ S.xp+=Math.round(pct*20);
+ const e={d:new Date().toLocaleString('fr-FR'),m:ev?'Évaluation':'Entraînement',l:ev?'Tous niveaux':LV[s.lv-1].n,note,tps:s.el,sus,rs:s.rs,mm:s.rs.filter(r=>r.mm).length,cl:S.cl,gr:S.gr,inc:s.inc||[],ni:(s.inc||[]).length,nm:S.nom,ts:Date.now()};S.hist.push(e);LR=e;
+ const cond={a:1,k:S.un>=1,l:S.un>=2,b:s.mx>=5,c:pct==1,d:S.days.length>=3,e:ev&&note>=15,f:S.un>=4,g:S.xp>=200,h:S.un>=5,j:S.mth.rpok>=15,i:s.rs.some(r=>r.lv==5&&r.g>=.99&&!r.sk)},nb=[];
+ for(const k in cond)if(cond[k]&&!S.bd[k]){S.bd[k]=1;nb.push(k)}
+ S.sess=null;save();
+ const msg=pct>=.9?'Extraordinaire, tu maîtrises !':pct>=.6?'Bien joué, continue comme ça !':'Courage : relis le cours et réessaie, chaque essai te fait progresser.';
+ show(`<div class="screen"><div class="two"><div class="panel pop" style="text-align:center"><div class="note">${fr(note)} / 20</div><h2>${msg}</h2><p>Score : ${fr(s.sc)} / ${n}</p>${sus?'<p>⚠️ Temps très court : résultat signalé à l’enseignant (sans pénalité).</p>':''}${S.un>(ev?0:s.lv)&&!ev&&s.lv<5&&pct>=.6?'<p>🔓 Niveau suivant débloqué !</p>':''}</div>
+ <div><div class="stats" style="grid-template-columns:1fr 1fr 1fr"><div class="sc"><b>${tm(s.el)}</b><span>Temps</span></div><div class="sc"><b>+${S.xp-(s.x0==null?S.xp:s.x0)}</b><span>XP gagnés</span></div><div class="sc"><b>${s.mx}</b><span>Meilleure série</span></div></div>
+ <div class="panel"><h3>🎉 Badges débloqués</h3>${nb.length?`<div class="bgrid">${nb.map(b=>medal(b,1)).join('')}</div>`:'<small>Aucun nouveau badge cette fois : continue !</small>'}</div>${ev?incPanel(e):''}</div></div>
+ <div class="panel"><button onclick="home()">🏠 Accueil</button><button class="navy" onclick="dash()">📈 Tableau de bord</button><button class="ghost" onclick="png()">🖼️ Fiche PNG</button><button class="ghost" onclick="print()">🖨️ Imprimer / PDF</button></div></div>`)}
+
+/* ===== Tableau de bord et exports ===== */
+function lvStats(){return LV.map((_,i)=>{const a=S.hist.flatMap(h=>h.rs.filter(r=>r.lv==i+1));return a.length?Math.round(a.reduce((x,r)=>x+r.g,0)/a.length*100):null})}
+function dash(){if(PROF)return profHome();if(S.sess&&S.sess.mode=='eval')addInc('Consultation du tableau de bord pendant l’épreuve','n');const H=S.hist,ev=H.filter(h=>h.m=='Évaluation'),st=lvStats(),tt=H.reduce((x,h)=>x+h.tps,0),ws=st.some(x=>x!=null)?LV[st.indexOf(Math.min(...st.filter(x=>x!=null)))].n:'';
+ show(`<div class="screen"><h2 class="sec">📈 Tableau de bord</h2><div class="stats"><div class="sc"><b>${H.length}</b><span>Tentatives</span></div><div class="sc"><b>${H.length?fr(Math.max(...H.map(h=>h.note))):'–'}/20</b><span>Meilleure note</span></div><div class="sc"><b>${ev.length?fr(ev.reduce((x,h)=>x+h.note,0)/ev.length):'–'}/20</b><span>Moyenne des évaluations</span></div><div class="sc"><b>${tm(tt)}</b><span>Temps total</span></div><div class="sc"><b>${ev.filter(h=>(h.inc||[]).some(q=>q.c=='s')).length}</b><span>Évaluations à vérifier</span></div></div>
+ <div class="two"><div class="panel"><h3>Maîtrise par compétence</h3><div class="vb">${LV.map((l,i)=>`<div><b>${st[i]==null?'–':st[i]+' %'}</b><i style="height:${(st[i]||0)*1.25}px;background:${CL[i]}"></i><span>${l.e} ${l.n}</span></div>`).join('')}</div><p>${ws?'🔎 Difficulté principale : '+ws:''}</p></div>
+ <div class="panel"><h3>Évolution des notes</h3>${H.length>1?spark(H.slice(-10)):'<small>Fais au moins 2 sessions pour voir la courbe.</small>'}<p>🏆 Meilleure performance : <b>${H.length?fr(Math.max(...H.map(h=>h.note))):'–'}/20</b></p></div></div>
+ ${methPanel()}<div class="panel"><h3>Historique</h3><div style="overflow-x:auto"><table><tr><th>Date</th><th>Mode</th><th>Niveau</th><th>Note</th><th>Temps</th><th>Surveillance</th></tr>${H.slice().reverse().map(h=>`<tr class="${h.note==Math.max(...H.map(x=>x.note))?'best':''}"><td>${h.d}</td><td>${h.m}</td><td>${h.l}</td><td>${h.note==Math.max(...H.map(x=>x.note))?'⭐ ':''}${fr(h.note)}/20</td><td>${tm(h.tps)}${h.sus?' ⚠️':''}</td><td>${h.m!='Évaluation'?'–':incChip(h)}</td></tr>`).join('')||'<tr><td colspan=6>Aucune session pour l’instant : lance un entraînement !</td></tr>'}</table></div></div>
+ <div class="panel bdpanel"><h3>🏅 Badges <small>${Object.keys(BD).filter(k=>S.bd[k]).length} / ${Object.keys(BD).length}</small></h3><div class="bgrid">${Object.keys(BD).map(k=>medal(k,!!S.bd[k])).join('')}</div></div>
+ <div class="panel"><button onclick="home()">🏠 Accueil</button><button class="ghost" onclick="csv()">⬇️ Export CSV</button><button class="ghost" onclick="png()">🖼️ Fiche PNG</button><button class="ghost" onclick="print()">🖨️ Imprimer / PDF</button><button class="red" onclick="if(confirm('Effacer toutes les données ?')){localStorage.removeItem(KEY);S=load();home()}">🗑️ Réinitialiser</button></div></div>`)}
+function dl(blob,name){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click()}
+function csv(){const l=['Nom;Classe;Groupe;Date;Mode;Niveau;Note /20;Temps (s);Temps suspect;Mémo (nb questions);Incidents (nb);À vérifier (nb);Détail incidents;Niv.1 %;Niv.2 %;Niv.3 %;Niv.4 %;Niv.5 %;Repérage %;Choix des calculs %;Conclusion %'];
+ S.hist.forEach(h=>{const p=[1,2,3,4,5].map(k=>{const a=h.rs.filter(r=>r.lv==k);return a.length?Math.round(a.reduce((x,r)=>x+r.g,0)/a.length*100):''});
+  l.push([h.nm||'',h.cl||'',h.gr||'',h.d,h.m,h.l,fr(h.note),h.tps,h.sus?'oui':'non',h.mm||0,h.ni||0,(h.inc||[]).filter(i=>i.c=='s').length,(h.inc||[]).map(i=>i.h+' ['+(i.c=='s'?'à vérifier':i.c=='n'?'navigation':'technique')+'] '+i.ty).join(' | '),...p,...methOf(h)].join(';'))});
+ dl(new Blob(['\ufeff'+l.join('\n')],{type:'text/csv;charset=utf-8'}),'resultats_pourcentages.csv')}
+function slug(v,fb){const t=String(v||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_+|_+$/g,'');return t||fb}
+function pngName(h){return slug(h.nm,'NOM_NON_RENSEIGNE')+'_'+slug(h.cl,'CLASSE_NON_RENSEIGNEE')+'_'+slug(h.gr,'GROUPE_NON_RENSEIGNE')+'.png'}
+function png(){const h=LR||S.hist[S.hist.length-1];if(!h)return alert('Fais d’abord une session !');
+ const c=document.createElement('canvas');c.width=1000;c.height=1414;const x=c.getContext('2d'),F='"Segoe UI",Arial,sans-serif';
+ const rr=(a,b,w,hh,r,f,st)=>{x.beginPath();x.roundRect(a,b,w,hh,r);if(f){x.fillStyle=f;x.fill()}if(st){x.strokeStyle=st;x.lineWidth=2;x.stroke()}};
+ const t=(s,a,b,sz,col,w,al)=>{x.font=(w||'400')+' '+sz+'px '+F;x.fillStyle=col;x.textAlign=al||'left';x.fillText(s,a,b)};
+ x.fillStyle='#eef3f8';x.fillRect(0,0,1000,1414);x.fillStyle='#0f2a43';x.fillRect(0,0,1000,150);
+ x.fillStyle='#ff8a1f';x.beginPath();x.arc(90,75,42,0,7);x.fill();t('%',90,93,52,'#0f2a43','900','center');
+ t('POURCENTAGES',160,72,44,'#fff','800');t('CHALLENGE',160,118,44,'#ffc933','800');
+ rr(40,180,920,190,22,'#fff','#d5dee8');
+ t((h.nm||'Élève non renseigné'),70,235,38,'#0f2a43','800');
+ t('Classe : '+(h.cl||'non renseignée')+'   ·   Groupe : '+(h.gr||'non renseigné'),70,278,24,'#5b6b7c');
+ t(h.d,70,320,22,'#5b6b7c');t(h.m+' – '+h.l,70,352,22,'#14263a','600');
+ rr(690,200,250,150,20,'#fff7e0','#ffc933');t(fr(h.note),815,285,84,'#ff8a1f','900','center');t('/ 20',815,330,30,'#0f2a43','700','center');
+ const k=[['Temps',tm(h.tps)],['Mémo consulté',(h.mm||0)+' question'+((h.mm||0)>1?'s':'')],['Mode',h.m]];
+ k.forEach((v,i)=>{rr(40+i*313,395,294,100,18,'#fff','#d5dee8');t(v[1],187+i*313,447,34,'#0f2a43','800','center');t(v[0],187+i*313,480,20,'#5b6b7c','400','center')});
+ rr(40,520,920,420,22,'#fff','#d5dee8');t('Résultats par compétence',70,570,30,'#0f2a43','800');
+ LV.forEach((l,i)=>{const a=(h.rs||[]).filter(r=>r.lv==i+1),v=a.length?Math.round(a.reduce((u,r)=>u+r.g,0)/a.length*100):null,y=600+i*66;
+  t(l.e+' Niveau '+(i+1)+' · '+l.n,70,y+22,24,'#14263a','600');rr(70,y+34,700,20,10,'#e3eaf2');if(v)rr(70,y+34,Math.max(20,7*v),20,10,CL[i]);
+  t(v==null?'–':v+' %',920,y+52,26,'#0f2a43','800','right')});
+ const n=(h.inc||[]).length,ns=(h.inc||[]).filter(q=>q.c=='s').length,ev=h.m=='Évaluation';rr(40,965,920,330,22,ev&&ns?'#fdeae6':'#fff',ev&&ns?'#d9482b':'#d5dee8');
+ t('Surveillance de l’évaluation',70,1015,30,'#0f2a43','800');
+ if(!ev)t('Entraînement : surveillance non appliquée.',70,1065,24,'#5b6b7c');
+ else if(!n)t('✔ Aucun incident détecté.',70,1065,26,'#127a50','700');
+ else{t(n+' événement'+(n>1?'s':'')+' enregistré'+(n>1?'s':'')+(ns?' · '+ns+' à vérifier':' · aucun suspect'),70,1065,26,ns?'#d9482b':'#1b4167','700');(h.inc||[]).slice(0,7).forEach((q,i)=>t(q.h+' · Q'+q.q+' · '+(q.c=='s'?'À vérifier':q.c=='n'?'Navigation':'Technique')+' · '+q.ty,70,1105+i*28,19,'#14263a'))}
+ if(h.sus)t('⚠ Temps de réalisation très court.',70,1275,22,'#c76a0c','700');
+ 
+ t('Fichier : '+pngName(h),500,1392,16,'#5b6b7c','400','center');
+ c.toBlob(b=>dl(b,pngName(h)))}
+/* ===== Mémo et calculatrice ===== */
+const esc=v=>String(v).replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const MEMO=`<div class="mh"><span class="chev"></span><h2>Pourcentages</h2></div><div class="mg">
+<div class="mc c1"><h3>Calculer 20 % de x</h3><b>on multiplie x par 0,2</b><div class="fm">x × <span class="fr"><i>20</i><i>100</i></span></div><ul><li>20 % de 35 g : 35 × 0,2 = 7 g</li><li>Si 12 min représentent 20 % du film, combien dure le film ? 12 ÷ 0,2 = 60 min</li></ul></div>
+<div class="mc c2"><h3>Augmenter x de 20 %</h3><b>on multiplie x par 1,2</b><div class="fm">x × (1 + <span class="fr"><i>20</i><i>100</i></span>)</div><ul><li>Un prix de 35 € augmente de 20 % : 35 × 1,2 = 42 €</li><li>Après une hausse de 20 %, un prix vaut 12 € : l’ancien prix est 12 ÷ 1,2 = 10 €</li></ul></div>
+<div class="mc c3"><h3>Diminuer x de 20 %</h3><b>on multiplie x par 0,8</b><div class="fm">x × (1 − <span class="fr"><i>20</i><i>100</i></span>)</div><ul><li>Un prix de 35 € baisse de 20 % : 35 × 0,8 = 28 €</li><li>Après une baisse de 20 %, un prix vaut 22 € : l’ancien prix est 22 ÷ 0,8 = 27,5 €</li></ul></div>
+<div class="mc c4"><h3>Déterminer un pourcentage</h3><b>on divise la partie par le total</b><div class="fm">partie ÷ total × 100</div><ul><li>12 filles sur 28 élèves : 12 ÷ 28 ≈ 0,43 = 43 %</li></ul></div>
+<div class="mc c5"><h3>Je réfléchis avant de calculer</h3><b>Je repère – Je calcule – Je conclus</b><ul><li>1. Qu’est-ce que je sais ? Qu’est-ce que je cherche ?</li><li>2. Quelle opération, dans quel ordre ?</li><li>3. Je rédige une phrase avec le résultat et l’unité.</li><li>Hausse 10 % puis baisse 10 % : × 1,1 × 0,9 = × 0,99</li></ul></div></div>`;
+function blk(){if(S.sess&&S.sess.mode=='eval'){addInc('Tentative d’accès au mémo (bloquée)','s');return 1}return 0}
+function hm(){if(blk())return;if(S.sess){S.sess.mm=1;save()}memo()}
+function memo(){if(blk())return;show(`<div class="screen"><div class="panel mm">${MEMO}<button onclick="home()">🏠 Accueil</button></div></div>`)}
+let ACT=false,LT=0,MODE='DEG',SEC=0,FR=0,CE='',CR='',ANS=0,EX='';
+const PR={n:0,t:1,s:2},CAT={s:'🔴 À vérifier',t:'🟡 Technique (peut être involontaire)',n:'🔵 Navigation / pause'};
+function ld(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addInc(ty,c){const s=S.sess;if(PROF||!s||s.mode!='eval')return;c=c||'t';const n=Date.now(),L=(s.inc=s.inc||[]),l=L[L.length-1];
+ if(l&&n-LT<1500){if(PR[c]>PR[l.c||'t']){l.ty=ty;l.c=c;save();updInc()}LT=n;return}
+ LT=n;L.push({ty,c,h:new Date().toLocaleTimeString('fr-FR'),q:s.i+1});save();updInc()}
+function incTxt(L){const n=(L||[]).length,ns=(L||[]).filter(i=>i.c=='s').length;return n?n+' événement'+(n>1?'s':'')+' enregistré'+(n>1?'s':'')+(ns?' · '+ns+' à vérifier':' · aucun suspect'):'Aucun incident détecté'}
+function updInc(){const e=$('inc'),L=S.sess&&S.sess.inc||[];if(e){e.className='chip '+(L.some(i=>i.c=='s')?'wr':L.length?'inf':'okc');e.textContent='🛡️ '+incTxt(L)}}
+function incPanel(h){const L=h.inc||[];return `<div class="panel"><h3>🛡️ Surveillance</h3><span class="chip ${L.some(i=>i.c=='s')?'wr':L.length?'inf':'okc'}">${incTxt(L)}</span>${L.length?'<ul>'+L.map(i=>`<li>${CAT[i.c||'t']} · ${i.h} · Q${i.q} · ${i.ty}</li>`).join('')+'</ul>':''}<small>Ces événements sont des indications pour l’enseignant, pas des preuves : un navigateur ne détecte pas toutes les formes de triche.</small></div>`}
+function incChip(h){const L=h.inc||[],n=L.length,ns=L.filter(q=>q.c=='s').length,tt=esc(L.map(i=>i.h+' '+i.ty).join(' | '));return ns?`<span class="chip wr" title="${tt}">⚠️ ${ns} à vérifier</span>`:n?`<span class="chip inf" title="${tt}">ℹ️ ${n} événement${n>1?'s':''}</span>`:'<span class="chip okc">✔ Aucun</span>'}
+document.addEventListener('visibilitychange',()=>{if(ACT&&document.hidden)addInc('Changement d’onglet / page masquée','s')});
+window.addEventListener('blur',()=>{if(ACT)addInc('Perte de focus de la fenêtre (peut être involontaire)','t')});
+[['copy','s'],['cut','s'],['paste','s'],['contextmenu','t']].forEach(([t,c])=>document.addEventListener(t,()=>{if(ACT)addInc(t=='contextmenu'?'Clic droit':'Presse-papiers : action « '+t+' »',c)}));
+window.addEventListener('beforeunload',e=>{if(S.sess&&S.sess.mode=='eval'){e.preventDefault();e.returnValue=''}});
+/* ===== Calculatrice scientifique (analyseur d'expressions, sans eval) ===== */
+const KS=[['DEG','m','','fn'],['2nde','s','','fn'],['π','i','π','fn'],['e','i','e','fn'],['⌫','b','','red'],
+['sin','i','sin(','fn','sin⁻¹','asin('],['cos','i','cos(','fn','cos⁻¹','acos('],['tan','i','tan(','fn','tan⁻¹','atan('],['ln','i','ln(','fn','eˣ','e^('],['log','i','log(','fn','10ˣ','10^('],
+['x²','i','^2','fn'],['xʸ','i','^','fn'],['√','i','√(','fn'],['(','i','(','fn'],[')','i',')','fn'],
+['1/x','r','','fn'],['7','i','7','num'],['8','i','8','num'],['9','i','9','num'],['÷','i','÷','op'],
+['%','i','%','fn'],['4','i','4','num'],['5','i','5','num'],['6','i','6','num'],['×','i','×','op'],
+['Rép','i','Rép','fn'],['1','i','1','num'],['2','i','2','num'],['3','i','3','num'],['−','i','−','op'],
+['AC','a','','red'],['0','i','0','num'],[',','i',',','num'],['=','e','','eq'],['+','i','+','op']];
+const kl=k=>k[1]=='m'?MODE:(SEC&&k[4]?k[4]:k[0]);
+const fmt=r=>String(Number(Number(r).toPrecision(10))).replace('.',',');
+function fnc(t,v){const D=MODE=='DEG',k=D?Math.PI/180:1;
+ switch(t){case 'sin':return Math.sin(v*k);case 'cos':return Math.cos(v*k);
+ case 'tan':if(Math.abs(Math.cos(v*k))<1e-12)throw 0;return Math.tan(v*k);
+ case 'asin':if(Math.abs(v)>1)throw 0;return Math.asin(v)/k;case 'acos':if(Math.abs(v)>1)throw 0;return Math.acos(v)/k;case 'atan':return Math.atan(v)/k;
+ case 'ln':if(v<=0)throw 0;return Math.log(v);case 'log':if(v<=0)throw 0;return Math.log10(v)}throw 0}
+function calc(src){const T=[],re=/\s*(\d+(?:[.,]\d+)?|[.,]\d+|asin|acos|atan|sin|cos|tan|ln|log|Rép|π|e|√|[+\-−×÷*\/^%()])/y;let i=0,m,p=0;
+ while(i<src.length){re.lastIndex=i;m=re.exec(src);if(!m){if(!src.slice(i).trim())break;throw 0}T.push(m[1]);i=re.lastIndex}
+ const pk=()=>T[p],nx=()=>T[p++];
+ function ex(){let v=tm();while(pk()=='+'||pk()=='−'||pk()=='-'){const o=nx(),w=tm();v=o=='+'?v+w:v-w}return v}
+ function tm(){let v=un();for(;;){const t=pk();if(t=='×'||t=='*'){nx();v*=un()}else if(t=='÷'||t=='/'){nx();const w=un();if(w==0)throw 0;v/=w}
+  else if(t!==undefined&&!')+−-%^'.includes(t)){v*=un()}else return v}}
+ function un(){const t=pk();if(t=='−'||t=='-'){nx();return -un()}if(t=='+'){nx();return un()}return pw()}
+ function pw(){const b=po();if(pk()=='^'){nx();return Math.pow(b,un())}return b}
+ function po(){let v=pr();while(pk()=='%'){nx();v/=100}return v}
+ function pr(){const t=nx();if(t===undefined)throw 0;if(/^[\d.,]/.test(t))return parseFloat(t.replace(',','.'));
+  if(t=='('){const v=ex();if(pk()==')')nx();return v}
+  if(t=='π')return Math.PI;if(t=='e')return Math.E;if(t=='Rép')return ANS;
+  if(pk()!='(')throw 0;nx();const v=ex();if(pk()==')')nx();
+  if(t=='√'){if(v<0)throw 0;return Math.sqrt(v)}return fnc(t,v)}
+ const r=ex();if(p<T.length||!isFinite(r))throw 0;return Math.abs(r)<1e-12?0:Number(r.toPrecision(12))}
+function u2(){document.querySelectorAll('.cg5 button').forEach((b,i)=>b.textContent=kl(KS[i]))}
+function rf(){const e=$('ce'),d=$('cd');if(!e)return;let pv='0';if(FR)pv=CR;else if(CE){try{pv=fmt(calc(CE))}catch(x){pv=''}}
+ e.textContent=FR?EX+' =':CE;d.textContent=pv===''?'…':pv;const c=$('cm');if(c)c.textContent=''}
+function cb(i){const k=KS[i],t=k[1];if(CR=='Erreur'){CR='';FR=0;CE=''}
+ if(t=='i'){const v=SEC&&k[5]?k[5]:k[2],cont=/^(\+|−|×|÷|\^|%|\))/.test(v);if(FR&&!cont)CE='';FR=0;CE+=v;if(SEC){SEC=0;u2()}}
+ else if(t=='a'){CE='';CR='';FR=0}
+ else if(t=='b'){if(FR){CE='';FR=0;CR=''}else CE=CE.replace(/(asin\(|acos\(|atan\(|sin\(|cos\(|tan\(|ln\(|log\(|√\(|Rép|[\s\S])$/,'')}
+ else if(t=='e'){if(!CE||FR)return;try{ANS=calc(CE);EX=CE;CR=fmt(ANS);CE=CR;FR=1}catch(x){EX=CE;CR='Erreur';CE='';FR=1}}
+ else if(t=='m'){MODE=MODE=='DEG'?'RAD':'DEG';u2()}
+ else if(t=='s'){SEC=!SEC;u2()}
+ else if(t=='r'){FR=0;CE=CE?'1÷('+CE+')':'1÷('}
+ rf()}
+let LSI=null;document.addEventListener('focusin',e=>{if(e.target.classList&&e.target.classList.contains('sin'))LSI=e.target});
+function copyRes(){const m=$('cm');let r=null;try{r=FR?(CR=='Erreur'?null:ANS):(CE?calc(CE):null)}catch(x){r=null}
+ if(r==null){m.textContent='⚠️ Calcule d’abord un résultat valide.';return}
+ const IN=$('in')||(LSI&&document.contains(LSI)&&!LSI.disabled?LSI:document.querySelector('.sin:not(:disabled)'));if(!IN){m.textContent='Aucune case de réponse n’est disponible ici.';return}
+ IN.value=fmt(r);IN.dispatchEvent(new Event('input'));IN.focus();m.textContent='✓ Résultat recopié dans ta réponse.'}
+function spark(a){const pts=a.map((h,i)=>[20+i*(260/Math.max(1,a.length-1)),110-h.note/20*95]);return `<svg viewBox="0 0 300 125" style="width:100%"><polyline points="${pts.map(q=>q.join(',')).join(' ')}" fill="none" stroke="#2f80ed" stroke-width="3"/>${pts.map((q,i)=>`<circle cx="${q[0]}" cy="${q[1]}" r="5" fill="${(a[i].inc||[]).some(q=>q.c=='s')?'#d9482b':'#ff8a1f'}"/>`).join('')}</svg>`}
+function tg(id){const e=$(id);e.hidden=!e.hidden}
+function memoTg(){if(blk()||!$('mem'))return;tg('mem');if(!$('mem').hidden){S.sess.mm=1;save()}}
+
+home();
+</script><script>
+/* Mode prof du site : un seul mot de passe, et entrée directe si le mode prof est déjà actif */
+(function () {
+  const entrer = profGo, connexion = profLogin;
+  window.profGo = async function () {
+    const c = document.getElementById("pw");
+    ProfSite.ok = await ProfSite.verifier(c ? c.value : "");
+    if (ProfSite.ok) ProfSite.activer();
+    try { entrer(); } finally { ProfSite.ok = false; }
+  };
+  window.profLogin = function (m) {
+    let enTest = false; try { enTest = !!T && !PROF; } catch (e) {}
+    if (!PROF && !enTest && ProfSite.actif()) { ProfSite.ok = true; try { entrer(); } finally { ProfSite.ok = false; } return; }
+    return connexion(m);
+  };
+  const quitter = profQuit;
+  window.profQuit = function () { ProfSite.quitter(); return quitter.apply(this, arguments); };
+})();
+</script>
+</body></html>

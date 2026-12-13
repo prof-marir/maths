@@ -1,0 +1,274 @@
+#!/usr/bin/env python3
+"""Branche les applications du site sur le « mode prof » commun (prof.js).
+
+Usage :
+  python3 outils/mode_prof.py --src DOSSIER_ORIGINAUX --out DOSSIER_SITE [--mdp NOUVEAU]
+
+DOSSIER_ORIGINAUX contient les fichiers d'origine, déjà renommés comme sur le site
+(1re.html, terminale.html, 3pm.html, appli-3pm.html, cap-brevet.html,
+talents-valmont-1.html, talents-valmont-2.html, automatismes-challenge.html,
+pourcentages-challenge.html). Un fichier absent est ignoré.
+--mdp change le mot de passe : l'empreinte est recalculée dans prof.js et dans les applis.
+"""
+import argparse, base64, hashlib, os, re, sys
+
+SEL, ITER = "maths-ali59155-v1", 150000
+CLE = "profsite-v1"
+
+
+def pbkdf2(mdp):
+    return hashlib.pbkdf2_hmac("sha256", mdp.strip().encode(), SEL.encode(), ITER, 32).hex()
+
+
+def imul(a, b):
+    r = (a * b) & 0xFFFFFFFF
+    return r - (1 << 32) if r & 0x80000000 else r
+
+
+def u32(x):
+    return x & 0xFFFFFFFF
+
+
+def cyrb53(s):  # identique à U.empreinte de l'appli Maths 3PM
+    h1, h2 = 0xDEADBEEF ^ 7, 0x41C6CE57 ^ 7
+    for ch in s.encode("utf-16-le").decode("utf-16-le"):
+        c = ord(ch)
+        h1 = imul(h1 ^ c, 2654435761)
+        h2 = imul(h2 ^ c, 1597334677)
+    h1 = imul(h1 ^ (u32(h1) >> 16), 2246822507) ^ imul(h2 ^ (u32(h2) >> 13), 3266489909)
+    h2 = imul(h2 ^ (u32(h2) >> 16), 2246822507) ^ imul(h1 ^ (u32(h1) >> 13), 3266489909)
+    n = 4294967296 * (2097151 & h2) + u32(h1)
+    chiffres, out = "0123456789abcdefghijklmnopqrstuvwxyz", ""
+    while True:
+        n, r = divmod(n, 36)
+        out = chiffres[r] + out
+        if n == 0:
+            return out
+
+
+def remplace(s, ancien, nouveau, fichier, n=1):
+    if s.count(ancien) != n:
+        sys.exit(f"{fichier} : motif trouvé {s.count(ancien)} fois au lieu de {n} : {ancien[:70]!r}")
+    return s.replace(ancien, nouveau)
+
+
+def actif_js(emp):  # test du jeton, en ligne (utilisable même sans prof.js, ex. iframe)
+    return (f"(function(){{try{{const t=JSON.parse(localStorage.getItem('{CLE}')||'null');"
+            f"return !!(t&&t.e==='{emp}'&&t.exp>Date.now())}}catch(e){{return false}}}})()")
+
+
+def ajoute_tete(s, f):  # premier </head> : celui du document (les suivants sont dans des modèles JS)
+    i = s.find("</head>")
+    if i < 0:
+        sys.exit(f"{f} : pas de </head>")
+    return s[:i] + '<script src="prof.js"></script>\n' + s[i:]
+
+
+def ajoute_fin(s, js, f):
+    i = s.rfind("</body>")
+    if i < 0:
+        sys.exit(f"{f} : pas de </body>")
+    return s[:i] + "<script>\n" + js + "\n</script>\n" + s[i:]
+
+
+FICHES = """/* Mode prof du site : sans lui, pas de révélation des réponses ni de fiche corrigée */
+(function () {
+  if (window.ProfSite && ProfSite.actif()) return;
+  const st = document.createElement("style");
+  st.textContent = 'button[onclick^="Rev."]{display:none!important}.choix-export.vert{display:none!important}.rev{cursor:default!important}';
+  document.head.appendChild(st);
+  ["basculer", "bloc", "question", "suivante"].forEach(k => { Rev[k] = () => {}; });
+  const lancer = Export.lancer.bind(Export);
+  Export.lancer = m => (m === "corrige" ? undefined : lancer(m));
+})();"""
+
+
+VERROU = """<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>__TITRE__</title>
+<script src="prof.js"></script>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; box-sizing: border-box;
+         background: #fdf8f0; color: #1d1b33; font-family: 'Poppins', system-ui, -apple-system, sans-serif; }
+  .carte { background: #fff; border: 2px solid #1d1b33; border-radius: 20px; box-shadow: 0 8px 0 #e6e1f0; padding: 30px; width: 100%; max-width: 420px; text-align: center; }
+  h1 { font-size: 1.4rem; margin: 0 0 8px; } p { color: #6b6f8a; line-height: 1.5; margin: 0 0 18px; }
+  input { width: 100%; box-sizing: border-box; font: inherit; font-size: 1.1rem; padding: 12px 14px; border: 2px solid #e6e1f0; border-radius: 12px; }
+  input:focus { outline: none; border-color: #7048e8; }
+  button { width: 100%; margin-top: 12px; font: 600 1.05rem system-ui, sans-serif; border: 0; border-radius: 12px; padding: 13px; background: #1d1b33; color: #fff; cursor: pointer; }
+  .err { color: #d6336c; min-height: 1.3em; margin-top: 10px; font-size: .92rem; } a { color: #6b6f8a; font-size: .92rem; display: inline-block; margin-top: 16px; }
+  .cache { display: none; }
+</style>
+</head>
+<body>
+<form class="carte cache" id="verrou">
+  <h1>🔒 Réservé à l'enseignant</h1>
+  <p>__NOM__ : ce cours est projeté en classe par ton professeur.</p>
+  <input type="password" id="mdp" placeholder="Mot de passe enseignant" autocomplete="current-password">
+  <button type="submit">Ouvrir</button>
+  <div class="err" id="err"></div>
+  <a href="index.html">← Retour à l'accueil</a>
+</form>
+<div class="carte" id="attente"><p style="margin:0">Ouverture du cours…</p></div>
+<script id="donnees" type="application/octet-stream">__DONNEES__</script>
+<script>
+(async function () {
+  const $ = id => document.getElementById(id);
+  const formulaire = () => { $("attente").classList.add("cache"); $("verrou").classList.remove("cache"); $("mdp").focus(); };
+  async function ouvrir(cleHex) {
+    const brut = Uint8Array.from(atob($("donnees").textContent.trim()), c => c.charCodeAt(0));
+    const cle = await crypto.subtle.importKey("raw", Uint8Array.from(cleHex.match(/../g), h => parseInt(h, 16)), "AES-GCM", false, ["decrypt"]);
+    const gz = await crypto.subtle.decrypt({ name: "AES-GCM", iv: brut.slice(0, 12) }, cle, brut.slice(12));
+    const html = await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+    document.open(); document.write(html); document.close();
+  }
+  $("verrou").onsubmit = async e => {
+    e.preventDefault(); $("err").textContent = "";
+    if (!(await ProfSite.verifier($("mdp").value))) { $("err").textContent = "Mot de passe incorrect."; return; }
+    ProfSite.activer();
+    try { await ouvrir(ProfSite.cle()); } catch (x) { $("err").textContent = "Ouverture impossible sur ce navigateur."; }
+  };
+  const k = window.ProfSite && ProfSite.cle();
+  if (!k) return formulaire();
+  try { await ouvrir(k); } catch (x) { formulaire(); }
+})();
+</script>
+</body>
+</html>
+"""
+NOMS_COURS = {"1re.html": "Maths 1re Bac Pro", "terminale.html": "Maths Terminale Bac Pro", "3pm.html": "Maths 3e Prépa-métiers"}
+
+
+def chiffrer(s, f, mdp):
+    import gzip
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+    cle = hashlib.pbkdf2_hmac("sha256", mdp.strip().encode(), (SEL + "-cours").encode(), ITER, 32)
+    iv = os.urandom(12)
+    paquet = iv + AESGCM(cle).encrypt(iv, gzip.compress(s.encode("utf-8"), 9), None)
+    return (VERROU.replace("__TITRE__", NOMS_COURS[f] + " · enseignant").replace("__NOM__", NOMS_COURS[f])
+            .replace("__DONNEES__", base64.b64encode(paquet).decode()))
+
+
+def fiches(s, f, emp):
+    return ajoute_fin(ajoute_tete(s, f), FICHES, f)
+
+
+def appli3pm(s, f, emp, mdp):
+    def patch(t, nom):
+        t = remplace(t, 'return sessionStorage.getItem("maths3pm-prof-ok") === "1";',
+                     f'return sessionStorage.getItem("maths3pm-prof-ok") === "1" || {actif_js(emp)};', nom)
+        t = remplace(t, 'sessionStorage.setItem("maths3pm-prof-ok", "1");',
+                     f'sessionStorage.setItem("maths3pm-prof-ok", "1"); localStorage.setItem("{CLE}", JSON.stringify(Object.assign(JSON.parse(localStorage.getItem("{CLE}")||"{{}}"),{{e:"{emp}",exp:Date.now()+8*3600e3}})));', nom)
+        t = remplace(t, 'sessionStorage.removeItem("maths3pm-prof-ok");',
+                     f'sessionStorage.removeItem("maths3pm-prof-ok"); localStorage.removeItem("{CLE}");', nom)
+        if mdp:
+            sel = re.search(r'sel: "([^"]+)"', t)
+            if sel:
+                t = re.sub(r'empreinteMdp: "[0-9a-z]+"', f'empreinteMdp: "{cyrb53(mdp + sel.group(1))}"', t)
+        return t
+    m = re.search(r'(id="page-prof"[^>]*>)(.*?)(</script>)', s, re.S)
+    if not m:
+        sys.exit(f"{f} : espace prof intégré introuvable")
+    page = patch(base64.b64decode(m.group(2).strip()).decode("utf-8"), f + " (espace prof)")
+    s = s[:m.start(2)] + base64.b64encode(page.encode("utf-8")).decode() + s[m.end(2):]
+    return ajoute_tete(patch(s, f), f)
+
+
+def cap(s, f, emp):
+    s = re.sub(r"PROF_PW='[^']*'", "PROF_PW=''", s)
+    s = remplace(s, "function profLogin(){const i=$('#pw');if(i&&i.value.trim()===PROF_PW){V.ok=TS=1;render()}else toast('Mot de passe incorrect')}",
+                 "async function profLogin(){const i=$('#pw');if(i&&await ProfSite.verifier(i.value)){ProfSite.activer();V.ok=TS=1;render()}else toast('Mot de passe incorrect')}", f)
+    s = remplace(s, "function prof(a){V.ok=TS?1:0;", "function prof(a){if(window.ProfSite&&ProfSite.actif())TS=1;V.ok=TS?1:0;", f)
+    s = remplace(s, "function quitProf(){lockProf();", "function quitProf(){if(window.ProfSite)ProfSite.quitter();lockProf();", f)
+    return ajoute_tete(s, f)
+
+
+def valmont(s, f, emp):
+    s = remplace(s, "function profIn(){if(($('#ppw').value||'')==='prof2026'){PROF=true;render()}else toast('Mot de passe incorrect.')}",
+                 "async function profIn(){if(await ProfSite.verifier($('#ppw').value||'')){ProfSite.activer();PROF=true;render()}else toast('Mot de passe incorrect.')}", f)
+    s = remplace(s, "function prof(a){if(!PROF){", "function prof(a){if(!PROF&&window.ProfSite&&ProfSite.actif())PROF=true;if(!PROF){", f)
+    s = remplace(s, "onclick=\"PROF=false;go('set')\"", "onclick=\"PROF=false;if(window.ProfSite)ProfSite.quitter();go('set')\"", f)
+    return ajoute_tete(s, f)
+
+
+CHALLENGE = """/* Mode prof du site : un seul mot de passe, et entrée directe si le mode prof est déjà actif */
+(function () {
+  const entrer = profGo, connexion = profLogin;
+  window.profGo = async function () {
+    const c = document.getElementById("pw");
+    ProfSite.ok = await ProfSite.verifier(c ? c.value : "");
+    if (ProfSite.ok) ProfSite.activer();
+    try { entrer(); } finally { ProfSite.ok = false; }
+  };
+  window.profLogin = function (m) {
+    let enTest = false; try { enTest = !!T && !PROF; } catch (e) {}
+    if (!PROF && !enTest && ProfSite.actif()) { ProfSite.ok = true; try { entrer(); } finally { ProfSite.ok = false; } return; }
+    return connexion(m);
+  };
+  const quitter = profQuit;
+  window.profQuit = function () { ProfSite.quitter(); return quitter.apply(this, arguments); };
+})();"""
+
+
+def challenge(s, f, emp):
+    s, n = re.subn(r"const PU='[^']*',PW='[^']*';", "const PU='',PW='';", s)
+    if n != 1:
+        sys.exit(f"{f} : identifiants introuvables")
+    s = remplace(s, "$('pu').value.trim()===PU&&$('pw').value===PW", "ProfSite.ok", f)
+    s, n = re.subn(r'<label class="f">Identifiant<input[^>]*id="pu"[^>]*></label>', "", s)
+    if n != 1:
+        sys.exit(f"{f} : champ identifiant introuvable ({n})")
+    return ajoute_fin(ajoute_tete(s, f), CHALLENGE, f)
+
+
+def ajoute_comptes(s, f, app):  # connexion élève (compte/compte.js), juste après prof.js
+    tag = '<script src="prof.js"></script>\n'
+    if tag not in s:
+        sys.exit(f"{f} : prof.js absent")
+    return s.replace(tag, tag + f'<script src="compte/firebase.js"></script>\n<script src="compte/compte.js" data-app="{app}"></script>\n', 1)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--src", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--mdp")
+    ap.add_argument("--comptes", action="store_true", help="ajoute la connexion des élèves (Firebase)")
+    a = ap.parse_args()
+    pj = os.path.join(a.out, "prof.js")
+    js = open(pj, encoding="utf-8").read()
+    if a.mdp:
+        js = re.sub(r'const EMPREINTE = "[0-9a-f]+"', f'const EMPREINTE = "{pbkdf2(a.mdp)}"', js)
+        open(pj, "w", encoding="utf-8").write(js)
+    emp = re.search(r'const EMPREINTE = "([0-9a-f]+)"', js).group(1)
+    regles = {
+        "1re.html": "cours", "terminale.html": "cours", "3pm.html": "cours",
+        "appli-3pm.html": lambda s, f, e: appli3pm(s, f, e, a.mdp),
+        "cap-brevet.html": cap,
+        "talents-valmont-1.html": valmont, "talents-valmont-2.html": valmont,
+        "automatismes-challenge.html": challenge, "pourcentages-challenge.html": challenge,
+    }
+    for nom, fn in regles.items():
+        src = os.path.join(a.src, nom)
+        if not os.path.exists(src):
+            continue
+        if fn == "cours":  # cours projetés par le prof : chiffrés, sans compte élève
+            if not a.mdp:
+                print("ignoré (il faut --mdp pour chiffrer)", nom)
+                continue
+            s = chiffrer(open(src, encoding="utf-8").read(), nom, a.mdp)
+            open(os.path.join(a.out, nom), "w", encoding="utf-8").write(s)
+            print("ok (chiffré)", nom)
+            continue
+        s = fn(open(src, encoding="utf-8").read(), nom, emp)
+        if a.comptes:
+            s = ajoute_comptes(s, nom, nom[:-5])
+        open(os.path.join(a.out, nom), "w", encoding="utf-8").write(s)
+        print("ok", nom)
+
+
+if __name__ == "__main__":
+    main()

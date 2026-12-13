@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maths : Cours et activités</title>
+<script src="prof.js"></script>
+<script src="compte/firebase.js"></script>
+<script src="compte/compte.js" data-app="accueil"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --fond: #fdf8f0; --carte: #fff; --texte: #1d1b33; --doux: #6b6f8a; --bord: #e6e1f0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; background: var(--fond); color: var(--texte);
+         font-family: 'Poppins', system-ui, -apple-system, sans-serif; display: flex; flex-direction: column; align-items: center; padding: 48px 20px; }
+  h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); font-weight: 800; margin: 0 0 6px; text-align: center; }
+  .sous { color: var(--doux); margin: 0 0 40px; text-align: center; }
+  .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; width: 100%; max-width: 980px; }
+  a.carte { --c: #3b7cf0; --l: #e4eeff; display: block; text-decoration: none; color: inherit; background: var(--carte);
+            border: 2px solid var(--c); border-radius: 18px; padding: 26px 24px; box-shadow: 0 6px 0 var(--l);
+            transition: transform .15s, box-shadow .15s; }
+  a.carte:hover, a.carte:focus-visible { transform: translateY(-3px); box-shadow: 0 9px 0 var(--l); outline: none; }
+  .pastille { display: inline-block; background: var(--l); color: var(--c); font-weight: 800; font-size: .8rem;
+              letter-spacing: .06em; text-transform: uppercase; padding: 5px 12px; border-radius: 99px; margin-bottom: 14px; }
+  .carte h2 { margin: 0 0 8px; font-size: 1.35rem; }
+  .carte p { margin: 0 0 18px; color: var(--doux); font-size: .95rem; line-height: 1.5; }
+  .ouvrir { font-weight: 600; color: var(--c); }
+  a.carte.violet { --c: #7048e8; --l: #ece6ff; }
+  a.carte.orange { --c: #f08c00; --l: #fff0de; }
+  a.carte.vert   { --c: #2f9e44; --l: #e3f6e6; }
+  a.carte.bleu   { --c: #3b7cf0; --l: #e4eeff; }
+  a.carte.rose   { --c: #d6336c; --l: #ffe3ec; }
+  a.carte.canard { --c: #0d88aa; --l: #dbf2f8; }
+  h2.section { font-size: 1.3rem; margin: 52px 0 18px; text-align: center; }
+  .aide { margin: 36px 0 0; max-width: 640px; text-align: center; background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 14px 20px; line-height: 1.5; }
+  .btn-prof { position: fixed; top: 16px; right: 16px; font: 600 .95rem 'Poppins', system-ui, sans-serif; border: 2px solid #1d1b33;
+              background: #fff; color: #1d1b33; border-radius: 99px; padding: 8px 16px; cursor: pointer; }
+  .btn-prof.actif { background: #1d1b33; color: #fff; }
+  .reserve-prof { display: none; width: 100%; max-width: 980px; }
+  body.prof .reserve-prof { display: block; }
+  .bandeau { display: none; margin: -24px 0 32px; background: #1d1b33; color: #fff; border-radius: 14px; padding: 10px 18px; text-align: center; font-size: .92rem; }
+  body.prof .bandeau { display: block; }
+  .voile { position: fixed; inset: 0; background: rgba(29,27,51,.45); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
+  .voile.ouvert { display: flex; }
+  .fenetre { background: #fff; border-radius: 18px; padding: 26px; width: 100%; max-width: 380px; box-shadow: 0 20px 60px rgba(0,0,0,.25); }
+  .fenetre h2 { margin: 0 0 6px; font-size: 1.3rem; }
+  .fenetre p { margin: 0 0 16px; color: var(--doux); font-size: .92rem; line-height: 1.45; }
+  .fenetre input { width: 100%; font: inherit; font-size: 1.05rem; padding: 12px 14px; border: 2px solid var(--bord); border-radius: 12px; }
+  .fenetre input:focus { outline: none; border-color: #7048e8; }
+  .fenetre .err { color: #d6336c; font-size: .9rem; min-height: 1.3em; margin: 8px 0 4px; }
+  .fenetre .actions { display: flex; gap: 10px; justify-content: flex-end; }
+  .fenetre button { font: 600 1rem 'Poppins', system-ui, sans-serif; border-radius: 12px; padding: 10px 18px; cursor: pointer; border: 2px solid #1d1b33; background: #fff; }
+  .fenetre button.plein { background: #1d1b33; color: #fff; }
+  footer { margin-top: 48px; color: var(--doux); font-size: .85rem; text-align: center; }
+</style>
+</head>
+<body>
+  <button class="btn-prof" id="btnProf" type="button">🔑 Mode prof</button>
+  <h1>Maths : Cours et activités</h1>
+  <p class="sous">Choisis ton activité</p>
+  <div class="bandeau" id="bandeau">👩‍🏫 <b>Mode prof actif</b> jusqu'à <span id="finProf"></span> : réponses, corrigés et espaces enseignant sont ouverts dans toutes les applications.</div>
+  <div class="reserve-prof">
+  <h2 class="section" style="margin-top:8px">Mes cours projetés en classe</h2>
+  <main class="grille">
+    <a class="carte orange" href="3pm.html">
+      <span class="pastille">3e</span>
+      <h2>3e Prépa-métiers</h2>
+      <p>Cours, activités, défis d'Algo et calculatrice NumWorks.</p>
+      <span class="ouvrir">Ouvrir →</span>
+    </a>
+    <a class="carte violet" href="1re.html">
+      <span class="pastille">1re</span>
+      <h2>1re Bac Pro</h2>
+      <p>Cours, activités et calculatrice NumWorks.</p>
+      <span class="ouvrir">Ouvrir →</span>
+    </a>
+    <a class="carte vert" href="terminale.html">
+      <span class="pastille">Tle</span>
+      <h2>Terminale Bac Pro</h2>
+      <p>Cours, activités et calculatrice NumWorks.</p>
+      <span class="ouvrir">Ouvrir →</span>
+    </a>
+  </main>
+  </div>
+
+  <h2 class="section">S'entraîner en 3e Prépa-métiers</h2>
+  <main class="grille">
+    <a class="carte bleu" href="appli-3pm.html">
+      <span class="pastille">Appli</span>
+      <h2>Maths 3PM avec Algo</h2>
+      <p>Toute l'année avec Algo : chapitres, défis et suivi à envoyer au prof.</p>
+      <span class="ouvrir">Ouvrir →</span>
+    </a>
+    <a class="carte rose" href="cap-brevet.html">
+      <span class="pastille">Brevet</span>
+      <h2>Cap sur le Brevet</h2>
+      <p>Missions du jour, automatismes et sujets au format brevet.</p>
+      <span class="ouvrir">Ouvrir →</span>
+    </a>
+    <a class="carte canard" href="talents-valmont-1.html">
+      <span class="pastille">Saison 1</span>
+      <h2>Talents de Valmont</h2>
+      <p>Aide les 12 professionnels grâce aux maths et sauve la Grande Fête des Métiers.</p>
+      <span class="ouvrir">Ouvrir →</span>
+    </a>
+    <a class="carte orange" href="talents-valmont-2.html">
+      <span class="pastille">Saison 2</span>
+      <h2>Les Olympiades</h2>
+      <p>Talents de Valmont : douze nouveaux métiers, des épreuves et ta mini-entreprise.</p>
+      <span class="ouvrir">Ouvrir →</span>
+    </a>
+    <a class="carte violet" href="automatismes-challenge.html">
+      <span class="pastille">Challenge</span>
+      <h2>Automatismes Challenge</h2>
+      <p>5 niveaux pour devenir imbattable sur les automatismes du brevet.</p>
+      <span class="ouvrir">Ouvrir →</span>
+    </a>
+    <a class="carte vert" href="pourcentages-challenge.html">
+      <span class="pastille">Challenge</span>
+      <h2>Pourcentages Challenge</h2>
+      <p>Hausses, baisses, proportions : débloque les niveaux et gagne des badges.</p>
+      <span class="ouvrir">Ouvrir →</span>
+    </a>
+  </main>
+  <footer>Ta progression est enregistrée sur ton appareil, dans ton navigateur.</footer>
+  <div class="voile" id="voile" role="dialog" aria-modal="true" aria-labelledby="titreProf">
+    <form class="fenetre" id="formProf">
+      <h2 id="titreProf">🔑 Mode prof</h2>
+      <p>Ouvre les réponses, les fiches corrigées et les espaces enseignant de toutes les applications, sur cet appareil, pendant 8 heures.</p>
+      <input type="password" id="mdpProf" placeholder="Mot de passe" autocomplete="current-password">
+      <div class="err" id="errProf"></div>
+      <div class="actions"><button type="button" id="annulerProf">Annuler</button><button class="plein" type="submit">Entrer</button></div>
+    </form>
+  </div>
+<script>
+(function () {
+  const $ = id => document.getElementById(id), btn = $("btnProf"), voile = $("voile");
+  function maj() {
+    const on = ProfSite.actif();
+    document.body.classList.toggle("prof", on);
+    btn.classList.toggle("actif", on);
+    btn.textContent = on ? "Quitter le mode prof" : "🔑 Mode prof";
+    if (on) $("finProf").textContent = new Date(ProfSite.fin()).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  }
+  btn.onclick = () => {
+    if (ProfSite.actif()) { ProfSite.quitter(); maj(); return; }
+    $("errProf").textContent = ""; $("mdpProf").value = ""; voile.classList.add("ouvert"); $("mdpProf").focus();
+  };
+  $("annulerProf").onclick = () => voile.classList.remove("ouvert");
+  voile.onclick = e => { if (e.target === voile) voile.classList.remove("ouvert"); };
+  $("formProf").onsubmit = async e => {
+    e.preventDefault();
+    if (await ProfSite.verifier($("mdpProf").value)) { ProfSite.activer(); voile.classList.remove("ouvert"); maj(); }
+    else { $("errProf").textContent = "Mot de passe incorrect."; $("mdpProf").select(); }
+  };
+  window.addEventListener("pageshow", maj);
+  maj();
+})();
+</script>
+</body>
+</html>
