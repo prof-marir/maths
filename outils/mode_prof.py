@@ -57,11 +57,14 @@ def actif_js(emp):  # test du jeton, en ligne (utilisable même sans prof.js, ex
             f"return !!(t&&t.e==='{emp}'&&t.exp>Date.now())}}catch(e){{return false}}}})()")
 
 
+ACCUEIL = '<script src="accueil.js"></script>\n'  # bouton « Accueil » (et « Suivi des élèves » en mode prof)
+
+
 def ajoute_tete(s, f):  # premier </head> : celui du document (les suivants sont dans des modèles JS)
     i = s.find("</head>")
     if i < 0:
         sys.exit(f"{f} : pas de </head>")
-    return s[:i] + '<script src="prof.js"></script>\n' + s[i:]
+    return s[:i] + '<script src="prof.js"></script>\n' + ACCUEIL + s[i:]
 
 
 def ajoute_fin(s, js, f):
@@ -146,6 +149,8 @@ def chiffrer(s, f, mdp):
     import gzip
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
     cle = hashlib.pbkdf2_hmac("sha256", mdp.strip().encode(), (SEL + "-cours").encode(), ITER, 32)
+    i = s.find("</head>")
+    s = s[:i] + ACCUEIL + s[i:]
     iv = os.urandom(12)
     paquet = iv + AESGCM(cle).encrypt(iv, gzip.compress(s.encode("utf-8"), 9), None)
     return (VERROU.replace("__TITRE__", NOMS_COURS[f] + " · enseignant").replace("__NOM__", NOMS_COURS[f])

@@ -91,7 +91,8 @@
         <label for="cpt-mdp">Mot de passe</label><input id="cpt-mdp" type="password" autocomplete="current-password">
         <div class="cpt-err" id="cpt-err">${message || ""}</div>
         <button class="cpt-btn" type="submit">Se connecter</button>
-        <button class="cpt-prof" type="button" id="cpt-prof">Je suis l'enseignant</button></form>`;
+        <button class="cpt-prof" type="button" id="cpt-prof">Je suis l'enseignant</button>
+        ${APP === "accueil" ? "" : `<a class="cpt-prof" href="index.html">🏠 Retour à l'accueil</a>`}</form>`;
       document.body.appendChild(v);
       const f = v.querySelector("form"), err = v.querySelector("#cpt-err"), b = v.querySelector(".cpt-btn");
       v.querySelector("#cpt-id").focus();
@@ -122,10 +123,53 @@
       p.className = "cpt-puce";
       p.innerHTML = `<span>👤 ${esc(eleve.id)}</span><button type="button">Se déconnecter</button>`;
       p.querySelector("button").onclick = deconnecter;
-      document.body.appendChild(p);
+      (document.getElementById("site-barre") || document.body).appendChild(p);
     });
   }
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  /* ---------- Identité préremplie dans les applications ----------
+     id = identifiant du compte (ex. 3pma-07), cl = classe. Les cases sont remplies et verrouillées. */
+  const NOM = "Élève";
+  const IDENTITE = {
+    "appli-3pm": { champs: (id, cl) => [["#f-prenom", id], ["#f-nom", NOM], ["#f-classe", cl]] },
+    "cap-brevet": { etat: (S, id, cl) => { S.who = { n: NOM, p: id, c: cl }; },
+      champs: (id, cl) => [["#bn", NOM], ["#cbn", NOM], ["#bp", id], ["#cbp", id], ["#bc", cl], ["#cbc", cl]] },
+    "talents-valmont-1": { etat: (S, id, cl) => { S.name = id; S.ln = NOM; S.cls = cl; },
+      champs: (id, cl) => [["#fn", id], ["#fc", cl], ["#bp", id], ["#bn", NOM], ["#bc", cl],
+        ['input[onchange*="S.name="]', id], ['input[oninput*="S.name="]', id], ['input[onchange*="S.cls="]', cl], ['input[oninput*="S.cls="]', cl]] },
+    "automatismes-challenge": { etat: (S, id, cl) => { S.nom = id; S.cl = cl; },
+      champs: (id, cl) => [['input[onchange*="S.nom="]', id], ['input[onchange*="S.cl="]', cl], ["#tn", NOM], ["#tp", id], ["#tc", cl]] },
+    "pourcentages-challenge": { etat: (S, id, cl) => { S.nom = id; S.cl = cl; },
+      champs: (id, cl) => [['input[onchange*="S.nom="]', id], ['input[onchange*="S.cl="]', cl], ["#tn", NOM], ["#tp", id], ["#tc", cl]] },
+  };
+  IDENTITE["talents-valmont-2"] = IDENTITE["talents-valmont-1"];
+  const global = nom => { try { return Function(`return typeof ${nom} !== "undefined" ? ${nom} : null`)(); } catch (e) { return null; } };
+  function identite() {
+    const def = IDENTITE[APP]; if (!def || !eleve) return;
+    const id = String(eleve.id), cl = String(eleve.classe || "");
+    if (def.etat) {
+      const S = global("S"), save = global("save");
+      if (S && typeof S === "object") {
+        const avant = JSON.stringify(S);
+        try { def.etat(S, id, cl); if (JSON.stringify(S) !== avant && typeof save === "function") save(); } catch (e) {}
+      }
+    }
+    const regles = def.champs(id, cl);
+    const remplir = () => regles.forEach(([sel, v]) => document.querySelectorAll(sel).forEach(i => {
+      if (!v || i.tagName !== "INPUT" || i.closest(".cpt-voile")) return;
+      if (i.value !== v) {
+        i.value = v;
+        i.dispatchEvent(new Event("input", { bubbles: true }));
+        i.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+      if (!i.readOnly) { i.readOnly = true; i.title = "Rempli avec ton compte"; i.style.background = "#f1eefb"; }
+    }));
+    remplir();
+    let attente = 0;
+    new MutationObserver(() => { if (!attente) attente = requestAnimationFrame(() => { attente = 0; remplir(); }); })
+      .observe(document.body, { childList: true, subtree: true });
+  }
 
   /* ---------- Progression : récupération puis envoi ---------- */
   async function recuperer() {
@@ -203,7 +247,7 @@
     sessionStorage.removeItem("cpt-recharge");
     if (dernierEnvoi === null) dernierEnvoi = "";
     pret = true;
-    fermerConnexion(); puce();
+    fermerConnexion(); puce(); identite();
     presence(false); envoyer();
     minuteurs.push(setInterval(() => { if (document.visibilityState === "visible") presence(true); }, PRESENCE_S * 1000));
     minuteurs.push(setInterval(envoyer, SYNC_S * 1000));

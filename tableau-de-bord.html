@@ -52,6 +52,15 @@
   .ligne-form > div { display: flex; flex-direction: column; }
   pre.regles { background: #1d1b33; color: #e9e6ff; padding: 16px; border-radius: 12px; overflow: auto; font-size: .82rem; line-height: 1.45; }
   .ok { color: var(--vert); }
+  table.tri tbody tr { cursor: pointer; }
+  table.tri td:first-child { white-space: nowrap; }
+  table.tri tbody tr:hover td { background: #faf8ff; }
+  table.tri tbody tr.choisi td { background: var(--violet-l); }
+  .bon { color: var(--vert); font-weight: 600; } .moyen { color: #b7791f; font-weight: 600; } .faible { color: var(--rose); font-weight: 600; }
+  .barres { display: grid; grid-template-columns: minmax(160px, 260px) 1fr 60px 70px; gap: 6px 12px; align-items: center; font-size: .88rem; }
+  .barres .jauge { height: 10px; background: #eeeaf6; border-radius: 99px; overflow: hidden; }
+  .barres .jauge i { display: block; height: 100%; border-radius: 99px; }
+  #actDetail .carte, #actClasse .carte { margin-top: 18px; }
   .cache { display: none !important; }
   .imprimer { display: none; }
   @media print {
@@ -94,6 +103,7 @@
   <div class="cache ecran" id="vueProf">
     <nav class="onglets">
       <button type="button" class="actif" data-onglet="suivi">Suivi des élèves</button>
+      <button type="button" data-onglet="activite">Suivi par activité</button>
       <button type="button" data-onglet="comptes">Comptes et mots de passe</button>
       <button type="button" data-onglet="creer">Créer des comptes</button>
     </nav>
@@ -102,6 +112,19 @@
       <div class="barre"><label for="filtreClasse" style="margin:0">Classe</label><select id="filtreClasse"></select><span class="doux">Mise à jour en direct · « en ligne » = actif il y a moins de 5 minutes</span></div>
       <div class="chiffres" id="chiffres"></div>
       <div style="overflow:auto"><table><thead><tr><th>Élève</th><th>Classe</th><th>Dernière activité</th><th>Où ?</th><th>Progression par application</th></tr></thead><tbody id="corpsSuivi"></tbody></table></div>
+    </section>
+
+    <section data-vue="activite" class="cache">
+      <div class="barre">
+        <label for="actApp" style="margin:0">Activité</label><select id="actApp"></select>
+        <label for="filtreClasse3" style="margin:0">Classe</label><select id="filtreClasse3"></select>
+        <button class="btn" type="button" id="actMaj">↻ Actualiser</button>
+        <button class="btn" type="button" id="actCSV">⬇ Export tableur (CSV)</button>
+      </div>
+      <p class="doux" id="actInfo" style="margin:0 0 12px"></p>
+      <div style="overflow:auto"><table class="tri"><thead id="actTete"></thead><tbody id="actCorps"></tbody></table></div>
+      <div id="actDetail"></div>
+      <div id="actClasse"></div>
     </section>
 
     <section data-vue="comptes" class="cache">
@@ -204,7 +227,7 @@ service cloud.firestore {
     arret = FB.onSnapshot(FB.collection(db, "eleves"), snap => {
       eleves = snap.docs.map(d => Object.assign({ uid: d.id }, d.data())).sort((a, b) => String(a.id).localeCompare(String(b.id), "fr", { numeric: true }));
       vue("vueProf");
-      majClasses(); afficherSuivi(); afficherComptes();
+      majClasses(); afficherSuivi(); afficherComptes(); actApresInstantane();
     }, err => {
       console.warn(err);
       $("texteRegles").textContent = regles(u.uid);
@@ -236,7 +259,7 @@ service cloud.firestore {
 
   function majClasses() {
     const cl = [...new Set(eleves.map(e => e.classe || "Sans classe"))].sort();
-    ["filtreClasse", "filtreClasse2"].forEach(id => {
+    ["filtreClasse", "filtreClasse2", "filtreClasse3"].forEach(id => {
       const s = $(id), v = s.value;
       s.innerHTML = `<option value="">Toutes</option>` + cl.map(c => `<option>${esc(c)}</option>`).join("");
       if (cl.includes(v)) s.value = v;
@@ -262,6 +285,215 @@ service cloud.firestore {
   $("filtreClasse").onchange = afficherSuivi;
   setInterval(() => { if (!$("vueProf").classList.contains("cache")) afficherSuivi(); }, 30e3);
 
+  /* ---------- Suivi par activité : le détail de chaque application, pour toute la classe ----------
+     Lu dans la progression enregistrée en ligne (eleves/{uid}/apps/{app}) : mêmes indicateurs que les
+     espaces enseignant des applications, mais pour tous les élèves à la fois. */
+  const NOT = { pct: "Pourcentages", prop: "Proportionnalité", conv: "Conversions d’unités", dur: "Durées et horaires", vit: "Vitesse, distance, durée",
+    stat: "Statistiques", proba: "Probabilités", aire: "Périmètres et aires", vol: "Volumes", pyth: "Théorème de Pythagore", thal: "Théorème de Thalès, agrandissements",
+    trigo: "Trigonométrie", fonc: "Fonctions", litt: "Calcul littéral et équations", arith: "Arithmétique", puis: "Puissances de 10", rel: "Nombres relatifs",
+    frac: "Fractions", algo: "Algorithmique", tab: "Tableur", form: "Formules", echl: "Échelles et plans" };
+  const CHAP_CAP = [["nc", "Nombres et calculs"], ["pr", "Proportionnalité"], ["fo", "Fonctions"], ["gp", "Géométrie plane"], ["es", "Géométrie dans l’espace"],
+    ["gm", "Grandeurs et mesures"], ["sp", "Statistiques et probabilités"], ["al", "Algorithmique"]];
+  const CHAP_3PM = [["memo", 0, "Mémo cycle 3", 50], ["ch01", 1, "Le point sur les nombres", 76], ["ch02", 2, "Les fractions", 73], ["ch03", 3, "La proportionnalité", 59],
+    ["ch04", 4, "Les échelles", 44], ["ch05", 5, "Les pourcentages", 78], ["ch06", 6, "Les puissances", 96], ["ch07", 7, "La racine carrée", 85],
+    ["ch08", 8, "Les calculs commerciaux", 16], ["ch09", 9, "Le théorème de Pythagore", 47], ["ch10", 10, "La réciproque de Pythagore", 35],
+    ["ch11", 11, "Les statistiques", 26], ["ch12", 12, "Indicateurs statistiques", 65], ["ch13", 13, "La propriété de Thalès", 34],
+    ["ch14", 14, "Repérage sur le plan", 45], ["ch15", 15, "Notion de fonction", 69], ["ch16", 16, "Solides et sections planes", 58],
+    ["ch17", 17, "Périmètre, aire et volume", 41], ["ch18", 18, "Équations du 1er degré", 69], ["ch19", 19, "Notion de probabilité", 53],
+    ["ch20", 20, "Les symétries", 32], ["ch21", 21, "Trigonométrie", 26], ["ch22", 22, "Grandeurs composées", 25]];
+
+  const J = t => { try { return JSON.parse(t); } catch (e) { return null; } };
+  const pc = (o, d) => (d ? Math.round(100 * o / d) : null);
+  const virg = x => String(Math.round(x * 100) / 100).replace(".", ",");
+  const cPct = p => p == null ? `<span class="doux">—</span>` : `<span class="${p >= 75 ? "bon" : p >= 50 ? "moyen" : "faible"}">${p} %</span>`;
+  const sur20 = n => n == null ? null : virg(n) + "/20";
+  const jour = d => { if (!d) return ""; const t = new Date(d); return isNaN(t) ? String(d) : t.toLocaleDateString("fr-FR"); };
+  const C = (v, h) => ({ v: v == null ? "" : v, h: h != null ? h : (v == null || v === "" ? `<span class="doux">—</span>` : esc(v)) });
+  const barres = l => `<div class="barres">${l.map(([nom, o, d]) => { const p = pc(o, d) || 0;
+    return `<span>${esc(nom)}</span><span class="jauge"><i style="width:${p}%;background:${p >= 75 ? "var(--vert)" : p >= 50 ? "#f2b134" : "var(--rose)"}"></i></span><b>${p} %</b><span class="doux">${o}/${d}</span>`; }).join("")}</div>`;
+  const tableau = (tete, lignes) => `<div style="overflow:auto"><table><thead><tr>${tete.map(t => `<th>${t}</th>`).join("")}</tr></thead><tbody>${lignes.join("") || `<tr><td colspan="${tete.length}" class="doux">Rien pour l'instant.</td></tr>`}</tbody></table></div>`;
+  const notions = nt => { const nb = {}; Object.entries(nt || {}).forEach(([k, x]) => { if (NOT[k] && x && x.d) nb[k] = [NOT[k], x.o || 0, x.d]; }); return nb; };
+  const aRetravailler = nt => Object.entries(nt || {}).filter(([k, x]) => x && x.d >= 3 && NOT[k] && x.o / x.d < .6).map(([k]) => NOT[k]);
+
+  function valmont(cle, saison2) {
+    return {
+      cle,
+      cols: ["XP", saison2 ? "Médailles" : "Tampons", ...(saison2 ? ["Entreprise"] : []), "Étoiles", "Exercices", "Réussite", "Temps", "Défi brevet", "Positionnement", "À retravailler"],
+      ligne(S) {
+        const ms = Object.values(S.ms || {}), q = ms.reduce((s, x) => s + (x.d || 0), 0), ok = ms.reduce((s, x) => s + (x.o || 0), 0), st = ms.reduce((s, x) => s + (x.st || 0), 0);
+        const br = (S.br || []).length ? Math.max(...S.br.map(x => x.tot || 0)) : null, p = pc(ok, q), wk = aRetravailler(S.nt);
+        let tp;
+        if (saison2) { const md = Object.values(S.md || {}); const n = md.filter(x => x && x.m).length, gd = md.filter(x => x && x.m == 3).length; tp = C(`${n}/12`, `${n}/12${gd ? ` (🥇${gd})` : ""}${S.cup ? " 🏆" : ""}`); }
+        else { const n = Object.values(S.bs || {}).filter(x => x && x.ok).length; tp = C(`${n}/12`); }
+        const en = saison2 ? [C(S.ent && S.ent.name ? Math.round(S.ent.cash) + " €" : null)] : [];
+        return [C(S.xp || 0), tp, ...en, C(`${st}/144`), C(q), C(p == null ? "" : p + " %", cPct(p)), C(duree(S.time)), C(sur20(br)), C(S.diag ? S.diag.ok + "/12" : null), C(wk.join(", "))];
+      },
+      detail(S) {
+        const nb = Object.values(notions(S.nt)).sort((a, b) => a[1] / a[2] - b[1] / b[2]);
+        const br = (S.br || []).slice(-10).reverse().map(x => `<tr><td>${esc(jour(x.d))}</td><td><b>${esc(sur20(x.tot))}</b></td></tr>`);
+        return `<h3>Réussite par notion</h3>${nb.length ? barres(nb) : `<p class="doux">Pas encore d'exercice.</p>`}
+          <h3>Défis brevet</h3>${tableau(["Date", "Note"], br)}`;
+      },
+      classe(liste) {
+        const nb = {};
+        liste.forEach(S => Object.entries(notions(S.nt)).forEach(([k, [n, o, d]]) => { nb[k] = nb[k] || [n, 0, 0]; nb[k][1] += o; nb[k][2] += d; }));
+        const l = Object.values(nb).sort((a, b) => a[1] / a[2] - b[1] / b[2]);
+        return l.length ? `<h2>Réussite de la classe par notion</h2>${barres(l)}` : "";
+      },
+    };
+  }
+
+  const capStc = (S, id) => (S.st && S.st[id]) || { d: 0, o: 0 };
+  const capLp = (S, id) => [1, 2, 3, 4].filter(l => S.lp && S.lp[id] && S.lp[id][l] && S.lp[id][l].p).length;
+  const capStatut = (S, id) => { const s = capStc(S, id), p = pc(s.o, s.d) || 0; return !s.d ? "Non commencé" : (p >= 80 && s.d >= 5 ? "Maîtrisé" : "En cours"); };
+
+  const SUIVI = {
+    "talents-valmont-1": valmont("tdv_v1", false),
+    "talents-valmont-2": valmont("tdv_s2", true),
+    "cap-brevet": {
+      cle: "csb_v1",
+      cols: ["XP", "Exercices", "Réussite", "Chapitres maîtrisés", "Niveaux validés", "Brevet blanc (meilleur)", "Dernier brevet blanc", "Automatismes (meilleur)", "Meilleure série", "Temps"],
+      ligne(S) {
+        const st = Object.values(S.st || {}), d = st.reduce((a, x) => a + (x.d || 0), 0), o = st.reduce((a, x) => a + (x.o || 0), 0), p = pc(o, d);
+        const dnb = S.dnb || [], best = dnb.length ? Math.max(...dnb.map(x => x.s || 0)) : null, der = dnb.length ? dnb[dnb.length - 1] : null;
+        const mait = CHAP_CAP.filter(([id]) => capStatut(S, id) === "Maîtrisé").length, lp = CHAP_CAP.reduce((a, [id]) => a + capLp(S, id), 0);
+        return [C(S.xp || 0), C(d), C(p == null ? "" : p + " %", cPct(p)), C(`${mait}/${CHAP_CAP.length}`), C(`${lp}/${CHAP_CAP.length * 4}`), C(sur20(best)),
+          C(der ? `${sur20(der.s)} (${jour(der.d)})` : null), C(S.au && S.au.n ? `${S.au.best || 0}/20` : null), C(S.bs || 0), C(duree(S.t))];
+      },
+      detail(S) {
+        const ch = CHAP_CAP.map(([id, n]) => { const s = capStc(S, id), p = pc(s.o, s.d);
+          return `<tr><td>${esc(n)}</td><td>${s.d}</td><td>${cPct(p)}</td><td>${capStatut(S, id)}</td><td>${capLp(S, id)}/4</td></tr>`; });
+        const dnb = (S.dnb || []).slice().reverse().map(x => `<tr><td>${esc(jour(x.d))}</td><td><b>${esc(sur20(x.s))}</b></td><td>${x.p1 != null ? virg(x.p1) : ""}/6</td><td>${x.p2 != null ? virg(x.p2) : ""}/14</td><td>${x.pend || 0}</td><td>${duree(x.sec)}</td></tr>`);
+        const tt = S.tt || {}, nomsT = { exo: "Exercices", quiz: "Quiz", exam: "Épreuves", memo: "Mémos", autre: "Autre" };
+        return `<h3>Par chapitre</h3>${tableau(["Chapitre", "Exercices", "Réussite", "Statut", "Niveaux validés"], ch)}
+          <h3>Brevets blancs</h3>${tableau(["Date", "Note", "Partie 1", "Partie 2", "Points à valider", "Durée"], dnb)}
+          ${Object.keys(tt).length ? `<p class="doux">Temps : ${Object.entries(tt).map(([k, v]) => `${nomsT[k] || k} ${duree(v)}`).join(" · ")}</p>` : ""}`;
+      },
+      classe(liste) {
+        const l = CHAP_CAP.map(([id, n]) => [n, liste.reduce((a, S) => a + capStc(S, id).o, 0), liste.reduce((a, S) => a + capStc(S, id).d, 0)]).filter(x => x[2]);
+        return l.length ? `<h2>Réussite de la classe par chapitre</h2>${barres(l)}` : "";
+      },
+    },
+    "automatismes-challenge": {
+      cle: "automatismes_challenge_v1",
+      cols: ["XP", "Niveau", "Exercices", "Réussite", "Meilleure série", "Tests", "Meilleur test", "Dernier test", "Badges", "Temps"],
+      ligne(S) {
+        const t = S.tests || [], best = t.length ? Math.max(...t.map(x => x.s || 0)) : null, der = t.length ? t[t.length - 1] : null, p = pc(S.ok || 0, S.tot || 0);
+        return [C(S.xp || 0), C(S.un || 1), C(S.tot || 0), C(p == null ? "" : p + " %", cPct(p)), C(S.best || 0), C(t.length), C(best == null ? null : best + "/20"),
+          C(der ? `${der.s}/20 (${jour(der.d)})` : null), C(Object.keys(S.bd || {}).length), C(duree(S.time))];
+      },
+      detail(S) {
+        const t = (S.tests || []).slice().reverse().map(x => `<tr><td>${esc(jour(x.d))}</td><td><b>${x.s}/20</b></td><td>${duree(x.t)}</td><td class="mdp">${esc(x.code || "")}</td></tr>`);
+        return `<h3>Tests sur 20</h3>${tableau(["Date", "Note", "Durée", "Code"], t)}`;
+      },
+    },
+    "pourcentages-challenge": {
+      cle: "pcc_v1",
+      cols: ["XP", "Niveau", "Séances", "Meilleure évaluation", "Dernière séance", "Méthode (réponses)", "Jours d'entraînement"],
+      ligne(S) {
+        const h = S.hist || [], ev = h.filter(x => x.m === "Évaluation"), best = ev.length ? Math.max(...ev.map(x => x.note || 0)) : null, der = h.length ? h[h.length - 1] : null;
+        const m = S.mth || {}, p = pc(m.rpok || 0, m.rpt || 0);
+        return [C(S.xp || 0), C(`${S.un || 1}/5`), C(h.length), C(sur20(best)), C(der ? `${der.m} : ${sur20(der.note)}` : null),
+          C(m.rpt ? `${m.rpok || 0}/${m.rpt} (${p} %)` : null), C((S.days || []).length)];
+      },
+      detail(S) {
+        const h = (S.hist || []).slice().reverse().map(x => `<tr><td>${esc(x.d || "")}</td><td>${esc(x.m || "")}</td><td>${esc(x.l || "")}</td><td><b>${esc(sur20(x.note))}</b></td><td>${duree(x.tps)}</td><td>${x.ni ? x.ni : ""}${x.sus ? " ⚠ très rapide" : ""}</td></tr>`);
+        return `<h3>Séances</h3>${tableau(["Date", "Type", "Niveau", "Note", "Durée", "Remarques"], h)}`;
+      },
+    },
+    "appli-3pm": {
+      cle: "maths3pm-eleve",
+      cols: ["Chapitres commencés", "Exercices faits", "Réussis sans correction", "Évaluations rendues", "Moyenne des évaluations", "Temps"],
+      stats(S) {
+        const prog = S.prog || {};
+        return CHAP_3PM.map(([id, num, titre, total]) => {
+          const p = prog[id] || {}, it = Object.values(p.items || {});
+          const faits = it.filter(x => x && x.ok).length, reussis = it.filter(x => x && x.ok && !x.corr).length, ev = p.eval || null;
+          return { id, num, titre, total, tentes: it.length, faits, reussis, temps: p.temps || 0, ev, vu: !!prog[id] };
+        });
+      },
+      ligne(S) {
+        const st = this.stats(S), vus = st.filter(x => x.vu), ev = st.filter(x => x.ev && x.ev.statut === "rendu" && x.ev.note != null);
+        const tot = vus.reduce((a, x) => a + x.total, 0), f = vus.reduce((a, x) => a + x.faits, 0), r = vus.reduce((a, x) => a + x.reussis, 0);
+        const moy = ev.length ? ev.reduce((a, x) => a + x.ev.note, 0) / ev.length : null;
+        return [C(vus.length), C(tot ? `${f}/${tot}` : 0), C(f ? `${r} (${pc(r, f)} %)` : null, f ? `${r} ${cPct(pc(r, f))}` : null), C(ev.length), C(sur20(moy)), C(duree(st.reduce((a, x) => a + x.temps, 0)))];
+      },
+      detail(S) {
+        const l = this.stats(S).filter(x => x.vu).map(x => `<tr><td>${x.num ? "Ch. " + x.num + " · " : ""}${esc(x.titre)}</td><td>${x.faits}/${x.total}</td><td>${x.faits ? `${x.reussis} ${cPct(pc(x.reussis, x.faits))}` : "—"}</td><td>${duree(x.temps)}</td>
+          <td>${x.ev ? (x.ev.statut === "rendu" ? `<b>${esc(sur20(x.ev.note))}</b>` : x.ev.statut === "encours" ? "en cours" : "—") : "—"}</td></tr>`);
+        const pr = S.profil || {};
+        return `${pr.prenom ? `<p class="doux">Profil dans l'appli : ${esc(pr.prenom)} ${esc(pr.nom || "")} · ${esc(pr.classe || "")}</p>` : ""}
+          <h3>Par chapitre</h3>${tableau(["Chapitre", "Exercices faits", "Réussis sans correction", "Temps", "Évaluation"], l)}`;
+      },
+      classe(liste) {
+        const l = CHAP_3PM.map(([id, num, titre]) => { let f = 0, r = 0; liste.forEach(S => { const it = Object.values(((S.prog || {})[id] || {}).items || {}); f += it.filter(x => x && x.ok).length; r += it.filter(x => x && x.ok && !x.corr).length; });
+          return [(num ? "Ch. " + num + " · " : "") + titre, r, f]; }).filter(x => x[2]);
+        return l.length ? `<h2>Réussite de la classe par chapitre</h2><p class="sous">Part des exercices réussis sans voir la correction.</p>${barres(l)}` : "";
+      },
+    },
+  };
+
+  const actCache = {};            // app → { uid: { S: état de l'application, maj } }
+  let actLignes = [], actChoisi = null;
+  $("actApp").innerHTML = Object.keys(SUIVI).map(k => `<option value="${k}">${esc(NOMS[k] || k)}</option>`).join("");
+  async function chargerActivite(force) {
+    const app = $("actApp").value, def = SUIVI[app];
+    const l = filtre("filtreClasse3").filter(e => e.actif !== false);
+    const cache = actCache[app] = (force ? {} : actCache[app]) || {};
+    const majDe = e => ms(((e.apps || {})[app] || {}).maj);
+    const manque = l.filter(e => e.apps && e.apps[app] && (!cache[e.uid] || cache[e.uid].maj !== majDe(e)));
+    if (manque.length) {
+      $("actInfo").textContent = `Chargement de ${manque.length} progression${manque.length > 1 ? "s" : ""}…`;
+      await Promise.all(manque.map(e => FB.getDoc(FB.doc(db, "eleves", e.uid, "apps", app)).then(s => {
+        cache[e.uid] = { S: s.exists() ? J(((s.data() || {}).data || {})[def.cle]) : null, maj: majDe(e) };
+      }).catch(() => { cache[e.uid] = { S: null, maj: -1 }; })));
+    }
+    if ($("actApp").value !== app) return;
+    afficherActivite();
+  }
+  function afficherActivite() {
+    const app = $("actApp").value, def = SUIVI[app], cache = actCache[app] || {};
+    const l = filtre("filtreClasse3").filter(e => e.actif !== false);
+    actLignes = l.map(e => ({ e, S: (cache[e.uid] || {}).S || null }));
+    const avec = actLignes.filter(x => x.S);
+    $("actInfo").textContent = `${avec.length} élève${avec.length > 1 ? "s" : ""} sur ${l.length} ${avec.length > 1 ? "ont" : "a"} commencé « ${NOMS[app]} ». Clique sur un élève pour voir le détail.`;
+    $("actTete").innerHTML = `<tr><th>Élève</th><th>Classe</th><th>Dernier envoi</th>${def.cols.map(c => `<th>${esc(c)}</th>`).join("")}</tr>`;
+    $("actCorps").innerHTML = actLignes.map(({ e, S }) => {
+      const a = (e.apps || {})[app] || {};
+      let cells;
+      if (S) { try { cells = def.ligne(S).map(c => `<td>${c.h}</td>`).join(""); } catch (x) { cells = `<td colspan="${def.cols.length}" class="doux">données illisibles</td>`; } }
+      else cells = `<td colspan="${def.cols.length}" class="doux">pas encore commencé</td>`;
+      return `<tr data-uid="${e.uid}" class="${actChoisi === e.uid ? "choisi" : ""}"><td><span class="pastille ${enLigne(e) && e.app === app ? "on" : ""}"></span><b>${esc(e.id)}</b></td><td>${esc(e.classe)}</td><td>${S ? depuis(a.maj) : ""}</td>${cells}</tr>`;
+    }).join("") || `<tr><td colspan="${def.cols.length + 3}" class="doux">Aucun élève.</td></tr>`;
+    const choisi = actLignes.find(x => x.e.uid === actChoisi && x.S);
+    $("actDetail").innerHTML = choisi ? `<div class="carte"><div class="barre" style="justify-content:space-between"><h2 style="margin:0">${esc(choisi.e.id)} · ${esc(NOMS[app])}</h2><button class="btn" type="button" id="actFermer">Fermer</button></div>${def.detail(choisi.S)}</div>` : "";
+    if ($("actFermer")) $("actFermer").onclick = () => { actChoisi = null; afficherActivite(); };
+    $("actClasse").innerHTML = def.classe && avec.length ? `<div class="carte">${def.classe(avec.map(x => x.S))}</div>` : "";
+  }
+  $("actCorps").onclick = ev => {
+    const tr = ev.target.closest("tr[data-uid]"); if (!tr) return;
+    actChoisi = actChoisi === tr.dataset.uid ? null : tr.dataset.uid; afficherActivite();
+    if (actChoisi && $("actDetail").firstChild) $("actDetail").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  $("actApp").onchange = () => { actChoisi = null; chargerActivite(false); };
+  $("filtreClasse3").onchange = () => chargerActivite(false);
+  $("actMaj").onclick = () => chargerActivite(true);
+  $("actCSV").onclick = () => {
+    const app = $("actApp").value, def = SUIVI[app];
+    const q = v => { const t = String(v ?? ""); return /[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+    const lignes = [["Élève", "Classe", ...def.cols].map(q).join(";")].concat(actLignes.filter(x => x.S).map(({ e, S }) => [e.id, e.classe, ...def.ligne(S).map(c => c.v)].map(q).join(";")));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["﻿" + lignes.join("\n")], { type: "text/csv;charset=utf-8" }));
+    a.download = `suivi-${app}${$("filtreClasse3").value ? "-" + nettoie($("filtreClasse3").value) : ""}.csv`; a.click();
+  };
+  document.querySelector('[data-onglet="activite"]').addEventListener("click", () => chargerActivite(false));
+  const ouvrirApp = new URLSearchParams(location.search).get("app");
+  if (ouvrirApp && SUIVI[ouvrirApp]) $("actApp").value = ouvrirApp;
+  let actOuvert = false;
+  function actApresInstantane() {        // à chaque mise à jour des fiches élèves
+    if (!actOuvert && ouvrirApp && SUIVI[ouvrirApp]) { actOuvert = true; document.querySelector('[data-onglet="activite"]').click(); return; }
+    if (!document.querySelector('[data-vue="activite"]').classList.contains("cache")) chargerActivite(false);
+  }
   /* ---------- Comptes ---------- */
   function afficherComptes() {
     const l = filtre("filtreClasse2");
