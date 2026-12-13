@@ -1177,7 +1177,7 @@ svg,img{display:block;vertical-align:middle}
       <button class="btn-close-modal" id="btnCloseTestSetup">Fermer</button>
     </div>
     <p class="text-sm text-slate-600 mb-4 leading-relaxed">
-      Ce mode évalue ta maîtrise sur la proportionnalité, les pourcentages et les échelles :
+      Ce mode évalue ta maîtrise du théorème de Pythagore et de sa réciproque :
     </p>
     <ul class="text-sm text-slate-700 space-y-2 mb-5 bg-amber-50 border border-amber-200 p-3.5 rounded-lg">
       <li>• <strong>20 questions aléatoires</strong> (les nombres changent pour chaque élève).</li>
@@ -2863,8 +2863,8 @@ document.getElementById("btnOpenVerify").addEventListener("click", () => {
 document.getElementById("btnCloseVerify").addEventListener("click", () => document.getElementById("verifyModal").classList.remove("open"));
 document.getElementById("verifyModal").addEventListener("click", (e) => { if (e.target.id === "verifyModal") e.currentTarget.classList.remove("open"); });
 document.getElementById("btnRunVerify").addEventListener("click", runVerification);
-try { document.getElementById("vRoster").value = localStorage.getItem("auto3pm_roster_prop") || ""; } catch (e) {}
-document.getElementById("vRoster").addEventListener("input", e => { try { localStorage.setItem("auto3pm_roster_prop", e.target.value); } catch (err) {} });
+try { document.getElementById("vRoster").value = localStorage.getItem("auto3pm_roster_pythagore") || ""; } catch (e) {}
+document.getElementById("vRoster").addEventListener("input", e => { try { localStorage.setItem("auto3pm_roster_pythagore", e.target.value); } catch (err) {} });
 ["vName", "vScore", "vCode"].forEach(id => document.getElementById(id).addEventListener("keydown", e => { if (e.key === "Enter") runVerification(); }));
 
 function insertKey(ch) {
