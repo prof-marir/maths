@@ -1924,7 +1924,7 @@ function projSection(){const f=(S.proj.fav||[]).filter(favName);return`<section 
 
 /* ---------- espace enseignant ---------- */
 let PROF=false,CLS=[];
-function prof(a){if(!PROF&&window.ProfSite&&ProfSite.actif())PROF=true;if(!PROF){a.innerHTML=`<h1 class="mt">👩‍🏫 Espace enseignant</h1><section class="card narrow"><p>Cet espace permet d’imprimer des fiches d’exercices et d’ouvrir le suivi de la classe.</p><div class="row"><input id="ppw" type="password" placeholder="Mot de passe" style="max-width:220px" onkeydown="if(event.key==='Enter')profIn()"><button class="btn" onclick="profIn()">Entrer</button></div></section>`;return}
+function prof(a){V={v:'set'};return set(a);if(!PROF&&window.ProfSite&&ProfSite.actif())PROF=true;if(!PROF){a.innerHTML=`<h1 class="mt">👩‍🏫 Espace enseignant</h1><section class="card narrow"><p>Cet espace permet d’imprimer des fiches d’exercices et d’ouvrir le suivi de la classe.</p><div class="row"><input id="ppw" type="password" placeholder="Mot de passe" style="max-width:220px" onkeydown="if(event.key==='Enter')profIn()"><button class="btn" onclick="profIn()">Entrer</button></div></section>`;return}
  const opts=W.map(w=>`<optgroup label="${w.ic} ${w.fam}">${w.ms.map(m=>`<option value="${m.id}">${m.t} (${NOT[m.n]})</option>`).join('')}</optgroup>`).join('');
  a.innerHTML=`<h1 class="mt">👩‍🏫 Espace enseignant</h1><div class="row"><button class="btn g sm" onclick="PROF=false;if(window.ProfSite)ProfSite.quitter();go('set')">Quitter l’espace enseignant</button></div>
  <section class="card"><h2>🖨 Fiche d’exercices à imprimer</h2><p>Exercices tirés au hasard (différents à chaque impression), avec un corrigé illustré sur des pages séparées.</p>

@@ -290,6 +290,8 @@ def valmont(s, f, emp):
                  'Ouvrir le suivi des élèves</a></section>') + s[j:]
     # Espace enseignant retiré des réglages (le suivi est dans le tableau de bord du site)
     s = retire_section(s, '<section class="card"><h2>👩\u200d🏫 Espace enseignant</h2>')
+    # L'écran Espace enseignant n'existe plus : s'il est demandé, on affiche les réglages
+    s = remplace(s, "function prof(a){if(!PROF&&window.ProfSite", "function prof(a){V={v:'set'};return set(a);if(!PROF&&window.ProfSite", f)
     # Codes de séance retirés (côté élève dans « Défis » et côté enseignant)
     s = retire_section(s, '<section class="card"><h2>🎟️ Code de séance</h2><p>Ton enseignant·e')
     s = retire_section(s, '<section class="card"><h2>🎟️ Code de séance</h2><p>Les élèves tapent')
