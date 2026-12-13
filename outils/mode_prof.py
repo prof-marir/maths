@@ -246,6 +246,7 @@ def cap(s, f, emp):
     s = remplace(s, "function quitProf(){lockProf();", "function quitProf(){if(window.ProfSite)ProfSite.quitter();lockProf();", f)
     # Sur le site, la progression part toute seule dans le tableau de bord : plus de sauvegarde à rappeler ni de bilan à transmettre
     s = remplace(s, "function bkRemind(){", "function bkRemind(){return'';", f)
+    s = remplace(s, "${k('Enseignant','prof','',c=='prof')}", "", f)  # onglet devenu inutile (suivi dans le tableau de bord)
     i = s.find('<h3 class="subheading">Mon bilan pour mon enseignant</h3>')
     j = s.find('<div id="cbm"></div>', i)
     if i < 0 or j < 0 or s.count('<h3 class="subheading">Mon bilan pour mon enseignant</h3>') != 1:
