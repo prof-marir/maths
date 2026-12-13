@@ -630,7 +630,7 @@ function methPanel(){const t=[0,0,0],n=[0,0,0];S.hist.forEach(h=>{const a=methOf
 /* ===== V7 (base V6) : MODE PROF (état séparé, jamais enregistré) ===== */
 let PROF=false,S0=null,PROFS=null;
 const PU='',PW='';
-const profBan=()=>'<div class="profban">🛠️ <b>MODE PROF actif</b> — rien n’est enregistré dans la progression des élèves <button class="ghost" onclick="profHome()">Choix des niveaux</button><button class="red" onclick="profQuit()">Quitter le mode PROF</button></div>';
+const profBan=()=>'<div class="profban">🛠️ <b>MODE PROF actif</b> — rien n’est enregistré dans la progression des élèves <button class="ghost" onclick="profHome()">🧭 Choix des niveaux</button><button class="red" onclick="profQuit()">🚪 Quitter le mode PROF</button></div>';
 function profLogin(msg){show(`<div class="screen"><div class="panel" style="max-width:480px;margin:30px auto"><h2>🔑 MODE PROF</h2><p>Accès réservé à l’enseignant pour tester les exercices. Aucune donnée d’élève n’est modifiée.</p><label class="f">Mot de passe<input type="password" id="pw" onkeydown="if(event.key=='Enter')profGo()"></label>${msg?`<p class="ko">${msg}</p>`:''}<button class="green" onclick="profGo()">Se connecter</button><button class="ghost" onclick="home()">🏠 Retour à l’accueil</button></div></div>`)}
 function profGo(){if(ProfSite.ok){if(S.sess)clearInterval(T);S0=S;PROFS=PROFS||Object.assign(JSON.parse(JSON.stringify(DEF)),{nom:'PROF',un:5,rot:{},mth:{rpok:0,rpt:0}});PROFS.sess=null;S=PROFS;PROF=true;profHome()}else profLogin('Identifiant ou mot de passe incorrect.')}
 function profQuit(){clearInterval(T);PROF=false;S=S0;S0=null;home()}
@@ -646,7 +646,7 @@ function profRe(){const q=S.sess.qs[S.sess.i];if(q.t=='p'){p5init(0);fb('')}else
 function profAns(){const s=S.sess,q=s.qs[s.i];let h;
  if(q.t=='p'){const gi=q.g.filter(x=>x[0]!='~'),gu=q.g.filter(x=>x[0]=='~').map(x=>x.slice(1)),ki=q.k.filter(x=>x[0]!='~');
   h=`<div class="cor"><b>🛠️ Réponses attendues (niveau 5)</b><br><b>Étape 1 – informations utiles :</b> ${gi.join(' ; ')}<br><b>Informations inutiles :</b> ${gu.join(' ; ')||'aucune'}<br><b>Je cherche :</b> ${ki.join(' ; ')}<br><b>Étape 2 – plan de calcul correct :</b> ${q.pl[0]}<br>${q.subs.map(b=>`<b>${b.q}</b> ${fr(b.a)} ${b.u} <small>(tolérance ±${b.t})</small><br><i>${b.s}</i><br><small>Indices : ${b.h.join(' | ')}</small>`).join('<br>')}<br><b>Étape 3 – conclusion attendue :</b> « ${q.c.m} »<br>📘 ${q.r}</div>`}
- else h=`<div class="cor"><b>🛠️ Réponse attendue : ${q.o?q.a:fr(q.a)+(q.u?' '+q.u:'')}</b>${q.o?'':` <small>(tolérance ±${q.tol})</small>`}<br>${q.s}<br>📘 ${q.r}<br><small>Indices : ${q.h.join(' | ')}</small>${q.rp?'<br><small>Repérage : '+q.rp.map(r=>r.q+' → '+r.o[0]).join(' ; ')+'</small>':''}<br><small>Empreinte : ${q.e}</small></div>`;
+ else h=`<div class="cor"><b>🛠️ Réponse attendue : ${q.o?q.a:fr(q.a)+(q.u?' '+q.u:'')}</b>${q.o?'':` <small>(tolérance ±${q.tol})</small>`}<br>${q.s}<br>📘 ${q.r}<br><small>Indices : ${q.h.join(' | ')}</small>${q.rp?'<br><small>Repérage : '+q.rp.map(r=>r.q+' → '+r.o[0]).join(' ; ')+'</small>':''}</div>`;
  fb(h)}
 function profStep(){if(!PS||PS.q!==S.sess.qs[S.sess.i])return;
  if(PS.st==1){PS.G.forEach((o,i)=>PS.sel.g[i]=o.u);PS.K.forEach((o,i)=>PS.sel.k[i]=o.u);PS.g1=1;PS.f1='<p class="okp">🛠️ Bonnes réponses affichées (mode PROF).</p>';PS.st=2}
@@ -807,5 +807,41 @@ home();
   const quitter = profQuit;
   window.profQuit = function () { ProfSite.quitter(); return quitter.apply(this, arguments); };
 })();
+/* Mode prof commun aux challenges (Automatismes et Pourcentages) : même accueil prof, même barre de commandes */
+(function () {
+  const st = document.createElement("style");
+  st.textContent = ".lvls.prof5{grid-template-columns:repeat(5,1fr)}@media(max-width:1000px){.lvls.prof5{grid-template-columns:1fr 1fr 1fr}}@media(max-width:640px){.lvls.prof5{grid-template-columns:1fr}}"
+    + ".pbar .prep{margin:6px 0 8px;font-size:1.05rem}.pbar .pcmd{display:flex;flex-wrap:wrap;gap:6px}.pbar .pcmd button{margin:0}.pbar .pcor{margin-top:8px}"
+    + ".profoutils{display:flex;flex-wrap:wrap;gap:6px}.profoutils button{margin:0}";
+  document.head.appendChild(st);
+})();
+window.PROFMODELE = {
+  accueil(cartes, outils) {
+    return `<div class="screen"><h2 class="sec">🛠️ MODE PROF — choix du niveau</h2><p>Tous les niveaux sont ouverts. La réponse attendue est affichée sous chaque question, la correction à la demande. Rien n’est enregistré.</p>`
+      + `<div class="lvls prof5">${cartes.map((c, i) => `<div class="lc"><div class="hd" style="background:${CL[i]}"><span>Niveau ${i + 1}</span><i>${c.e}</i></div><div class="bd2"><b>${c.n}</b><em class="rtn">${c.s}</em>`
+        + `<button style="background:${CL[i]};color:#fff" onclick="${c.tester}">Tester ➜</button><button class="ghost" onclick="${c.apercu}">📋 Aperçu des questions</button></div></div>`).join("")}</div>`
+      + `<div class="panel profoutils">${outils}<button class="red" onclick="profQuit()">🚪 Quitter le mode PROF</button></div></div>`;
+  },
+  barre(info, reponse, boutons, correction) {
+    return `<div class="pbar"><b>🛠️ Commandes PROF</b>${info ? ` <small>${info}</small>` : ""}<div class="prep"><b>Réponse attendue :</b> ${reponse}</div>`
+      + `<div class="pcmd">${boutons}<button class="ghost" onclick="profHome()">🧭 Choix des niveaux</button><button class="red" onclick="profQuit()">🚪 Quitter le mode PROF</button></div>`
+      + (correction ? `<div class="pcor" id="pcor" hidden>${correction}</div>` : "") + `</div>`;
+  }
+};
+function profCor() { const e = document.getElementById("pcor"); if (e) e.hidden = !e.hidden; }
+
+/* Pourcentages Challenge : mode prof sur le modèle commun */
+function profHome() {
+  clearInterval(T); S.sess = null;
+  show(PROFMODELE.accueil(LV.map((l, i) => ({ e: l.e, n: l.n, s: l.m, tester: `profStart(${i + 1})`, apercu: `profList(${i + 1})` })),
+    `<button class="navy" onclick="profEval()">📝 Aperçu de l’évaluation (10 questions)</button><button class="ghost" onclick="hm()">📘 Mémo</button>`));
+}
+function profBar(q) {
+  const rep = q.t == "p" ? q.subs.map(b => fr(b.a) + " " + b.u).join(" ; ") : q.o ? q.a : fr(q.a) + (q.u ? " " + q.u : "");
+  return PROFMODELE.barre("", rep,
+    `<button class="navy" onclick="profNext()">⏭ Question suivante</button><button class="green" onclick="profAns()">👁 Voir la correction</button>`
+    + `<button class="ghost" onclick="profRe()">🔄 Recommencer la question</button>${q.t == "p" ? '<button class="ghost" onclick="profStep()">➡ Étape suivante</button>' : ""}`, "");
+}
+
 </script>
 </body></html>

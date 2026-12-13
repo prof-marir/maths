@@ -3465,10 +3465,10 @@ window.onload = function () {
 })();
 </script>
 <script>
-/* Site : l'outil enseignant « Vérifier » n'apparaît qu'en mode prof ; les notes des tests sont gardées pour le suivi */
+/* Site : plus d'outil enseignant « Vérifier » ; les notes des tests sont gardées pour le suivi */
 (function () {
-  if (!(window.ProfSite && ProfSite.actif())) {
-    const st = document.createElement("style"); st.textContent = "#btnOpenVerify{display:none!important}"; document.head.appendChild(st);
+  { // plus d'outil « Vérifier une capture » : le suivi des tests est automatique
+    const st = document.createElement("style"); st.textContent = "#btnOpenVerify,#teacherTool,#verifyModal{display:none!important}"; document.head.appendChild(st);
   }
   const noter = gameOnTest;
   window.gameOnTest = function (score) {

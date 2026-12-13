@@ -350,13 +350,25 @@ def challenge(s, f, emp):
     s, n = re.subn(r'<label class="f">Identifiant<input[^>]*id="pu"[^>]*></label>', "", s)
     if n != 1:
         sys.exit(f"{f} : champ identifiant introuvable ({n})")
-    return ajoute_fin(ajoute_tete(s, f), CHALLENGE, f)
+    # Même mode prof pour les deux challenges (accueil par niveaux, barre de commandes) ; plus de « Vérifier une capture »
+    ici = os.path.dirname(os.path.abspath(__file__))
+    lire = lambda n: open(os.path.join(ici, n), encoding="utf-8").read()
+    if f == "automatismes-challenge.html":
+        s = remplace(s, '<button class="ghost" onclick="profQuit()">Quitter le mode prof</button></div>\'',
+                     '<button class="ghost" onclick="profHome()">🧭 Choix des niveaux</button><button class="red" onclick="profQuit()">🚪 Quitter le mode PROF</button></div>\'', f)
+        propre = "prof_challenge_auto.js"
+    else:
+        s = remplace(s, '<button class="ghost" onclick="profHome()">Choix des niveaux</button><button class="red" onclick="profQuit()">Quitter le mode PROF</button>',
+                     '<button class="ghost" onclick="profHome()">🧭 Choix des niveaux</button><button class="red" onclick="profQuit()">🚪 Quitter le mode PROF</button>', f)
+        s = remplace(s, "<br><small>Empreinte : ${q.e}</small>", "", f)
+        propre = "prof_challenge_pourc.js"
+    return ajoute_fin(ajoute_tete(s, f), CHALLENGE + "\n" + lire("prof_challenge_commun.js") + "\n" + lire(propre), f)
 
 
-AUTO3PM = """/* Site : l'outil enseignant « Vérifier » n'apparaît qu'en mode prof ; les notes des tests sont gardées pour le suivi */
+AUTO3PM = """/* Site : plus d'outil enseignant « Vérifier » ; les notes des tests sont gardées pour le suivi */
 (function () {
-  if (!(window.ProfSite && ProfSite.actif())) {
-    const st = document.createElement("style"); st.textContent = "#btnOpenVerify{display:none!important}"; document.head.appendChild(st);
+  { // plus d'outil « Vérifier une capture » : le suivi des tests est automatique
+    const st = document.createElement("style"); st.textContent = "#btnOpenVerify,#teacherTool,#verifyModal{display:none!important}"; document.head.appendChild(st);
   }
   const noter = gameOnTest;
   window.gameOnTest = function (score) {
