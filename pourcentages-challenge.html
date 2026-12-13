@@ -145,6 +145,7 @@ textarea.txa{width:100%;font:inherit;padding:10px;border:2px solid var(--line);b
 <script src="compte/firebase.js?v=13c0a0e8"></script>
 <script src="compte/compte.js?v=322da011" data-app="pourcentages-challenge"></script>
 <script src="accueil.js?v=b88218bc"></script>
+<script src="calculatrice.js?v=f67474f9"></script>
 </head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d5deee"/></linearGradient><linearGradient id="g-bronze" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6b27a"/><stop offset="1" stop-color="#c8683a"/></linearGradient><linearGradient id="g-silver" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c6d3e8"/><stop offset="1" stop-color="#7f90ad"/></linearGradient><linearGradient id="g-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe07e"/><stop offset="1" stop-color="#f5a31a"/></linearGradient><linearGradient id="g-blue" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe0ff"/><stop offset="1" stop-color="#1e9be0"/></linearGradient><linearGradient id="g-pink" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffc0e0"/><stop offset="1" stop-color="#ee63a8"/></linearGradient><linearGradient id="g-violet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d3b8ff"/><stop offset="1" stop-color="#8a5ce0"/></linearGradient></defs></svg><header class="top"><button class="brand" onclick="menu()" aria-label="Accueil"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="20" fill="#ff8a1f"/><text x="22" y="31" text-anchor="middle" font-size="26" font-weight="900" fill="#0f2a43">%</text></svg><span>POURCENTAGES <b>CHALLENGE</b></span></button><span class="sp"></span><button class="hbtn" id="hbm" onclick="hm()">📘 Mémo</button><button class="hbtn" onclick="dash()">📈 Tableau de bord</button><button class="hbtn" onclick="profLogin()">🔑 MODE PROF</button></header><main id="m"></main>
 <script>
 /* ===== Données et état (sauvegarde automatique dans localStorage) ===== */
@@ -522,7 +523,7 @@ function play(){const s=S.sess;if(s.i>=s.qs.length){if(PROF&&s.mode=='ent')s.qs.
  const q=s.qs[s.i],ev=s.mode=='eval',c=ev?'#0f2a43':CL[s.lv-1];s.at=0;s.hn=0;s.lk=0;s.qt=s.el;if(s.mq!==s.i){s.mq=s.i;s.mm=0}CE='';CR='';FR=0;SEC=0;
  show(`<div class="screen qs"><div><div class="panel"><span class="qtag" style="background:${c}">${ev?'📝 Évaluation':LV[s.lv-1].e+' Niveau '+s.lv+' · '+LV[s.lv-1].n}</span>${q.t=='p'?`<h2 class="qtext">${q.q}</h2>`:`<div class="ctx qbox">${q.q}</div>`}${rpH(q,ev)}
  ${q.t=='p'?'<div id="p5"></div>':q.o?`<div class="ans">${q.o.map((o,j)=>`<button class="opt" onclick="ck(${j})">${o}</button>`).join('')}</div>`:`<input type="text" class="big" id="in" inputmode="decimal" autocomplete="off" onkeydown="if(event.key=='Enter')ck()"> <button class="green" onclick="ck()">Valider ✔</button>`}
- <div class="tools">${ev?'':'<button class="navy" onclick="hint()">💡 Indice</button>'}<button class="ghost" onclick="tg('cal')">🧮 Calculatrice</button>${ev?'':'<button class="ghost" onclick="memoTg()">📘 Mémo (XP −50 %)</button>'}<button class="ghost" onclick="menu()">⏸ Pause</button></div><div id="fb"></div>${PROF?profBar(q):''}</div></div>
+ <div class="tools">${ev?'':'<button class="navy" onclick="hint()">💡 Indice</button>'}<button class="ghost" onclick="Calculatrice.basculer()">🧮 Calculatrice</button>${ev?'':'<button class="ghost" onclick="memoTg()">📘 Mémo (XP −50 %)</button>'}<button class="ghost" onclick="menu()">⏸ Pause</button></div><div id="fb"></div>${PROF?profBar(q):''}</div></div>
  <aside><div class="panel"><b>Question ${s.i+1} / ${s.qs.length}</b><div class="bar" style="margin:8px 0"><i style="width:${s.i/s.qs.length*100}%"></i></div><span class="chip" id="tm">⏱ ${tm(s.el)}</span><span class="chip">🔥 ${s.st}</span><span class="chip">⭐ ${S.xp} XP</span>${ev?'<span class="chip" id="inc"></span>':''}</div>
  <div class="panel sci" id="cal" hidden><h3>🧮 Calculatrice scientifique</h3><div class="scr"><div id="ce"></div><div id="cd">0</div></div><div class="cg5">${KS.map((k,i)=>`<button class="k ${k[3]}" onclick="cb(${i})">${kl(k)}</button>`).join('')}</div><button class="green" style="width:100%;margin:8px 0 0" onclick="copyRes()">↳ Recopier le résultat dans ma réponse</button><small id="cm" style="color:#cfe0f0"></small></div>
  ${ev?'':`<div class="panel mm" id="mem" hidden>${MEMO}<small>⚠️ Mémo consulté : les XP de cette question sont réduits de moitié.</small></div>`}</aside></div>`);
@@ -843,5 +844,10 @@ function profBar(q) {
     + `<button class="ghost" onclick="profRe()">🔄 Recommencer la question</button>${q.t == "p" ? '<button class="ghost" onclick="profStep()">➡ Étape suivante</button>' : ""}`, "");
 }
 
+</script>
+<script>
+(function () {
+  const st = document.createElement('style'); st.textContent = '#cal{display:none!important}'; document.head.appendChild(st);
+})();
 </script>
 </body></html>

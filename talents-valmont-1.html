@@ -222,6 +222,7 @@ svg.chara.fr{border-radius:24px}
 <script src="compte/firebase.js?v=13c0a0e8"></script>
 <script src="compte/compte.js?v=322da011" data-app="talents-valmont-1"></script>
 <script src="accueil.js?v=b88218bc"></script>
+<script src="calculatrice.js?v=f67474f9"></script>
 </head><body>
 <header class="top"><button class="logo" onclick="if(S.intro)go('map')" aria-label="Talents de Valmont – retour au plan"><svg viewBox="0 0 64 64" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="16" fill="#1d2b4f"/><path d="M12 34 Q32 12 52 34Z" fill="#f2b134"/><rect x="16" y="34" width="32" height="18" rx="2" fill="#fff"/><path d="M22 52 V42 Q26 37 30 42 V52 M34 52 V42 Q38 37 42 42 V52" fill="#9fd3ec"/><circle cx="50" cy="14" r="5" fill="#ff7a45"/></svg><span><b>TALENTS DE VALMONT</b><small>Maths · 3e prépa-métiers</small></span></button><div id="me"></div></header>
 <nav id="nav" aria-label="Navigation principale"></nav>
@@ -1909,4 +1910,12 @@ addEventListener('DOMContentLoaded',()=>{if(S.intro&&!S.v2){S.v2=1;S.chests=(S.c
  <ul class="news"><li>🪙 Des <b>pièces</b> à gagner et une <b>Boutique</b> : compagnons, couronne, cadres…</li><li>👕 Les <b>tenues métier</b> se débloquent avec tes tampons</li><li>🃏 <b>25 cartes</b> à collectionner dans des <b>coffres</b></li><li>🔥 <b>Combos</b>, <b>séries de jours</b> et <b>missions du jour</b></li><li>⚡ Le <b>Rush des Halles</b> et les <b>Duels</b> entre camarades</li><li>🏆 36 <b>succès</b> et des titres à afficher</li></ul>
  <p><b>Cadeau : 2 coffres</b> t’attendent dans ta Collection !</p><div class="row center"><button class="btn" onclick="closeModal();go('coll')">🎁 Ouvrir mes coffres</button><button class="btn g" onclick="closeModal()">Plus tard</button></div>`,'win')},700)}else if(!S.intro){S.v2=1}});
 
-</script></body></html>
+</script><script>
+(function () {
+  const st = document.createElement('style'); st.textContent = '#calc,#calcFab{display:none!important}'; document.head.appendChild(st);
+  Calculatrice.fab = true; Calculatrice.autorisee = () => calcAllowed();
+  const avant = window.calcSync; window.calcSync = function () { const r = avant.apply(this, arguments); Calculatrice.sync(); return r; };
+  Calculatrice.sync();
+})();
+</script>
+</body></html>

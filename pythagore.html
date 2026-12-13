@@ -884,6 +884,7 @@ svg,img{display:block;vertical-align:middle}
 <script src="compte/firebase.js?v=13c0a0e8"></script>
 <script src="compte/compte.js?v=322da011" data-app="pythagore"></script>
 <script src="accueil.js?v=b88218bc"></script>
+<script src="calculatrice.js?v=f67474f9"></script>
 </head>
 <body>
 
@@ -3474,6 +3475,13 @@ window.onload = function () {
     try { G.hist = (Array.isArray(G.hist) ? G.hist : []).concat({ d: Date.now(), s: score }).slice(-30); } catch (e) {}
     return noter.apply(this, arguments);
   };
+})();
+</script>
+<script>
+(function () {
+  const st = document.createElement('style'); st.textContent = '#calcPanel{display:none!important}'; document.head.appendChild(st);
+  document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest('#btnOpenCalc,#btnOpenCalc2')) return;
+    e.preventDefault(); e.stopImmediatePropagation(); Calculatrice.basculer(); }, true);
 })();
 </script>
 </body>

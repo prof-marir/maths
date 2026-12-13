@@ -410,6 +410,35 @@ def ajoute_comptes(s, f, app):  # connexion élève (compte/compte.js), juste ap
     return s.replace(tag, tag + f'<script src="compte/firebase.js"></script>\n<script src="compte/compte.js" data-app="{app}"></script>\n', 1)
 
 
+CALC_JS = '<script src="calculatrice.js"></script>\n'
+CALC_BRANCHE = {  # chaque bouton « calculatrice » existant ouvre la calculatrice verte commune (celle de Cap vers le brevet)
+    "appli-3pm": (".calc-btn", ".calc.cache,.calc{display:none!important}"),
+    "pythagore": ("#btnOpenCalc,#btnOpenCalc2", "#calcPanel{display:none!important}"),
+    "thales": ("#btnOpenCalc,#btnOpenCalc2", "#calcPanel{display:none!important}"),
+    "pourcentages-challenge": (None, "#cal{display:none!important}"),
+    "talents-valmont-1": (None, "#calc,#calcFab{display:none!important}"),
+    "talents-valmont-2": (None, "#calc,#calcFab{display:none!important}"),
+}
+
+
+def ajoute_calc(s, f, app):
+    i = s.find("</head>")
+    s = s[:i] + CALC_JS + s[i:]
+    sel, css = CALC_BRANCHE[app]
+    js = "(function () {\n  const st = document.createElement('style'); st.textContent = " + repr(css) + "; document.head.appendChild(st);\n"
+    if sel:
+        js += ("  document.addEventListener('click', e => { if (!e.target.closest || !e.target.closest(" + repr(sel) + ")) return;\n"
+               "    e.preventDefault(); e.stopImmediatePropagation(); Calculatrice.basculer(); }, true);\n")
+    if app.startswith("talents-valmont"):
+        js += ("  Calculatrice.fab = true; Calculatrice.autorisee = () => calcAllowed();\n"
+               "  const avant = window.calcSync; window.calcSync = function () { const r = avant.apply(this, arguments); Calculatrice.sync(); return r; };\n"
+               "  Calculatrice.sync();\n")
+    js += "})();"
+    if app == "pourcentages-challenge":
+        s = remplace(s, "onclick=\"tg('cal')\"", "onclick=\"Calculatrice.basculer()\"", f)
+    return ajoute_fin(s, js, f)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True)
@@ -445,6 +474,8 @@ def main():
             print("ok (chiffré)", nom)
             continue
         s = fn(open(src, encoding="utf-8").read(), nom, emp)
+        if nom[:-5] in CALC_BRANCHE:
+            s = ajoute_calc(s, nom, nom[:-5])
         if a.comptes:
             s = ajoute_comptes(s, nom, nom[:-5])
         open(os.path.join(a.out, nom), "w", encoding="utf-8").write(s)
