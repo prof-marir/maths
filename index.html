@@ -26,6 +26,8 @@
   .carte h2 { margin: 0 0 8px; font-size: 1.35rem; }
   .carte p { margin: 0 0 18px; color: var(--doux); font-size: .95rem; line-height: 1.5; }
   .ouvrir { font-weight: 600; color: var(--c); }
+  .pied { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .pied .pastille { margin: 0; letter-spacing: .02em; text-transform: none; font-size: .9rem; }
   a.carte.violet { --c: #7048e8; --l: #ece6ff; }
   a.carte.orange { --c: #f08c00; --l: #fff0de; }
   a.carte.vert   { --c: #2f9e44; --l: #e3f6e6; }
@@ -39,7 +41,7 @@
   .btn-prof.actif { background: #1d1b33; color: #fff; }
   .reserve-prof { display: none; width: 100%; max-width: 980px; }
   body.prof .reserve-prof { display: block; }
-  .bandeau { display: none; margin: -24px 0 32px; background: #1d1b33; color: #fff; border-radius: 14px; padding: 10px 18px; text-align: center; font-size: .92rem; }
+  .bandeau { display: none; margin: 0 0 32px; background: #1d1b33; color: #fff; border-radius: 14px; padding: 10px 18px; text-align: center; font-size: .92rem; }
   body.prof .bandeau { display: block; }
   .voile { position: fixed; inset: 0; background: rgba(29,27,51,.45); display: none; align-items: center; justify-content: center; padding: 20px; z-index: 10; }
   .voile.ouvert { display: flex; }
@@ -58,25 +60,21 @@
 <body>
   <button class="btn-prof" id="btnProf" type="button">🔑 Mode prof</button>
   <h1>Maths : Cours et activités</h1>
-  <p class="sous">Choisis ton activité</p>
   <div class="bandeau" id="bandeau">👩‍🏫 <b>Mode prof actif</b> jusqu'à <span id="finProf"></span> : réponses, corrigés et espaces enseignant sont ouverts dans toutes les applications. <a href="tableau-de-bord.html" style="color:#fff;font-weight:600;margin-left:6px">📊 Suivi des élèves →</a></div>
   <div class="reserve-prof">
   <h2 class="section" style="margin-top:8px">Mes cours projetés en classe</h2>
   <main class="grille">
     <a class="carte orange" href="3pm.html">
-      <span class="pastille">3e</span>
-      <h2>3e Prépa-métiers</h2>
-      <p>Cours, activités, défis d'Algo et calculatrice NumWorks.</p>
+      <h2>3ème Prépa-métiers</h2>
+      <p>Cours, activités et défis d'Algo.</p>
       <span class="ouvrir">Ouvrir →</span>
     </a>
     <a class="carte violet" href="1re.html">
-      <span class="pastille">1re</span>
       <h2>1re Bac Pro</h2>
       <p>Cours, activités et calculatrice NumWorks.</p>
       <span class="ouvrir">Ouvrir →</span>
     </a>
     <a class="carte vert" href="terminale.html">
-      <span class="pastille">Tle</span>
       <h2>Terminale Bac Pro</h2>
       <p>Cours, activités et calculatrice NumWorks.</p>
       <span class="ouvrir">Ouvrir →</span>
@@ -87,67 +85,57 @@
   <h2 class="section">S'entraîner en 3e Prépa-métiers</h2>
   <main class="grille">
     <a class="carte bleu" href="appli-3pm.html">
-      <span class="pastille">Appli</span>
       <h2>Maths 3PM avec Algo</h2>
-      <p>Toute l'année avec Algo : chapitres, défis et suivi à envoyer au prof.</p>
+      <p>Toute l'année avec Algo : chapitres et défis.</p>
       <span class="ouvrir">Ouvrir →</span>
     </a>
     <a class="carte rose" href="cap-brevet.html">
-      <span class="pastille">Brevet</span>
       <h2>Cap sur le Brevet</h2>
       <p>Missions du jour, automatismes et sujets au format brevet.</p>
       <span class="ouvrir">Ouvrir →</span>
     </a>
     <a class="carte canard" href="talents-valmont-1.html">
-      <span class="pastille">Saison 1</span>
       <h2>Talents de Valmont</h2>
-      <p>Aide les 12 professionnels grâce aux maths et sauve la Grande Fête des Métiers.</p>
-      <span class="ouvrir">Ouvrir →</span>
+      <p>Aide les 12 professionnels et sauve la Grande Fête des Métiers.</p>
+      <span class="pied"><span class="ouvrir">Ouvrir →</span><span class="pastille">Saison 1</span></span>
     </a>
     <a class="carte orange" href="talents-valmont-2.html">
-      <span class="pastille">Saison 2</span>
       <h2>Les Olympiades</h2>
-      <p>Talents de Valmont : douze nouveaux métiers, des épreuves et ta mini-entreprise.</p>
-      <span class="ouvrir">Ouvrir →</span>
+      <p>12 nouveaux métiers, des épreuves et ta mini-entreprise.</p>
+      <span class="pied"><span class="ouvrir">Ouvrir →</span><span class="pastille">Saison 2</span></span>
     </a>
     <a class="carte violet" href="automatismes-challenge.html">
-      <span class="pastille">Challenge</span>
       <h2>Automatismes Challenge</h2>
       <p>5 niveaux pour devenir imbattable sur les automatismes du brevet.</p>
       <span class="ouvrir">Ouvrir →</span>
     </a>
     <a class="carte vert" href="pourcentages-challenge.html">
-      <span class="pastille">Challenge</span>
       <h2>Pourcentages Challenge</h2>
       <p>Hausses, baisses, proportions : débloque les niveaux et gagne des badges.</p>
       <span class="ouvrir">Ouvrir →</span>
     </a>
     <a class="carte bleu" href="automatismes-brevet.html">
-      <span class="pastille">Automatismes</span>
       <h2>Automatismes du Brevet</h2>
-      <p>60 exercices sur tout le programme, mémo, XP et test sur 20.</p>
+      <p>60 exercices sur tout le programme et mémo.</p>
       <span class="ouvrir">Ouvrir →</span>
     </a>
     <a class="carte rose" href="proportionnalite.html">
-      <span class="pastille">Automatismes</span>
       <h2>Proportionnalité et pourcentage</h2>
-      <p>Coefficients, pourcentages, échelles et grandeurs : 60 exercices et un test sur 20.</p>
+      <p>Coefficients, pourcentages, échelles et grandeurs.</p>
       <span class="ouvrir">Ouvrir →</span>
     </a>
     <a class="carte canard" href="pythagore.html">
-      <span class="pastille">Automatismes</span>
       <h2>Théorème de Pythagore</h2>
-      <p>Repérer l'hypoténuse, calculer une longueur, la réciproque : 60 exercices et un test.</p>
+      <p>Repérer l'hypoténuse, calculer une longueur, la réciproque.</p>
       <span class="ouvrir">Ouvrir →</span>
     </a>
     <a class="carte orange" href="thales.html">
-      <span class="pastille">Automatismes</span>
       <h2>Théorème de Thalès</h2>
-      <p>Configurations, calculs, applications et réciproque : 60 exercices et un test.</p>
+      <p>Configurations, calculs, applications et réciproque.</p>
       <span class="ouvrir">Ouvrir →</span>
     </a>
   </main>
-  <footer>Ta progression est enregistrée sur ton appareil, dans ton navigateur.</footer>
+  <footer>Ta progression est enregistrée avec ton compte.</footer>
   <div class="voile" id="voile" role="dialog" aria-modal="true" aria-labelledby="titreProf">
     <form class="fenetre" id="formProf">
       <h2 id="titreProf">🔑 Mode prof</h2>
