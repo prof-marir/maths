@@ -380,13 +380,14 @@ service cloud.firestore {
     "talents-valmont-2": valmont("tdv_s2", true),
     "cap-brevet": {
       cle: "csb_v1",
-      cols: ["XP", "Exercices", "Réussite", "Chapitres maîtrisés", "Niveaux validés", "Brevet blanc (meilleur)", "Dernier brevet blanc", "Automatismes (meilleur)", "Meilleure série", "Temps"],
+      cols: ["XP", "Exercices", "Réussite", "Chapitres maîtrisés", "Niveaux validés", "Brevet blanc (meilleur)", "Dernier brevet blanc", "Automatismes (meilleur)", "Conversions", "Erreurs à revoir", "Meilleure série", "Temps"],
       ligne(S) {
         const st = Object.values(S.st || {}), d = st.reduce((a, x) => a + (x.d || 0), 0), o = st.reduce((a, x) => a + (x.o || 0), 0), p = pc(o, d);
         const dnb = S.dnb || [], best = dnb.length ? Math.max(...dnb.map(x => x.s || 0)) : null, der = dnb.length ? dnb[dnb.length - 1] : null;
         const mait = CHAP_CAP.filter(([id]) => capStatut(S, id) === "Maîtrisé").length, lp = CHAP_CAP.reduce((a, [id]) => a + capLp(S, id), 0);
         return [C(S.xp || 0), C(d), C(p == null ? "" : p + " %", cPct(p)), C(`${mait}/${CHAP_CAP.length}`), C(`${lp}/${CHAP_CAP.length * 4}`), C(sur20(best)),
-          C(der ? `${sur20(der.s)} (${jour(der.d)})` : null), C(S.au && S.au.n ? `${S.au.best || 0}/20` : null), C(S.bs || 0), C(duree(S.t))];
+          C(der ? `${sur20(der.s)} (${jour(der.d)})` : null), C(S.au && S.au.n ? `${S.au.best || 0}/20` : null),
+          C(S.cv && Array.isArray(S.cv.p) ? `${S.cv.p.reduce((a, b) => a + (+b || 0), 0)}/4` : null), C((S.err || []).filter(x => x && !x.r).length), C(S.bs || 0), C(duree(S.t))];
       },
       detail(S) {
         const ch = CHAP_CAP.map(([id, n]) => { const s = capStc(S, id), p = pc(s.o, s.d);

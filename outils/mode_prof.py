@@ -244,6 +244,18 @@ def cap(s, f, emp):
                  "async function profLogin(){const i=$('#pw');if(i&&await ProfSite.verifier(i.value)){ProfSite.activer();V.ok=TS=1;render()}else toast('Mot de passe incorrect')}", f)
     s = remplace(s, "function prof(a){V.ok=TS?1:0;", "function prof(a){if(window.ProfSite&&ProfSite.actif())TS=1;V.ok=TS?1:0;", f)
     s = remplace(s, "function quitProf(){lockProf();", "function quitProf(){if(window.ProfSite)ProfSite.quitter();lockProf();", f)
+    # Sur le site, la progression part toute seule dans le tableau de bord : plus de sauvegarde à rappeler ni de bilan à transmettre
+    s = remplace(s, "function bkRemind(){", "function bkRemind(){return'';", f)
+    i = s.find('<h3 class="subheading">Mon bilan pour mon enseignant</h3>')
+    j = s.find('<div id="cbm"></div>', i)
+    if i < 0 or j < 0 or s.count('<h3 class="subheading">Mon bilan pour mon enseignant</h3>') != 1:
+        sys.exit(f"{f} : bloc « Mon bilan pour mon enseignant » introuvable")
+    s = s[:i] + ('<h3 class="subheading">📊 Mon suivi</h3><p><small>Ta progression est enregistrée automatiquement avec ton compte : '
+                 'ton enseignant la voit en direct, tu n’as rien à lui envoyer.</small></p>') + s[j + len('<div id="cbm"></div>'):]
+    s = remplace(s, "function classPanel(){",
+                 "function classPanel(){return`<div class=\"card\"><h3>📊 Suivi de la classe</h3><p>Le suivi est automatique : la progression de chaque élève connecté "
+                 "(exercices, niveaux, brevets blancs, automatismes, temps) arrive toute seule dans le tableau de bord. Plus besoin d’importer de bilans.</p>"
+                 "<div class=\"row\"><a class=\"btn\" href=\"tableau-de-bord.html?app=cap-brevet\" style=\"text-decoration:none\">Ouvrir le suivi des élèves</a></div></div>`;", f)
     return ajoute_tete(s, f)
 
 
