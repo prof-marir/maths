@@ -314,12 +314,10 @@ def valmont(s, f, emp):
                         '<b>« Télécharger mon profil pour la saison 2 »</b>. Charge ensuite ce fichier ici : ton personnage, tes pièces, tes compagnons, '
                         'tes cadres et tes tenues arrivent avec toi, et Nora se souviendra de tes exploits !</p>\n <div class="row">' + fichier + '</div>',
                      "<h2>🚀 Ton profil de la saison 1</h2><p>${S.s1?'Ton profil de la saison 1 a été récupéré automatiquement':'Ton profil de la saison 1 est récupéré automatiquement dès que tu es connecté·e'} : "
-                     "ton personnage, tes pièces, tes compagnons, tes cadres et tes tenues arrivent avec toi, et Nora se souviendra de tes exploits !</p>\n "
-                     "${window.ProfSite&&ProfSite.actif()?'<div class=\"row\">" + fichier.replace('"', '\\"') + "</div>':''}", f)
+                     "ton personnage, tes pièces, tes compagnons, tes cadres et tes tenues arrivent avec toi, et Nora se souviendra de tes exploits !</p>\n", f)
         s = remplace(s, "Tu peux (re)charger le fichier « profil Valmont » téléchargé dans la saison 1 : ton personnage, tes pièces et tes objets seront ajoutés "
                         "(ta progression de la saison 2 est conservée).</p>" + fichier.replace("btn c", "btn g"),
-                     "Il est récupéré automatiquement avec ton compte.</p>${window.ProfSite&&ProfSite.actif()?'"
-                     + fichier.replace("btn c", "btn g").replace('"', '\\"') + "':''}", f)
+                     "Il est récupéré automatiquement avec ton compte.</p>", f)
     return ajoute_tete(s, f)
 
 
