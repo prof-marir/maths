@@ -5,10 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Maths : Cours et activités</title>
 <script src="prof.js?v=130ae31d"></script>
+<script src="affichage.js?v=473915d3"></script>
 <script src="compte/firebase.js?v=bb7511c6"></script>
-<script src="compte/compte.js?v=f9e82915" data-app="accueil"></script>
+<script src="compte/compte.js?v=d056e4c3" data-app="accueil"></script>
 <script src="compte/moderation.js?v=96589dbb"></script>
-<script src="compte/messagerie.js?v=95e62d12"></script>
+<script src="compte/messagerie.js?v=5056f13a"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -76,6 +77,13 @@
   .fenetre button.plein { background: linear-gradient(135deg, #7048e8, #3b82f6); border-color: transparent; color: #fff; }
   footer { margin-top: 48px; color: var(--doux); font-size: .85rem; text-align: center; }
 </style>
+<link rel="stylesheet" href="site.css?v=c8912833">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maths">
+<meta name="theme-color" content="#7048e8">
 </head>
 <body>
   <header class="entete">
@@ -157,7 +165,7 @@
       <span class="ouvrir">Ouvrir →</span>
     </a>
   </main>
-  <footer>Ta progression est enregistrée avec ton compte.</footer>
+  <footer>Ta progression est enregistrée avec ton compte. · <a href="confidentialite.html" style="color:inherit">🔒 Données et confidentialité</a><br><span class="installer">📲 Sur iPad : touche <b>Partager</b> puis <b>« Sur l'écran d'accueil »</b> pour installer le site comme une application, utilisable même sans réseau.</span></footer>
   <div class="voile" id="voile" role="dialog" aria-modal="true" aria-labelledby="titreProf">
     <form class="fenetre" id="formProf">
       <h2 id="titreProf">🔑 Mode prof</h2>

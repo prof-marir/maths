@@ -103,7 +103,8 @@
         <div class="cpt-err" id="cpt-err">${message || ""}</div>
         <button class="cpt-btn" type="submit">Se connecter</button>
         <button class="cpt-prof" type="button" id="cpt-prof">Je suis l'enseignant</button>
-        ${APP === "accueil" ? "" : `<a class="cpt-prof" href="index.html">🏠 Retour à l'accueil</a>`}</form>`;
+        ${APP === "accueil" ? "" : `<a class="cpt-prof" href="index.html">🏠 Retour à l'accueil</a>`}
+        <a class="cpt-prof" href="confidentialite.html">🔒 Données et confidentialité</a></form>`;
       document.body.appendChild(v);
       const f = v.querySelector("form"), err = v.querySelector("#cpt-err"), b = v.querySelector(".cpt-btn");
       v.querySelector("#cpt-id").focus();
@@ -263,10 +264,13 @@
     return autreEleve;
   }
 
+  let envoiEnCours = false;
   async function envoyer() {
     if (!uid || !pret || enProf() || (!DEF.cles && !DEF.prefixes)) return;
+    if (envoiEnCours || !navigator.onLine) return;        // hors ligne : le travail reste sur l'iPad et partira au retour du réseau
     const d = instantane(DEF), j = JSON.stringify(d);
     if (j === dernierEnvoi) return;
+    envoiEnCours = true;
     const maintenant = Date.now();
     let res = ""; try { res = DEF.resume ? DEF.resume(d) : ""; } catch (e) {}
     try {
@@ -275,10 +279,11 @@
       dernierEnvoi = j;
       const m = meta(); m.maj[APP] = maintenant; ecrireMeta(m);
     } catch (e) { console.warn("Compte : envoi impossible", e); }
+    finally { envoiEnCours = false; }
   }
 
   async function presence(ajouterTemps) {
-    if (!uid || enProf()) return;
+    if (!uid || enProf() || !navigator.onLine) return;
     const maj = { vu: FB.serverTimestamp(), app: APP, page: document.title.slice(0, 80) };
     if (ajouterTemps && APP !== "accueil") maj[`apps.${APP}.temps`] = FB.increment(PRESENCE_S);
     try { await FB.updateDoc(FB.doc(db, "eleves", uid), maj); } catch (e) { console.warn("Compte : présence impossible", e); }
@@ -307,9 +312,16 @@
       document.dispatchEvent(new CustomEvent("compte:prof", { detail: { uid: u.uid } })); return;
     }
     uid = u.uid;
-    let fiche;
+    let fiche, horsLigne = false;
     try { fiche = await FB.getDoc(FB.doc(db, "eleves", uid)); }
-    catch (e) { console.warn("Compte : lecture impossible", e); fermerConnexion(); return; }
+    catch (e) {
+      // Pas de réseau : l'élève déjà connecté sur cet iPad continue avec son travail enregistré dessus
+      const m = meta();
+      console.warn("Compte : lecture impossible", e);
+      if (m.proprio !== uid || !m.eleve) { fermerConnexion(); return; }
+      horsLigne = true;
+      fiche = { exists: () => true, data: () => m.eleve };
+    }
     if (!fiche.exists() || fiche.data().actif === false) {
       await FB.signOut(auth);
       ecranConnexion(fiche.exists() ? "Ce compte est désactivé : vois avec ton professeur." : "Ce compte n'est pas encore prêt : vois avec ton professeur.");
@@ -318,11 +330,12 @@
     eleve = Object.assign({ id: u.email.split("@")[0] }, fiche.data());
     if (enProf()) return;
     try {
-      if (await recuperer() && !sessionStorage.getItem("cpt-recharge")) {
+      if (!horsLigne && await recuperer() && !sessionStorage.getItem("cpt-recharge")) {
         sessionStorage.setItem("cpt-recharge", "1"); location.reload(); return;
       }
     } catch (e) { console.warn("Compte : récupération impossible", e); }
     sessionStorage.removeItem("cpt-recharge");
+    if (!horsLigne) { const m = meta(); if (m.proprio === uid) { m.eleve = { id: eleve.id, classe: eleve.classe || "" }; ecrireMeta(m); } }
     if (dernierEnvoi === null) dernierEnvoi = "";
     pret = true;
     fermerConnexion(); puce(); identite();
@@ -338,6 +351,7 @@
     if (auth.currentUser) FB.signOut(auth); else ecranConnexion();
   });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") envoyer(); });
+  window.addEventListener("online", () => { presence(false); envoyer(); });   // retour du réseau : la progression part tout de suite
   window.addEventListener("pagehide", envoyer);
 
   window.Compte = { eleve: () => eleve, uid: () => uid, pret: () => pret, db, auth, deconnecter, envoyer, APPS, APP };

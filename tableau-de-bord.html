@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Tableau de bord prof</title>
 <script src="prof.js?v=130ae31d"></script>
+<script src="affichage.js?v=473915d3"></script>
 <script src="compte/firebase.js?v=bb7511c6"></script>
 <script src="compte/moderation.js?v=96589dbb"></script>
 <script src="compte/regles.js?v=7bfc76d9"></script>
@@ -129,6 +130,33 @@
   .barres .jauge i { background-image: linear-gradient(90deg, rgba(255,255,255,.25), transparent) !important; }
   select, input { transition: border-color .15s; }
   @media (max-width: 760px) { .onglets { border-radius: 18px; display: flex; } }
+  /* Fiche bilan d'un élève */
+  #ficheVoile { position: fixed; inset: 0; z-index: 60; background: rgba(29,27,51,.45); overflow: auto; padding: 28px 16px; }
+  #ficheVoile .fiche { max-width: 960px; margin: 0 auto; background: #fff; border-radius: 20px; padding: 24px 28px; box-shadow: 0 20px 60px rgba(29,27,51,.3); }
+  .fiche-tete { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; border-bottom: 2px solid var(--bord); padding-bottom: 14px; margin-bottom: 6px; }
+  .fiche-tete h2 { margin: 0; flex: 1; font-size: 1.4rem; }
+  .fiche-tete h2 small { display: block; font-size: .85rem; font-weight: 400; color: var(--doux); }
+  .fiche-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+  .fiche-chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin: 14px 0; }
+  .fiche-chiffres div { background: var(--violet-l); border-radius: 14px; padding: 10px 14px; }
+  .fiche-chiffres b { display: block; font-size: 1.3rem; }
+  .fiche-app { border: 1px solid var(--bord); border-left: 6px solid var(--c, #7048e8); border-radius: 14px; padding: 14px 18px; margin-top: 16px; break-inside: avoid-page; }
+  .fiche-app h3 { margin: 10px 0 6px; font-size: 1rem; }
+  .fiche-app h3:first-child { margin-top: 0; }
+  .fiche-app .indic { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: .9rem; margin-bottom: 6px; }
+  .fiche-app .indic span { white-space: nowrap; }
+  .fiche-app .indic span i { font-style: normal; color: var(--doux); }
+  #corpsSuivi tr { cursor: pointer; }
+  #corpsSuivi tr:hover td { background: var(--violet-l); }
+  @media print {
+    body.impr-fiche > *:not(#ficheVoile) { display: none !important; }
+    html:has(body.impr-fiche), body.impr-fiche { background: #fff !important; }
+    body.impr-fiche #ficheVoile { position: static; background: none; padding: 0; overflow: visible; }
+    body.impr-fiche #ficheVoile .fiche { box-shadow: none; max-width: none; padding: 0; border-radius: 0; }
+    body.impr-fiche .fiche-actions { display: none !important; }
+    body.impr-fiche .fiche-app { break-inside: auto; }
+    body.impr-fiche .barres .jauge i, body.impr-fiche .fiche-chiffres div { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
   @media print {
     header, .onglets, .ecran, .cpt-puce, .av { display: none !important; }
     body { background: #fff; }
@@ -138,6 +166,13 @@
     .ticket b { font-family: ui-monospace, Menlo, monospace; font-size: 12pt; }
   }
 </style>
+<link rel="stylesheet" href="site.css?v=c8912833">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maths">
+<meta name="theme-color" content="#7048e8">
 </head>
 <body>
 <header class="ecran">
@@ -177,7 +212,7 @@
 
     <section data-vue="suivi">
       <div class="alerte-modo cache" id="alerteModo"></div>
-      <div class="barre"><label for="filtreClasse" style="margin:0">Classe</label><select id="filtreClasse"></select><span class="doux">Mise à jour en direct · « en ligne » = actif il y a moins de 5 minutes</span></div>
+      <div class="barre"><label for="filtreClasse" style="margin:0">Classe</label><select id="filtreClasse"></select><span class="doux">Mise à jour en direct · « en ligne » = actif il y a moins de 5 minutes · <b>clique sur un élève pour sa fiche bilan</b> (à imprimer ou à exporter)</span></div>
       <div class="chiffres" id="chiffres"></div>
       <div style="overflow:auto"><table><thead><tr><th>Élève</th><th>Classe</th><th>Dernière activité</th><th>Où ?</th><th>Progression par application</th></tr></thead><tbody id="corpsSuivi"></tbody></table></div>
     </section>
@@ -332,7 +367,7 @@
       <div class="chiffre orange"><span class="ico">⏱️</span><b>${duree(total)}</b><span>de travail au total</span></div>`;
     $("corpsSuivi").innerHTML = l.map(e => {
       const apps = Object.entries(e.apps || {}).sort((a, b) => ms(b[1].maj) - ms(a[1].maj));
-      return `<tr><td>${avatar(e)}<b>${esc(e.id)}</b></td><td>${esc(e.classe)}</td>
+      return `<tr data-uid="${e.uid}" title="Ouvrir la fiche bilan de ${esc(e.id)}"><td>${avatar(e)}<b>${esc(e.id)}</b></td><td>${esc(e.classe)}</td>
         <td>${depuis(e.vu)}</td><td>${enLigne(e) ? `<span class="lieu">${esc(NOMS[e.app] || e.app)}</span>` + (e.page ? `<div class="doux" style="font-size:.8rem;margin-top:3px">${esc(e.page)}</div>` : "") : `<span class="doux">—</span>`}</td>
         <td class="progr">${apps.length ? apps.map(([k, a]) => `<span class="app-chip" style="--c:${COULEURS[k] || "#7048e8"}"><b>${esc(NOMS[k] || k)}</b> ${duree(a.temps)}${a.resume ? ` · ${esc(a.resume)}` : ""}</span>`).join("") : `<span class="doux">pas encore d'activité</span>`}</td></tr>`;
     }).join("") || `<tr><td colspan="5" class="doux">Aucun élève. Crée des comptes dans l'onglet « Créer des comptes ».</td></tr>`;
@@ -527,6 +562,85 @@
   const actCache = {};            // app → { uid: { S: état de l'application, maj } }
   let actLignes = [], actChoisi = null;
   $("actApp").innerHTML = Object.keys(SUIVI).map(k => `<option value="${k}">${esc(NOMS[k] || k)}</option>`).join("");
+  // Progression d'un élève dans une application (lue une fois, puis gardée tant qu'elle ne change pas)
+  async function lireProgression(e, app) {
+    const def = SUIVI[app], cache = actCache[app] = actCache[app] || {}, maj = ms(((e.apps || {})[app] || {}).maj);
+    if (cache[e.uid] && cache[e.uid].maj === maj) return cache[e.uid].S;
+    try {
+      const s = await FB.getDoc(FB.doc(db, "eleves", e.uid, "apps", app));
+      const d = s.exists() ? ((s.data() || {}).data || {}) : null;
+      cache[e.uid] = { S: d ? (def.lire ? def.lire(d) : J(d[def.cle])) : null, maj };
+    } catch (x) { cache[e.uid] = { S: null, maj: -1 }; }
+    return cache[e.uid].S;
+  }
+
+  /* ---------- Fiche bilan d'un élève : toutes ses applications sur une page, à imprimer ou à exporter ---------- */
+  let ficheEleve = null, ficheDonnees = [];
+  async function ouvrirFiche(uid) {
+    const e = eleves.find(x => x.uid === uid); if (!e) return;
+    ficheEleve = e;
+    let v = $("ficheVoile");
+    if (!v) { v = document.createElement("div"); v.id = "ficheVoile"; v.setAttribute("role", "dialog"); v.setAttribute("aria-modal", "true"); document.body.appendChild(v);
+      v.addEventListener("click", ev => { if (ev.target === v || ev.target.closest("[data-f=fermer]")) fermerFiche(); else if (ev.target.closest("[data-f=imprimer]")) imprimerFiche(); else if (ev.target.closest("[data-f=csv]")) csvFiche(); }); }
+    v.innerHTML = `<div class="fiche"><p class="doux">Chargement de la fiche de ${esc(e.id)}…</p></div>`;
+    document.documentElement.style.overflow = "hidden";
+    const apps = Object.entries(e.apps || {}).filter(([k]) => SUIVI[k]).sort((a, b) => ms(b[1].maj) - ms(a[1].maj));
+    ficheDonnees = await Promise.all(apps.map(async ([app, a]) => ({ app, a, S: await lireProgression(e, app) })));
+    if (ficheEleve !== e) return;
+    dessinerFiche();
+  }
+  function dessinerFiche() {
+    const e = ficheEleve, v = $("ficheVoile"); if (!e || !v) return;
+    const temps = Object.values(e.apps || {}).reduce((n, a) => n + (a.temps || 0), 0);
+    const blocs = ficheDonnees.map(({ app, a, S }) => {
+      const def = SUIVI[app];
+      let indic = "", det = "";
+      if (S) {
+        try { const l = def.ligne(S); indic = def.cols.map((c, i) => l[i] && l[i].v !== "" ? `<span><i>${esc(c)} :</i> ${l[i].h}</span>` : "").join(""); } catch (x) { indic = `<span class="doux">données illisibles</span>`; }
+        try { det = def.detail(S); } catch (x) { det = ""; }
+      }
+      return `<div class="fiche-app" style="--c:${COULEURS[app] || "#7048e8"}"><h3>${esc(NOMS[app] || app)} <span class="doux" style="font-weight:400">· ${duree(a.temps)} · dernier envoi ${depuis(a.maj)}</span></h3>
+        ${S ? `<div class="indic">${indic}</div>${det}` : `<p class="doux">Pas encore de progression enregistrée.</p>`}</div>`;
+    }).join("");
+    v.innerHTML = `<div class="fiche">
+      <div class="fiche-tete">${avatar(e, { grand: true })}<h2>Fiche bilan · ${esc(e.id)}<small>Classe ${esc(e.classe || "—")} · éditée le ${new Date().toLocaleDateString("fr-FR")} · dernière activité ${depuis(e.vu)}</small></h2>
+        <div class="fiche-actions"><button class="btn plein" type="button" data-f="imprimer">🖨️ Imprimer</button><button class="btn" type="button" data-f="csv">⬇ Tableur (CSV)</button><button class="btn" type="button" data-f="fermer">Fermer</button></div></div>
+      <div class="fiche-chiffres"><div><b>${duree(temps)}</b>de travail au total</div><div><b>${ficheDonnees.length}</b>application${ficheDonnees.length > 1 ? "s" : ""} utilisée${ficheDonnees.length > 1 ? "s" : ""}</div></div>
+      ${blocs || `<p class="doux">${esc(e.id)} n'a encore utilisé aucune application.</p>`}
+      <p class="doux" style="margin-top:16px">Notes calculées sur l'iPad de l'élève : elles servent au suivi. Pour une évaluation notée, garde aussi une trace faite en classe.</p></div>`;
+  }
+  function fermerFiche() { document.body.classList.remove("impr-fiche"); ficheEleve = null; const v = $("ficheVoile"); if (v) v.remove(); document.documentElement.style.overflow = ""; }
+  function imprimerFiche() {
+    document.body.classList.add("impr-fiche");
+    const fin = () => { document.body.classList.remove("impr-fiche"); window.removeEventListener("afterprint", fin); };
+    window.addEventListener("afterprint", fin);
+    window.print();
+  }
+  function csvFiche() {
+    const e = ficheEleve; if (!e) return;
+    const q = v => { const t = String(v ?? ""); return /[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+    const l = [["Élève", "Classe", "Application", "Indicateur", "Valeur"]];
+    const temps = Object.values(e.apps || {}).reduce((n, a) => n + (a.temps || 0), 0);
+    l.push([e.id, e.classe, "Toutes", "Temps de travail total", duree(temps)]);
+    ficheDonnees.forEach(({ app, a, S }) => {
+      const nom = NOMS[app] || app;
+      if (!SUIVI[app].cols.includes("Temps") || !S) l.push([e.id, e.classe, nom, "Temps", duree(a.temps)]);
+      if (!S) return;
+      try { const r = SUIVI[app].ligne(S); SUIVI[app].cols.forEach((c, i) => l.push([e.id, e.classe, nom, c, r[i] ? r[i].v : ""])); } catch (x) {}
+      // Réussite par notion / domaine / chapitre, et notes des tests, lues dans le détail affiché
+      const d = document.createElement("div"); try { d.innerHTML = SUIVI[app].detail(S); } catch (x) {}
+      d.querySelectorAll(".barres").forEach(b => { const c = [...b.children]; for (let i = 0; i + 3 < c.length; i += 4) l.push([e.id, e.classe, nom, "Réussite · " + c[i].textContent, c[i + 2].textContent + " (" + c[i + 3].textContent + ")"]); });
+      d.querySelectorAll("h3").forEach(h => { const t = h.nextElementSibling && h.nextElementSibling.querySelector("table"); if (!t) return;
+        const tete = [...t.querySelectorAll("thead th")].map(x => x.textContent);
+        t.querySelectorAll("tbody tr").forEach(tr => { const td = [...tr.children]; if (td.length < 2) return; l.push([e.id, e.classe, nom, h.textContent + " · " + td[0].textContent, td.slice(1).map((x, i) => (tete[i + 1] ? tete[i + 1] + " " : "") + x.textContent.trim()).join(" · ")]); }); });
+    });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + l.map(r => r.map(q).join(";")).join("\n")], { type: "text/csv;charset=utf-8" }));
+    a.download = `fiche-bilan-${nettoie(e.id)}.csv`; a.click();
+  }
+  $("corpsSuivi").onclick = ev => { const tr = ev.target.closest("tr[data-uid]"); if (tr) ouvrirFiche(tr.dataset.uid); };
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && ficheEleve) fermerFiche(); });
+
   async function chargerActivite(force) {
     const app = $("actApp").value, def = SUIVI[app];
     const l = filtre("filtreClasse3").filter(e => e.actif !== false);

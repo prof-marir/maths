@@ -228,7 +228,7 @@
       ${!config ? `<div class="corps"><div class="vide">La messagerie n'est pas encore ouverte par ton professeur.</div></div>`
         : !signe() ? `<div class="corps">${reglement(true)}</div>`
         : `<div class="wa">${liste()}<div class="conv">${onglet === "prof" ? vueProf() : vueClasse()}</div></div>`}
-      <div class="pied">📜 <a data-a="regl">Voir le règlement</a> · Les messages sont supprimés automatiquement après ${JOURS} jours. En cas de danger : <b>3114</b> · <b>112</b> · harcèlement : <b>3018</b>.</div>
+      <div class="pied">📜 <a data-a="regl">Voir le règlement</a> · <a href="confidentialite.html" target="_blank">🔒 Données</a> · Les messages sont supprimés automatiquement après ${JOURS} jours. En cas de danger : <b>3114</b> · <b>112</b> · harcèlement : <b>3018</b>.</div>
       ${voirRegl ? `<div class="modal" data-a="fermerRegl">${reglement(false)}</div>` : ""}
       ${toastTexte ? `<div class="toast">${esc(toastTexte)}</div>` : ""}
     </div></div>`;
@@ -280,6 +280,7 @@
     return `<div class="regl" ${aSigner ? "data-signe" : ""}><h2>📜 Règlement de la messagerie</h2>
       <p class="sous">${aSigner ? (deja ? "<b>Le règlement a changé.</b> Lis-le jusqu’au bout et signe-le à nouveau pour continuer à utiliser la messagerie." : "Avant d’utiliser la messagerie, lis le règlement jusqu’au bout puis signe-le.") : "Il s’applique à tous les messages. Lis-le jusqu’au bout."}</p>
       <ol>${a.map(r => `<li><b>${esc(r.t)}.</b> ${esc(r.x)}</li>`).join("")}</ol>
+      <p class="sous">🔒 Ce que deviennent tes messages et tes données : <a href="confidentialite.html" target="_blank">Données et confidentialité</a>.</p>
       ${aSigner ? `<div class="signer"><span class="cpt lirefin">⬇ Fais défiler jusqu’en bas pour pouvoir signer.</span>
         <label><input type="checkbox" id="lu" disabled> J’ai lu le règlement de la messagerie et je m’engage à le respecter.</label>
         <button class="go" data-a="signer">✍️ Je signe le règlement (${esc(moi.id)})</button><span class="cpt" id="errSigne"></span></div>`

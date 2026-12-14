@@ -161,6 +161,9 @@ def fiches(s, f, emp):
     return ajoute_fin(ajoute_tete(s, f), FICHES, f)
 
 
+FICHIERS_EN_PLUS = {}  # fichiers annexes produits pendant la reconstruction (nom → contenu)
+
+
 def appli3pm(s, f, emp, mdp):
     def patch(t, nom):
         t = remplace(t, 'return sessionStorage.getItem("maths3pm-prof-ok") === "1";',
@@ -178,7 +181,15 @@ def appli3pm(s, f, emp, mdp):
     if not m:
         sys.exit(f"{f} : espace prof intégré introuvable")
     page = espace_prof_site(patch(base64.b64decode(m.group(2).strip()).decode("utf-8"), f + " (espace prof)"), f + " (espace prof)")
-    s = s[:m.start(2)] + base64.b64encode(page.encode("utf-8")).decode() + s[m.end(2):]
+    # Allègement : l'espace prof (1,7 Mo encodé) devient un fichier à part, chargé seulement quand le prof l'ouvre
+    FICHIERS_EN_PLUS["appli-3pm-prof.html"] = page
+    s = s[:m.start(2)] + s[m.end(2):]
+    s = remplace(s, """    const octets = Uint8Array.from(atob(src.textContent.trim()), c => c.charCodeAt(0));
+    f.srcdoc = new TextDecoder().decode(octets);
+    document.body.appendChild(f);""", """    document.body.appendChild(f);
+    fetch("appli-3pm-prof.html").then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(t => { f.srcdoc = t; })
+      .catch(() => { f.remove(); document.documentElement.style.overflow = ""; toast("Espace prof indisponible : vérifie la connexion internet."); });""", f)
     return ajoute_tete(suivi_auto(patch(s, f), f), f)
 
 
@@ -440,6 +451,44 @@ def ajoute_calc(s, f, app):
     return ajoute_fin(s, js, f)
 
 
+AFF_JS = '<script src="affichage.js"></script>\n'
+SITE_CSS = '<link rel="stylesheet" href="site.css">\n'
+PWA = '''<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maths">
+'''  # application installable sur l'iPad (manifeste, icône)
+VALMONT_AFF = ("<p>Taille du texte : ${o('fs',0,'Normale')} ${o('fs',1,'Grande')} ${o('fs',2,'Très grande')}</p>"
+               "<p>Thème : ${o('theme','auto','Automatique')} ${o('theme','light','Clair')} ${o('theme','dark','Sombre')}</p>")
+
+
+def ajoute_site(s, f, app):  # réglages d'affichage communs (affichage.js) et retouches visuelles du site (site.css)
+    tag = '<script src="prof.js"></script>\n'
+    if tag not in s:
+        sys.exit(f"{f} : prof.js absent")
+    s = s.replace(tag, tag + AFF_JS, 1)
+    i = s.find("</head>")
+    s = s[:i] + SITE_CSS + PWA + ('' if 'name="theme-color"' in s[:i] else '<meta name="theme-color" content="#7048e8">\n') + s[i:]
+    if app == "appli-3pm":  # même clé que le reste du site : un seul réglage pour tout l'appareil
+        s = remplace(s, 'const CLE = "maths3pm-affichage";', 'const CLE = "site-affichage";', f)
+    if app.endswith("-challenge"):  # bandeau sur une ligne : Mémo, Tableau de bord, Mode prof réduits à leur icône
+        i = s.find('<header class="top">'); j = s.find("</header>", i)
+        if i < 0 or j < 0:
+            sys.exit(f"{f} : bandeau introuvable")
+        tete, n = re.subn(r'<button class="hbtn"([^>]*)>(\S+) ([^<]+)</button>',
+                          lambda m: f'<button class="hbtn"{m.group(1)} title="{m.group(3).capitalize()}" aria-label="{m.group(3).capitalize()}">{m.group(2)}</button>', s[i:j])
+        if n != 3:
+            sys.exit(f"{f} : boutons du bandeau ({n})")
+        s = s[:i] + tete + s[j:]
+    if app.startswith("talents-valmont"):  # taille et thème : panneau commun « Aa »
+        s = remplace(s, VALMONT_AFF, "<p><button class=\"btn sm\" onclick=\"Affichage.ouvrir()\">Aa · Taille du texte, thème, contraste, police</button></p>", f)
+        s = remplace(s, "function uiApply(){const r=document.documentElement;r.style.fontSize=[100,112,125][S.pref.fs||0]+'%';"
+                        "if(S.pref.theme==='auto')r.removeAttribute('data-theme');else r.setAttribute('data-theme',S.pref.theme);",
+                     "function uiApply(){const r=document.documentElement;if(window.Affichage)Affichage.appliquer();", f)
+    return s
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", required=True)
@@ -479,8 +528,12 @@ def main():
             s = ajoute_calc(s, nom, nom[:-5])
         if a.comptes:
             s = ajoute_comptes(s, nom, nom[:-5])
+        s = ajoute_site(s, nom, nom[:-5])
         open(os.path.join(a.out, nom), "w", encoding="utf-8").write(s)
         print("ok", nom)
+    for nom, s in FICHIERS_EN_PLUS.items():
+        open(os.path.join(a.out, nom), "w", encoding="utf-8").write(s)
+        print("ok (annexe)", nom)
 
 
 if __name__ == "__main__":

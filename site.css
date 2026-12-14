@@ -1,0 +1,29 @@
+/* Retouches visuelles communes du site (chargées par toutes les pages, après leurs propres styles).
+   Chaque bloc vise une page grâce à html[data-page="…"] (posé par affichage.js).
+   Les couleurs sombres sont dans des blocs @media (prefers-color-scheme: dark) : le réglage « Thème »
+   du panneau Aa les force (Sombre), les coupe (Clair) ou suit l'iPad (Auto). */
+
+/* ---------- Boutons du bandeau commun : zone tactile de 44 px sans changer leur dessin ---------- */
+#site-barre > a, #site-barre > button, #site-barre .cpt-puce button { position: relative; }
+#site-barre > a::after, #site-barre > button::after, #site-barre .cpt-puce button::after {
+  content: ""; position: absolute; left: -3px; right: -3px; top: -8px; bottom: -8px;
+}
+#site-barre .cpt-puce, #site-barre .cpt-puce * { white-space: nowrap; }
+
+/* ---------- Pythagore, Thalès, Proportionnalité, Automatismes du brevet : boutons tactiles ---------- */
+html:is([data-page="pythagore"], [data-page="thales"], [data-page="proportionnalite"], [data-page="automatismes-brevet"]) .nav-arrow {
+  min-width: 44px; min-height: 44px;
+}
+html:is([data-page="pythagore"], [data-page="thales"], [data-page="proportionnalite"], [data-page="automatismes-brevet"]) .btn-hint-link {
+  min-height: 44px; padding-top: 8px; padding-bottom: 8px; padding-left: 8px; padding-right: 8px;
+}
+html:is([data-page="pythagore"], [data-page="thales"], [data-page="proportionnalite"], [data-page="automatismes-brevet"]) .key {
+  min-width: 44px; min-height: 44px;
+}
+
+/* ---------- Challenges : bandeau sur une seule ligne (Mémo, Tableau de bord, Mode prof en icônes) ---------- */
+html:is([data-page="automatismes-challenge"], [data-page="pourcentages-challenge"]) header.top .hbtn {
+  min-width: 44px; min-height: 40px; font-size: 1.15rem; padding-left: 8px; padding-right: 8px; justify-content: center;
+}
+html:is([data-page="automatismes-challenge"], [data-page="pourcentages-challenge"]) header.top { flex-wrap: nowrap; }
+html:is([data-page="automatismes-challenge"], [data-page="pourcentages-challenge"]) header.top .brand span { white-space: nowrap; }
