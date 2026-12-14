@@ -115,6 +115,14 @@
   .btn { transition: transform .1s, box-shadow .15s; }
   .btn:hover:not([disabled]) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(29,27,51,.12); }
   .btn.violet { background: linear-gradient(135deg, #7048e8, #5b3fd6); }
+  /* Plus de noir : boutons contour violet, boutons pleins en dégradé violet-bleu */
+  .btn { border-color: #b8a9f5; color: #5b3fd6; }
+  .btn:hover:not([disabled]) { background: #f3f0ff; }
+  .btn.plein, .btn.plein:hover:not([disabled]) { background: linear-gradient(135deg, #7048e8, #3b82f6); border-color: transparent; color: #fff; }
+  .btn.violet:hover:not([disabled]) { background: linear-gradient(135deg, #7c5cf0, #6346e0); }
+  header .btn:hover:not([disabled]) { background: #f3f0ff; }
+  .mp-etat .btn.choisi { background: linear-gradient(135deg, #2f9e44, #20c997) !important; border-color: transparent !important; color: #fff !important; }
+  pre.regles { background: #2b2350; }
   .barres .jauge { height: 12px; }
   .barres .jauge i { background-image: linear-gradient(90deg, rgba(255,255,255,.25), transparent) !important; }
   select, input { transition: border-color .15s; }
