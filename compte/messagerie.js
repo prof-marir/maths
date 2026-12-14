@@ -21,7 +21,7 @@
   .msg-btn{display:inline-flex;align-items:center;gap:5px;font:600 .8rem 'Poppins',system-ui,-apple-system,sans-serif;line-height:1.2;
     background:#fff;color:#c2410c;border:2px solid #f97316;border-radius:99px;padding:5px 11px;white-space:nowrap;cursor:pointer;text-decoration:none;position:relative}
   .msg-btn:hover{background:#f97316;color:#fff}
-  .msg-btn .msg-pastille{min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:#e03131;color:#fff;font-size:.72rem;display:inline-grid;place-items:center}
+  .msg-btn .msg-pastille{min-width:16px;height:16px;padding:0 4px;border-radius:99px;background:#e03131;color:#fff;font-size:.68rem;line-height:1;display:inline-grid;place-items:center;margin:-2px 0}
   .msg-btn .msg-pastille[hidden]{display:none}
   header.top:has(.hbtn) .msg-btn .msg-txt{display:none}
   #msg-flottant{position:fixed;top:16px;left:16px;z-index:2147481000}

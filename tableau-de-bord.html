@@ -76,9 +76,11 @@
   header { background: linear-gradient(120deg, #5b3fd6 0%, #7048e8 45%, #3b82f6 100%); color: #fff; border: 0; padding: 20px 28px; box-shadow: 0 6px 24px rgba(91,63,214,.25); }
   header h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: .01em; }
   header h1 small { display: block; font-size: .85rem; font-weight: 400; opacity: .85; margin-top: 2px; }
-  header a { color: #fff; opacity: .9; text-decoration: none; background: rgba(255,255,255,.16); padding: 8px 14px; border-radius: 99px; font-weight: 600; }
+  /* Boutons du bandeau : même forme et même hauteur que le bouton « 🏠 Accueil » des applications */
+  header a, header .btn { display: inline-flex; align-items: center; gap: 5px; font: 600 .8rem/1.2 'Poppins', system-ui, sans-serif; padding: 5px 11px; border: 2px solid transparent; border-radius: 99px; white-space: nowrap; box-sizing: border-box; }
+  header a { color: #fff; opacity: .9; text-decoration: none; background: rgba(255,255,255,.16); }
   header a:hover { background: rgba(255,255,255,.28); opacity: 1; }
-  header .btn { background: #fff; border-color: #fff; color: #5b3fd6; }
+  header .btn { background: #fff; border-color: #fff; color: #5b3fd6; transform: none !important; }
   main { padding-top: 26px; }
   .onglets { background: #fff; padding: 8px; border-radius: 99px; box-shadow: 0 4px 18px rgba(29,27,51,.07); display: inline-flex; gap: 4px; }
   .onglets button { --c: #7048e8; --l: #ece6ff; display: inline-flex; align-items: center; gap: 6px; color: #4a4e69; padding: 10px 18px; transition: background .15s, color .15s; }

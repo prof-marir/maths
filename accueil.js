@@ -23,7 +23,8 @@
   #site-barre a.site-lien:hover{filter:brightness(1.1)}
   #site-barre a.site-suivi{background:#fff;border-color:#7048e8;color:#7048e8;box-shadow:none}
   #site-barre a.site-suivi:hover{background:#7048e8;color:#fff;filter:none}
-  #site-barre .cpt-puce{position:static!important;box-shadow:none!important;padding:3px 3px 3px 10px!important;font-size:.8rem!important}
+  #site-barre .cpt-puce{position:static!important;box-shadow:none!important;padding:3px 3px 3px 10px!important;font-size:.8rem!important;line-height:1.2!important}
+  #site-barre .cpt-puce button{padding:2px 9px!important;line-height:1.2!important;font-size:.8rem!important}
   @media print{#site-barre{display:none!important}}`;
   let barre = null;
   function placer() {

@@ -8,7 +8,7 @@
 <script src="compte/firebase.js?v=bb7511c6"></script>
 <script src="compte/compte.js?v=fa129a11" data-app="accueil"></script>
 <script src="compte/moderation.js?v=96589dbb"></script>
-<script src="compte/messagerie.js?v=819e1c82"></script>
+<script src="compte/messagerie.js?v=95e62d12"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -45,13 +45,14 @@
   .entete h1 { flex: 1; margin: 0; text-align: left; font-size: 1.45rem; font-weight: 800; letter-spacing: .01em; }
   .entete h1 small { display: block; font-size: .85rem; font-weight: 400; opacity: .85; margin-top: 2px; }
   #site-barre { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
-  .entete .msg-btn { order: 1; background: rgba(255,255,255,.16); color: #fff; border: 0; font-size: .9rem; padding: 8px 14px; }
+  /* Boutons du bandeau : même forme et même hauteur que le bouton « 🏠 Accueil » des applications */
+  .entete .msg-btn, .btn-prof { display: inline-flex; align-items: center; gap: 5px; font: 600 .8rem/1.2 'Poppins', system-ui, sans-serif; padding: 5px 11px; border: 2px solid transparent; border-radius: 99px; white-space: nowrap; box-sizing: border-box; }
+  .entete .msg-btn { order: 1; background: rgba(255,255,255,.16); color: #fff; }
   .entete .msg-btn:hover { background: rgba(255,255,255,.28); color: #fff; }
-  .entete .cpt-puce { order: 2; position: static !important; box-shadow: none !important; border: 0 !important; background: rgba(255,255,255,.16) !important;
-                      color: #fff !important; font-size: .9rem !important; padding: 4px 4px 4px 14px !important; }
-  .entete .cpt-puce button { background: #fff !important; color: #5b3fd6 !important; padding: 6px 14px !important; font-weight: 600; }
-  .btn-prof { order: 3; font: 600 .95rem 'Poppins', system-ui, sans-serif; border: 2px solid #fff;
-              background: #fff; color: #5b3fd6; border-radius: 12px; padding: 9px 18px; cursor: pointer; }
+  .entete .cpt-puce { order: 2; position: static !important; box-shadow: none !important; border: 2px solid transparent !important; background: rgba(255,255,255,.16) !important;
+                      color: #fff !important; font: 600 .8rem/1.2 'Poppins', system-ui, sans-serif !important; padding: 3px 3px 3px 10px !important; }
+  .entete .cpt-puce button { background: #fff !important; color: #5b3fd6 !important; padding: 2px 9px !important; font: 600 .8rem/1.2 'Poppins', system-ui, sans-serif !important; border: 0 !important; border-radius: 99px !important; }
+  .btn-prof { order: 3; background: #fff; border-color: #fff; color: #5b3fd6; cursor: pointer; }
   .btn-prof:hover { background: #f3f0ff; }
   .btn-prof.actif { background: linear-gradient(120deg, #f76707, #d6336c); border-color: transparent; color: #fff; }
   .btn-prof.actif:hover { filter: brightness(1.08); }
