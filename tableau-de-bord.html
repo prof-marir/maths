@@ -67,6 +67,56 @@
   .compteur { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px; background: #e03131; color: #fff; font-size: .75rem; margin-left: 4px; }
   .alerte-modo { background: #fff4e6; border: 2px solid #f97316; color: #7c2d12; border-radius: 14px; padding: 12px 16px; margin-bottom: 16px; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
   .imprimer { display: none; }
+
+  /* ---------- Habillage graphique ---------- */
+  html { background: #fdf8f0; }
+  body { min-height: 100vh; background: linear-gradient(180deg, #f4f1ff 0, #fdf8f0 420px) no-repeat, #fdf8f0; }
+  .etat { display:inline-block; padding:3px 10px; border-radius:99px; font-size:.82em; font-weight:600; }
+  .etat.on { background:#d3f9d8; color:#2b8a3e; } .etat.off { background:#f1f3f5; color:#868e96; }
+  header { background: linear-gradient(120deg, #5b3fd6 0%, #7048e8 45%, #3b82f6 100%); color: #fff; border: 0; padding: 20px 28px; box-shadow: 0 6px 24px rgba(91,63,214,.25); }
+  header h1 { font-size: 1.45rem; font-weight: 800; letter-spacing: .01em; }
+  header h1 small { display: block; font-size: .85rem; font-weight: 400; opacity: .85; margin-top: 2px; }
+  header a { color: #fff; opacity: .9; text-decoration: none; background: rgba(255,255,255,.16); padding: 8px 14px; border-radius: 99px; font-weight: 600; }
+  header a:hover { background: rgba(255,255,255,.28); opacity: 1; }
+  header .btn { background: #fff; border-color: #fff; color: #5b3fd6; }
+  main { padding-top: 26px; }
+  .onglets { background: #fff; padding: 8px; border-radius: 99px; box-shadow: 0 4px 18px rgba(29,27,51,.07); display: inline-flex; gap: 4px; }
+  .onglets button { --c: #7048e8; --l: #ece6ff; display: inline-flex; align-items: center; gap: 6px; color: #4a4e69; padding: 10px 18px; transition: background .15s, color .15s; }
+  .onglets button:hover { background: var(--l); color: var(--c); }
+  .onglets button.actif { background: var(--c); color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 40%, transparent); }
+  .onglets [data-onglet=suivi] { --c: #2f9e44; --l: #e6f7ea; }
+  .onglets [data-onglet=activite] { --c: #1c7ed6; --l: #e3f0ff; }
+  .onglets [data-onglet=comptes] { --c: #f08c00; --l: #fff1db; }
+  .onglets [data-onglet=creer] { --c: #7048e8; --l: #ece6ff; }
+  .onglets [data-onglet=messagerie] { --c: #e8590c; --l: #ffece0; }
+  .carte { border: 0; box-shadow: 0 6px 24px rgba(29,27,51,.07); position: relative; overflow: hidden; }
+  .carte::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, #7048e8, #3b82f6, #20c997); }
+  .connexion::before { background: linear-gradient(90deg, #7048e8, #e64980); }
+  .chiffres { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .chiffre { --c: #7048e8; position: relative; border: 0; color: #fff; border-radius: 18px; padding: 18px 20px 16px; overflow: hidden;
+    background: linear-gradient(135deg, var(--c) 0%, color-mix(in srgb, var(--c) 72%, #fff) 100%); box-shadow: 0 8px 22px color-mix(in srgb, var(--c) 30%, transparent); }
+  .chiffre b { font-size: 2.1rem; line-height: 1.1; }
+  .chiffre span { color: rgba(255,255,255,.9); font-size: .9rem; }
+  .chiffre .ico { position: absolute; right: 14px; top: 10px; font-size: 2.3rem; opacity: .35; color: #fff; }
+  .chiffre.vert { --c: #2f9e44; } .chiffre.bleu { --c: #1c7ed6; } .chiffre.violet { --c: #7048e8; } .chiffre.orange { --c: #f08c00; }
+  table { box-shadow: 0 6px 24px rgba(29,27,51,.07); border-radius: 16px; }
+  th { background: linear-gradient(90deg, #f3efff, #eaf3ff); color: #5b3fd6; }
+  tbody tr:nth-child(even) td { background: #fbfaff; }
+  tbody tr:hover td { background: #f3f0ff; }
+  .av { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #fff; font-weight: 800; font-size: .72rem; margin-right: 8px; vertical-align: middle; position: relative; }
+  .av .pastille { position: absolute; right: -3px; bottom: -2px; margin: 0; border: 2px solid #fff; width: 12px; height: 12px; }
+  .lieu { display: inline-block; background: #e6f7ea; color: #2b8a3e; font-weight: 600; border-radius: 99px; padding: 2px 10px; font-size: .82rem; }
+  .app-chip { --c: #7048e8; display: inline-flex; gap: 6px; align-items: center; margin: 2px 4px 2px 0; padding: 3px 10px 3px 8px; border-radius: 99px; font-size: .8rem;
+    background: color-mix(in srgb, var(--c) 12%, #fff); color: color-mix(in srgb, var(--c) 80%, #000); border: 1px solid color-mix(in srgb, var(--c) 30%, #fff); }
+  .app-chip::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--c); }
+  .app-chip b { font-weight: 700; }
+  .btn { transition: transform .1s, box-shadow .15s; }
+  .btn:hover:not([disabled]) { transform: translateY(-1px); box-shadow: 0 4px 12px rgba(29,27,51,.12); }
+  .btn.violet { background: linear-gradient(135deg, #7048e8, #5b3fd6); }
+  .barres .jauge { height: 12px; }
+  .barres .jauge i { background-image: linear-gradient(90deg, rgba(255,255,255,.25), transparent) !important; }
+  select, input { transition: border-color .15s; }
+  @media (max-width: 760px) { .onglets { border-radius: 18px; display: flex; } }
   @media print {
     header, .onglets, .ecran, .cpt-puce { display: none !important; }
     body { background: #fff; }
@@ -79,7 +129,7 @@
 </head>
 <body>
 <header class="ecran">
-  <h1>👩‍🏫 Tableau de bord prof</h1>
+  <h1>👩‍🏫 Tableau de bord prof<small id="bonjour">Suivi, comptes et messagerie de tes élèves</small></h1>
   <a href="index.html">← Retour au site</a>
   <button class="btn cache" id="btnDeco" type="button">Se déconnecter</button>
 </header>
@@ -106,10 +156,10 @@
   <!-- Espace prof -->
   <div class="cache ecran" id="vueProf">
     <nav class="onglets">
-      <button type="button" class="actif" data-onglet="suivi">Suivi des élèves</button>
-      <button type="button" data-onglet="activite">Suivi par activité</button>
-      <button type="button" data-onglet="comptes">Comptes et mots de passe</button>
-      <button type="button" data-onglet="creer">Créer des comptes</button>
+      <button type="button" class="actif" data-onglet="suivi">📊 Suivi des élèves</button>
+      <button type="button" data-onglet="activite">📈 Suivi par activité</button>
+      <button type="button" data-onglet="comptes">🔑 Comptes et mots de passe</button>
+      <button type="button" data-onglet="creer">➕ Créer des comptes</button>
       <button type="button" data-onglet="messagerie">💬 Messagerie <span class="compteur cache" id="msgCompteur"></span></button>
     </nav>
 
@@ -252,19 +302,24 @@
   }
   const filtre = id => eleves.filter(e => !$(id).value || (e.classe || "Sans classe") === $(id).value);
 
+  const COULEURS = { "appli-3pm": "#7048e8", "cap-brevet": "#1c7ed6", "talents-valmont-1": "#0ca678", "talents-valmont-2": "#099268", "automatismes-challenge": "#f08c00",
+    "pourcentages-challenge": "#e64980", "automatismes-brevet": "#2f9e44", "proportionnalite": "#e8590c", "pythagore": "#4263eb", "thales": "#1098ad", "accueil": "#868e96" };
+  const TEINTES = ["#4263eb", "#2f9e44", "#c2255c", "#e8590c", "#0c8599", "#7048e8", "#5c940d", "#d6336c", "#1971c2", "#9c36b5"];
+  const avatar = e => { const id = String(e.id || "?"), c = TEINTES[[...id].reduce((n, x) => (n * 31 + x.charCodeAt(0)) >>> 0, 7) % TEINTES.length];
+    return `<span class="av" style="background:${c}">${esc(id.replace(/[^a-z0-9]/gi, "").slice(0, 2).toUpperCase())}<span class="pastille ${enLigne(e) ? "on" : ""}"></span></span>`; };
   function afficherSuivi() {
     const l = filtre("filtreClasse").filter(e => e.actif !== false);
     const jour = l.filter(e => Date.now() - ms(e.vu) < 86400e3).length;
     const total = l.reduce((n, e) => n + Object.values(e.apps || {}).reduce((m, a) => m + (a.temps || 0), 0), 0);
-    $("chiffres").innerHTML = `<div class="chiffre"><b>${l.filter(enLigne).length}</b><span>en ligne maintenant</span></div>
-      <div class="chiffre"><b>${jour}</b><span>actifs ces 24 h</span></div>
-      <div class="chiffre"><b>${l.length}</b><span>élèves</span></div>
-      <div class="chiffre"><b>${duree(total)}</b><span>de travail au total</span></div>`;
+    $("chiffres").innerHTML = `<div class="chiffre vert"><span class="ico">🟢</span><b>${l.filter(enLigne).length}</b><span>en ligne maintenant</span></div>
+      <div class="chiffre bleu"><span class="ico">📅</span><b>${jour}</b><span>actifs ces 24 h</span></div>
+      <div class="chiffre violet"><span class="ico">🎓</span><b>${l.length}</b><span>élèves</span></div>
+      <div class="chiffre orange"><span class="ico">⏱️</span><b>${duree(total)}</b><span>de travail au total</span></div>`;
     $("corpsSuivi").innerHTML = l.map(e => {
       const apps = Object.entries(e.apps || {}).sort((a, b) => ms(b[1].maj) - ms(a[1].maj));
-      return `<tr><td><span class="pastille ${enLigne(e) ? "on" : ""}"></span><b>${esc(e.id)}</b></td><td>${esc(e.classe)}</td>
-        <td>${depuis(e.vu)}</td><td>${enLigne(e) ? esc(NOMS[e.app] || e.app) + (e.page ? `<div class="doux">${esc(e.page)}</div>` : "") : `<span class="doux">—</span>`}</td>
-        <td class="progr">${apps.length ? apps.map(([k, a]) => `<div><b>${esc(NOMS[k] || k)}</b> · ${duree(a.temps)}${a.resume ? ` · ${esc(a.resume)}` : ""}</div>`).join("") : `<span class="doux">pas encore d'activité</span>`}</td></tr>`;
+      return `<tr><td>${avatar(e)}<b>${esc(e.id)}</b></td><td>${esc(e.classe)}</td>
+        <td>${depuis(e.vu)}</td><td>${enLigne(e) ? `<span class="lieu">${esc(NOMS[e.app] || e.app)}</span>` + (e.page ? `<div class="doux" style="font-size:.8rem;margin-top:3px">${esc(e.page)}</div>` : "") : `<span class="doux">—</span>`}</td>
+        <td class="progr">${apps.length ? apps.map(([k, a]) => `<span class="app-chip" style="--c:${COULEURS[k] || "#7048e8"}"><b>${esc(NOMS[k] || k)}</b> ${duree(a.temps)}${a.resume ? ` · ${esc(a.resume)}` : ""}</span>`).join("") : `<span class="doux">pas encore d'activité</span>`}</td></tr>`;
     }).join("") || `<tr><td colspan="5" class="doux">Aucun élève. Crée des comptes dans l'onglet « Créer des comptes ».</td></tr>`;
   }
   $("filtreClasse").onchange = afficherSuivi;
@@ -520,7 +575,7 @@
   function afficherComptes() {
     const l = filtre("filtreClasse2");
     $("corpsComptes").innerHTML = l.map(e => `<tr><td><b>${esc(e.id)}</b></td><td><span class="mdp">${esc(secrets[e.uid] || "?")}</span></td><td>${esc(e.classe)}</td>
-      <td>${e.actif === false ? `<span class="doux">désactivé</span>` : `<span class="ok">actif</span>`}</td>
+      <td>${e.actif === false ? `<span class="etat off">⏸ désactivé</span>` : `<span class="etat on">● actif</span>`}</td>
       <td><button class="btn" type="button" data-bascule="${e.uid}">${e.actif === false ? "Réactiver" : "Désactiver"}</button></td></tr>`).join("")
       || `<tr><td colspan="5" class="doux">Aucun compte pour l'instant.</td></tr>`;
     $("zoneImpression").innerHTML = l.filter(e => e.actif !== false).map(e => `<div class="ticket">Maths : Cours et activités<br>prof-marir.github.io/maths<br><br>Identifiant : <b>${esc(e.id)}</b><br>Mot de passe : <b>${esc(secrets[e.uid] || "")}</b></div>`).join("");
