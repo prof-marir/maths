@@ -17,11 +17,12 @@
   #nav #site-barre{margin-left:14px;flex-wrap:nowrap}
   #site-barre .cpt-puce{white-space:nowrap}
   #site-barre.site-seul{display:flex;justify-content:flex-end;margin:6px 10px}
-  #site-barre a.site-lien{display:inline-flex;align-items:center;gap:5px;text-decoration:none;background:#fff;color:#1d1b33;
-    border:2px solid #1d1b33;border-radius:99px;padding:5px 11px;white-space:nowrap}
-  #site-barre a.site-lien:hover{background:#1d1b33;color:#fff}
-  #site-barre a.site-suivi{border-color:#7048e8;color:#7048e8}
-  #site-barre a.site-suivi:hover{background:#7048e8;color:#fff}
+  #site-barre a.site-lien{display:inline-flex;align-items:center;gap:5px;text-decoration:none;color:#fff;
+    background:linear-gradient(120deg,#7048e8,#3b82f6);border:2px solid transparent;border-radius:99px;padding:5px 11px;white-space:nowrap;
+    box-shadow:0 2px 8px rgba(91,63,214,.25)}
+  #site-barre a.site-lien:hover{filter:brightness(1.1)}
+  #site-barre a.site-suivi{background:#fff;border-color:#7048e8;color:#7048e8;box-shadow:none}
+  #site-barre a.site-suivi:hover{background:#7048e8;color:#fff;filter:none}
   #site-barre .cpt-puce{position:static!important;box-shadow:none!important;padding:3px 3px 3px 10px!important;font-size:.8rem!important}
   @media print{#site-barre{display:none!important}}`;
   let barre = null;

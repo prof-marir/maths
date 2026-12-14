@@ -75,7 +75,7 @@
   const nonLuClasse = () => etatForum() !== "ferme" && ms(forum.dernier) > +(LS("msg-lu-classe-" + uid) || 0);
   function maj() {
     majPastille((nonLuProf() ? 1 : 0) + (nonLuClasse() ? 1 : 0), config && !signe());
-    if (ouvert) dessiner();
+    if (ouvert) { if (signe() && (!arretFil.length || abonneForum !== (etatForum() !== "ferme"))) abonner(); dessiner(); }
   }
 
   /* ---------- Fenêtre de la messagerie (Shadow DOM : à l'abri des styles des applications) ---------- */
@@ -83,59 +83,89 @@
   :host{all:initial}
   *{box-sizing:border-box}
   .voile{position:fixed;inset:0;z-index:2147482500;background:rgba(15,23,42,.45);display:flex;align-items:center;justify-content:center;padding:14px;
-    font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;color:#1e293b;font-size:15px}
-  .fen{background:#eef2f7;border-radius:20px;width:100%;max-width:1100px;height:min(92vh,900px);height:min(92dvh,900px);display:flex;flex-direction:column;padding:16px 20px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-  .tete{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-  .tete h1{margin:0;font-size:1.7rem;font-weight:800;color:#0f2a44;flex:1}
-  .x{border:0;background:#fff;border-radius:12px;width:40px;height:40px;font-size:1.2rem;cursor:pointer;color:#334155}
-  .onglets{display:flex;gap:6px}
-  .onglets button{font:600 .98rem inherit;font-family:inherit;border:1px solid #d5dde8;border-bottom:0;border-radius:12px 12px 0 0;padding:10px 16px;cursor:pointer;background:#dbe7f5;color:#0f2a44;position:relative}
-  .onglets button.actif{background:#fff}
-  .onglets .pt{display:inline-block;width:9px;height:9px;border-radius:50%;background:#e03131;margin-left:6px;vertical-align:middle}
-  .corps{flex:1;min-height:0;background:#fff;border-radius:0 14px 14px 14px;padding:12px 14px;display:flex;flex-direction:column;gap:10px}
-  .intro{color:#475569;font-size:.92rem;line-height:1.4}
-  .fil{flex:1;min-height:0;overflow-y:auto;background:#f1f5fb;border:1px solid #d5dde8;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:12px}
-  .vide{margin:auto;color:#64748b;text-align:center}
-  .ligne{display:flex;gap:10px;align-items:flex-end;max-width:85%}
-  .ligne.moi{align-self:flex-end;flex-direction:row-reverse}
-  .av{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.8rem;color:#fff;border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1}
-  .bulle{background:#fff;border:1px solid #d5dde8;border-radius:14px;padding:7px 12px;min-width:0}
-  .moi .bulle{background:#fff4e0;border-color:#f6d9a8}
-  .prof .bulle{background:#0f2a44;color:#fff;border-color:#0f2a44}
-  .bot .bulle{background:#e8f0fb;border:1px dashed #a9bfdc}
-  .att .bulle{background:#f8fafc;border:1px dashed #94a3b8;color:#64748b}
-  .meta{font-size:.75rem;color:#64748b;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:2px}
-  .prof .meta{color:#cbd5e1}
-  .meta b{color:#334155;font-weight:700}.prof .meta b{color:#fff}
-  .badge{background:#fcc419;color:#0f2a44;border-radius:6px;padding:0 6px;font-weight:700;font-size:.7rem}
-  .txt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.4}
-  .att .txt{font-style:italic}
-  .modo{font-weight:700;color:#b45309;font-style:normal;display:block;margin-bottom:2px}
-  .flag{border:0;background:none;cursor:pointer;color:#64748b;font-size:.8rem;padding:0 2px}
+    font-family:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;color:#111b21;font-size:15px}
+  .fen{position:relative;background:#fff;border-radius:20px;width:100%;max-width:1100px;height:min(92vh,900px);height:min(92dvh,900px);display:flex;flex-direction:column;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .tete{display:flex;align-items:center;gap:12px;padding:12px 18px;background:linear-gradient(120deg,#008069,#00a884 60%,#25d366);color:#fff}
+  .tete h1{margin:0;font-size:1.35rem;font-weight:800;flex:1}
+  .x{border:0;background:rgba(255,255,255,.2);border-radius:50%;width:38px;height:38px;font-size:1.1rem;cursor:pointer;color:#fff}
+  .x:hover{background:rgba(255,255,255,.35)}
+  .corps{flex:1;min-height:0;padding:14px 18px;display:flex;flex-direction:column;gap:10px;background:#f0f2f5}
+  /* Colonnes façon WhatsApp : conversations à gauche, fil à droite */
+  .wa{flex:1;min-height:0;display:grid;grid-template-columns:300px 1fr}
+  .liste{border-right:1px solid #e9edef;overflow-y:auto;background:#fff}
+  .conv-el{display:flex;gap:12px;align-items:center;padding:12px 14px;cursor:pointer;border-bottom:1px solid #f0f2f5;border-left:4px solid transparent}
+  .conv-el:hover{background:#f5f6f6}
+  .conv-el.actif{background:#f0f2f5;border-left-color:#00a884}
+  .conv-el .t2{flex:1;min-width:0}
+  .conv-el .l1,.conv-el .l2{display:flex;align-items:center;gap:8px}
+  .conv-el .nom{flex:1;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .conv-el .qd{font-size:.72rem;color:#667781}
+  .conv-el.nl .qd{color:#25d366;font-weight:700}
+  .conv-el .ap{flex:1;font-size:.84rem;color:#667781;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .conv-el.nl .ap{color:#111b21;font-weight:600}
+  .bdg{background:#25d366;color:#fff;font-size:.72rem;font-weight:800;min-width:20px;height:20px;border-radius:10px;display:inline-grid;place-items:center;padding:0 6px}
+  .av{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:.9rem;color:#fff}
+  .av.p{width:28px;height:28px;font-size:.62rem}
+  .av.prof{background:linear-gradient(135deg,#7048e8,#3b82f6)}
+  .av.groupe{background:linear-gradient(135deg,#00a884,#25d366);font-size:1.3rem}
+  .conv{display:flex;flex-direction:column;min-width:0;min-height:0}
+  .ctete{display:flex;align-items:center;gap:12px;padding:9px 16px;background:#f0f2f5;border-bottom:1px solid #e9edef}
+  .ctete .t2{flex:1;min-width:0}
+  .ctete b{display:block;font-size:1rem}
+  .ctete span{font-size:.8rem;color:#667781}
+  .fil{flex:1;min-height:0;overflow-y:auto;padding:12px 6%;display:flex;flex-direction:column;gap:3px;
+    background-color:#efeae2;background-image:radial-gradient(rgba(120,100,70,.07) 1.2px,transparent 1.3px),radial-gradient(rgba(120,100,70,.05) 1.2px,transparent 1.3px);background-size:22px 22px;background-position:0 0,11px 11px}
+  .vide,.info{margin:auto;background:#fff9c4;color:#54656f;font-size:.88rem;padding:8px 16px;border-radius:10px;text-align:center;box-shadow:0 1px .5px rgba(11,20,26,.13);max-width:85%;line-height:1.45}
+  .info{margin:8px auto}
+  .jour{align-self:center;background:#fff;color:#54656f;font-size:.75rem;font-weight:600;padding:4px 12px;border-radius:8px;box-shadow:0 1px .5px rgba(11,20,26,.13);margin:10px 0 4px;text-transform:capitalize}
+  .ligne{display:flex;gap:6px;align-items:flex-end;max-width:80%}
+  .ligne:not(.suite){margin-top:8px}
+  .ligne.moi{align-self:flex-end}
+  .ligne.suite .av{visibility:hidden}
+  .bulle{position:relative;background:#fff;border-radius:10px;padding:6px 9px 4px;min-width:80px;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+  .moi .bulle{background:#d9fdd3}
+  .ligne:not(.moi):not(.suite) .bulle{border-top-left-radius:0}
+  .ligne.moi:not(.suite) .bulle{border-top-right-radius:0}
+  .ligne:not(.moi):not(.suite) .bulle::before{content:"";position:absolute;left:-7px;top:0;border-style:solid;border-color:#fff #fff transparent transparent;border-width:0 8px 10px 0}
+  .ligne.moi:not(.suite) .bulle::before{content:"";position:absolute;right:-7px;top:0;border-style:solid;border-color:#d9fdd3 transparent transparent #d9fdd3;border-width:0 0 10px 8px}
+  .bot .bulle{background:#fff9c4}.bot .bulle::before{border-color:#fff9c4 #fff9c4 transparent transparent!important}
+  .att .bulle{background:#fff4e6;outline:2px dashed #f59f00}.att.moi .bulle::before{display:none}
+  .meta{font-size:.78rem;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:1px}
+  .badge{background:linear-gradient(135deg,#7048e8,#3b82f6);color:#fff;border-radius:6px;padding:0 6px;font-weight:700;font-size:.68rem}
+  .txt{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.38}
+  .h{float:right;font-size:.68rem;color:#667781;margin:6px 0 -2px 12px;white-space:nowrap}
+  .h .vu{color:#53bdeb}
+  .modo{font-weight:700;color:#b45309;font-style:normal;display:block;margin-bottom:2px;font-size:.85rem}
+  .flag{border:0;background:none;cursor:pointer;color:#8696a0;font-size:.8rem;padding:0 2px}
   .flag:hover{color:#e03131}
-  .supp{align-self:center;border:1px dashed #cbd5e1;border-radius:8px;background:#f8fafc;color:#64748b;font-size:.82rem;padding:4px 12px}
-  .bandeau{border-radius:12px;padding:10px 14px;font-size:.92rem;line-height:1.45}
-  .bandeau.info{background:#e7f5ff;color:#1864ab}.bandeau.att{background:#fff4e6;color:#a64600}.bandeau.stop{background:#ffe3e3;color:#a61e1e}
-  textarea{width:100%;resize:vertical;min-height:62px;max-height:180px;font:inherit;font-size:16px;padding:10px 12px;border:2px solid #cbd5e1;border-radius:12px;background:#fff;color:#1e293b}
-  textarea:focus{outline:none;border-color:#f97316}
-  .envoi{display:flex;align-items:center;justify-content:space-between;gap:10px}
-  .cpt{color:#64748b;font-size:.85rem}
-  .go{font:700 1rem inherit;font-family:inherit;border:0;border-radius:12px;padding:11px 20px;background:#f97316;color:#1e293b;cursor:pointer;box-shadow:0 3px 0 #c2410c}
+  .supp{align-self:center;background:#fff;border-radius:8px;color:#667781;font-size:.8rem;padding:4px 12px;margin-top:6px;font-style:italic;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+  .bandeau{padding:10px 16px;font-size:.9rem;line-height:1.45;text-align:center}
+  .bandeau.att{background:#fff4e6;color:#a64600}.bandeau.stop{background:#ffe3e3;color:#a61e1e}
+  .barre{display:flex;align-items:flex-end;gap:10px;padding:10px 14px;background:#f0f2f5}
+  .barre .zone{flex:1;display:flex;flex-direction:column;gap:2px}
+  textarea{width:100%;resize:none;min-height:44px;max-height:140px;font:inherit;font-size:16px;padding:10px 14px;border:0;border-radius:22px;background:#fff;color:#111b21;outline:none}
+  .cpt{color:#8696a0;font-size:.72rem;padding-left:14px}
+  .go{flex:none;width:48px;height:48px;border-radius:50%;border:0;background:#00a884;color:#fff;font-size:1.2rem;cursor:pointer;box-shadow:0 2px 6px rgba(0,168,132,.35)}
+  .go:hover{background:#008069}
   .go[disabled]{opacity:.5;cursor:default}
-  .pied{font-size:.85rem;color:#475569;margin-top:10px}
-  .pied a{color:#1c4ed8;cursor:pointer;text-decoration:underline}
-  .regl{flex:1;min-height:0;overflow-y:auto;background:#fff;border:1px solid #d5dde8;border-radius:12px;padding:16px 20px}
-  .regl h2{margin:0 0 4px;font-size:1.25rem}.regl .sous{color:#64748b;margin:0 0 10px;font-size:.92rem}
+  .pied{font-size:.8rem;color:#54656f;padding:8px 18px;background:#fff;border-top:1px solid #e9edef}
+  .pied a{color:#008069;cursor:pointer;text-decoration:underline;font-weight:600}
+  .regl{flex:1;min-height:0;overflow-y:auto;background:#fff;border-radius:14px;padding:18px 22px;box-shadow:0 1px 3px rgba(11,20,26,.1)}
+  .regl h2{margin:0 0 4px;font-size:1.25rem}.regl .sous{color:#667781;margin:0 0 10px;font-size:.92rem}
   .regl ol{padding-left:22px;margin:0}.regl li{margin:0 0 10px;line-height:1.45}
-  .signer{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+  .signer{display:flex;flex-direction:column;gap:10px;margin-top:10px;align-items:flex-start}
   .signer label{display:flex;gap:10px;align-items:flex-start;font-weight:600;cursor:pointer}
-  .signer input{width:22px;height:22px;flex:none;margin-top:1px}
+  .signer input{width:22px;height:22px;flex:none;margin-top:1px;accent-color:#00a884}
+  .signer .go{width:auto;height:auto;border-radius:12px;padding:11px 20px;font:700 1rem inherit;font-family:inherit}
+  .signer .cpt{padding:0;font-size:.85rem}
   .ok{color:#2b8a3e;font-weight:600}
-  .modal{position:absolute;inset:0;background:rgba(15,23,42,.35);display:flex;align-items:center;justify-content:center;padding:14px;border-radius:20px}
+  .modal{position:absolute;inset:0;background:rgba(15,23,42,.35);display:flex;align-items:center;justify-content:center;padding:14px}
   .modal .regl{max-width:640px;max-height:90%;box-shadow:0 10px 40px rgba(0,0,0,.25)}
-  .fermer{align-self:flex-end;font:600 1rem inherit;font-family:inherit;border:1px solid #cbd5e1;background:#fff;border-radius:12px;padding:9px 18px;cursor:pointer;margin-top:8px}
-  .toast{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:#0f2a44;color:#fff;border-radius:12px;padding:10px 16px;font-size:.9rem;max-width:90%}
-  @media (max-width:700px){.fen{padding:10px}.tete h1{font-size:1.3rem}.ligne{max-width:95%}}`;
+  .fermer{align-self:flex-end;font:600 1rem inherit;font-family:inherit;border:2px solid #00a884;color:#008069;background:#fff;border-radius:12px;padding:9px 18px;cursor:pointer;margin-top:8px}
+  .toast{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);background:#008069;color:#fff;border-radius:12px;padding:10px 16px;font-size:.9rem;max-width:90%;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+  @media (max-width:760px){.voile{padding:0}.fen{border-radius:0;height:100vh;height:100dvh;max-width:none}.wa{grid-template-columns:1fr;grid-template-rows:auto 1fr}
+    .liste{display:flex;border-right:0;border-bottom:1px solid #e9edef;overflow-x:auto}.conv-el{flex:1;min-width:200px;border-left:0;border-bottom:4px solid transparent;padding:8px 10px}
+    .conv-el.actif{border-bottom-color:#00a884}.conv-el .av{width:38px;height:38px}.ctete{display:none}.fil{padding:10px 3%}.ligne{max-width:92%}}`;
   let hote = null, racine = null, ouvert = false, onglet = "prof", arretFil = [], msgsClasse = new Map(), msgsMiens = new Map(), msgsPrives = [], brouillon = { prof: "", classe: "" };
   let botMsg = null, toastT = 0, chargeClasse = false, chargePrive = false;
   const COUL = ["#4263eb", "#2b8a3e", "#c2255c", "#e8590c", "#0c8599", "#7048e8", "#5c940d", "#d6336c", "#1971c2", "#9c36b5"];
@@ -158,16 +188,17 @@
   document.addEventListener("keydown", e => { if (ouvert && e.key === "Escape") fermer(); });
 
   function desabonner() { arretFil.forEach(f => f()); arretFil = []; chargeClasse = chargePrive = false; }
+  let abonneForum = false;
   function abonner() {
     desabonner();
     if (!signe()) return;
     const F = FB_(), C = F.collection;
-    if (onglet === "prof") {
-      arretFil.push(F.onSnapshot(F.query(C(db, "prives"), F.where("eleve", "==", uid)), s => {
-        msgsPrives = s.docs.map(d => Object.assign({ _id: d.id }, d.data())).sort((a, b) => (ms(a.date) || Infinity) - (ms(b.date) || Infinity));
-        chargePrive = true; marquerLu(); dessiner();
-      }, e => console.warn("Messagerie :", e)));
-    } else if (etatForum() !== "ferme") {
+    arretFil.push(F.onSnapshot(F.query(C(db, "prives"), F.where("eleve", "==", uid)), s => {
+      msgsPrives = s.docs.map(d => Object.assign({ _id: d.id }, d.data())).sort((a, b) => (ms(a.date) || Infinity) - (ms(b.date) || Infinity));
+      chargePrive = true; marquerLu(); dessiner();
+    }, e => console.warn("Messagerie :", e)));
+    abonneForum = etatForum() !== "ferme";
+    if (abonneForum) {
       arretFil.push(F.onSnapshot(F.query(C(db, "forum"), F.where("classe", "==", moi.classe), F.where("statut", "in", ["visible", "supprime"])), s => {
         msgsClasse = new Map(s.docs.map(d => [d.id, Object.assign({ _id: d.id }, d.data())])); chargeClasse = true; marquerLu(); dessiner();
       }, e => console.warn("Messagerie :", e)));
@@ -193,9 +224,10 @@
     const filEl = racine.querySelector(".fil"), enBas = !filEl || filEl.scrollHeight - filEl.scrollTop - filEl.clientHeight < 60, haut = filEl ? filEl.scrollTop : 0;
     const focus = ta && racine.activeElement === ta;
     const html = `<style>${CSS}</style><div class="voile"><div class="fen" role="dialog" aria-label="Messagerie">
-      <div class="tete"><h1>Messages</h1><button class="x" data-a="fermer" aria-label="Fermer">✕</button></div>
-      ${signe() ? onglets() : ""}
-      <div class="corps">${!config ? `<div class="vide">La messagerie n'est pas encore ouverte par ton professeur.</div>` : !signe() ? reglement(true) : onglet === "prof" ? vueProf() : vueClasse()}</div>
+      <div class="tete"><h1>💬 Messages</h1><button class="x" data-a="fermer" aria-label="Fermer">✕</button></div>
+      ${!config ? `<div class="corps"><div class="vide">La messagerie n'est pas encore ouverte par ton professeur.</div></div>`
+        : !signe() ? `<div class="corps">${reglement(true)}</div>`
+        : `<div class="wa">${liste()}<div class="conv">${onglet === "prof" ? vueProf() : vueClasse()}</div></div>`}
       <div class="pied">📜 <a data-a="regl">Voir le règlement</a> · Les messages sont supprimés automatiquement après ${JOURS} jours. En cas de danger : <b>3114</b> · <b>112</b> · harcèlement : <b>3018</b>.</div>
       ${voirRegl ? `<div class="modal" data-a="fermerRegl">${reglement(false)}</div>` : ""}
       ${toastTexte ? `<div class="toast">${esc(toastTexte)}</div>` : ""}
@@ -204,16 +236,42 @@
     etatDessine = html;
     racine.innerHTML = html;
     const t2 = racine.querySelector("textarea");
-    if (t2) { t2.value = brouillon[onglet] || ""; compter(t2); if (focus) t2.focus(); t2.oninput = () => { brouillon[onglet] = t2.value; compter(t2); }; }
+    if (t2) {
+      t2.value = brouillon[onglet] || ""; compter(t2); if (focus) t2.focus();
+      t2.oninput = () => { brouillon[onglet] = t2.value; compter(t2); };
+      // Entrée envoie (clavier physique) ; Maj + Entrée = nouvelle ligne. Sur tablette/téléphone, Entrée va à la ligne.
+      t2.onkeydown = ev => { if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing && matchMedia("(pointer:fine)").matches) { ev.preventDefault(); envoyer(); } };
+    }
     const f2 = racine.querySelector(".fil");
     if (f2) f2.scrollTop = enBas ? f2.scrollHeight : haut;
     const r = racine.querySelector(".regl[data-signe]");
     if (r) { const fin = () => { if (r.scrollHeight - r.scrollTop - r.clientHeight < 30) { const c = racine.querySelector("#lu"); if (c && c.disabled) { c.disabled = false; racine.querySelector(".lirefin").hidden = true; } } }; r.onscroll = fin; fin(); }
   }
-  function onglets() {
-    const p = nonLuProf(), c = nonLuClasse();
-    return `<div class="onglets"><button data-o="prof" class="${onglet === "prof" ? "actif" : ""}">🗨️ Mon enseignant${p && onglet !== "prof" ? `<span class="pt"></span>` : ""}</button>
-      <button data-o="classe" class="${onglet === "classe" ? "actif" : ""}">👥 Discussion de classe${c && onglet !== "classe" ? `<span class="pt"></span>` : ""}</button></div>`;
+  // Dates façon WhatsApp
+  const hm = t => (ms(t) ? new Date(ms(t)) : new Date()).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" });
+  const jourDe = t => { const d = new Date(ms(t) || Date.now()), a = new Date(); a.setHours(0, 0, 0, 0);
+    const n = Math.round((a - new Date(d).setHours(0, 0, 0, 0)) / 864e5);
+    return n === 0 ? "aujourd'hui" : n === 1 ? "hier" : n < 7 ? d.toLocaleDateString("fr-FR", { weekday: "long" }) : d.toLocaleDateString("fr-FR", { day: "numeric", month: "long" }); };
+  const court = t => { const j = jourDe(t); return j === "aujourd'hui" ? hm(t) : j === "hier" ? "Hier" : Date.now() - (ms(t) || Date.now()) < 7 * 864e5 ? j.slice(0, 3) + "." : new Date(ms(t)).toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }); };
+  const coches = t => { const lu = ms(fil.luProf) && ms(fil.luProf) >= (ms(t) || Infinity); return `<span class="${lu ? "vu" : ""}" title="${lu ? "Lu par " + PROF : "Envoyé"}">✓✓</span>`; };
+  const messagesClasse = () => { const tous = new Map(msgsClasse); msgsMiens.forEach((m, k) => tous.set(k, m)); return [...tous.values()].sort((a, b) => (ms(a.date) || Infinity) - (ms(b.date) || Infinity)); };
+  const avProf = (p) => `<div class="av prof ${p ? "p" : ""}">MM</div>`;
+  const avEleve = (id, p) => `<div class="av ${p ? "p" : ""}" style="background:${couleur(id)}">${initiales(id)}</div>`;
+  function liste() {
+    const p = onglet !== "prof" && nonLuProf(), c = onglet !== "classe" && nonLuClasse(), dp = msgsPrives[msgsPrives.length - 1];
+    const lc = messagesClasse().filter(m => m.statut === "visible"), dc = lc[lc.length - 1];
+    const nP = p ? Math.max(1, msgsPrives.filter(m => m.de === "prof" && (ms(m.date) || Infinity) > Math.max(ms(fil.luEleve), +(LS("msg-lu-prof-" + uid) || 0))).length) : 0;
+    const apP = dp ? (dp.de === "eleve" ? coches(dp.date) + " " : "") + esc(dp.texte) : "Pose ta question à ton enseignant";
+    const apC = etatForum() === "ferme" ? "🔒 Discussion fermée" : dc ? `${dc.auteur === uid ? "Toi" : esc(dc.auteur === "prof" ? PROF : dc.auteurId)} : ${esc(dc.texte)}` : "Entraide entre élèves";
+    const el = (o, av, nom, ap, qd, n) => `<div class="conv-el ${onglet === o ? "actif" : ""} ${n ? "nl" : ""}" data-o="${o}" role="button" tabindex="0">${av}
+      <div class="t2"><div class="l1"><span class="nom">${nom}</span><span class="qd">${qd}</span></div><div class="l2"><span class="ap">${ap}</span>${n ? `<span class="bdg">${n === true ? "●" : n}</span>` : ""}</div></div></div>`;
+    return `<div class="liste">${el("prof", avProf(), PROF, apP, dp ? court(dp.date) : "", nP)}${el("classe", `<div class="av groupe">👥</div>`, `Classe ${esc(moi.classe || "")}`, apC, dc ? court(dc.date) : "", c ? true : 0)}</div>`;
+  }
+  // Fil de bulles : séparateurs de jour, bulles regroupées quand le même auteur enchaîne
+  function fil_(l, rendu) {
+    let jour = "", qui = "";
+    return l.map(m => { const j = jourDe(m.date), sep = j !== jour ? `<div class="jour">${j}</div>` : ""; if (sep) qui = ""; jour = j;
+      const r = rendu(m); if (!r.cle) { qui = ""; return sep + r.html; } const suite = r.cle === qui; qui = r.cle; return sep + r.html.replace("{suite}", suite ? "suite" : ""); }).join("");
   }
   let voirRegl = false, toastTexte = "";
   function reglement(aSigner) {
@@ -229,50 +287,52 @@
   }
   function vueProf() {
     const l = msgsPrives;
-    return `<div class="intro"><b>Un souci ?</b> Un cours, ton compte, un camarade… Écris ici : seul ${PROF} lit ce fil.</div>
-      <div class="fil">${!chargePrive ? `<div class="vide">Chargement…</div>` : l.length ? l.map(m => bulle(m.de === "prof" ? { prof: true, id: PROF, date: m.date, texte: m.texte } : { moi: true, id: moi.id, date: m.date, texte: m.texte })).join("")
+    return `<div class="ctete">${avProf()}<div class="t2"><b>${PROF}</b><span>Ton enseignant · lui seul lit ce fil (un cours, ton compte, un souci…)</span></div></div>
+      <div class="fil">${!chargePrive ? `<div class="vide">Chargement…</div>` : l.length ? fil_(l, m => ({ cle: m.de, html: bulle(m.de === "prof" ? { id: PROF, date: m.date, texte: m.texte } : { moi: true, id: moi.id, date: m.date, texte: m.texte, coches: true }) }))
         : `<div class="vide">Aucun message pour l’instant.<br>Pose ta question à ${PROF} : il te répondra ici.</div>`}</div>
       ${moi.actif === false ? "" : composer("Écris ton message à ton enseignant…", MAX_PROF)}`;
   }
   function vueClasse() {
     const e = etatForum();
-    const intro = `<div class="intro"><b>Entraide entre élèves.</b> Un <b>bot modérateur</b> retient les messages interdits et prévient ${PROF}, qui peut tout lire. Classe ${esc(moi.classe || "")}.</div>`;
-    if (e === "ferme") return intro + `<div class="bandeau stop">🔒 <b>La discussion de classe est fermée</b> par ${PROF} (par exemple pendant une évaluation). Tu peux toujours écrire à ton enseignant.</div><div class="fil"><div class="vide">Discussion fermée.</div></div>`;
-    const tous = new Map(msgsClasse); msgsMiens.forEach((m, k) => tous.set(k, m));
-    const l = [...tous.values()].sort((a, b) => (ms(a.date) || Infinity) - (ms(b.date) || Infinity));
+    const tete = `<div class="ctete"><div class="av groupe">👥</div><div class="t2"><b>Discussion de classe ${esc(moi.classe || "")}</b><span>Entraide entre élèves · un bot modérateur veille et ${PROF} peut tout lire</span></div></div>`;
+    if (e === "ferme") return tete + `<div class="fil"><div class="vide">🔒 <b>La discussion de classe est fermée</b> par ${PROF} (par exemple pendant une évaluation). Tu peux toujours écrire à ton enseignant.</div></div>`;
+    const l = messagesClasse();
     let bas = "";
-    if (moi.suspendu) bas = `<div class="bandeau stop">⛔ <b>Tu es suspendu(e) de la discussion de classe</b> par ${PROF}. Tu peux toujours lui écrire dans « Mon enseignant ».</div>`;
+    if (moi.suspendu) bas = `<div class="bandeau stop">⛔ <b>Tu es suspendu(e) de la discussion de classe</b> par ${PROF}. Tu peux toujours lui écrire dans « ${PROF} ».</div>`;
     else if (e === "suspendu") bas = `<div class="bandeau att">⏸ <b>Discussion suspendue</b> par ${PROF} : tu peux lire les messages mais pas en écrire pour le moment.</div>`;
     else if (finPause() > Date.now()) { bas = `<div class="bandeau att">⏸ <b>Pause de 10 minutes</b> décidée par le bot modérateur : tu pourras écrire à nouveau à ${new Date(finPause()).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" })}.</div>`; planifier(finPause() - Date.now() + 500); }
     else bas = composer("Écris à la classe (" + MAX_CLASSE + " caractères max.)…", MAX_CLASSE);
-    return intro + `<div class="fil">${!chargeClasse ? `<div class="vide">Chargement…</div>` : l.length || botMsg ? l.map(m => {
-        if (m.statut === "supprime") return `<div class="supp">🗑 Message supprimé.</div>`;
-        if (m.auteur === "prof") return bulle({ prof: true, id: PROF, date: m.date, texte: m.texte });
-        if (m.auteur === uid) return bulle({ moi: true, id: moi.id, date: m.date, texte: m.texte, att: m.statut === "retenu", refus: m.statut === "rejete" });
-        return bulle({ id: m.auteurId, date: m.date, texte: m.texte, flag: m._id });
-      }).join("") + (botMsg ? bulle({ bot: true, id: "Bot modérateur", date: botMsg.date, texte: botMsg.texte }) : "")
+    return tete + `<div class="fil">${!chargeClasse ? `<div class="vide">Chargement…</div>` : l.length || botMsg ? fil_(l, m => {
+        if (m.statut === "supprime") return { html: `<div class="supp">🗑 Message supprimé.</div>` };
+        if (m.auteur === "prof") return { cle: "prof", html: bulle({ prof: true, groupe: true, id: PROF, date: m.date, texte: m.texte }) };
+        if (m.auteur === uid) return { cle: uid, html: bulle({ moi: true, id: moi.id, date: m.date, texte: m.texte, att: m.statut === "retenu", refus: m.statut === "rejete" }) };
+        return { cle: m.auteur, html: bulle({ groupe: true, id: m.auteurId, date: m.date, texte: m.texte, flag: m._id }) };
+      }) + (botMsg ? bulle({ bot: true, groupe: true, id: "Bot modérateur", date: botMsg.date, texte: botMsg.texte }).replace("{suite}", "") : "")
       : `<div class="vide">Aucun message pour l’instant. Pose une question à la classe !</div>`}</div>` + bas;
   }
   function bulle(m) {
-    const av = m.prof ? `<div class="av" style="background:#0f2a44;box-shadow:0 0 0 2px #fcc419">MM</div>` : m.bot ? `<div class="av" style="background:#e8f0fb">🤖</div>` : `<div class="av" style="background:${couleur(m.id)}">${initiales(m.id)}</div>`;
+    // Dans la discussion de classe, les autres ont leur pastille et leur nom en couleur (comme un groupe WhatsApp)
+    const av = !m.groupe || m.moi ? "" : m.prof ? avProf(true) : m.bot ? `<div class="av p" style="background:#fcc419">🤖</div>` : avEleve(m.id, true);
     const signale = m.flag && LS("msg-sig-" + m.flag);
-    return `<div class="ligne ${m.moi ? "moi" : ""} ${m.prof ? "prof" : ""} ${m.bot ? "bot" : ""} ${m.att || m.refus ? "att" : ""}">${av}<div class="bulle">
-      <div class="meta"><b>${esc(m.id)}</b>${m.prof ? `<span class="badge">Enseignant</span>` : ""}<span>${heure(m.date)}</span>
-      ${m.flag ? (signale ? `<span title="Message signalé">⚑ signalé</span>` : `<button class="flag" data-sig="${esc(m.flag)}" title="Signaler ce message à ${PROF}">⚑</button>`) : ""}</div>
-      ${m.att ? `<span class="modo">⏳ Message en cours de modération</span>` : m.refus ? `<span class="modo">🗑 Message refusé par ${PROF}</span>` : ""}<div class="txt">${esc(m.texte)}</div></div></div>`;
+    const nom = m.groupe && !m.moi ? `<b style="color:${m.prof ? "#5b3fd6" : m.bot ? "#a37400" : couleur(m.id)}">${esc(m.id)}</b>${m.prof ? `<span class="badge">Enseignant</span>` : ""}` : "";
+    const drap = m.flag ? (signale ? `<span title="Message signalé" style="color:#e03131">⚑ signalé</span>` : `<button class="flag" data-sig="${esc(m.flag)}" title="Signaler ce message à ${PROF}">⚑</button>`) : "";
+    return `<div class="ligne {suite} ${m.moi ? "moi" : ""} ${m.prof ? "prof" : ""} ${m.bot ? "bot" : ""} ${m.att || m.refus ? "att" : ""}">${av}<div class="bulle">
+      ${nom || drap ? `<div class="meta">${nom}${drap}</div>` : ""}
+      ${m.att ? `<span class="modo">⏳ Message en cours de modération</span>` : m.refus ? `<span class="modo">🗑 Message refusé par ${PROF}</span>` : ""}<div class="txt">${esc(m.texte)}<span class="h">${hm(m.date)}${m.coches ? " " + coches(m.date) : ""}</span></div></div></div>`;
   }
   function composer(ph, max) {
-    return `<textarea maxlength="${max}" placeholder="${esc(ph)}" aria-label="Ton message"></textarea>
-      <div class="envoi"><span class="cpt" data-max="${max}">0/${max}</span><button class="go" data-a="envoyer">Envoyer ➤</button></div>`;
+    return `<div class="barre"><div class="zone"><textarea rows="1" maxlength="${max}" placeholder="${esc(ph)}" aria-label="Ton message"></textarea><span class="cpt" data-max="${max}">0/${max}</span></div>
+      <button class="go" data-a="envoyer" title="Envoyer" aria-label="Envoyer">➤</button></div>`;
   }
-  function compter(ta) { const c = racine.querySelector(".cpt[data-max]"); if (c) c.textContent = ta.value.length + "/" + c.dataset.max; }
+  function compter(ta) { const c = racine.querySelector(".cpt[data-max]"); if (c) c.textContent = ta.value.length + "/" + c.dataset.max;
+    ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 140) + "px"; }
   let minuteur = 0;
   function planifier(d) { clearTimeout(minuteur); minuteur = setTimeout(() => { etatDessine = ""; dessiner(); }, Math.min(d, 2 ** 31 - 1)); }
   function toast(t) { toastTexte = t; etatDessine = ""; dessiner(); clearTimeout(toastT); toastT = setTimeout(() => { toastTexte = ""; etatDessine = ""; dessiner(); }, 4000); }
 
   async function clic(e) {
     const o = e.target.closest("[data-o]");
-    if (o) { onglet = o.dataset.o; botMsg = null; etatDessine = ""; abonner(); dessiner(); return; }
+    if (o) { onglet = o.dataset.o; botMsg = null; etatDessine = ""; marquerLu(); dessiner(); return; }
     const s = e.target.closest("[data-sig]");
     if (s) return signaler(s.dataset.sig);
     const a = e.target.closest("[data-a]");
