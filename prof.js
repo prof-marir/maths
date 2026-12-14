@@ -23,7 +23,7 @@
       const t = lire(), k = cleEnAttente || (t && t.e === EMPREINTE ? t.k : null);
       try { localStorage.setItem(CLE, JSON.stringify(Object.assign({ e: EMPREINTE, exp: Date.now() + DUREE }, k ? { k } : {}))); } catch (e) {}
     },
-    quitter() { cleEnAttente = null; try { localStorage.removeItem(CLE); } catch (e) {} },
+    quitter() { cleEnAttente = null; try { localStorage.removeItem(CLE); } catch (e) {} window.dispatchEvent(new CustomEvent("profsite:quitte")); },
     async verifier(mdp) {
       try {
         if (await derive(mdp, SEL) !== EMPREINTE) return false;

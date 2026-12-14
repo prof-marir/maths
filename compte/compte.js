@@ -300,7 +300,10 @@
   FB.onAuthStateChanged(auth, async u => {
     minuteurs.forEach(clearInterval); minuteurs = [];
     if (!u) { uid = eleve = null; if (!enProf()) ecranConnexion(); return; }
-    if (u.email && !u.email.endsWith("@" + DOMAINE)) {          // compte enseignant (tableau de bord) : rien à faire ici
+    if (u.email && !u.email.endsWith("@" + DOMAINE)) {          // compte enseignant (tableau de bord)
+      // Sans mode prof actif (quitté ou expiré), le compte enseignant n'ouvre rien : on le déconnecte
+      // et on demande un compte élève, comme pour n'importe qui.
+      if (!enProf()) { await FB.signOut(auth); return; }
       document.dispatchEvent(new CustomEvent("compte:prof", { detail: { uid: u.uid } })); return;
     }
     uid = u.uid;
@@ -328,6 +331,11 @@
     presence(false); envoyer();
     minuteurs.push(setInterval(() => { if (document.visibilityState === "visible") presence(true); }, PRESENCE_S * 1000));
     minuteurs.push(setInterval(envoyer, SYNC_S * 1000));
+  });
+  // Mode prof quitté sur cette page : plus d'accès libre, il faut un compte élève
+  window.addEventListener("profsite:quitte", () => {
+    if (uid && eleve) return;                                    // un élève est déjà connecté
+    if (auth.currentUser) FB.signOut(auth); else ecranConnexion();
   });
   document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") envoyer(); });
   window.addEventListener("pagehide", envoyer);
