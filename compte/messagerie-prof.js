@@ -76,6 +76,8 @@
   .mp-b button,.mp-mini{font:600 .75rem 'Poppins',system-ui,sans-serif;border:1px solid #cbd5e1;background:#fff;color:#1d1b33;border-radius:8px;padding:2px 8px;cursor:pointer}
   .mp-tag{font-size:.7rem;font-weight:700;border-radius:6px;padding:0 6px;background:#ffe8cc;color:#a64600}
   .mp-tag.gris{background:#e9ecef;color:#495057}
+  #mpForum{margin-bottom:0;border-radius:12px 12px 0 0}
+  .mp-envoi-classe{border-radius:0 0 12px 12px}
   .mp-envoi{display:flex;gap:10px;align-items:flex-end}
   .mp-envoi textarea{flex:1;font:inherit;font-size:.95rem;padding:9px 11px;border:2px solid var(--bord);border-radius:12px;min-height:56px;resize:vertical}
   .mp-etat{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -154,7 +156,7 @@
           <div class="barre" style="margin:6px 0 0"><label for="mpClasse" style="margin:0">Classe</label><select id="mpClasse"></select></div>
           <div class="mp-etat" id="mpEtat"></div>
           <div class="mp-fil mp-papier" id="mpForum"></div>
-          <div class="mp-envoi"><textarea id="mpTexteClasse" maxlength="1000" placeholder="Écrire à toute la classe (signé ${PROF})…"></textarea><button class="btn violet" type="button" id="mpEnvoyerClasse">Envoyer ➤</button></div>
+          <div class="wa-envoi mp-envoi-classe"><textarea id="mpTexteClasse" rows="1" maxlength="1000" placeholder="Écrire à toute la classe, signé ${PROF} (Entrée pour envoyer)"></textarea><button class="wa-go" type="button" id="mpEnvoyerClasse" title="Envoyer à la classe">➤</button></div>
       </div>
       <details class="carte mp-regl" id="mpReglBloc"><summary><h2>📜 Règlement de la messagerie</h2><span class="mp-regl-resume" id="mpReglResume"></span><span class="mp-regl-voir"><span class="ferme">Afficher</span><span class="ouvert">Masquer</span></span></summary><div id="mpSignatures" class="sous"></div>
         <p class="sous">Un article par ligne : <b>Titre | texte</b>. Publier une nouvelle version oblige chaque élève à le relire et à le signer à nouveau.</p>
@@ -172,9 +174,12 @@
     $("mpCherche").addEventListener("input", dessinerEleves);
     $("mpFiltres").addEventListener("click", ev => { const b = ev.target.closest("[data-filtre]"); if (!b) return; filtreWa = b.dataset.filtre;
       $("mpFiltres").querySelectorAll("button").forEach(x => x.classList.toggle("choisi", x === b)); dessinerEleves(); });
-    const ta = $("mpTextePrive");
-    ta.addEventListener("input", () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 120) + "px"; });
-    ta.addEventListener("keydown", ev => { if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); envoyerPrive(); } });
+    // Même zone d'écriture (style WhatsApp) pour les messages privés et la discussion de classe
+    [["mpTextePrive", envoyerPrive], ["mpTexteClasse", envoyerClasse]].forEach(([id, envoi]) => {
+      const ta = $(id);
+      ta.addEventListener("input", () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 120) + "px"; });
+      ta.addEventListener("keydown", ev => { if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); envoi(); } });
+    });
 
     const erreur = e => {
       console.warn("Messagerie :", e);
@@ -311,7 +316,7 @@
     try {
       await F.addDoc(F.collection(db, "forum"), { classe, auteur: "prof", auteurId: PROF, texte: t, date: F.serverTimestamp(), statut: "visible" });
       await F.setDoc(F.doc(db, "forums", classe), { dernier: F.serverTimestamp() }, { merge: true });
-      $("mpTexteClasse").value = "";
+      $("mpTexteClasse").value = ""; $("mpTexteClasse").style.height = "auto";
     } catch (e) { alert("Envoi impossible : " + (e.code || e.message)); }
     $("mpEnvoyerClasse").disabled = false;
   }
