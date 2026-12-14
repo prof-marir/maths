@@ -4,7 +4,7 @@ pour que les tablettes chargent toujours la dernière version au lieu d'une copi
 À lancer après chaque reconstruction : python3 outils/versions.py"""
 import hashlib, pathlib, re
 racine = pathlib.Path(__file__).resolve().parent.parent
-communs = ["affichage.js", "site.css", "prof.js", "accueil.js", "calculatrice.js", "compte/compte.js", "compte/firebase.js", "compte/moderation.js", "compte/messagerie.js", "compte/regles.js", "compte/messagerie-prof.js", "compte/comptes-import.js", "compte/quiz-moteur.js", "compte/quiz-prof.js"]
+communs = ["affichage.js", "site.css", "prof.js", "accueil.js", "calculatrice.js", "compte/compte.js", "compte/firebase.js", "compte/moderation.js", "compte/messagerie.js", "compte/regles.js", "compte/messagerie-prof.js", "compte/comptes-import.js", "compte/quiz-moteur.js", "compte/quiz-prof.js", "compte/numworks.js"]
 v = {f: hashlib.sha1((racine / f).read_bytes()).hexdigest()[:8] for f in communs if (racine / f).exists()}
 for page in sorted(racine.glob("*.html")):
     s = page.read_text(encoding="utf-8")

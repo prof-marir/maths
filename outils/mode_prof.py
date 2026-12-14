@@ -157,6 +157,29 @@ def chiffrer(s, f, mdp):
             .replace("__DONNEES__", base64.b64encode(paquet).decode()))
 
 
+NW26_COURS = ("1re.html", "terminale.html")
+
+
+def numworks26(s, f):
+    """1re et Terminale : la calculatrice NumWorks récente remplace l'émulateur Epsilon 15.5 intégré.
+    Son fichier n'est pas sur le site : compte/numworks.js le prend dans l'espace Firebase privé de l'enseignant."""
+    i = s.find('<script type="text/plain" id="nw-epsilon">')
+    j = s.find("</script>", i)
+    if i < 0 or j < 0:
+        sys.exit(f"{f} : émulateur 15.5 introuvable")
+    s = s[:i] + s[j + len("</script>"):]
+    i = s.find('<div class="nw-fond">')
+    j = s.find('<div class="nw-credit">', i)
+    if i < 0 or j < 0:
+        sys.exit(f"{f} : panneau de la calculatrice introuvable")
+    s = s[:i] + '<div class="nw26"></div>\n  ' + s[j:]
+    s = re.sub(r'<div class="nw-credit">[^<]*</div>', '<div class="nw-credit">Émulateur NumWorks · © NumWorks · copie privée de l\'enseignant</div>', s, count=1)
+    s = s.replace("/* ---- Calculatrice NumWorks (émulateur Epsilon 15.5.0, CC BY-NC-SA 4.0, © NumWorks) ---- */",
+                  "/* ---- Calculatrice NumWorks (émulateur chargé depuis l'espace privé de l'enseignant : compte/numworks.js) ---- */")
+    i = s.rfind("</body>")
+    return s[:i] + '<script src="compte/numworks.js"></script>\n' + s[i:]
+
+
 def fiches(s, f, emp):
     return ajoute_fin(ajoute_tete(s, f), FICHES, f)
 
@@ -537,7 +560,10 @@ def main():
             if not a.mdp:
                 print("ignoré (il faut --mdp pour chiffrer)", nom)
                 continue
-            s = chiffrer(open(src, encoding="utf-8").read(), nom, a.mdp)
+            s = open(src, encoding="utf-8").read()
+            if nom in NW26_COURS:
+                s = numworks26(s, nom)
+            s = chiffrer(s, nom, a.mdp)
             open(os.path.join(a.out, nom), "w", encoding="utf-8").write(s)
             print("ok (chiffré)", nom)
             continue
