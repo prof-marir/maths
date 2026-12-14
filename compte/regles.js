@@ -118,6 +118,40 @@ service cloud.firestore {
           && (!('luEleve' in k) || n.luEleve == request.time);
       }
     }
+
+    // ---------- Quiz notés ----------
+    function eleveActif() { return request.auth != null && exists(chemin('eleves', request.auth.uid)) && fiche().get('actif', true) != false; }
+    function quizOuvertPourMoi(q) { let d = get(chemin('quiz', q)).data; return d.get('ouvert', false) == true && fiche().classe in d.get('classes', []); }
+    // Titre et état de chaque quiz : un élève ne voit que les quiz ouverts
+    match /quiz/{q} {
+      allow read: if estProf() || (eleveActif() && resource.data.ouvert == true);
+      allow write: if estProf();
+    }
+    // Questions du quiz : lisibles seulement quand le prof l'a ouvert, et pour les classes choisies
+    match /quizContenu/{q} {
+      allow read: if estProf() || (eleveActif() && quizOuvertPourMoi(q));
+      allow write: if estProf();
+    }
+    // Notes : nom du document = quiz__identifiant ; une seule note par élève et par quiz, jamais modifiable par l'élève
+    match /notes/{n} {
+      allow read: if estProf() || (eleveActif() && n.split('__')[1] == fiche().id);
+      allow create: if estProf() || (eleveActif() && noteOk());
+      allow update, delete: if estProf();
+      function noteOk() {
+        let d = request.resource.data;
+        let f = fiche();
+        return d.keys().hasOnly(['quiz', 'titre', 'id', 'par', 'groupe', 'note', 'resultat', 'sorties', 'reprises', 'le'])
+          && d.quiz is string && quizOuvertPourMoi(d.quiz) && n == d.quiz + '__' + d.id
+          && d.id is string && d.id.size() > 0 && d.id.size() <= 40
+          && d.par == f.id && d.groupe is list && d.groupe.size() <= 3 && d.id in d.groupe && f.id in d.groupe
+          && d.note is number && d.note >= 0 && d.note <= 20
+          && d.sorties is int && d.sorties >= 0
+          && (!('reprises' in d) || (d.reprises is int && d.reprises >= 0))
+          && d.resultat is string && d.resultat.size() <= 200
+          && d.titre is string && d.titre.size() <= 120
+          && d.le == request.time;
+      }
+    }
   }
 }`;
   };

@@ -46,6 +46,7 @@
     "pythagore": { nom: "Théorème de Pythagore", cles: ["automatismes_3pm_pythagore_progress_v1", "automatismes_3pm_pythagore_game_v1"], resume: auto3pm("automatismes_3pm_pythagore_progress_v1", "automatismes_3pm_pythagore_game_v1") },
     "thales": { nom: "Théorème de Thalès", cles: ["automatismes_3pm_thales_progress_v1", "automatismes_3pm_thales_game_v1"], resume: auto3pm("automatismes_3pm_thales_progress_v1", "automatismes_3pm_thales_game_v1") },
     "3pm": { nom: "Fiches 3e" }, "1re": { nom: "Fiches 1re" }, "terminale": { nom: "Fiches Terminale" },
+    "quiz": { nom: "Quiz notés" },
     "accueil": { nom: "Accueil" },
   };
 

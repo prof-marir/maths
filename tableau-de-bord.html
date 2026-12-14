@@ -9,7 +9,7 @@
 <script src="affichage.js?v=67e76832"></script>
 <script src="compte/firebase.js?v=bb7511c6"></script>
 <script src="compte/moderation.js?v=96589dbb"></script>
-<script src="compte/regles.js?v=7bfc76d9"></script>
+<script src="compte/regles.js?v=7e0ef8ee"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -84,7 +84,7 @@
   header .btn { background: #fff; border-color: #fff; color: #5b3fd6; transform: none !important; }
   main { padding-top: 26px; }
   .onglets { background: #fff; padding: 8px; border-radius: 99px; box-shadow: 0 4px 18px rgba(29,27,51,.07); display: inline-flex; gap: 4px; }
-  .onglets button { --c: #7048e8; --l: #ece6ff; display: inline-flex; align-items: center; gap: 6px; color: #4a4e69; padding: 10px 18px; transition: background .15s, color .15s; }
+  .onglets button { --c: #7048e8; --l: #ece6ff; display: inline-flex; align-items: center; gap: 6px; color: #4a4e69; padding: 10px 13px; font-size: .9rem; transition: background .15s, color .15s; }
   .onglets button:hover { background: var(--l); color: var(--c); }
   .onglets button.actif { background: var(--c); color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 40%, transparent); }
   .onglets [data-onglet=suivi] { --c: #2f9e44; --l: #e6f7ea; }
@@ -606,6 +606,7 @@
       <div class="fiche-tete">${avatar(e, { grand: true })}<h2>Fiche bilan · ${esc(e.id)}<small>Classe ${esc(e.classe || "—")} · éditée le ${new Date().toLocaleDateString("fr-FR")} · dernière activité ${depuis(e.vu)}</small></h2>
         <div class="fiche-actions"><button class="btn plein" type="button" data-f="imprimer">🖨️ Imprimer</button><button class="btn" type="button" data-f="csv">⬇ Tableur (CSV)</button><button class="btn" type="button" data-f="fermer">Fermer</button></div></div>
       <div class="fiche-chiffres"><div><b>${duree(temps)}</b>de travail au total</div><div><b>${ficheDonnees.length}</b>application${ficheDonnees.length > 1 ? "s" : ""} utilisée${ficheDonnees.length > 1 ? "s" : ""}</div></div>
+      ${window.QuizProf ? QuizProf.blocFiche(e.id) : ""}
       ${blocs || `<p class="doux">${esc(e.id)} n'a encore utilisé aucune application.</p>`}
       <p class="doux" style="margin-top:16px">Notes calculées sur l'iPad de l'élève : elles servent au suivi. Pour une évaluation notée, garde aussi une trace faite en classe.</p></div>`;
   }
@@ -622,6 +623,7 @@
     const l = [["Élève", "Classe", "Application", "Indicateur", "Valeur"]];
     const temps = Object.values(e.apps || {}).reduce((n, a) => n + (a.temps || 0), 0);
     l.push([e.id, e.classe, "Toutes", "Temps de travail total", duree(temps)]);
+    if (window.QuizProf) QuizProf.lignesCSV(e.id, e.classe).forEach(x => l.push(x));
     ficheDonnees.forEach(({ app, a, S }) => {
       const nom = NOMS[app] || app;
       if (!SUIVI[app].cols.includes("Temps") || !S) l.push([e.id, e.classe, nom, "Temps", duree(a.temps)]);
@@ -759,5 +761,7 @@
 </script>
 <script src="compte/comptes-import.js?v=143dd59b"></script>
 <script src="compte/messagerie-prof.js?v=d6346b07"></script>
+<script src="compte/quiz-moteur.js?v=7709fafc"></script>
+<script src="compte/quiz-prof.js?v=129109e1"></script>
 </body>
 </html>

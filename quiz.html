@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quiz notés</title>
+<script src="prof.js?v=130ae31d"></script>
+<script src="affichage.js?v=67e76832"></script>
+<script src="compte/firebase.js?v=bb7511c6"></script>
+<script src="compte/compte.js?v=06a5d0ac" data-app="quiz"></script>
+<script src="compte/quiz-moteur.js?v=7709fafc"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --fond: #f7f5ff; --carte: #fff; --texte: #1d1b33; --doux: #5d6180; --bord: #e6e1f0; --violet: #7048e8; --fonce: #5b3fd6; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--fond); color: var(--texte); font-family: 'Poppins', system-ui, -apple-system, sans-serif; line-height: 1.5; }
+  .entete { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; padding: 20px 28px; position: sticky; top: 0; z-index: 5;
+            background: linear-gradient(120deg, #5b3fd6 0%, #7048e8 45%, #3b82f6 100%); color: #fff; box-shadow: 0 6px 24px rgba(91,63,214,.25); }
+  .entete h1 { flex: 1; margin: 0; font-size: 1.45rem; font-weight: 800; }
+  .entete h1 small { display: block; font-size: .85rem; font-weight: 400; opacity: .9; }
+  #site-barre { display: flex; gap: 8px; align-items: center; }
+  #site-barre a.site-lien { display: inline-flex; align-items: center; gap: 5px; height: 29px; padding: 0 12px; border-radius: 99px; text-decoration: none;
+            font: 600 .8rem/1.2 'Poppins', system-ui, sans-serif; color: #5b3fd6; background: #fff; white-space: nowrap; }
+  main { max-width: 820px; margin: 0 auto; padding: 28px 20px 80px; }
+  .info { background: var(--carte); border-left: 6px solid var(--violet); border-radius: 14px; padding: 16px 20px; box-shadow: 0 4px 14px rgba(91,63,214,.08); color: var(--doux); }
+  .quiz { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; background: var(--carte); border: 2px solid var(--bord); border-radius: 18px;
+          padding: 18px 22px; margin-top: 16px; box-shadow: 0 4px 0 #ece6ff; }
+  .quiz h2 { flex: 1; min-width: 220px; margin: 0; font-size: 1.15rem; }
+  .quiz h2 small { display: block; font-weight: 400; font-size: .88rem; color: var(--doux); margin-top: 2px; }
+  .btn { font: 700 1rem 'Poppins', system-ui, sans-serif; border: 0; border-radius: 14px; padding: 12px 22px; min-height: 48px; cursor: pointer;
+         background: var(--violet); color: #fff; box-shadow: 0 4px 0 #4c2fb8; }
+  .btn.clair { background: #ece6ff; color: var(--fonce); box-shadow: 0 4px 0 #d7ccff; }
+  .btn[disabled] { opacity: .55; cursor: default; }
+  .fait { font-weight: 700; color: #087443; background: #e6f7ea; border-radius: 99px; padding: 8px 16px; }
+  .attente { font-weight: 600; color: #8a4b00; background: #fff4e6; border-radius: 99px; padding: 8px 16px; }
+  .panneau { background: var(--carte); border: 2px solid var(--violet); border-radius: 20px; padding: 24px 26px; margin-top: 18px; box-shadow: 0 8px 0 #ece6ff; }
+  .panneau h2 { margin: 0 0 6px; font-size: 1.3rem; }
+  .panneau p { color: var(--doux); margin: 0 0 14px; }
+  .choix { display: flex; gap: 10px; flex-wrap: wrap; margin: 6px 0 16px; }
+  .choix button { font: 600 1rem 'Poppins', system-ui, sans-serif; border: 2px solid var(--bord); background: var(--carte); color: var(--texte);
+                  border-radius: 14px; padding: 10px 20px; min-height: 48px; cursor: pointer; }
+  .choix button[aria-pressed="true"] { border-color: var(--violet); background: #f3efff; color: var(--fonce); }
+  .equipier { display: flex; gap: 10px; align-items: center; margin: 10px 0; flex-wrap: wrap; }
+  .equipier label { font-weight: 600; min-width: 140px; }
+  .equipier input { flex: 1; min-width: 200px; font: inherit; font-size: 1.05rem; padding: 10px 14px; min-height: 48px; border: 2px solid var(--bord); border-radius: 12px; background: var(--carte); color: var(--texte); }
+  .equipier input:focus { outline: none; border-color: var(--violet); }
+  .err { color: #d6336c; font-weight: 600; min-height: 1.4em; margin: 8px 0; }
+  .note { text-align: center; }
+  .note .grosse { font-size: 3.6rem; font-weight: 800; color: var(--fonce); line-height: 1.1; margin: 10px 0; }
+  .note ul { list-style: none; padding: 0; margin: 16px 0; text-align: left; display: inline-block; }
+  .note li { margin: 6px 0; }
+  .fermer-apercu { position: fixed; bottom: 16px; right: 16px; z-index: 2147483601; }
+  .doux { color: var(--doux); font-size: .92rem; }
+  .aff-sombre .quiz, .aff-sombre .panneau { box-shadow: none; }
+</style>
+<link rel="stylesheet" href="site.css?v=9ac1002a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maths">
+<meta name="theme-color" content="#7048e8">
+</head>
+<body>
+<header class="entete">
+  <h1>📝 Quiz notés<small>Les évaluations de fin de chapitre</small></h1>
+  <div id="site-barre"><a class="site-lien" href="index.html">🏠 Accueil</a></div>
+</header>
+<main id="zone">
+  <p class="info">Chargement…</p>
+</main>
+<script>
+(function () {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const virgule = n => String(n).replace(".", ",");
+  const zone = $("zone");
+  const ATT = "quiz:attente", ENC = "quiz:en-cours";
+  const lireLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+  const ecrireLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  const css = document.createElement("style"); css.textContent = QuizMoteur.CSS_CADRE; document.head.appendChild(css);
+  let eleve = null, arret = null, enQuiz = false, liste = [];
+
+  const db = () => Compte.db;
+  const avecDelai = (p, ms) => Promise.race([p, new Promise((_, r) => setTimeout(() => r({ code: "delai" }), ms))]);
+
+  /* ---------- Élève ---------- */
+  function demarrerEleve(e) {
+    if (eleve) return;
+    eleve = e;
+    zone.innerHTML = `<p class="info">Bonjour <b>${esc(eleve.id)}</b>. Les quiz apparaissent ici le jour où ton professeur les ouvre.</p><div id="liste"></div>`;
+    reessayer();
+    const q = FB.query(FB.collection(db(), "quiz"), FB.where("ouvert", "==", true));
+    arret = FB.onSnapshot(q, async snap => {
+      liste = snap.docs.map(d => Object.assign({ qid: d.id }, d.data()))
+        .filter(x => (x.classes || []).includes(eleve.classe))
+        .sort((a, b) => String(a.titre).localeCompare(String(b.titre), "fr"));
+      await afficherListe();
+    }, err => { console.warn(err); if ($("liste")) $("liste").innerHTML = `<p class="info">Impossible de lire les quiz (${esc(err.code || "erreur")}). Vérifie ta connexion internet.</p>`; });
+  }
+
+  async function maNote(qid) {
+    try { const s = await FB.getDoc(FB.doc(db(), "notes", qid + "__" + eleve.id)); return s.exists() ? s.data() : null; }
+    catch (e) { return null; }
+  }
+
+  async function afficherListe() {
+    if (enQuiz || !$("liste")) return;
+    if (!liste.length) { $("liste").innerHTML = `<p class="info" style="margin-top:16px">Aucun quiz n'est ouvert pour le moment. Ton professeur l'ouvrira le jour de l'évaluation.</p>`; return; }
+    const notes = await Promise.all(liste.map(x => maNote(x.qid)));
+    const att = lireLS(ATT, []);
+    if (enQuiz || !$("liste")) return;
+    $("liste").innerHTML = liste.map((x, i) => {
+      const n = notes[i], enAtt = att.some(a => a.rec.qid === x.qid && a.ids.includes(eleve.id));
+      const etat = n ? `<span class="fait">✅ Ta note : ${virgule(n.note)} / 20</span>`
+        : enAtt ? `<span class="attente">⏳ Note en attente d'envoi</span>`
+        : `<button class="btn" type="button" data-q="${esc(x.qid)}">Commencer le quiz</button>`;
+      return `<div class="quiz"><h2>📝 ${esc(x.titre)}<small>${x.n ? x.n + " questions · " : ""}note sur 20</small></h2>${etat}</div>`;
+    }).join("");
+    $("liste").querySelectorAll("[data-q]").forEach(b => b.onclick = () => preparer(liste.find(x => x.qid === b.dataset.q)));
+  }
+
+  /* Seul ou en groupe */
+  function preparer(q) {
+    let nb = 1;
+    const dessiner = () => {
+      zone.innerHTML = `<div class="panneau">
+        <h2>📝 ${esc(q.titre)}</h2>
+        <p>Tu fais ce quiz seul(e) ou en groupe ? En groupe, <b>la même note</b> sera donnée à chaque membre.</p>
+        <div class="choix">${[1, 2, 3].map(k => `<button type="button" data-nb="${k}" aria-pressed="${nb === k}">${k === 1 ? "👤 Seul(e)" : k === 2 ? "👥 À 2" : "👥 À 3"}</button>`).join("")}</div>
+        <div class="equipier"><label>Toi</label><input value="${esc(eleve.id)}" disabled></div>
+        ${nb > 1 ? [...Array(nb - 1)].map((_, i) => `<div class="equipier"><label for="eq${i}">Coéquipier ${i + 1}</label>
+          <input id="eq${i}" class="eq" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="son identifiant (ex. 3pm-07)"></div>`).join("") : ""}
+        <div class="err" id="errEq"></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" id="go">C'est parti !</button><button class="btn clair" type="button" id="annuler">Retour</button></div>
+        <p class="doux" style="margin:14px 0 0">Une fois commencé, reste sur la page du quiz jusqu'au bout : chaque sortie est comptée et signalée au professeur.</p>
+      </div>`;
+      zone.querySelectorAll("[data-nb]").forEach(b => b.onclick = () => { nb = +b.dataset.nb; dessiner(); });
+      $("annuler").onclick = () => { zone.innerHTML = `<div id="liste"></div>`; afficherListe(); };
+      $("go").onclick = () => {
+        const ids = [eleve.id];
+        for (const i of zone.querySelectorAll(".eq")) {
+          const v = QuizMoteur.ident(i.value);
+          if (!v) { $("errEq").textContent = "Écris l'identifiant de chaque coéquipier."; i.focus(); return; }
+          if (!/^[a-z0-9._-]{2,40}$/.test(v)) { $("errEq").textContent = `« ${i.value} » n'est pas un identifiant valable.`; i.focus(); return; }
+          if (ids.includes(v)) { $("errEq").textContent = "Chaque identifiant ne doit apparaître qu'une fois."; i.focus(); return; }
+          ids.push(v);
+        }
+        lancer(q, ids);
+      };
+      const p = zone.querySelector(".eq"); if (p) p.focus();
+    };
+    dessiner();
+  }
+
+  async function lancer(q, ids) {
+    $("go").disabled = true; $("errEq").textContent = "";
+    let html;
+    try {
+      const s = await avecDelai(FB.getDoc(FB.doc(db(), "quizContenu", q.qid)), 15000);
+      html = s.exists() ? s.data().html : null;
+    } catch (e) { $("errEq").textContent = e.code === "permission-denied" ? "Ce quiz vient d'être fermé par ton professeur." : "Pas de connexion internet : réessaie."; $("go").disabled = false; return; }
+    if (!html) { $("errEq").textContent = "Ce quiz est vide : préviens ton professeur."; $("go").disabled = false; return; }
+    // Quiz déjà commencé sur cet iPad puis abandonné (page rechargée…) : compté et signalé au prof
+    const enc = lireLS(ENC, {}), cle = q.qid + "__" + eleve.id;
+    const reprises = enc[cle] === undefined ? 0 : enc[cle] + 1;
+    enc[cle] = reprises; ecrireLS(ENC, enc);
+    enQuiz = true;
+    const f = QuizMoteur.cadre(html, { titre: q.titre, ids, classe: eleve.classe }, m => {
+      if (m.type !== "fin") return;
+      f.arreter(); f.remove(); enQuiz = false;
+      const e2 = lireLS(ENC, {}); delete e2[cle]; ecrireLS(ENC, e2);
+      rendre({ qid: q.qid, titre: q.titre, par: eleve.id, groupe: ids, note: m.note, resultat: m.resultat, sorties: m.sorties, reprises }, ids);
+    });
+    document.body.appendChild(f);
+  }
+  window.addEventListener("beforeunload", e => { if (enQuiz) { e.preventDefault(); e.returnValue = ""; } });
+
+  /* Note : affichée tout de suite, enregistrée pour chaque membre du groupe */
+  async function rendre(rec, ids) {
+    zone.innerHTML = `<div class="panneau note"><h2>📝 ${esc(rec.titre)}</h2><p>Ta note</p>
+      <div class="grosse">${virgule(rec.note)} / 20</div><ul id="etats">${ids.map(i => `<li id="et-${esc(i)}">⏳ ${esc(i)} : enregistrement…</li>`).join("")}</ul>
+      <div><button class="btn" type="button" id="retour">Retour aux quiz</button></div></div>`;
+    $("retour").onclick = () => { zone.innerHTML = `<p class="info">Les quiz apparaissent ici le jour où ton professeur les ouvre.</p><div id="liste"></div>`; afficherListe(); };
+    const att = lireLS(ATT, []); att.push({ rec, ids: ids.slice() }); ecrireLS(ATT, att);
+    await envoyerAttente();
+  }
+
+  async function ecrireNote(rec, id) {
+    const d = { quiz: rec.qid, titre: String(rec.titre).slice(0, 120), id, par: rec.par, groupe: rec.groupe, note: rec.note,
+                resultat: String(rec.resultat || "").slice(0, 190), sorties: rec.sorties | 0, reprises: rec.reprises | 0, le: FB.serverTimestamp() };
+    await avecDelai(FB.setDoc(FB.doc(db(), "notes", rec.qid + "__" + id), d), 15000);
+  }
+
+  let envoi = false;
+  async function envoyerAttente() {
+    if (envoi || !eleve) return; envoi = true;
+    try {
+      const att = lireLS(ATT, []);
+      for (const a of att) {
+        // Quiz fermé entre-temps : la note reste sur l'iPad et partira quand il sera rouvert
+        let ouvert = true;
+        try { await avecDelai(FB.getDoc(FB.doc(db(), "quiz", a.rec.qid)), 15000); } catch (e) { ouvert = e.code !== "permission-denied"; if (e.code !== "permission-denied") break; }
+        for (const id of a.ids.slice()) {
+          const li = $("et-" + id);
+          if (!ouvert) { if (li) li.textContent = `⚠️ ${id} : le quiz a été fermé avant l'envoi. Préviens ton professeur.`; continue; }
+          try { await ecrireNote(a.rec, id); a.ids = a.ids.filter(x => x !== id); if (li) li.textContent = `✅ ${id} : note enregistrée`; }
+          catch (e) {
+            if (e.code === "permission-denied") { a.ids = a.ids.filter(x => x !== id); if (li) li.textContent = `⚠️ ${id} : avait déjà une note pour ce quiz (non modifiée)`; }
+            else if (li) li.textContent = `⏳ ${id} : pas de connexion, la note partira dès le retour du réseau (garde cette page ouverte ou reviens plus tard)`;
+          }
+        }
+        ecrireLS(ATT, lireLS(ATT, []).map(x => x.rec.qid === a.rec.qid && x.rec.par === a.rec.par ? a : x).filter(x => x.ids.length));
+      }
+    } finally { envoi = false; }
+  }
+  const reessayer = () => envoyerAttente().then(afficherListe);
+  window.addEventListener("online", reessayer);
+
+  /* ---------- Enseignant (mode prof) ---------- */
+  async function demarrerProf(connecte) {
+    if (eleve) return;
+    if (!connecte) {
+      zone.innerHTML = `<p class="info">👩‍🏫 Mode prof : les quiz se gèrent dans le <a href="tableau-de-bord.html#quiz">tableau de bord → Quiz notés</a> (import, ouverture, aperçu et notes).</p>`;
+      return;
+    }
+    let s;
+    try { s = await FB.getDocs(FB.collection(db(), "quiz")); } catch (e) { zone.innerHTML = `<p class="info">Impossible de lire les quiz : ouvre d'abord le <a href="tableau-de-bord.html#quiz">tableau de bord</a>.</p>`; return; }
+    const l = s.docs.map(d => Object.assign({ qid: d.id }, d.data())).sort((a, b) => String(a.titre).localeCompare(String(b.titre), "fr"));
+    zone.innerHTML = `<p class="info">👩‍🏫 Mode prof : aperçu des quiz tels que les verront les élèves. Pour les ouvrir ou voir les notes : <a href="tableau-de-bord.html#quiz">tableau de bord → Quiz notés</a>.</p>` +
+      (l.length ? l.map(x => `<div class="quiz"><h2>📝 ${esc(x.titre)}<small>${x.n ? x.n + " questions · " : ""}${x.ouvert ? "🟢 ouvert pour " + esc((x.classes || []).join(", ")) : "🔒 fermé"}</small></h2>
+        <button class="btn clair" type="button" data-a="${esc(x.qid)}">👁 Aperçu</button></div>`).join("") : `<p class="info" style="margin-top:16px">Aucun quiz importé.</p>`);
+    zone.querySelectorAll("[data-a]").forEach(b => b.onclick = () => apercu(l.find(x => x.qid === b.dataset.a)));
+  }
+  async function apercu(q) {
+    const s = await FB.getDoc(FB.doc(db(), "quizContenu", q.qid));
+    if (!s.exists()) return alert("Contenu introuvable.");
+    const fermer = document.createElement("button");
+    fermer.className = "btn fermer-apercu"; fermer.textContent = "✕ Fermer l'aperçu";
+    const f = QuizMoteur.cadre(s.data().html, { titre: q.titre, ids: [], classe: "", apercu: true }, m => {
+      if (m.type === "fin") { alert(`Aperçu : note obtenue ${virgule(m.note)} / 20 (${m.resultat}). Rien n'est enregistré.`); fin(); }
+    });
+    const fin = () => { f.arreter(); f.remove(); fermer.remove(); };
+    fermer.onclick = fin;
+    document.body.append(f, fermer);
+  }
+
+  document.addEventListener("compte:pret", e => demarrerEleve(e.detail.eleve));
+  document.addEventListener("compte:prof", () => demarrerProf(true));
+  if (window.Compte && Compte.pret() && Compte.eleve()) demarrerEleve(Compte.eleve());
+  if (window.ProfSite && ProfSite.actif()) setTimeout(() => { if (!eleve && !zone.querySelector(".quiz")) demarrerProf(!!(Compte.auth.currentUser && !String(Compte.auth.currentUser.email || "").endsWith("@eleves.maths-lp.fr"))); }, 2500);
+})();
+</script>
+</body>
+</html>
