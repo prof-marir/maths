@@ -66,7 +66,7 @@
   const META = "compte:local";                     // { proprio: uid, maj: { app: horodatage } }
   const meta = () => lireJSON(LS.getItem(META)) || { proprio: null, maj: {} };
   const ecrireMeta = m => LS.setItem(META, JSON.stringify(m));
-  const versMail = id => String(id).trim().toLowerCase().replace(/\s+/g, "") + "@" + DOMAINE;
+  const versMail = id => String(id).trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, "") + "@" + DOMAINE;
 
   const app = FB.initializeApp(CONFIG);
   const auth = FB.getAuth(app);
@@ -98,7 +98,7 @@
       v.className = "cpt-voile";
       v.innerHTML = `<form class="cpt-carte" autocomplete="on">
         <h2>👋 Connexion</h2><p>Entre l'identifiant et le mot de passe donnés par ton professeur. Ta progression sera enregistrée.</p>
-        <label for="cpt-id">Identifiant</label><input id="cpt-id" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ex. 3pm-07">
+        <label for="cpt-id">Identifiant</label><input id="cpt-id" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="ex. lucas.m">
         <label for="cpt-mdp">Mot de passe</label><input id="cpt-mdp" type="password" autocomplete="current-password">
         <div class="cpt-err" id="cpt-err">${message || ""}</div>
         <button class="cpt-btn" type="submit">Se connecter</button>

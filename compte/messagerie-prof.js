@@ -64,7 +64,7 @@
         </div>
         <div class="carte"><h2>🗨️ Messages privés</h2>
           <p class="sous" style="margin:0 0 8px">Chaque élève ne peut écrire qu'à toi : ils ne peuvent pas s'écrire entre eux.</p>
-          <div class="mp-liste" id="mpEleves"></div>
+          <div class="barre" style="margin:0"><label for="mpEleves" style="margin:0">Élève</label><select id="mpEleves" style="min-width:220px"></select><span class="doux" id="mpNonLus"></span></div>
           <div id="mpEleveInfo" class="doux" style="margin-top:8px;font-size:.88rem"></div>
           <div class="mp-fil" id="mpPrive"></div>
           <div class="mp-envoi"><textarea id="mpTextePrive" maxlength="1000" placeholder="Répondre à l'élève…"></textarea><button class="btn violet" type="button" id="mpEnvoyerPrive">Envoyer ➤</button></div>
@@ -79,7 +79,7 @@
     $("mpEnvoyerPrive").onclick = envoyerPrive;
     $("mpPublier").onclick = publierReglement;
     $("vueMessagerie").addEventListener("click", actions);
-    $("mpEleves").onclick = e => { const b = e.target.closest("[data-el]"); if (b) { eleveChoisi = b.dataset.el; dessinerPrive(true); } };
+    $("mpEleves").onchange = () => { eleveChoisi = $("mpEleves").value; dessinerPrive(true); };
 
     const erreur = e => {
       console.warn("Messagerie :", e);
@@ -221,8 +221,16 @@
     if (!$("mpEleves")) return;
     const l = eleves().filter(e => e.actif !== false).map(e => ({ e, f: fils[e.uid] || {} }))
       .sort((a, b) => Math.max(ms(b.f.dernierEleve), ms(b.f.dernierProf)) - Math.max(ms(a.f.dernierEleve), ms(a.f.dernierProf)) || String(a.e.id).localeCompare(String(b.e.id), "fr", { numeric: true }));
-    if (!eleveChoisi && l.length) eleveChoisi = l[0].e.uid;
-    $("mpEleves").innerHTML = l.map(({ e, f }) => `<button data-el="${e.uid}" class="${e.uid === eleveChoisi ? "choisi" : ""}">${esc(e.id)}${ms(f.dernierEleve) > ms(f.luProf) ? `<span class="pt"></span>` : ""}</button>`).join("") || `<span class="doux">Aucun élève.</span>`;
+    if ((!eleveChoisi || !l.some(x => x.e.uid === eleveChoisi)) && l.length) eleveChoisi = l[0].e.uid;
+    // Menu déroulant : d'abord les élèves qui t'ont écrit (non lu), puis les conversations récentes, puis tous les autres
+    const nonLu = x => ms(x.f.dernierEleve) > ms(x.f.luProf), conv = x => ms(x.f.dernierEleve) || ms(x.f.dernierProf);
+    const opt = ({ e, f }) => `<option value="${e.uid}">${nonLu({ f }) ? "🔴 " : ""}${esc(e.id)}${e.classe ? ` (${esc(e.classe)})` : ""}${nonLu({ f }) ? " — nouveau message" : ""}</option>`;
+    const g1 = l.filter(nonLu), g2 = l.filter(x => !nonLu(x) && conv(x)), g3 = l.filter(x => !nonLu(x) && !conv(x)).sort((a, b) => String(a.e.id).localeCompare(String(b.e.id), "fr", { numeric: true }));
+    const groupe = (t, g) => g.length ? `<optgroup label="${t}">${g.map(opt).join("")}</optgroup>` : "";
+    const sel = $("mpEleves");
+    sel.innerHTML = groupe("Nouveaux messages", g1) + groupe("Conversations", g2) + groupe("Autres élèves", g3) || `<option value="">Aucun élève</option>`;
+    sel.value = eleveChoisi;
+    $("mpNonLus").textContent = g1.length ? `🔴 ${g1.length} élève${g1.length > 1 ? "s" : ""} t'${g1.length > 1 ? "ont" : "a"} écrit` : "";
   }
   function dessinerPrive(lire) {
     if (!$("mpPrive")) return;

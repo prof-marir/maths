@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Tableau de bord prof</title>
 <script src="prof.js?v=aaeb910b"></script>
-<script src="compte/firebase.js?v=bb599a12"></script>
+<script src="compte/firebase.js?v=bb7511c6"></script>
 <script src="compte/moderation.js?v=96589dbb"></script>
 <script src="compte/regles.js?v=7bfc76d9"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -205,7 +205,8 @@
   const regles = uid => ReglesFirestore(uid);   // compte/regles.js : comptes élèves + messagerie (bot modérateur)
 
   function demarrer(u) {
-    window.TDB = { db, uid: u.uid, eleves: () => eleves, regles: () => regles(u.uid), suivant: [] };
+    window.TDB = { db, uid: u.uid, eleves: () => eleves, regles: () => regles(u.uid), CONFIG, DOMAINE,
+      secrets: () => secrets, secretAjoute: (uid, mdp) => { secrets[uid] = mdp; afficherComptes(); } };
     document.dispatchEvent(new CustomEvent("tdb:pret"));
     arret = FB.onSnapshot(FB.collection(db, "eleves"), snap => {
       eleves = snap.docs.map(d => Object.assign({ uid: d.id }, d.data())).sort((a, b) => String(a.id).localeCompare(String(b.id), "fr", { numeric: true }));
@@ -572,6 +573,7 @@
   };
 })();
 </script>
+<script src="compte/comptes-import.js?v=25f8b386"></script>
 <script src="compte/messagerie-prof.js?v=c5461685"></script>
 </body>
 </html>
