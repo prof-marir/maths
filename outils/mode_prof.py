@@ -256,6 +256,16 @@ def suivi_auto(s, f):
 def cap(s, f, emp):
     s = remplace(s, "function bilanForm(){", "function bilanForm(){return'';", f)   # plus de bilan image à envoyer (suivi automatique)
     s = re.sub(r"PROF_PW='[^']*'", "PROF_PW=''", s)
+    # Plus de carte « Mon espace enseignant » : le suivi est dans le tableau de bord. La validation des points de méthode
+    # du brevet blanc se fait sur l'écran de résultat de l'élève, en mode prof.
+    s, n = re.subn(r",\s*\{n:'08',t:'MON ESPACE ENSEIGNANT',[^\n]*?'\}(?=\s*\])", "", s)
+    if n != 1:
+        sys.exit(f"{f} : carte espace enseignant introuvable ({n})")
+    s = remplace(s, '<span class="section-note">8 espaces pour progresser', '<span class="section-note">7 espaces pour progresser', f)
+    s = remplace(s, "function dnbCorrect(){if(!TS){go('prof');return}", "function dnbCorrect(){if(window.ProfSite&&ProfSite.actif())TS=1;if(!TS){go('prof');return}", f)
+    s = remplace(s, "Points de méthode à valider par l’enseignant : ${pf(c.pend)} pt</b> (la note finale peut donc augmenter).`:''}</p>",
+                 "Points de méthode à valider par l’enseignant : ${pf(c.pend)} pt</b> (la note finale peut donc augmenter).`:''}</p>"
+                 "${c.pend&&window.ProfSite&&ProfSite.actif()?'<button class=\"btn\" style=\"margin-top:10px\" onclick=\"dnbCorrect()\">👩‍🏫 Corriger la copie et valider les points de méthode</button>':''}", f)
     # Plus de « Ma mission du jour » (panneau masqué dans site.css) : on retire aussi son badge et son objectif
     s = remplace(s, ",['Mission du jour',()=>(S.mc||0)>=1,'☀️','Terminer une mission du jour.']", "", f)
     s = remplace(s, '<div class="progress-item"><div><span>Missions du jour terminées</span><b>${S.mc||0}</b></div><div class="bar"><i style="width:${Math.min(100,(S.mc||0)*20)}%"></i></div></div>', "", f)
