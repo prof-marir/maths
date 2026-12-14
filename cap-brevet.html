@@ -338,7 +338,7 @@ main .card>table{display:block;overflow-x:auto;max-width:100%}
 <script src="compte/moderation.js?v=96589dbb"></script>
 <script src="compte/messagerie.js?v=5056f13a"></script>
 <script src="accueil.js?v=a3d6932e"></script>
-<link rel="stylesheet" href="site.css?v=c8912833">
+<link rel="stylesheet" href="site.css?v=8e0a0e0d">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icones/icone-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1091,7 +1091,7 @@ const BD=[
 ['Réviseur',()=>(S.sv||[]).length>=5,'📒','Consulter 5 fiches de synthèse différentes.'],
 ['Prêt pour le brevet',()=>(S.dnb||[]).length>=1,'🎓','Terminer un brevet blanc DNB.'],
 ['Champion du brevet',()=>(S.dnb||[]).some(x=>x.s>=15),'🥇','Obtenir au moins 15/20 à un brevet blanc DNB.'],
-['Trois jours de suite',()=>dayStreak()>=3,'📆','Travailler 3 jours de suite.'],['Une semaine de suite',()=>dayStreak()>=7,'🗓️','Travailler 7 jours de suite.'],['Chrono battu',()=>(S.brc||0)>=1,'⏱️','Battre ton record de temps sur 20 automatismes.'],['Mission du jour',()=>(S.mc||0)>=1,'☀️','Terminer une mission du jour.'],['Mémoire d’acier',()=>(S.srOk||0)>=5,'🧲','Réussir 5 révisions d’erreurs.'],['Duelliste',()=>(S.duel||0)>=1,'⚔️','Terminer un duel de classe.'],['Futur diplômé',()=>C.every(c=>status(c.id)=='Maîtrisé'),'🎖️','Maîtriser tous les chapitres.']];
+['Trois jours de suite',()=>dayStreak()>=3,'📆','Travailler 3 jours de suite.'],['Une semaine de suite',()=>dayStreak()>=7,'🗓️','Travailler 7 jours de suite.'],['Chrono battu',()=>(S.brc||0)>=1,'⏱️','Battre ton record de temps sur 20 automatismes.'],['Mémoire d’acier',()=>(S.srOk||0)>=5,'🧲','Réussir 5 révisions d’erreurs.'],['Duelliste',()=>(S.duel||0)>=1,'⚔️','Terminer un duel de classe.'],['Futur diplômé',()=>C.every(c=>status(c.id)=='Maîtrisé'),'🎖️','Maîtriser tous les chapitres.']];
 let BNEW=null,SYQ='';
 function chkBd(){let n=0;BD.forEach(b=>{if(!S.b.includes(b[0])){let ok=false;try{ok=!!b[1]()}catch(e){}if(ok){S.b.push(b[0]);n++;BNEW=b[0];toast('🎉 Félicitations ! Badge débloqué : '+b[2]+' '+b[0])}}});if(n)save()}
 function toast(m){const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2800)}
@@ -2066,7 +2066,7 @@ function objPanel(){const st=dayStreak(),nx=st<3?3:st<7?7:30;return`<div class="
  <div class="progress-item"><div><span>Jours de suite (objectif ${nx})</span><b>${st} / ${nx}</b></div><div class="bar"><i style="width:${Math.min(100,Math.round(100*st/nx))}%"></i></div></div>
  <div class="progress-item"><div><span>Battre mon record sur 20 automatismes (≥ 15/20)</span><b>${S.bt?mmss(S.bt):'à établir'}</b></div><div class="bar"><i style="width:${S.bt?100:0}%"></i></div></div>
  <div class="progress-item"><div><span>Réviser 5 erreurs avec succès</span><b>${Math.min(5,S.srOk||0)} / 5</b></div><div class="bar"><i style="width:${Math.min(100,(S.srOk||0)*20)}%"></i></div></div>
- <div class="progress-item"><div><span>Missions du jour terminées</span><b>${S.mc||0}</b></div><div class="bar"><i style="width:${Math.min(100,(S.mc||0)*20)}%"></i></div></div>
+ 
  <h3 class="subheading">📊 Mon suivi</h3><p><small>Ta progression est enregistrée automatiquement avec ton compte : ton enseignant la voit en direct, tu n’as rien à lui envoyer.</small></p></div>`}
 const _rew=rew;rew=function(a){_rew(a);const g=a.querySelector('.rew-grid');if(g)g.insertAdjacentHTML('beforeend',objPanel())};
 /* ---------- 6. Duel de classe ---------- */

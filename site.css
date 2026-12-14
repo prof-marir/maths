@@ -27,3 +27,18 @@ html:is([data-page="automatismes-challenge"], [data-page="pourcentages-challenge
 }
 html:is([data-page="automatismes-challenge"], [data-page="pourcentages-challenge"]) header.top { flex-wrap: nowrap; }
 html:is([data-page="automatismes-challenge"], [data-page="pourcentages-challenge"]) header.top .brand span { white-space: nowrap; }
+
+/* ---------- Cap sur le Brevet : rubriques du menu en boutons (comme « Accueil »), pas de bouton Accueil sur l'accueil ---------- */
+html[data-page="cap-brevet"] #nav .nl {
+  min-height: 42px; padding: 6px 14px; border-radius: 13px; background: #edf2fa; color: #435674;
+  font-weight: 400; font-size: .833rem; border: 2px solid transparent; white-space: nowrap;
+}
+html[data-page="cap-brevet"] #nav .nl:hover { background: #dfe8f7; }
+html[data-page="cap-brevet"] #nav .nl.on { background: #477bd1; color: #fff; font-weight: 700; }
+html[data-page="cap-brevet"] .mis-panel { display: none !important; }   /* « Ma mission du jour » retirée */
+html[data-page="cap-brevet"] #nav .nb[aria-current="page"] { display: none; }
+html[data-page="cap-brevet"].aff-sombre #nav .nl { background: #22304a; color: #d7e2f5; }
+html[data-page="cap-brevet"].aff-sombre #nav .nl:hover { background: #2c3d5c; }
+html[data-page="cap-brevet"].aff-sombre #nav .nl.on { background: #477bd1; color: #fff; }
+html[data-page="cap-brevet"][data-hc="1"] #nav .nl { background: #fff; color: #000; border-color: #000; }
+html[data-page="cap-brevet"][data-hc="1"] #nav .nl.on { background: #23324d; color: #fff; }

@@ -256,6 +256,9 @@ def suivi_auto(s, f):
 def cap(s, f, emp):
     s = remplace(s, "function bilanForm(){", "function bilanForm(){return'';", f)   # plus de bilan image à envoyer (suivi automatique)
     s = re.sub(r"PROF_PW='[^']*'", "PROF_PW=''", s)
+    # Plus de « Ma mission du jour » (panneau masqué dans site.css) : on retire aussi son badge et son objectif
+    s = remplace(s, ",['Mission du jour',()=>(S.mc||0)>=1,'☀️','Terminer une mission du jour.']", "", f)
+    s = remplace(s, '<div class="progress-item"><div><span>Missions du jour terminées</span><b>${S.mc||0}</b></div><div class="bar"><i style="width:${Math.min(100,(S.mc||0)*20)}%"></i></div></div>', "", f)
     s = remplace(s, "function profLogin(){const i=$('#pw');if(i&&i.value.trim()===PROF_PW){V.ok=TS=1;render()}else toast('Mot de passe incorrect')}",
                  "async function profLogin(){const i=$('#pw');if(i&&await ProfSite.verifier(i.value)){ProfSite.activer();V.ok=TS=1;render()}else toast('Mot de passe incorrect')}", f)
     s = remplace(s, "function prof(a){V.ok=TS?1:0;", "function prof(a){if(window.ProfSite&&ProfSite.actif())TS=1;V.ok=TS?1:0;", f)
