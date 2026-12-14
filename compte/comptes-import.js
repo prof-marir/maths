@@ -196,7 +196,7 @@
     a.download = `comptes-${codeClasse($("impClasse").value) || "classe"}-${new Date().toISOString().slice(0, 10)}.csv`; a.click();
   }
 
-  /* ---------- Suppression de comptes (onglet « Comptes et mots de passe ») ---------- */
+  /* ---------- Suppression de comptes (onglet « 🔑 Comptes ») ---------- */
   async function supprimer(uids, journal) {
     const { CONFIG, DOMAINE, db } = TDB, F = FB;
     const app2 = F.initializeApp(CONFIG, "suppr-" + Date.now()), auth2 = F.getAuth(app2);
@@ -268,7 +268,7 @@
     let telecharge = false;
     $("impCSV").addEventListener("click", () => (telecharge = true)); $("impImprimer").addEventListener("click", () => (telecharge = true));
 
-    // Suppression : cases à cocher dans l'onglet « Comptes et mots de passe »
+    // Suppression : cases à cocher dans l'onglet « 🔑 Comptes »
     const vueComptes = document.querySelector('[data-vue="comptes"]');
     vueComptes.insertAdjacentHTML("afterbegin", `<div id="barreSuppr"><label style="margin:0;display:flex;gap:6px;align-items:center"><input type="checkbox" class="cpt-sel" id="selTout"> Tout sélectionner (classe affichée)</label>
       <button class="btn" type="button" id="btnSuppr" style="border-color:#e03131;color:#e03131" disabled>🗑 Supprimer les comptes sélectionnés</button><span class="doux" id="infoSuppr"></span></div><div id="journalSuppr" class="doux" style="margin-bottom:10px"></div>`);

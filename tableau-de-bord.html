@@ -205,7 +205,7 @@
     <nav class="onglets">
       <button type="button" class="actif" data-onglet="suivi">📊 Suivi des élèves</button>
       <button type="button" data-onglet="activite">📈 Suivi par activité</button>
-      <button type="button" data-onglet="comptes">🔑 Comptes et mots de passe</button>
+      <button type="button" data-onglet="comptes">🔑 Comptes</button>
       <button type="button" data-onglet="creer">➕ Créer des comptes</button>
       <button type="button" data-onglet="messagerie">💬 Messagerie <span class="compteur cache" id="msgCompteur"></span></button>
     </nav>
@@ -754,15 +754,15 @@
     }
     await FB.deleteApp(app2);
     $("btnCreer").disabled = false;
-    $("journal").innerHTML += `<p><b>${ok} compte${ok > 1 ? "s" : ""} créé${ok > 1 ? "s" : ""}.</b> Retrouve-les dans l'onglet « Comptes et mots de passe » pour les imprimer.</p>`;
+    $("journal").innerHTML += `<p><b>${ok} compte${ok > 1 ? "s" : ""} créé${ok > 1 ? "s" : ""}.</b> Retrouve-les dans l'onglet « 🔑 Comptes » pour les imprimer.</p>`;
     afficherComptes();
   };
 })();
 </script>
-<script src="compte/comptes-import.js?v=143dd59b"></script>
+<script src="compte/comptes-import.js?v=e4d5d4bb"></script>
 <script src="compte/messagerie-prof.js?v=d6346b07"></script>
-<script src="compte/quiz-moteur.js?v=48e88ba9"></script>
-<script src="compte/quiz-prof.js?v=d985a64c"></script>
+<script src="compte/quiz-moteur.js?v=f4ec762d"></script>
+<script src="compte/quiz-prof.js?v=a2e713d0"></script>
 <script src="compte/numworks.js?v=1bd10769"></script>
 </body>
 </html>

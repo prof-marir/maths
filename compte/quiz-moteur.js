@@ -60,6 +60,22 @@
   html.qz .qz-q :is(input[type=text],input[type=number],select,textarea):focus{outline:none!important;border-color:var(--qz-violet)!important}
   html.qz.qz-sombre .qz-q>:is(svg,img,table,.fig,.fig-box,div:not([class])){background:#fff!important;color:#111!important;border-radius:10px;padding:6px}
 
+  /* Évaluations (exercices avec barème) : une colonne, en-tête d'exercice commun */
+  html.qz.qz-eval :is(.grid-2col,.grid){display:block!important}
+  html.qz.qz-eval .qz-q .ex-badge{display:none!important}
+  html.qz.qz-eval .qz-q .ex-header{display:flex!important;align-items:flex-start!important;gap:12px!important;flex-wrap:wrap;margin:0!important;padding:0!important;border:0!important;background:none!important}
+  html.qz.qz-eval .qz-q .ex-title{flex:1;min-width:200px;font-weight:700!important;font-size:1.06rem!important;color:var(--qz-texte)!important;background:none!important;padding:0!important}
+  html.qz.qz-eval .qz-q .ex-points{flex-shrink:0;padding:3px 12px!important;border-radius:99px!important;background:var(--qz-sel)!important;color:var(--qz-violet)!important;
+    font:700 .85rem/1.5 'Poppins',system-ui,sans-serif!important;border:0!important}
+  html.qz.qz-eval .qz-q :is(.instruction,p){color:var(--qz-texte)!important}
+  html.qz.qz-eval .qz-q .hint{color:var(--qz-doux)!important;font-size:.92rem!important;background:var(--qz-sel)!important;border:0!important;border-radius:12px!important;padding:8px 12px!important}
+  html.qz.qz-eval .qz-q .btn-small{font:600 .88rem 'Poppins',system-ui,sans-serif!important;color:var(--qz-doux)!important;background:var(--qz-carte)!important;
+    border:2px solid var(--qz-bord)!important;border-radius:12px!important;padding:7px 14px!important;box-shadow:none!important;cursor:pointer}
+  html.qz.qz-eval .qz-q :is(table input,.tbl-input,.sel-inline){min-height:40px!important;padding:6px 10px!important}
+  html.qz.qz-eval .qz-q .correction-note{display:none!important}
+  html.qz.qz-eval.qz-sombre .qz-q :is(table,.svg-container,svg){background:#fff!important;color:#111!important;border-radius:10px}
+  html.qz.qz-eval.qz-sombre .qz-q table :is(th,td){color:#111!important}
+
   /* Bouton de fin, avertissements */
   html.qz #actions{text-align:center!important;margin:26px 0 10px!important}
   html.qz :is(#valider,.btn-valider){font:700 1.1rem 'Poppins',system-ui,sans-serif!important;background:var(--qz-violet)!important;color:#fff!important;border:0!important;
@@ -99,34 +115,48 @@
         if (qt) { const p = document.createElement("p"); p.className = "q-text"; p.innerHTML = qt.innerHTML; qh.after(p); }
       });
     }
-    const N = cartes.length;
-    cartes.forEach((c, i) => {
+    let evalu = false;
+    if (!cartes.length) {                       // évaluation : exercices avec barème (#quiz-area .card)
+      const num = c => { const m = (c.id || "").match(/(\d+)/); return m ? +m[1] : 999; };
+      cartes = [...document.querySelectorAll("#quiz-area .card")].sort((a, b) => num(a) - num(b));
+      if (cartes.length) {
+        evalu = true; h.classList.add("qz-eval");
+        cartes.forEach(c => c.parentNode.appendChild(c));   // dans l'ordre des exercices (la grille à 2 colonnes les mélangeait)
+      }
+    }
+    const bonus = c => evalu && /bonus/i.test(((c.querySelector(".ex-badge") || {}).textContent || "") + " " + ((c.querySelector(".ex-points") || {}).textContent || ""));
+    const N = cartes.filter(c => !bonus(c)).length;
+    let k = 0;
+    cartes.forEach(c => {
       c.classList.add("qz-q");
       let n = c.querySelector(":scope > .q-num");
       if (!n) { n = document.createElement("span"); n.className = "q-num"; }
-      n.textContent = "Question " + (i + 1) + " / " + N;
+      n.textContent = bonus(c) ? "Bonus" : (evalu ? "Exercice " : "Question ") + (++k) + " / " + N;
       c.prepend(n);
     });
+    const unite = evalu ? ["exercice", "exercices", "commencés"] : ["question", "questions", "répondues"];
 
     // Bandeau commun
     const tete = document.createElement("div");
     tete.className = "qz-tete";
-    tete.innerHTML = `<div class="qz-titre">📝 ${esc(C.titre)}<small>${N} questions · ${C.ids.length ? (C.ids.length > 1 ? "Groupe : " : "") + esc(C.ids.join(", ")) : "Aperçu enseignant"}</small></div>
-      <div class="qz-prog"><span id="qz-nb">0 / ${N} répondues</span><i><b id="qz-barre"></b></i></div>`;
+    tete.innerHTML = `<div class="qz-titre">${evalu ? "📋" : "📝"} ${esc(C.titre)}<small>${N} ${N > 1 ? unite[1] : unite[0]}${evalu ? " · noté sur 20" : ""} · ${C.ids.length ? (C.ids.length > 1 ? "Groupe : " : "") + esc(C.ids.join(", ")) : "Aperçu enseignant"}</small></div>
+      <div class="qz-prog"><span id="qz-nb">0 / ${N} ${unite[2]}</span><i><b id="qz-barre"></b></i></div>`;
     document.body.prepend(tete);
     const zone = $(".wrap") || $(".container");
     if (C.apercu && zone) zone.insertAdjacentHTML("afterbegin", `<div class="qz-apercu">👩‍🏫 Aperçu enseignant : c'est exactement ce que verront les élèves. Aucune note n'est enregistrée.</div>`);
 
-    const repondue = c => [...c.querySelectorAll("input,select,textarea")].some(i =>
+    const repondue = c => c.qzTouche || [...c.querySelectorAll("input,select,textarea")].some(i =>
       i.type === "radio" || i.type === "checkbox" ? i.checked : String(i.value || "").trim() !== "");
     const maj = () => {
-      const f = cartes.filter(repondue).length;
+      const f = cartes.filter(c => !bonus(c) && repondue(c)).length;
       const t = $("#qz-nb"), b = $("#qz-barre");
-      if (t) t.textContent = f + " / " + N + " répondues";
+      if (t) t.textContent = f + " / " + N + " " + unite[2];
       if (b) b.style.width = (N ? Math.round(100 * f / N) : 0) + "%";
     };
     document.addEventListener("change", maj, true);
     document.addEventListener("input", maj, true);
+    // Graphiques à construire (barres, secteurs…) : l'exercice compte comme commencé dès qu'on le touche
+    document.addEventListener("pointerup", e => { const c = e.target.closest && e.target.closest(".qz-q"); if (c && e.target.closest("svg,canvas")) { c.qzTouche = true; maj(); } }, true);
 
     // Fin : la note sur 20 apparaît dans le cadre du résultat (masqué) → on la transmet
     const res = $("#result");
@@ -143,7 +173,8 @@
       const note = Math.max(0, Math.min(20, parseFloat(m[1].replace(",", "."))));
       const big = res.querySelector(".big");
       const det = t.match(/\d+(?:[.,]\d+)?\s*(?:bonnes? réponses?|point\(s\)|points?) sur \d+(?: questions)?/);
-      const resultat = [big ? big.textContent.replace(/\s+/g, " ").trim() : "", det ? det[0] : ""].filter(Boolean).join(" · ").slice(0, 190);
+      const pastilles = [...res.querySelectorAll(".score-pill")].map(x => x.textContent.replace(/\s+/g, " ").replace(/\s*\/\s*/g, "/").trim());   // évaluations : détail par exercice
+      const resultat = [big ? big.textContent.replace(/\s+/g, " ").trim() : "", det ? det[0] : "", pastilles.join(" · ")].filter(Boolean).join(" · ").slice(0, 190);
       let sorties = 0;
       try { sorties = Function("return typeof sorties !== 'undefined' ? sorties : 0")(); } catch (e) {}
       document.body.classList.add("qz-fini");

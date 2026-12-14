@@ -8,7 +8,7 @@
 <script src="affichage.js?v=67e76832"></script>
 <script src="compte/firebase.js?v=bb7511c6"></script>
 <script src="compte/compte.js?v=06a5d0ac" data-app="quiz"></script>
-<script src="compte/quiz-moteur.js?v=48e88ba9"></script>
+<script src="compte/quiz-moteur.js?v=f4ec762d"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -64,7 +64,7 @@
 </head>
 <body>
 <header class="entete">
-  <h1>📝 Quiz notés<small>Les évaluations de fin de chapitre</small></h1>
+  <h1 id="titrePage">📝 Quiz notés<small>Les quiz de fin de chapitre</small></h1>
   <div id="site-barre"><a class="site-lien" href="index.html">🏠 Accueil</a></div>
 </header>
 <main id="zone">
@@ -77,13 +77,23 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const virgule = n => String(n).replace(".", ",");
   const zone = $("zone");
+  /* Même page pour les quiz notés (quiz.html) et les évaluations (quiz.html?t=eval) : mêmes règles, même fonctionnement */
+  const EVAL = /[?&]t=eval\b/.test(location.search);
+  const G = EVAL
+    ? { icone: "📋", titre: "Évaluations", sous: "Les évaluations notées sur 20", config: "evaluations", onglet: "eval", le: "l'évaluation", Ce: "Cette évaluation",
+        Les: "Les évaluations", les: "les évaluations", aucun: "Aucune évaluation n'est ouverte", commencer: "Commencer l'évaluation", questions: "exercices", retour: "Retour aux évaluations", vide: "Aucune évaluation importée." }
+    : { icone: "📝", titre: "Quiz notés", sous: "Les quiz de fin de chapitre", config: "quiz", onglet: "quiz", le: "le quiz", Ce: "Ce quiz",
+        Les: "Les quiz", les: "les quiz", aucun: "Aucun quiz n'est ouvert", commencer: "Commencer le quiz", questions: "questions", retour: "Retour aux quiz", vide: "Aucun quiz importé." };
+  const aMoi = qid => EVAL === String(qid).startsWith("eval--");
+  document.title = G.titre;
+  $("titrePage").innerHTML = `${G.icone} ${G.titre}<small>${G.sous}</small>`;
   const ATT = "quiz:attente", ENC = "quiz:en-cours";
   const lireLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const ecrireLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const css = document.createElement("style"); css.textContent = QuizMoteur.CSS_CADRE; document.head.appendChild(css);
   let eleve = null, arret = null, enQuiz = false, liste = [], cartes = [];
   const nomCarte = q => { const c = cartes.find(x => x.id === q.dossier); return c ? c.nom : ""; };
-  const chargerCartes = () => FB.getDoc(FB.doc(db(), "config", "quiz")).then(s => { cartes = s.exists() ? s.data().dossiers || [] : []; }).catch(() => {});
+  const chargerCartes = () => FB.getDoc(FB.doc(db(), "config", G.config)).then(s => { cartes = s.exists() ? s.data().dossiers || [] : []; }).catch(() => {});
 
   const db = () => Compte.db;
   const avecDelai = (p, ms) => Promise.race([p, new Promise((_, r) => setTimeout(() => r({ code: "delai" }), ms))]);
@@ -92,18 +102,18 @@
   function demarrerEleve(e) {
     if (eleve) return;
     eleve = e;
-    zone.innerHTML = `<p class="info">Bonjour <b>${esc(eleve.id)}</b>. Les quiz apparaissent ici le jour où ton professeur les ouvre.</p><div id="liste"></div>`;
+    zone.innerHTML = `<p class="info">Bonjour <b>${esc(eleve.id)}</b>. ${G.Les} apparaissent ici le jour où ton professeur les ouvre.</p><div id="liste"></div>`;
     reessayer();
     const pretes = chargerCartes();
     const q = FB.query(FB.collection(db(), "quiz"), FB.where("ouvert", "==", true));
     arret = FB.onSnapshot(q, async snap => {
       liste = snap.docs.map(d => Object.assign({ qid: d.id }, d.data()))
-        .filter(x => (x.classes || []).includes(eleve.classe))
+        .filter(x => aMoi(x.qid) && (x.classes || []).includes(eleve.classe))
         .sort((a, b) => String(a.titre).localeCompare(String(b.titre), "fr"));
       await pretes;
       liste.sort((a, b) => cartes.findIndex(c => c.id === a.dossier) - cartes.findIndex(c => c.id === b.dossier));
       await afficherListe();
-    }, err => { console.warn(err); if ($("liste")) $("liste").innerHTML = `<p class="info">Impossible de lire les quiz (${esc(err.code || "erreur")}). Vérifie ta connexion internet.</p>`; });
+    }, err => { console.warn(err); if ($("liste")) $("liste").innerHTML = `<p class="info">Impossible de lire ${G.les} (${esc(err.code || "erreur")}). Vérifie ta connexion internet.</p>`; });
   }
 
   async function maNote(qid) {
@@ -113,7 +123,7 @@
 
   async function afficherListe() {
     if (enQuiz || !$("liste")) return;
-    if (!liste.length) { $("liste").innerHTML = `<p class="info" style="margin-top:16px">Aucun quiz n'est ouvert pour le moment. Ton professeur l'ouvrira le jour de l'évaluation.</p>`; return; }
+    if (!liste.length) { $("liste").innerHTML = `<p class="info" style="margin-top:16px">${G.aucun} pour le moment. Ton professeur l'ouvrira le jour de l'évaluation.</p>`; return; }
     const notes = await Promise.all(liste.map(x => maNote(x.qid)));
     const att = lireLS(ATT, []);
     if (enQuiz || !$("liste")) return;
@@ -121,8 +131,8 @@
       const n = notes[i], enAtt = att.some(a => a.rec.qid === x.qid && a.ids.includes(eleve.id));
       const etat = n ? `<span class="fait">✅ Ta note : ${virgule(n.note)} / 20</span>`
         : enAtt ? `<span class="attente">⏳ Note en attente d'envoi</span>`
-        : `<button class="btn" type="button" data-q="${esc(x.qid)}">Commencer le quiz</button>`;
-      return `<div class="quiz"><h2>📝 ${esc(x.titre)}<small>${nomCarte(x) ? esc(nomCarte(x)) + " · " : ""}${x.n ? x.n + " questions · " : ""}note sur 20</small></h2>${etat}</div>`;
+        : `<button class="btn" type="button" data-q="${esc(x.qid)}">${G.commencer}</button>`;
+      return `<div class="quiz"><h2>${G.icone} ${esc(x.titre)}<small>${nomCarte(x) ? esc(nomCarte(x)) + " · " : ""}${x.n ? x.n + " " + G.questions + " · " : ""}note sur 20</small></h2>${etat}</div>`;
     }).join("");
     $("liste").querySelectorAll("[data-q]").forEach(b => b.onclick = () => preparer(liste.find(x => x.qid === b.dataset.q)));
   }
@@ -132,15 +142,15 @@
     let nb = 1;
     const dessiner = () => {
       zone.innerHTML = `<div class="panneau">
-        <h2>📝 ${esc(q.titre)}</h2>
-        <p>Tu fais ce quiz seul(e) ou en groupe ? En groupe, <b>la même note</b> sera donnée à chaque membre.</p>
+        <h2>${G.icone} ${esc(q.titre)}</h2>
+        <p>Tu fais ${EVAL ? "cette évaluation" : "ce quiz"} seul(e) ou en groupe ? En groupe, <b>la même note</b> sera donnée à chaque membre.</p>
         <div class="choix">${[1, 2, 3].map(k => `<button type="button" data-nb="${k}" aria-pressed="${nb === k}">${k === 1 ? "👤 Seul(e)" : k === 2 ? "👥 À 2" : "👥 À 3"}</button>`).join("")}</div>
         <div class="equipier"><label>Toi</label><input value="${esc(eleve.id)}" disabled></div>
         ${nb > 1 ? [...Array(nb - 1)].map((_, i) => `<div class="equipier"><label for="eq${i}">Coéquipier ${i + 1}</label>
           <input id="eq${i}" class="eq" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="son identifiant (ex. 3pm-07)"></div>`).join("") : ""}
         <div class="err" id="errEq"></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" id="go">C'est parti !</button><button class="btn clair" type="button" id="annuler">Retour</button></div>
-        <p class="doux" style="margin:14px 0 0">Une fois commencé, reste sur la page du quiz jusqu'au bout : chaque sortie est comptée et signalée au professeur.</p>
+        <p class="doux" style="margin:14px 0 0">Une fois commencé, reste sur la page de ${G.le} jusqu'au bout : chaque sortie est comptée et signalée au professeur.</p>
       </div>`;
       zone.querySelectorAll("[data-nb]").forEach(b => b.onclick = () => { nb = +b.dataset.nb; dessiner(); });
       $("annuler").onclick = () => { zone.innerHTML = `<div id="liste"></div>`; afficherListe(); };
@@ -165,8 +175,8 @@
     let html;
     try {
       html = await avecDelai(QuizMoteur.lireContenu(db(), q.qid), 30000);
-    } catch (e) { $("errEq").textContent = e.code === "permission-denied" ? "Ce quiz vient d'être fermé par ton professeur." : "Pas de connexion internet : réessaie."; $("go").disabled = false; return; }
-    if (!html) { $("errEq").textContent = "Ce quiz est vide : préviens ton professeur."; $("go").disabled = false; return; }
+    } catch (e) { $("errEq").textContent = e.code === "permission-denied" ? G.Ce + (EVAL ? " vient d'être fermée par ton professeur." : " vient d'être fermé par ton professeur.") : "Pas de connexion internet : réessaie."; $("go").disabled = false; return; }
+    if (!html) { $("errEq").textContent = G.Ce + " est vide : préviens ton professeur."; $("go").disabled = false; return; }
     // Quiz déjà commencé sur cet iPad puis abandonné (page rechargée…) : compté et signalé au prof
     const enc = lireLS(ENC, {}), cle = q.qid + "__" + eleve.id;
     const reprises = enc[cle] === undefined ? 0 : enc[cle] + 1;
@@ -184,10 +194,10 @@
 
   /* Note : affichée tout de suite, enregistrée pour chaque membre du groupe */
   async function rendre(rec, ids) {
-    zone.innerHTML = `<div class="panneau note"><h2>📝 ${esc(rec.titre)}</h2><p>Ta note</p>
+    zone.innerHTML = `<div class="panneau note"><h2>${G.icone} ${esc(rec.titre)}</h2><p>Ta note</p>
       <div class="grosse">${virgule(rec.note)} / 20</div><ul id="etats">${ids.map(i => `<li id="et-${esc(i)}">⏳ ${esc(i)} : enregistrement…</li>`).join("")}</ul>
-      <div><button class="btn" type="button" id="retour">Retour aux quiz</button></div></div>`;
-    $("retour").onclick = () => { zone.innerHTML = `<p class="info">Les quiz apparaissent ici le jour où ton professeur les ouvre.</p><div id="liste"></div>`; afficherListe(); };
+      <div><button class="btn" type="button" id="retour">${G.retour}</button></div></div>`;
+    $("retour").onclick = () => { zone.innerHTML = `<p class="info">${G.Les} apparaissent ici le jour où ton professeur les ouvre.</p><div id="liste"></div>`; afficherListe(); };
     const att = lireLS(ATT, []); att.push({ rec, ids: ids.slice() }); ecrireLS(ATT, att);
     await envoyerAttente();
   }
@@ -209,10 +219,10 @@
         try { await avecDelai(FB.getDoc(FB.doc(db(), "quiz", a.rec.qid)), 15000); } catch (e) { ouvert = e.code !== "permission-denied"; if (e.code !== "permission-denied") break; }
         for (const id of a.ids.slice()) {
           const li = $("et-" + id);
-          if (!ouvert) { if (li) li.textContent = `⚠️ ${id} : le quiz a été fermé avant l'envoi. Préviens ton professeur.`; continue; }
+          if (!ouvert) { if (li) li.textContent = `⚠️ ${id} : ${G.le} a été fermé${EVAL ? "e" : ""} avant l'envoi. Préviens ton professeur.`; continue; }
           try { await ecrireNote(a.rec, id); a.ids = a.ids.filter(x => x !== id); if (li) li.textContent = `✅ ${id} : note enregistrée`; }
           catch (e) {
-            if (e.code === "permission-denied") { a.ids = a.ids.filter(x => x !== id); if (li) li.textContent = `⚠️ ${id} : avait déjà une note pour ce quiz (non modifiée)`; }
+            if (e.code === "permission-denied") { a.ids = a.ids.filter(x => x !== id); if (li) li.textContent = `⚠️ ${id} : avait déjà une note pour ${EVAL ? "cette évaluation" : "ce quiz"} (non modifiée)`; }
             else if (li) li.textContent = `⏳ ${id} : pas de connexion, la note partira dès le retour du réseau (garde cette page ouverte ou reviens plus tard)`;
           }
         }
@@ -227,16 +237,16 @@
   async function demarrerProf(connecte) {
     if (eleve) return;
     if (!connecte) {
-      zone.innerHTML = `<p class="info">👩‍🏫 Mode prof : les quiz se gèrent dans le <a href="tableau-de-bord.html#quiz">tableau de bord → Quiz notés</a> (import, ouverture, aperçu et notes).</p>`;
+      zone.innerHTML = `<p class="info">👩‍🏫 Mode prof : ${G.les} se gèrent dans le <a href="tableau-de-bord.html#${G.onglet}">tableau de bord → ${G.titre}</a> (import, ouverture, aperçu et notes).</p>`;
       return;
     }
     let s;
-    try { s = await FB.getDocs(FB.collection(db(), "quiz")); } catch (e) { zone.innerHTML = `<p class="info">Impossible de lire les quiz : ouvre d'abord le <a href="tableau-de-bord.html#quiz">tableau de bord</a>.</p>`; return; }
+    try { s = await FB.getDocs(FB.collection(db(), "quiz")); } catch (e) { zone.innerHTML = `<p class="info">Impossible de lire ${G.les} : ouvre d'abord le <a href="tableau-de-bord.html#${G.onglet}">tableau de bord</a>.</p>`; return; }
     await chargerCartes();
-    const l = s.docs.map(d => Object.assign({ qid: d.id }, d.data())).sort((a, b) => (cartes.findIndex(c => c.id === a.dossier) - cartes.findIndex(c => c.id === b.dossier)) || String(a.titre).localeCompare(String(b.titre), "fr"));
-    zone.innerHTML = `<p class="info">👩‍🏫 Mode prof : aperçu des quiz tels que les verront les élèves. Pour les ouvrir ou voir les notes : <a href="tableau-de-bord.html#quiz">tableau de bord → Quiz notés</a>.</p>` +
-      (l.length ? l.map(x => `<div class="quiz"><h2>📝 ${esc(x.titre)}<small>${nomCarte(x) ? esc(nomCarte(x)) + " · " : ""}${x.n ? x.n + " questions · " : ""}${x.ouvert ? "🟢 ouvert pour " + esc((x.classes || []).join(", ")) : "🔒 fermé"}</small></h2>
-        <button class="btn clair" type="button" data-a="${esc(x.qid)}">👁 Aperçu</button></div>`).join("") : `<p class="info" style="margin-top:16px">Aucun quiz importé.</p>`);
+    const l = s.docs.filter(d => aMoi(d.id)).map(d => Object.assign({ qid: d.id }, d.data())).sort((a, b) => (cartes.findIndex(c => c.id === a.dossier) - cartes.findIndex(c => c.id === b.dossier)) || String(a.titre).localeCompare(String(b.titre), "fr"));
+    zone.innerHTML = `<p class="info">👩‍🏫 Mode prof : aperçu de${EVAL ? "s évaluations" : "s quiz"} tel${EVAL ? "les" : "s"} que les verront les élèves. Pour les ouvrir ou voir les notes : <a href="tableau-de-bord.html#${G.onglet}">tableau de bord → ${G.titre}</a>.</p>` +
+      (l.length ? l.map(x => `<div class="quiz"><h2>${G.icone} ${esc(x.titre)}<small>${nomCarte(x) ? esc(nomCarte(x)) + " · " : ""}${x.n ? x.n + " " + G.questions + " · " : ""}${x.ouvert ? "🟢 ouvert pour " + esc((x.classes || []).join(", ")) : "🔒 fermé"}</small></h2>
+        <button class="btn clair" type="button" data-a="${esc(x.qid)}">👁 Aperçu</button></div>`).join("") : `<p class="info" style="margin-top:16px">${G.vide}</p>`);
     zone.querySelectorAll("[data-a]").forEach(b => b.onclick = () => apercu(l.find(x => x.qid === b.dataset.a)));
   }
   async function apercu(q) {
