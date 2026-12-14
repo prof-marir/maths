@@ -378,6 +378,8 @@
   :root[data-police-lisible] body{letter-spacing:.03em;word-spacing:.14em;line-height:1.7}
   #site-barre .aff-btn-barre{display:inline-flex;align-items:center;justify-content:center;font:800 .8rem/1.2 'Poppins',system-ui,-apple-system,sans-serif;
     padding:5px 11px;border:2px solid #7048e8;border-radius:99px;background:#fff;color:#5b3fd6;cursor:pointer;white-space:nowrap;min-width:40px}
+  html body .aff-btn-barre{display:inline-flex;align-items:center;justify-content:center;font:800 .8rem/1.2 'Poppins',system-ui,-apple-system,sans-serif;
+    padding:5px 11px;border:2px solid transparent;border-radius:99px;cursor:pointer;white-space:nowrap;min-width:40px;box-sizing:border-box}
   #site-barre .aff-btn-barre:hover{background:#7048e8;color:#fff}
   #site-barre .aff-btn-barre[aria-expanded="true"]{background:#7048e8;color:#fff}
   .entete #site-barre .aff-btn-barre, header .aff-btn-barre{order:0;background:rgba(255,255,255,.16);color:#fff;border-color:transparent}

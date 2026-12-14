@@ -89,6 +89,15 @@
   .mp-actions{display:flex;gap:6px;flex-wrap:wrap}
   .mp-actions .btn{padding:5px 10px;font-size:.82rem}
   .btn.rouge{border-color:#e03131;color:#e03131}.btn.vert{border-color:#2f9e44;color:#2f9e44}
+  .mp-regl>summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;cursor:pointer;list-style:none;user-select:none}
+  .mp-regl>summary::-webkit-details-marker{display:none}
+  .mp-regl>summary h2{margin:0;flex:1}
+  .mp-regl>summary h2::before{content:"▸";display:inline-block;margin-right:8px;color:#7048e8;transition:transform .15s}
+  .mp-regl[open]>summary h2::before{transform:rotate(90deg)}
+  .mp-regl[open]>summary{margin-bottom:10px}
+  .mp-regl-resume{font-size:.85rem;color:var(--doux)}
+  .mp-regl-voir{display:inline-flex;align-items:center;min-height:32px;padding:4px 14px;border-radius:99px;border:2px solid #7048e8;color:#5b3fd6;font-weight:600;font-size:.8rem}
+  .mp-regl .mp-regl-voir .ouvert,.mp-regl[open] .mp-regl-voir .ferme{display:none}.mp-regl[open] .mp-regl-voir .ouvert{display:inline}
   #mpRegl{width:100%;min-height:260px;font:inherit;font-size:.9rem;padding:10px;border:2px solid var(--bord);border-radius:12px}`;
 
   let db, F, forum = [], prives = [], fils = {}, sign = [], forums = {}, config = null, refus = false;
@@ -147,9 +156,12 @@
           <div class="mp-fil mp-papier" id="mpForum"></div>
           <div class="mp-envoi"><textarea id="mpTexteClasse" maxlength="1000" placeholder="Écrire à toute la classe (signé ${PROF})…"></textarea><button class="btn violet" type="button" id="mpEnvoyerClasse">Envoyer ➤</button></div>
       </div>
-      <div class="carte"><h2>📜 Règlement de la messagerie</h2><div id="mpSignatures" class="sous"></div>
+      <details class="carte mp-regl" id="mpReglBloc"><summary><h2>📜 Règlement de la messagerie</h2><span class="mp-regl-resume" id="mpReglResume"></span><span class="mp-regl-voir"><span class="ferme">Afficher</span><span class="ouvert">Masquer</span></span></summary><div id="mpSignatures" class="sous"></div>
         <p class="sous">Un article par ligne : <b>Titre | texte</b>. Publier une nouvelle version oblige chaque élève à le relire et à le signer à nouveau.</p>
-        <textarea id="mpRegl"></textarea><div class="barre" style="margin-top:10px"><button class="btn violet" type="button" id="mpPublier">Publier cette version (nouvelle signature)</button><span class="doux" id="mpInfoRegl"></span></div></div>`;
+        <textarea id="mpRegl"></textarea><div class="barre" style="margin-top:10px"><button class="btn violet" type="button" id="mpPublier">Publier cette version (nouvelle signature)</button><span class="doux" id="mpInfoRegl"></span></div></details>`;
+    // Règlement replié ou déplié, comme le prof l'a laissé la dernière fois
+    $("mpReglBloc").open = localStorage.getItem("mp-regl-ouvert") === "1";
+    $("mpReglBloc").ontoggle = () => localStorage.setItem("mp-regl-ouvert", $("mpReglBloc").open ? "1" : "0");
     $("mpCopier").onclick = () => navigator.clipboard.writeText($("mpTexteRegles").textContent).then(() => ($("mpCopier").textContent = "✓ Copié"));
     $("mpClasse").onchange = () => { classe = $("mpClasse").value; dessinerForum(); };
     $("mpEnvoyerClasse").onclick = envoyerClasse;
@@ -368,6 +380,7 @@
     const pas = l.filter(e => !ok.includes(e));
     $("mpSignatures").innerHTML = `Version <b>${config.version}</b>${config.maj ? ` publiée le ${quand(config.maj)}` : ""} · signée par <b>${ok.length}/${l.length}</b> élève${l.length > 1 ? "s" : ""}`
       + (pas.length ? `<br>Pas encore signé : ${pas.map(e => esc(e.id)).join(", ")}` : "");
+    if ($("mpReglResume")) $("mpReglResume").innerHTML = `Version ${config.version} · signée par <b>${ok.length}/${l.length}</b>`;
   }
   async function publierReglement() {
     const articles = $("mpRegl").value.split("\n").map(l => l.trim()).filter(Boolean).map(l => { const i = l.indexOf("|"); return i < 0 ? { t: l, x: "" } : { t: l.slice(0, i).trim(), x: l.slice(i + 1).trim() }; });
