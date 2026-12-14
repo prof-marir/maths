@@ -13,17 +13,66 @@
   const ETATS = { ouvert: "🟢 Ouverte", suspendu: "⏸ Suspendue (lecture seule)", ferme: "🔒 Fermée (invisible)" };
 
   const css = `
-  .mp-grille{display:grid;grid-template-columns:1fr 1fr;gap:22px}
-  @media (max-width:980px){.mp-grille{grid-template-columns:1fr}}
-  .mp-grille .carte{margin-bottom:0;display:flex;flex-direction:column;min-width:0}
-  .mp-fil{height:430px;overflow-y:auto;background:#f1f5fb;border:1px solid var(--bord);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px;margin:10px 0}
-  .mp-b{max-width:88%;background:#fff;border:1px solid #d5dde8;border-radius:12px;padding:6px 10px;font-size:.9rem}
-  .mp-b.prof{align-self:flex-end;background:#0f2a44;color:#fff;border-color:#0f2a44}
-  .mp-b.retenu{border:2px dashed #f97316;background:#fff4e6}
-  .mp-b.rejete,.mp-b.supprime{opacity:.6;background:#f8fafc;border-style:dashed}
-  .mp-b .m{font-size:.75rem;color:#64748b;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .mp-b.prof .m{color:#cbd5e1}
-  .mp-b .t{white-space:pre-wrap;overflow-wrap:anywhere}
+  /* Fond « papier peint » et bulles façon WhatsApp */
+  .mp-papier{background-color:#efeae2;background-image:radial-gradient(rgba(120,100,70,.07) 1.2px,transparent 1.3px),radial-gradient(rgba(120,100,70,.05) 1.2px,transparent 1.3px);background-size:22px 22px;background-position:0 0,11px 11px}
+  .mp-fil{height:430px;overflow-y:auto;border-radius:12px;padding:14px 18px;display:flex;flex-direction:column;gap:4px;margin:10px 0}
+  .mp-ligne{display:flex;align-items:flex-end;gap:6px;max-width:78%}
+  .mp-ligne.prof{align-self:flex-end}
+  .mp-ligne .av{width:26px;height:26px;font-size:.6rem;margin:0}
+  .mp-b{position:relative;background:#fff;border-radius:10px;padding:6px 9px 4px;font-size:.92rem;box-shadow:0 1px .5px rgba(11,20,26,.13);min-width:90px;color:#111b21}
+  .mp-b.prof{background:#d9fdd3}
+  .mp-ligne:not(.prof) .mp-b{border-top-left-radius:0}
+  .mp-ligne.prof .mp-b{border-top-right-radius:0}
+  .mp-ligne:not(.prof) .mp-b::before{content:"";position:absolute;left:-7px;top:0;border:8px solid transparent;border-top-color:#fff;border-right-color:#fff;border-width:0 8px 10px 0}
+  .mp-ligne.prof .mp-b::before{content:"";position:absolute;right:-7px;top:0;border-style:solid;border-color:#d9fdd3 transparent transparent #d9fdd3;border-width:0 0 10px 8px}
+  .mp-ligne.suite .mp-b::before{display:none}
+  .mp-ligne.suite .mp-b{border-radius:10px}
+  .mp-ligne.suite .av{visibility:hidden}
+  .mp-ligne:not(.suite){margin-top:8px}
+  .mp-b.retenu{outline:2px dashed #f97316;background:#fff4e6}
+  .mp-b.rejete,.mp-b.supprime{opacity:.6}
+  .mp-b .m{font-size:.78rem;font-weight:700;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:1px}
+  .mp-b .t{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.35}
+  .mp-b .h{float:right;font-size:.68rem;color:#667781;margin:6px 0 -2px 12px;white-space:nowrap}
+  .mp-b .h .vu{color:#53bdeb}
+  .mp-jour{align-self:center;background:#fff;color:#54656f;font-size:.75rem;font-weight:600;padding:4px 12px;border-radius:8px;box-shadow:0 1px .5px rgba(11,20,26,.13);margin:10px 0 4px;text-transform:capitalize}
+  .mp-vide{margin:auto;background:#fff9c4;color:#54656f;font-size:.85rem;padding:6px 14px;border-radius:8px;box-shadow:0 1px .5px rgba(11,20,26,.13)}
+  /* Messages privés : liste des élèves à gauche, conversation à droite */
+  .wa{display:grid;grid-template-columns:340px 1fr;height:600px;border:1px solid #e9edef;border-radius:14px;overflow:hidden;margin-top:10px;background:#fff}
+  @media (max-width:900px){.wa{grid-template-columns:260px 1fr}}
+  .wa-gauche{display:flex;flex-direction:column;border-right:1px solid #e9edef;min-height:0}
+  .wa-cherche{padding:10px 12px 6px}
+  .wa-cherche input{width:100%;box-sizing:border-box;border:none;background:#f0f2f5;border-radius:10px;padding:9px 14px;font:inherit;font-size:.9rem;outline:none}
+  .wa-filtres{display:flex;gap:6px;padding:4px 12px 8px}
+  .wa-filtres button{font:600 .8rem 'Poppins',system-ui,sans-serif;border:none;background:#f0f2f5;color:#54656f;border-radius:99px;padding:5px 12px;cursor:pointer}
+  .wa-filtres button.choisi{background:#d9fdd3;color:#008069}
+  .wa-liste{overflow-y:auto;flex:1}
+  .wa-el{display:flex;gap:12px;align-items:center;padding:9px 14px;cursor:pointer;border-bottom:1px solid #f0f2f5}
+  .wa-el:hover{background:#f5f6f6}
+  .wa-el.choisi{background:#f0f2f5}
+  .wa-el .txt{flex:1;min-width:0}
+  .wa-el .l1,.wa-el .l2{display:flex;align-items:center;gap:8px}
+  .wa-el .nom{flex:1;font-weight:700;color:#111b21;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wa-el .nom small{font-weight:500;color:#8696a0;margin-left:4px}
+  .wa-el .qd{font-size:.72rem;color:#667781}
+  .wa-el.nl .qd{color:#25d366;font-weight:700}
+  .wa-el .apercu{flex:1;font-size:.84rem;color:#667781;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .wa-el.nl .apercu{color:#111b21;font-weight:600}
+  .wa-el .apercu .vu{color:#53bdeb}
+  .wa-badge{background:#25d366;color:#fff;font-size:.72rem;font-weight:800;min-width:20px;height:20px;border-radius:10px;display:inline-grid;place-items:center;padding:0 6px;box-sizing:border-box}
+  .wa-droite{display:flex;flex-direction:column;min-width:0;min-height:0}
+  .wa-tete{display:flex;align-items:center;gap:12px;padding:8px 16px;background:#f0f2f5;border-bottom:1px solid #e9edef;min-height:46px}
+  .wa-tete .txt{flex:1;min-width:0}
+  .wa-tete .nom{font-weight:700;color:#111b21}
+  .wa-tete .sous2{font-size:.78rem;color:#667781}
+  .wa-tete .btn{padding:5px 10px;font-size:.8rem}
+  .wa-droite .mp-fil{flex:1;height:auto;margin:0;border-radius:0}
+  .wa-envoi{display:flex;gap:10px;align-items:flex-end;padding:10px 14px;background:#f0f2f5}
+  .wa-envoi textarea{flex:1;font:inherit;font-size:.95rem;padding:10px 14px;border:none;border-radius:10px;min-height:22px;max-height:120px;resize:none;outline:none;background:#fff}
+  .wa-go{width:44px;height:44px;border-radius:50%;border:none;background:#00a884;color:#fff;font-size:1.1rem;cursor:pointer;flex:none}
+  .wa-go:disabled{opacity:.5}
+  .wa-nonlus{font-size:.78rem;font-weight:700;color:#fff;background:#25d366;border-radius:99px;padding:2px 10px;margin-left:8px;vertical-align:middle}
+  .wa-nonlus:empty{display:none}
   .mp-b button,.mp-mini{font:600 .75rem 'Poppins',system-ui,sans-serif;border:1px solid #cbd5e1;background:#fff;color:#1d1b33;border-radius:8px;padding:2px 8px;cursor:pointer}
   .mp-tag{font-size:.7rem;font-weight:700;border-radius:6px;padding:0 6px;background:#ffe8cc;color:#a64600}
   .mp-tag.gris{background:#e9ecef;color:#495057}
@@ -43,7 +92,29 @@
   #mpRegl{width:100%;min-height:260px;font:inherit;font-size:.9rem;padding:10px;border:2px solid var(--bord);border-radius:12px}`;
 
   let db, F, forum = [], prives = [], fils = {}, sign = [], forums = {}, config = null, refus = false;
-  let classe = "", eleveChoisi = "", premier = true, avant = 0;
+  const dejaLu = {};
+  let classe = "", eleveChoisi = "", premier = true, avant = 0, filtreWa = "tous";
+  // Pastilles rondes (2 lettres du prénom) fournies par le tableau de bord
+  const av = (e, o) => (window.Avatars ? Avatars.avatar(e, o) : "");
+  const couleur = id => (window.Avatars ? Avatars.teinte(id) : "#555");
+  const heure = t => { const m = ms(t); return (m ? new Date(m) : new Date()).toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); };
+  const jourDe = t => { const m = ms(t) || Date.now(), d = new Date(m), a = new Date(); a.setHours(0, 0, 0, 0);
+    const n = Math.round((a - new Date(d).setHours(0, 0, 0, 0)) / 864e5);
+    return n === 0 ? "aujourd'hui" : n === 1 ? "hier" : n < 7 ? d.toLocaleDateString("fr-FR", { weekday: "long" }) : d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: n > 300 ? "numeric" : undefined }); };
+  const court = t => { const m = ms(t) || Date.now(), d = new Date(m), j = jourDe(t);
+    return j === "aujourd'hui" ? heure(t) : j === "hier" ? "Hier" : Date.now() - m < 7 * 864e5 ? d.toLocaleDateString("fr-FR", { weekday: "short" }) : d.toLocaleDateString("fr-FR", { day: "2-digit", month: "2-digit" }); };
+  const coches = (t, uid) => { const f = fils[uid] || {}; const lu = ms(f.luEleve) && ms(f.luEleve) >= (ms(t) || Infinity);
+    return `<span class="${lu ? "vu" : ""}" title="${lu ? "Lu par l'élève" : "Envoyé"}">✓✓</span>`; };
+  // Fil de bulles : séparateurs de jour, bulles groupées quand le même auteur enchaîne
+  function bulles(l, o) {
+    let jour = "", qui = "";
+    return l.map(m => {
+      const j = jourDe(m.date), sep = j !== jour ? `<div class="mp-jour">${j}</div>` : "";
+      if (sep) qui = ""; jour = j;
+      const k = o.auteur(m), suite = k === qui; qui = k;
+      return sep + `<div class="mp-ligne ${o.prof(m) ? "prof" : ""} ${suite ? "suite" : ""}">${o.avatar ? o.avatar(m) : ""}<div class="mp-b ${o.prof(m) ? "prof" : ""} ${m.statut || ""}">${o.tete ? o.tete(m, suite) : ""}<div class="t">${o.texte(m)}<span class="h">${heure(m.date)}${o.prof(m) && o.coches ? " " + o.coches(m) : ""}</span></div></div></div>`;
+    }).join("");
+  }
   const eleves = () => (window.TDB ? TDB.eleves() : []);
   const parUid = uid => eleves().find(e => e.uid === uid);
 
@@ -55,22 +126,28 @@
         <p class="sous">Les règles de sécurité de la base doivent être mises à jour (elles contiennent le bot modérateur). Dans la console Firebase : <b>Firestore Database → Règles</b>, remplace tout le texte par celui-ci, puis clique sur <b>Publier</b>. Recharge ensuite cette page.</p>
         <pre class="regles" id="mpTexteRegles"></pre><div class="barre"><button class="btn plein" type="button" id="mpCopier">Copier les règles</button></div></div>
       <div class="carte"><h2>⚠️ Modération à gérer</h2><p class="sous">Messages retenus par le bot (la classe ne les voit pas) et messages signalés par les élèves.</p><div id="mpModo"></div></div>
-      <div class="mp-grille">
-        <div class="carte"><h2>👥 Discussion de classe</h2>
-          <div class="barre" style="margin:6px 0 0"><label for="mpClasse" style="margin:0">Classe</label><select id="mpClasse"></select></div>
-          <div class="mp-etat" id="mpEtat"></div>
-          <div class="mp-fil" id="mpForum"></div>
-          <div class="mp-envoi"><textarea id="mpTexteClasse" maxlength="1000" placeholder="Écrire à toute la classe (signé ${PROF})…"></textarea><button class="btn violet" type="button" id="mpEnvoyerClasse">Envoyer ➤</button></div>
-        </div>
-        <div class="carte"><h2>🗨️ Messages privés</h2>
-          <p class="sous" style="margin:0 0 8px">Chaque élève ne peut écrire qu'à toi : ils ne peuvent pas s'écrire entre eux.</p>
-          <div class="barre" style="margin:0"><label for="mpEleves" style="margin:0">Élève</label><select id="mpEleves" style="min-width:220px"></select><span class="doux" id="mpNonLus"></span></div>
-          <div id="mpEleveInfo" class="doux" style="margin-top:8px;font-size:.88rem"></div>
-          <div class="mp-fil" id="mpPrive"></div>
-          <div class="mp-envoi"><textarea id="mpTextePrive" maxlength="1000" placeholder="Répondre à l'élève…"></textarea><button class="btn violet" type="button" id="mpEnvoyerPrive">Envoyer ➤</button></div>
+      <div class="carte"><h2>🗨️ Messages privés <span class="wa-nonlus" id="mpNonLus"></span></h2>
+        <p class="sous" style="margin:0">Chaque élève ne peut écrire qu'à toi : ils ne peuvent pas s'écrire entre eux.</p>
+        <div class="wa">
+          <div class="wa-gauche">
+            <div class="wa-cherche"><input type="search" id="mpCherche" placeholder="🔍 Rechercher un élève" autocomplete="off"></div>
+            <div class="wa-filtres" id="mpFiltres"><button type="button" data-filtre="tous" class="choisi">Tous</button><button type="button" data-filtre="nonlus">Non lus</button><button type="button" data-filtre="conv">Conversations</button></div>
+            <div class="wa-liste" id="mpEleves"></div>
+          </div>
+          <div class="wa-droite">
+            <div class="wa-tete" id="mpEleveInfo"></div>
+            <div class="mp-fil mp-papier" id="mpPrive"></div>
+            <div class="wa-envoi"><textarea id="mpTextePrive" rows="1" maxlength="1000" placeholder="Écrire un message (Entrée pour envoyer)"></textarea><button class="wa-go" type="button" id="mpEnvoyerPrive" title="Envoyer">➤</button></div>
+          </div>
         </div>
       </div>
-      <div class="carte" style="margin-top:22px"><h2>📜 Règlement de la messagerie</h2><div id="mpSignatures" class="sous"></div>
+      <div class="carte"><h2>👥 Discussion de classe</h2>
+          <div class="barre" style="margin:6px 0 0"><label for="mpClasse" style="margin:0">Classe</label><select id="mpClasse"></select></div>
+          <div class="mp-etat" id="mpEtat"></div>
+          <div class="mp-fil mp-papier" id="mpForum"></div>
+          <div class="mp-envoi"><textarea id="mpTexteClasse" maxlength="1000" placeholder="Écrire à toute la classe (signé ${PROF})…"></textarea><button class="btn violet" type="button" id="mpEnvoyerClasse">Envoyer ➤</button></div>
+      </div>
+      <div class="carte"><h2>📜 Règlement de la messagerie</h2><div id="mpSignatures" class="sous"></div>
         <p class="sous">Un article par ligne : <b>Titre | texte</b>. Publier une nouvelle version oblige chaque élève à le relire et à le signer à nouveau.</p>
         <textarea id="mpRegl"></textarea><div class="barre" style="margin-top:10px"><button class="btn violet" type="button" id="mpPublier">Publier cette version (nouvelle signature)</button><span class="doux" id="mpInfoRegl"></span></div></div>`;
     $("mpCopier").onclick = () => navigator.clipboard.writeText($("mpTexteRegles").textContent).then(() => ($("mpCopier").textContent = "✓ Copié"));
@@ -79,7 +156,13 @@
     $("mpEnvoyerPrive").onclick = envoyerPrive;
     $("mpPublier").onclick = publierReglement;
     $("vueMessagerie").addEventListener("click", actions);
-    $("mpEleves").onchange = () => { eleveChoisi = $("mpEleves").value; dessinerPrive(true); };
+    $("mpEleves").addEventListener("click", ev => { const b = ev.target.closest("[data-uid]"); if (!b) return; eleveChoisi = b.dataset.uid; dessinerPrive(true); $("mpTextePrive").focus(); });
+    $("mpCherche").addEventListener("input", dessinerEleves);
+    $("mpFiltres").addEventListener("click", ev => { const b = ev.target.closest("[data-filtre]"); if (!b) return; filtreWa = b.dataset.filtre;
+      $("mpFiltres").querySelectorAll("button").forEach(x => x.classList.toggle("choisi", x === b)); dessinerEleves(); });
+    const ta = $("mpTextePrive");
+    ta.addEventListener("input", () => { ta.style.height = "auto"; ta.style.height = Math.min(ta.scrollHeight, 120) + "px"; });
+    ta.addEventListener("keydown", ev => { if (ev.key === "Enter" && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); envoyerPrive(); } });
 
     const erreur = e => {
       console.warn("Messagerie :", e);
@@ -87,7 +170,7 @@
     };
     F.onSnapshot(F.collection(db, "forum"), s => { forum = s.docs.map(d => Object.assign({ _id: d.id }, d.data())); tout(); }, erreur);
     F.onSnapshot(F.collection(db, "prives"), s => { prives = s.docs.map(d => Object.assign({ _id: d.id }, d.data())); dessinerPrive(); dessinerEleves(); }, erreur);
-    F.onSnapshot(F.collection(db, "fils"), s => { fils = {}; s.forEach(d => (fils[d.id] = d.data())); dessinerEleves(); compter(); }, erreur);
+    F.onSnapshot(F.collection(db, "fils"), s => { fils = {}; s.forEach(d => (fils[d.id] = d.data({ serverTimestamps: "estimate" }))); dessinerPrive(); compter(); }, erreur);
     F.onSnapshot(F.collection(db, "signalements"), s => { sign = s.docs.map(d => Object.assign({ _id: d.id }, d.data())); tout(); }, erreur);
     F.onSnapshot(F.collection(db, "forums"), s => { forums = {}; s.forEach(d => (forums[d.id] = d.data())); dessinerForum(); }, erreur);
     F.onSnapshot(F.doc(db, "config", "messagerie"), async s => {
@@ -100,7 +183,7 @@
       dessinerSignatures();
     }, erreur);
     $("mpRegl").oninput = () => ($("mpRegl").dataset.modifie = "1");
-    document.addEventListener("tdb:eleves", () => { majClasses(); dessinerEleves(); dessinerSignatures(); dessinerModo(); });
+    document.addEventListener("tdb:eleves", () => { majClasses(); dessinerPrive(); dessinerSignatures(); dessinerModo(); });
     majClasses(); nettoyer();
     if (new URLSearchParams(location.search).get("onglet") === "messagerie") document.querySelector('[data-onglet="messagerie"]').click();
   }
@@ -134,21 +217,21 @@
     const lignes = [];
     retenus().sort((a, b) => ms(a.date) - ms(b.date)).forEach(m => {
       const e = parUid(m.auteur) || {};
-      lignes.push(`<tr><td><b>${esc(m.auteurId)}</b>${e.suspendu ? ` <span class="mp-tag">suspendu</span>` : ""}<div class="doux">${esc(m.classe)}</div></td><td>${quand(m.date)}</td>
+      lignes.push(`<tr><td>${av(e.id ? e : { id: m.auteurId })}<b>${esc(m.auteurId)}</b>${e.suspendu ? ` <span class="mp-tag">suspendu</span>` : ""}<div class="doux">${esc(m.classe)}</div></td><td>${quand(m.date)}</td>
         <td><span class="mp-tag">🤖 retenu par le bot</span><div class="t">${esc(m.texte)}</div></td>
         <td><div class="mp-actions"><button class="btn vert" data-act="publier" data-id="${m._id}">✅ Publier quand même</button><button class="btn rouge" data-act="rejeter" data-id="${m._id}">🗑 Supprimer</button>${boutonSusp(m.auteur)}</div></td></tr>`);
     });
     Object.entries(groupesSign()).forEach(([id, l]) => {
       const m = forum.find(x => x._id === id);
       if (!m) return;
-      lignes.push(`<tr><td><b>${esc(m.auteurId)}</b><div class="doux">${esc(m.classe)}</div></td><td>${quand(m.date)}</td>
+      lignes.push(`<tr><td>${m.auteur !== "prof" ? av(parUid(m.auteur) || { id: m.auteurId }) : ""}<b>${esc(m.auteurId)}</b><div class="doux">${esc(m.classe)}</div></td><td>${quand(m.date)}</td>
         <td><span class="mp-tag">⚑ signalé par ${l.map(x => esc(x.parId)).join(", ")}</span> <span class="doux">${quand(l[0].date)}</span><div class="t">${esc(m.texte) || `<i class="doux">(déjà supprimé)</i>`}</div></td>
         <td><div class="mp-actions">${m.statut === "visible" ? `<button class="btn rouge" data-act="supprimer" data-id="${id}">🗑 Supprimer le message</button>` : ""}<button class="btn" data-act="ignorer" data-id="${id}">👍 Laisser (ignorer)</button>${m.auteur !== "prof" ? boutonSusp(m.auteur) : ""}</div></td></tr>`);
     });
     const susp = eleves().filter(e => e.suspendu);
     $("mpModo").innerHTML = (lignes.length ? `<div style="overflow:auto"><table class="mp-modo"><thead><tr><th>Élève</th><th>Date et heure</th><th>Message</th><th>Décision</th></tr></thead><tbody>${lignes.join("")}</tbody></table></div>`
       : `<p class="ok" style="margin:0">✔ Rien à modérer pour le moment.</p>`)
-      + (susp.length ? `<p style="margin:14px 0 0"><b>Élèves suspendus de la discussion :</b> ${susp.map(e => `${esc(e.id)} <button class="mp-mini" data-act="lever" data-uid="${e.uid}">Lever</button>`).join(" · ")}</p>` : "");
+      + (susp.length ? `<p style="margin:14px 0 0"><b>Élèves suspendus de la discussion :</b> ${susp.map(e => `${av(e, { sansPoint: true })}${esc(e.id)} <button class="mp-mini" data-act="lever" data-uid="${e.uid}">Lever</button>`).join(" · ")}</p>` : "");
   }
   const boutonSusp = uid => { const e = parUid(uid); if (!e) return "";
     return e.suspendu ? `<button class="btn" data-act="lever" data-uid="${uid}">Lever la suspension</button>` : `<button class="btn" data-act="suspendre" data-uid="${uid}">⛔ Suspendre l'élève</button>`; };
@@ -195,14 +278,19 @@
       <button class="btn ${etat === "ferme" ? "choisi" : ""}" data-act="etat" data-etat="ferme" title="Discussion invisible pour les élèves (évaluation)">🔒 Fermer</button>` : `<span class="doux">Aucune classe.</span>`;
     const l = forum.filter(m => m.classe === classe).sort((a, b) => (ms(a.date) || Infinity) - (ms(b.date) || Infinity));
     const el = $("mpForum"), bas = el.scrollHeight - el.scrollTop - el.clientHeight < 60;
-    el.innerHTML = l.length ? l.map(m => {
-      const tag = { retenu: `<span class="mp-tag">🤖 retenu</span>`, rejete: `<span class="mp-tag gris">refusé</span>`, supprime: `<span class="mp-tag gris">supprimé</span>` }[m.statut] || "";
-      const n = sign.filter(x => x.msg === m._id).length;
-      return `<div class="mp-b ${m.auteur === "prof" ? "prof" : ""} ${m.statut}"><div class="m"><b>${esc(m.auteur === "prof" ? PROF : m.auteurId)}</b><span>${quand(m.date)}</span>${tag}${n ? `<span class="mp-tag">⚑ ${n}</span>` : ""}
-        ${m.statut === "visible" ? `<button data-act="supprimer" data-id="${m._id}" title="Supprimer ce message">🗑</button>` : ""}
-        ${m.statut === "retenu" ? `<button data-act="publier" data-id="${m._id}">Publier</button><button data-act="rejeter" data-id="${m._id}">Supprimer</button>` : ""}</div>
-        <div class="t">${esc(m.texte) || "<i>Message supprimé.</i>"}</div></div>`;
-    }).join("") : `<p class="doux" style="margin:auto">Aucun message dans cette classe.</p>`;
+    const prof = m => m.auteur === "prof";
+    el.innerHTML = l.length ? bulles(l, {
+      prof, auteur: m => m.auteur,
+      avatar: m => prof(m) ? "" : av(parUid(m.auteur) || { id: m.auteurId }, { sansPoint: true }),
+      tete: (m, suite) => {
+        const tag = { retenu: `<span class="mp-tag">🤖 retenu</span>`, rejete: `<span class="mp-tag gris">refusé</span>`, supprime: `<span class="mp-tag gris">supprimé</span>` }[m.statut] || "";
+        const n = sign.filter(x => x.msg === m._id).length;
+        const boutons = (m.statut === "visible" ? `<button data-act="supprimer" data-id="${m._id}" title="Supprimer ce message">🗑</button>` : "")
+          + (m.statut === "retenu" ? `<button data-act="publier" data-id="${m._id}">Publier</button><button data-act="rejeter" data-id="${m._id}">Supprimer</button>` : "");
+        return `<div class="m">${suite ? "" : `<b style="color:${prof(m) ? "#008069" : couleur(m.auteurId)}">${esc(prof(m) ? PROF : m.auteurId)}</b>`}${tag}${n ? `<span class="mp-tag">⚑ ${n}</span>` : ""}${boutons}</div>`;
+      },
+      texte: m => esc(m.texte) || "<i>Message supprimé.</i>"
+    }) : `<p class="mp-vide">Aucun message dans cette classe.</p>`;
     if (bas) el.scrollTop = el.scrollHeight;
   }
   async function envoyerClasse() {
@@ -219,33 +307,47 @@
   /* ---------- Messages privés ---------- */
   function dessinerEleves() {
     if (!$("mpEleves")) return;
-    const l = eleves().filter(e => e.actif !== false).map(e => ({ e, f: fils[e.uid] || {} }))
-      .sort((a, b) => Math.max(ms(b.f.dernierEleve), ms(b.f.dernierProf)) - Math.max(ms(a.f.dernierEleve), ms(a.f.dernierProf)) || String(a.e.id).localeCompare(String(b.e.id), "fr", { numeric: true }));
-    if ((!eleveChoisi || !l.some(x => x.e.uid === eleveChoisi)) && l.length) eleveChoisi = l[0].e.uid;
-    // Menu déroulant : d'abord les élèves qui t'ont écrit (non lu), puis les conversations récentes, puis tous les autres
-    const nonLu = x => ms(x.f.dernierEleve) > ms(x.f.luProf), conv = x => ms(x.f.dernierEleve) || ms(x.f.dernierProf);
-    const opt = ({ e, f }) => `<option value="${e.uid}">${nonLu({ f }) ? "🔴 " : ""}${esc(e.id)}${e.classe ? ` (${esc(e.classe)})` : ""}${nonLu({ f }) ? " — nouveau message" : ""}</option>`;
-    const g1 = l.filter(nonLu), g2 = l.filter(x => !nonLu(x) && conv(x)), g3 = l.filter(x => !nonLu(x) && !conv(x)).sort((a, b) => String(a.e.id).localeCompare(String(b.e.id), "fr", { numeric: true }));
-    const groupe = (t, g) => g.length ? `<optgroup label="${t}">${g.map(opt).join("")}</optgroup>` : "";
-    const sel = $("mpEleves");
-    sel.innerHTML = groupe("Nouveaux messages", g1) + groupe("Conversations", g2) + groupe("Autres élèves", g3) || `<option value="">Aucun élève</option>`;
-    sel.value = eleveChoisi;
-    $("mpNonLus").textContent = g1.length ? `🔴 ${g1.length} élève${g1.length > 1 ? "s" : ""} t'${g1.length > 1 ? "ont" : "a"} écrit` : "";
+    const dernier = {}, nonLusDe = {};
+    prives.forEach(m => { if (!dernier[m.eleve] || (ms(m.date) || Infinity) >= (ms(dernier[m.eleve].date) || Infinity)) dernier[m.eleve] = m; });
+    prives.forEach(m => { if (m.de === "eleve" && (ms(m.date) || Infinity) > ms((fils[m.eleve] || {}).luProf)) nonLusDe[m.eleve] = (nonLusDe[m.eleve] || 0) + 1; });
+    const tous = eleves().filter(e => e.actif !== false).map(e => ({ e, f: fils[e.uid] || {}, d: dernier[e.uid] }))
+      .sort((a, b) => (a.d ? ms(a.d.date) || Infinity : 0) < (b.d ? ms(b.d.date) || Infinity : 0) ? 1 : (a.d ? ms(a.d.date) || Infinity : 0) > (b.d ? ms(b.d.date) || Infinity : 0) ? -1
+        : String(a.e.id).localeCompare(String(b.e.id), "fr", { numeric: true }));
+    const nonLu = x => ms(x.f.dernierEleve) > ms(x.f.luProf);
+    if (eleveChoisi && !tous.some(x => x.e.uid === eleveChoisi)) eleveChoisi = "";
+    const q = ($("mpCherche").value || "").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const l = tous.filter(x => (!q || String(x.e.id).toLowerCase().includes(q) || String(x.e.classe || "").toLowerCase().includes(q))
+      && (filtreWa !== "nonlus" || nonLu(x)) && (filtreWa !== "conv" || x.d));
+    const liste = $("mpEleves"), haut = liste.scrollTop;
+    liste.innerHTML = l.map(x => {
+      const { e, d } = x, n = nonLu(x) ? nonLusDe[e.uid] || 1 : 0;
+      const apercu = d ? (d.de === "prof" ? coches(d.date, e.uid) + " " : "") + esc(String(d.texte || "").replace(/\s+/g, " ")) : `<i>Pas encore de message</i>`;
+      return `<div class="wa-el ${e.uid === eleveChoisi ? "choisi" : ""} ${n ? "nl" : ""}" data-uid="${e.uid}" role="button" tabindex="0">${av(e, { grand: true })}
+        <div class="txt"><div class="l1"><span class="nom">${esc(e.id)}<small>${esc(e.classe || "")}</small></span><span class="qd">${d ? court(d.date) : ""}</span></div>
+        <div class="l2"><span class="apercu">${apercu}</span>${n ? `<span class="wa-badge">${n}</span>` : ""}${e.suspendu ? `<span title="Suspendu de la discussion de classe">⛔</span>` : ""}</div></div></div>`;
+    }).join("") || `<p class="doux" style="padding:14px;margin:0">${q ? "Aucun élève trouvé." : filtreWa === "nonlus" ? "Aucun message non lu 🎉" : "Aucun élève."}</p>`;
+    liste.scrollTop = haut;
+    const k = tous.filter(nonLu).length;
+    $("mpNonLus").textContent = k ? `${k} non lu${k > 1 ? "s" : ""}` : "";
   }
   function dessinerPrive(lire) {
     if (!$("mpPrive")) return;
     const e = parUid(eleveChoisi);
-    $("mpEleveInfo").innerHTML = e ? `<b>${esc(e.id)}</b> · ${esc(e.classe)} · règlement ${e.reglement && config && e.reglement.v === config.version ? `<span class="ok">signé le ${quand(e.reglement.le)}</span>` : `<span class="faible">non signé</span>`}
-      · messages retenus : ${e.retenus || 0} · ${boutonSusp(e.uid)}` : "";
+    const signe = e && e.reglement && config && e.reglement.v === config.version;
+    const enL = e && window.Avatars && Avatars.enLigne(e);
+    $("mpEleveInfo").innerHTML = e ? `${av(e, { grand: true })}<div class="txt"><div class="nom">${esc(e.id)} <span class="doux" style="font-weight:500">· ${esc(e.classe)}</span></div>
+      <div class="sous2">${enL ? `<b style="color:#25d366">en ligne</b>` : ms(e.vu) ? `vu ${quand(e.vu)}` : "jamais connecté"} · règlement ${signe ? `<span class="ok">signé le ${quand(e.reglement.le)}</span>` : `<span class="faible">non signé</span>`}${e.retenus ? ` · messages retenus : ${e.retenus}` : ""}</div></div>
+      ${boutonSusp(e.uid)}` : `<span class="doux">Messages privés</span>`;
+    $("mpTextePrive").disabled = $("mpEnvoyerPrive").disabled = !e;
     const l = prives.filter(m => m.eleve === eleveChoisi).sort((a, b) => (ms(a.date) || Infinity) - (ms(b.date) || Infinity));
     const el = $("mpPrive");
-    el.innerHTML = l.length ? l.map(m => `<div class="mp-b ${m.de === "prof" ? "prof" : ""}"><div class="m"><b>${esc(m.de === "prof" ? PROF : m.eleveId)}</b><span>${quand(m.date)}</span></div><div class="t">${esc(m.texte)}</div></div>`).join("")
-      : `<p class="doux" style="margin:auto">Aucun message avec cet élève.</p>`;
+    el.innerHTML = l.length ? bulles(l, { prof: m => m.de === "prof", auteur: m => m.de, coches: m => coches(m.date, eleveChoisi), texte: m => esc(m.texte) })
+      : `<p class="mp-vide">${e ? `Aucun message avec ${esc(e.id)}. Écris-lui le premier !` : "💬 Choisis un élève dans la liste pour lire ses messages ou lui écrire."}</p>`;
     el.scrollTop = el.scrollHeight;
     dessinerEleves();
     const f = fils[eleveChoisi];
     const vu = !$("vueMessagerie").classList.contains("cache");
-    if (eleveChoisi && f && ms(f.dernierEleve) > ms(f.luProf) && (lire || vu))
+    if (eleveChoisi && f && ms(f.dernierEleve) > ms(f.luProf) && (lire || vu) && Date.now() - (dejaLu[eleveChoisi] || 0) > 3000 && (dejaLu[eleveChoisi] = Date.now()))
       F.setDoc(F.doc(db, "fils", eleveChoisi), { luProf: F.serverTimestamp() }, { merge: true }).catch(() => {});
   }
   async function envoyerPrive() {
@@ -254,7 +356,7 @@
     try {
       await F.addDoc(F.collection(db, "prives"), { eleve: e.uid, eleveId: e.id, classe: e.classe || "", de: "prof", texte: t, date: F.serverTimestamp() });
       await F.setDoc(F.doc(db, "fils", e.uid), { dernierProf: F.serverTimestamp(), luProf: F.serverTimestamp() }, { merge: true });
-      $("mpTextePrive").value = "";
+      $("mpTextePrive").value = ""; $("mpTextePrive").style.height = "auto";
     } catch (x) { alert("Envoi impossible : " + (x.code || x.message)); }
     $("mpEnvoyerPrive").disabled = false;
   }

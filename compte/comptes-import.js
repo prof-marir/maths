@@ -85,7 +85,7 @@
       ${lignes.map((l, i) => `<tr><td class="doux">${i + 1}</td>
         <td><input data-i="${i}" data-f="nom" value="${esc(l.nom)}" size="16" ${l.etat === "créé" ? "disabled" : ""}></td>
         <td><input data-i="${i}" data-f="prenom" value="${esc(l.prenom)}" size="14" ${l.etat === "créé" ? "disabled" : ""}></td>
-        <td><b>${esc(l.id) || `<span class="err">prénom manquant</span>`}</b></td><td><span class="mdp">${esc(l.mdp)}</span></td>
+        <td>${l.id && window.Avatars ? Avatars.avatar({ id: l.id }, { sansPoint: true }) : ""}<b>${esc(l.id) || `<span class="err">prénom manquant</span>`}</b></td><td><span class="mdp">${esc(l.mdp)}</span></td>
         <td>${l.etat === "créé" ? `<span class="ok">✓ créé</span>` : l.etat ? `<span class="err">${esc(l.etat)}</span>` : `<button class="btn" type="button" data-suppr="${i}" title="Retirer de la liste" style="padding:3px 9px">✕</button>`}</td></tr>`).join("")}
       </tbody></table></div><p class="doux" style="margin:8px 0 0">Vérifie les noms et prénoms (tu peux les corriger dans le tableau). Les noms de famille ne seront pas enregistrés en ligne.</p>` : "";
     $("impCreer").textContent = `Créer ${aCreer} compte${aCreer > 1 ? "s" : ""}`;

@@ -104,6 +104,8 @@
   tbody tr:nth-child(even) td { background: #fbfaff; }
   tbody tr:hover td { background: #f3f0ff; }
   .av { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #fff; font-weight: 800; font-size: .72rem; margin-right: 8px; vertical-align: middle; position: relative; }
+  .av.grand { width: 46px; height: 46px; font-size: .9rem; margin-right: 0; flex: none; }
+  .av.grand .pastille { width: 14px; height: 14px; }
   .av .pastille { position: absolute; right: -3px; bottom: -2px; margin: 0; border: 2px solid #fff; width: 12px; height: 12px; }
   .lieu { display: inline-block; background: #e6f7ea; color: #2b8a3e; font-weight: 600; border-radius: 99px; padding: 2px 10px; font-size: .82rem; }
   .app-chip { --c: #7048e8; display: inline-flex; gap: 6px; align-items: center; margin: 2px 4px 2px 0; padding: 3px 10px 3px 8px; border-radius: 99px; font-size: .8rem;
@@ -118,7 +120,7 @@
   select, input { transition: border-color .15s; }
   @media (max-width: 760px) { .onglets { border-radius: 18px; display: flex; } }
   @media print {
-    header, .onglets, .ecran, .cpt-puce { display: none !important; }
+    header, .onglets, .ecran, .cpt-puce, .av { display: none !important; }
     body { background: #fff; }
     main { padding: 0; }
     .imprimer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -305,8 +307,11 @@
   const COULEURS = { "appli-3pm": "#7048e8", "cap-brevet": "#1c7ed6", "talents-valmont-1": "#0ca678", "talents-valmont-2": "#099268", "automatismes-challenge": "#f08c00",
     "pourcentages-challenge": "#e64980", "automatismes-brevet": "#2f9e44", "proportionnalite": "#e8590c", "pythagore": "#4263eb", "thales": "#1098ad", "accueil": "#868e96" };
   const TEINTES = ["#4263eb", "#2f9e44", "#c2255c", "#e8590c", "#0c8599", "#7048e8", "#5c940d", "#d6336c", "#1971c2", "#9c36b5"];
-  const avatar = e => { const id = String(e.id || "?"), c = TEINTES[[...id].reduce((n, x) => (n * 31 + x.charCodeAt(0)) >>> 0, 7) % TEINTES.length];
-    return `<span class="av" style="background:${c}">${esc(id.replace(/[^a-z0-9]/gi, "").slice(0, 2).toUpperCase())}<span class="pastille ${enLigne(e) ? "on" : ""}"></span></span>`; };
+  // Pastille ronde : 2 premières lettres du prénom, couleur fixe par élève, point vert si en ligne
+  const teinte = id => TEINTES[[...String(id || "?")].reduce((n, x) => (n * 31 + x.charCodeAt(0)) >>> 0, 7) % TEINTES.length];
+  const avatar = (e, o = {}) => { const id = String(e.id || "?"), on = "on" in o ? o.on : enLigne(e);
+    return `<span class="av${o.grand ? " grand" : ""}" style="background:${teinte(id)}">${esc(id.replace(/[^a-z0-9]/gi, "").slice(0, 2).toUpperCase())}${o.sansPoint ? "" : `<span class="pastille ${on ? "on" : ""}"></span>`}</span>`; };
+  window.Avatars = { avatar, teinte, enLigne: e => enLigne(e) };
   function afficherSuivi() {
     const l = filtre("filtreClasse").filter(e => e.actif !== false);
     const jour = l.filter(e => Date.now() - ms(e.vu) < 86400e3).length;
@@ -540,7 +545,7 @@
       let cells;
       if (S) { try { cells = def.ligne(S).map(c => `<td>${c.h}</td>`).join(""); } catch (x) { cells = `<td colspan="${def.cols.length}" class="doux">données illisibles</td>`; } }
       else cells = `<td colspan="${def.cols.length}" class="doux">pas encore commencé</td>`;
-      return `<tr data-uid="${e.uid}" class="${actChoisi === e.uid ? "choisi" : ""}"><td><span class="pastille ${enLigne(e) && e.app === app ? "on" : ""}"></span><b>${esc(e.id)}</b></td><td>${esc(e.classe)}</td><td>${S ? depuis(a.maj) : ""}</td>${cells}</tr>`;
+      return `<tr data-uid="${e.uid}" class="${actChoisi === e.uid ? "choisi" : ""}"><td>${avatar(e, { on: enLigne(e) && e.app === app })}<b>${esc(e.id)}</b></td><td>${esc(e.classe)}</td><td>${S ? depuis(a.maj) : ""}</td>${cells}</tr>`;
     }).join("") || `<tr><td colspan="${def.cols.length + 3}" class="doux">Aucun élève.</td></tr>`;
     const choisi = actLignes.find(x => x.e.uid === actChoisi && x.S);
     $("actDetail").innerHTML = choisi ? `<div class="carte"><div class="barre" style="justify-content:space-between"><h2 style="margin:0">${esc(choisi.e.id)} · ${esc(NOMS[app])}</h2><button class="btn" type="button" id="actFermer">Fermer</button></div>${def.detail(choisi.S)}</div>` : "";
@@ -574,7 +579,7 @@
   /* ---------- Comptes ---------- */
   function afficherComptes() {
     const l = filtre("filtreClasse2");
-    $("corpsComptes").innerHTML = l.map(e => `<tr><td><b>${esc(e.id)}</b></td><td><span class="mdp">${esc(secrets[e.uid] || "?")}</span></td><td>${esc(e.classe)}</td>
+    $("corpsComptes").innerHTML = l.map(e => `<tr><td>${avatar(e)}<b>${esc(e.id)}</b></td><td><span class="mdp">${esc(secrets[e.uid] || "?")}</span></td><td>${esc(e.classe)}</td>
       <td>${e.actif === false ? `<span class="etat off">⏸ désactivé</span>` : `<span class="etat on">● actif</span>`}</td>
       <td><button class="btn" type="button" data-bascule="${e.uid}">${e.actif === false ? "Réactiver" : "Désactiver"}</button></td></tr>`).join("")
       || `<tr><td colspan="5" class="doux">Aucun compte pour l'instant.</td></tr>`;
@@ -628,7 +633,7 @@
   };
 })();
 </script>
-<script src="compte/comptes-import.js?v=25f8b386"></script>
-<script src="compte/messagerie-prof.js?v=84ff323a"></script>
+<script src="compte/comptes-import.js?v=143dd59b"></script>
+<script src="compte/messagerie-prof.js?v=2eef565d"></script>
 </body>
 </html>
