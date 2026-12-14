@@ -266,6 +266,11 @@ def cap(s, f, emp):
     s = remplace(s, "Points de méthode à valider par l’enseignant : ${pf(c.pend)} pt</b> (la note finale peut donc augmenter).`:''}</p>",
                  "Points de méthode à valider par l’enseignant : ${pf(c.pend)} pt</b> (la note finale peut donc augmenter).`:''}</p>"
                  "${c.pend&&window.ProfSite&&ProfSite.actif()?'<button class=\"btn\" style=\"margin-top:10px\" onclick=\"dnbCorrect()\">👩‍🏫 Corriger la copie et valider les points de méthode</button>':''}", f)
+    # Plus de codes de séance, ni d'impression ou de téléchargement des fiches de synthèse
+    s = remplace(s, "'10 questions'}</em></button></div>${codeCard()}`}", "'10 questions'}</em></button></div>`}", f)
+    s = remplace(s, "chapters=function(a){_chapF(a);a.insertAdjacentHTML('beforeend',codeCard())};", "chapters=function(a){_chapF(a)};", f)
+    s = remplace(s, """h.insertAdjacentHTML('beforeend','<button class="btn g" onclick="window.print()">📄 Enregistrer cette fiche en PDF</button>'+""", """h.insertAdjacentHTML('beforeend',''+""", f)
+    s = remplace(s, """else a.insertAdjacentHTML('afterbegin','<div class="row syh"><button class="btn g" onclick="synPrintAll()">📄 Toutes les fiches en PDF</button><small>Dans la fenêtre d’impression, choisis « Enregistrer au format PDF ».</small></div>')};""", "};", f)
     # Plus de « Ma mission du jour » (panneau masqué dans site.css) : on retire aussi son badge et son objectif
     s = remplace(s, ",['Mission du jour',()=>(S.mc||0)>=1,'☀️','Terminer une mission du jour.']", "", f)
     s = remplace(s, '<div class="progress-item"><div><span>Missions du jour terminées</span><b>${S.mc||0}</b></div><div class="bar"><i style="width:${Math.min(100,(S.mc||0)*20)}%"></i></div></div>', "", f)
