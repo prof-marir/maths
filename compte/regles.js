@@ -131,6 +131,11 @@ service cloud.firestore {
     match /quizContenu/{q} {
       allow read: if estProf() || (eleveActif() && quizOuvertPourMoi(q));
       allow write: if estProf();
+      // Suite des quiz trop lourds pour un seul document (photos)
+      match /morceaux/{i} {
+        allow read: if estProf() || (eleveActif() && quizOuvertPourMoi(q));
+        allow write: if estProf();
+      }
     }
     // Notes : nom du document = quiz__identifiant ; une seule note par élève et par quiz, jamais modifiable par l'élève
     match /notes/{n} {

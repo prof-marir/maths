@@ -201,5 +201,35 @@
   const slug = t => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 50) || "quiz";
   const ident = s => String(s || "").trim().toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, "");
 
-  window.QuizMoteur = { cadre, preparer, titreDe, slug, ident, CSS_CADRE: `.qz-cadre{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483600;background:#f7f5ff}` };
+  /* Contenu d'un quiz dans la base : quizContenu/{qid} = { html, morceaux }.
+     Un quiz plus lourd qu'un document (1 Mo, photos…) est découpé : la suite est dans quizContenu/{qid}/morceaux/1, 2… */
+  const TAILLE = 450000;                        // caractères par document (moins de 1 Mo même avec des accents)
+  async function lireContenu(db, qid) {
+    const s = await FB.getDoc(FB.doc(db, "quizContenu", qid));
+    if (!s.exists()) return null;
+    const d = s.data(), n = d.morceaux || 0;
+    if (!n) return d.html || null;
+    const suite = await Promise.all([...Array(n)].map((_, i) => FB.getDoc(FB.doc(db, "quizContenu", qid, "morceaux", String(i + 1)))));
+    if (suite.some(x => !x.exists())) return null;
+    return d.html + suite.map(x => x.data().html).join("");
+  }
+  async function ecrireContenu(db, qid, html) {
+    const parts = [];
+    for (let i = 0; i < html.length; i += TAILLE) parts.push(html.slice(i, i + TAILLE));
+    for (let i = 1; i < parts.length; i++) await FB.setDoc(FB.doc(db, "quizContenu", qid, "morceaux", String(i)), { html: parts[i] });
+    await FB.setDoc(FB.doc(db, "quizContenu", qid), { html: parts[0], morceaux: parts.length - 1 });
+    // Anciens morceaux en trop (quiz remplacé par une version plus légère)
+    for (let i = parts.length; i < parts.length + 20; i++) {
+      const r = FB.doc(db, "quizContenu", qid, "morceaux", String(i));
+      const x = await FB.getDoc(r); if (!x.exists()) break; await FB.deleteDoc(r);
+    }
+  }
+  async function effacerContenu(db, qid) {
+    const s = await FB.getDoc(FB.doc(db, "quizContenu", qid));
+    const n = s.exists() ? s.data().morceaux || 0 : 0;
+    for (let i = 1; i <= n; i++) await FB.deleteDoc(FB.doc(db, "quizContenu", qid, "morceaux", String(i)));
+    await FB.deleteDoc(FB.doc(db, "quizContenu", qid));
+  }
+
+  window.QuizMoteur = { cadre, preparer, titreDe, slug, ident, lireContenu, ecrireContenu, effacerContenu, CSS_CADRE: `.qz-cadre{position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147483600;background:#f7f5ff}` };
 })();

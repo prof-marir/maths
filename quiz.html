@@ -8,7 +8,7 @@
 <script src="affichage.js?v=67e76832"></script>
 <script src="compte/firebase.js?v=bb7511c6"></script>
 <script src="compte/compte.js?v=06a5d0ac" data-app="quiz"></script>
-<script src="compte/quiz-moteur.js?v=7709fafc"></script>
+<script src="compte/quiz-moteur.js?v=48e88ba9"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -81,7 +81,9 @@
   const lireLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const ecrireLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const css = document.createElement("style"); css.textContent = QuizMoteur.CSS_CADRE; document.head.appendChild(css);
-  let eleve = null, arret = null, enQuiz = false, liste = [];
+  let eleve = null, arret = null, enQuiz = false, liste = [], cartes = [];
+  const nomCarte = q => { const c = cartes.find(x => x.id === q.dossier); return c ? c.nom : ""; };
+  const chargerCartes = () => FB.getDoc(FB.doc(db(), "config", "quiz")).then(s => { cartes = s.exists() ? s.data().dossiers || [] : []; }).catch(() => {});
 
   const db = () => Compte.db;
   const avecDelai = (p, ms) => Promise.race([p, new Promise((_, r) => setTimeout(() => r({ code: "delai" }), ms))]);
@@ -92,11 +94,14 @@
     eleve = e;
     zone.innerHTML = `<p class="info">Bonjour <b>${esc(eleve.id)}</b>. Les quiz apparaissent ici le jour où ton professeur les ouvre.</p><div id="liste"></div>`;
     reessayer();
+    const pretes = chargerCartes();
     const q = FB.query(FB.collection(db(), "quiz"), FB.where("ouvert", "==", true));
     arret = FB.onSnapshot(q, async snap => {
       liste = snap.docs.map(d => Object.assign({ qid: d.id }, d.data()))
         .filter(x => (x.classes || []).includes(eleve.classe))
         .sort((a, b) => String(a.titre).localeCompare(String(b.titre), "fr"));
+      await pretes;
+      liste.sort((a, b) => cartes.findIndex(c => c.id === a.dossier) - cartes.findIndex(c => c.id === b.dossier));
       await afficherListe();
     }, err => { console.warn(err); if ($("liste")) $("liste").innerHTML = `<p class="info">Impossible de lire les quiz (${esc(err.code || "erreur")}). Vérifie ta connexion internet.</p>`; });
   }
@@ -117,7 +122,7 @@
       const etat = n ? `<span class="fait">✅ Ta note : ${virgule(n.note)} / 20</span>`
         : enAtt ? `<span class="attente">⏳ Note en attente d'envoi</span>`
         : `<button class="btn" type="button" data-q="${esc(x.qid)}">Commencer le quiz</button>`;
-      return `<div class="quiz"><h2>📝 ${esc(x.titre)}<small>${x.n ? x.n + " questions · " : ""}note sur 20</small></h2>${etat}</div>`;
+      return `<div class="quiz"><h2>📝 ${esc(x.titre)}<small>${nomCarte(x) ? esc(nomCarte(x)) + " · " : ""}${x.n ? x.n + " questions · " : ""}note sur 20</small></h2>${etat}</div>`;
     }).join("");
     $("liste").querySelectorAll("[data-q]").forEach(b => b.onclick = () => preparer(liste.find(x => x.qid === b.dataset.q)));
   }
@@ -159,8 +164,7 @@
     $("go").disabled = true; $("errEq").textContent = "";
     let html;
     try {
-      const s = await avecDelai(FB.getDoc(FB.doc(db(), "quizContenu", q.qid)), 15000);
-      html = s.exists() ? s.data().html : null;
+      html = await avecDelai(QuizMoteur.lireContenu(db(), q.qid), 30000);
     } catch (e) { $("errEq").textContent = e.code === "permission-denied" ? "Ce quiz vient d'être fermé par ton professeur." : "Pas de connexion internet : réessaie."; $("go").disabled = false; return; }
     if (!html) { $("errEq").textContent = "Ce quiz est vide : préviens ton professeur."; $("go").disabled = false; return; }
     // Quiz déjà commencé sur cet iPad puis abandonné (page rechargée…) : compté et signalé au prof
@@ -228,18 +232,19 @@
     }
     let s;
     try { s = await FB.getDocs(FB.collection(db(), "quiz")); } catch (e) { zone.innerHTML = `<p class="info">Impossible de lire les quiz : ouvre d'abord le <a href="tableau-de-bord.html#quiz">tableau de bord</a>.</p>`; return; }
-    const l = s.docs.map(d => Object.assign({ qid: d.id }, d.data())).sort((a, b) => String(a.titre).localeCompare(String(b.titre), "fr"));
+    await chargerCartes();
+    const l = s.docs.map(d => Object.assign({ qid: d.id }, d.data())).sort((a, b) => (cartes.findIndex(c => c.id === a.dossier) - cartes.findIndex(c => c.id === b.dossier)) || String(a.titre).localeCompare(String(b.titre), "fr"));
     zone.innerHTML = `<p class="info">👩‍🏫 Mode prof : aperçu des quiz tels que les verront les élèves. Pour les ouvrir ou voir les notes : <a href="tableau-de-bord.html#quiz">tableau de bord → Quiz notés</a>.</p>` +
-      (l.length ? l.map(x => `<div class="quiz"><h2>📝 ${esc(x.titre)}<small>${x.n ? x.n + " questions · " : ""}${x.ouvert ? "🟢 ouvert pour " + esc((x.classes || []).join(", ")) : "🔒 fermé"}</small></h2>
+      (l.length ? l.map(x => `<div class="quiz"><h2>📝 ${esc(x.titre)}<small>${nomCarte(x) ? esc(nomCarte(x)) + " · " : ""}${x.n ? x.n + " questions · " : ""}${x.ouvert ? "🟢 ouvert pour " + esc((x.classes || []).join(", ")) : "🔒 fermé"}</small></h2>
         <button class="btn clair" type="button" data-a="${esc(x.qid)}">👁 Aperçu</button></div>`).join("") : `<p class="info" style="margin-top:16px">Aucun quiz importé.</p>`);
     zone.querySelectorAll("[data-a]").forEach(b => b.onclick = () => apercu(l.find(x => x.qid === b.dataset.a)));
   }
   async function apercu(q) {
-    const s = await FB.getDoc(FB.doc(db(), "quizContenu", q.qid));
-    if (!s.exists()) return alert("Contenu introuvable.");
+    const html = await QuizMoteur.lireContenu(db(), q.qid);
+    if (!html) return alert("Contenu introuvable.");
     const fermer = document.createElement("button");
     fermer.className = "btn fermer-apercu"; fermer.textContent = "✕ Fermer l'aperçu";
-    const f = QuizMoteur.cadre(s.data().html, { titre: q.titre, ids: [], classe: "", apercu: true }, m => {
+    const f = QuizMoteur.cadre(html, { titre: q.titre, ids: [], classe: "", apercu: true }, m => {
       if (m.type === "fin") { alert(`Aperçu : note obtenue ${virgule(m.note)} / 20 (${m.resultat}). Rien n'est enregistré.`); fin(); }
     });
     const fin = () => { f.arreter(); f.remove(); fermer.remove(); };

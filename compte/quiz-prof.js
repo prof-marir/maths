@@ -3,7 +3,9 @@
    - Ouvrir un quiz pour une classe le jour de l'évaluation, le fermer ensuite (fermé = invisible pour les élèves).
    - Aperçu : le quiz exactement comme le verront les élèves (même présentation pour tous les quiz).
    - Notes : par quiz et par élève (seul ou en groupe), sorties de la page, quiz recommencé ; export tableur ;
-     « Repasser » efface la note d'un élève pour qu'il puisse refaire le quiz. */
+     « Repasser » efface la note d'un élève pour qu'il puisse refaire le quiz.
+   - Cartes (« Maths 3PM », « Sciences 3PM »…) : les quiz sont rangés par carte ; l'enseignant en ajoute, renomme, supprime.
+     Liste des cartes : config/quiz { dossiers: [{ id, nom }] }. Chaque quiz porte l'id de sa carte (champ dossier). */
 (function () {
   "use strict";
   const $ = id => document.getElementById(id);
@@ -13,9 +15,14 @@
   const quand = t => { const m = ms(t); if (!m) return "—"; const d = new Date(m);
     return d.toLocaleDateString("fr-FR", { day: "numeric", month: "short", year: "numeric" }) + " " + d.toLocaleTimeString("fr-FR", { hour: "2-digit", minute: "2-digit" }); };
   const coul = n => n >= 14 ? "bon" : n >= 10 ? "moyen" : "faible";
-  const MAX = 900000;                                   // taille maximale d'un quiz (limite d'un document de la base : 1 Mo)
+  const MAX = 15000000;                                 // garde-fou : un quiz de plus de 15 Mo est refusé (les gros quiz sont découpés)
 
-  let db, quiz = [], notes = [], choisi = "", refus = false;
+  let db, quiz = [], notes = [], choisi = "", refus = false, cartes = null, migre = false;
+  let carte = localStorage.getItem("qp-carte") || "";
+  const CARTES_DEPART = [{ id: "maths-3pm", nom: "Maths 3PM" }, { id: "sciences-3pm", nom: "Sciences 3PM" }];
+  const COULEURS = ["#1c7ed6", "#2f9e44", "#e8590c", "#7048e8", "#d6336c", "#0c8599", "#f08c00", "#5c7cfa"];
+  const carteDe = q => q.dossier || (cartes && cartes[0] ? cartes[0].id : "");
+  const nomCarte = id => { const c = (cartes || []).find(x => x.id === id); return c ? c.nom : ""; };
 
   const css = `
   .qp-liste{display:flex;flex-direction:column;gap:10px}
@@ -35,6 +42,16 @@
   .qp-moy{display:flex;gap:14px;flex-wrap:wrap;margin:10px 0 14px}
   .qp-moy div{background:#fff;border:1px solid var(--bord);border-radius:14px;padding:10px 16px;min-width:130px}
   .qp-moy b{display:block;font-size:1.4rem}
+  .qp-cartes{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+  .qp-tuile{--c:#7048e8;position:relative;text-align:left;font:inherit;cursor:pointer;background:#fff;border:2px solid var(--bord);border-radius:18px;padding:16px 18px 14px;
+    box-shadow:0 4px 0 color-mix(in srgb,var(--c) 18%,#fff);min-height:104px;display:flex;flex-direction:column;gap:4px;color:var(--texte)}
+  .qp-tuile::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:6px;border-radius:0 6px 6px 0;background:var(--c)}
+  .qp-tuile b{font-size:1.12rem;color:var(--c)}
+  .qp-tuile span{font-size:.86rem;color:var(--doux)}
+  .qp-tuile .ouv{color:#2b8a3e;font-weight:600}
+  .qp-tuile.actif{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,#fff);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
+  .qp-tuile.ajout{border-style:dashed;align-items:center;justify-content:center;color:var(--doux);font-weight:600;box-shadow:none}
+  .qp-tuile.ajout::before{display:none}
   .qp-apercu-fermer{position:fixed;bottom:16px;right:16px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:2147483601;font:700 .95rem 'Poppins',system-ui,sans-serif;border:0;border-radius:12px;padding:10px 16px;background:#1d1b33;color:#fff;cursor:pointer}
   ${window.QuizMoteur ? QuizMoteur.CSS_CADRE : ""}`;
 
@@ -63,12 +80,17 @@
       <div class="carte">
         <h2>📝 Mes quiz</h2>
         <p class="sous">Un quiz <b>fermé est invisible</b> pour les élèves (ni le titre, ni les questions). Ouvre-le pour une classe le jour de l'évaluation, puis ferme-le. Tous les quiz s'affichent avec la même présentation : touche <b>👁 Aperçu</b> pour le voir comme un élève.</p>
-        <div class="qp-liste" id="qpListe"><p class="doux">Chargement…</p></div>
+        <div class="qp-cartes" id="qpCartes"><p class="doux">Chargement…</p></div>
+      </div>
+      <div class="carte" id="qpDossier">
+        <div class="barre" style="justify-content:space-between"><h2 style="margin:0" id="qpTitreCarte"></h2>
+          <div class="barre" style="margin:0"><button class="btn" type="button" id="qpRenommer">✏️ Renommer la carte</button><button class="btn" type="button" id="qpSupprCarte">🗑 Supprimer la carte</button></div></div>
+        <div class="qp-liste" id="qpListe"></div>
       </div>
       <div class="carte" id="qpNotes"></div>
       <div class="carte">
-        <h2>➕ Importer des quiz</h2>
-        <p class="sous">Choisis un ou plusieurs fichiers de quiz (.html), par exemple tous ceux d'un dossier. Un quiz déjà importé avec le même titre est remplacé (ses notes sont gardées). Les quiz importés sont fermés.</p>
+        <h2>➕ Importer des quiz dans « <span id="qpNomImport"></span> »</h2>
+        <p class="sous">Choisis un ou plusieurs fichiers de quiz (.html), par exemple tous ceux d'un dossier. Ils sont rangés dans la carte choisie ci-dessus. Un quiz déjà importé avec le même titre est remplacé (ses notes sont gardées). Les quiz importés sont fermés.</p>
         <label class="qp-depot"><input type="file" id="qpFichiers" accept=".html,.htm,text/html" multiple>
           <span class="btn violet" style="display:inline-block">📂 Choisir les fichiers de quiz</span>
           <div class="doux" style="margin-top:8px">Sur iPad : touche « Parcourir », ouvre le dossier puis « Sélectionner » pour en prendre plusieurs.</div></label>
@@ -76,16 +98,26 @@
       </div>`;
     $("qpCopier").onclick = () => navigator.clipboard.writeText($("qpTexteRegles").textContent).then(() => ($("qpCopier").textContent = "✓ Copié"));
     $("qpFichiers").onchange = e => importer([...e.target.files]).then(() => { e.target.value = ""; });
+    // Règles d'une version antérieure (sans les morceaux des gros quiz) : on propose tout de suite la mise à jour
+    FB.getDoc(FB.doc(db, "quizContenu", "_sonde", "morceaux", "1")).catch(erreur);
+    $("qpRenommer").onclick = renommerCarte;
+    $("qpSupprCarte").onclick = supprimerCarte;
+    FB.onSnapshot(FB.doc(db, "config", "quiz"), s => {
+      if (!s.exists()) { FB.setDoc(FB.doc(db, "config", "quiz"), { dossiers: CARTES_DEPART }).catch(erreur); return; }
+      cartes = (s.data().dossiers || []).filter(c => c && c.id);
+      if (!cartes.some(c => c.id === carte)) carte = cartes[0] ? cartes[0].id : "";
+      migrer(); tout();
+    }, erreur);
     FB.onSnapshot(FB.collection(db, "quiz"), s => {
       quiz = s.docs.map(d => Object.assign({ qid: d.id }, d.data())).sort((a, b) => String(a.titre).localeCompare(String(b.titre), "fr", { numeric: true }));
       if (choisi && !quiz.some(q => q.qid === choisi)) choisi = "";
-      dessinerListe(); dessinerNotes();
+      migrer(); tout();
     }, erreur);
     FB.onSnapshot(FB.collection(db, "notes"), s => {
       notes = s.docs.map(d => Object.assign({ nid: d.id }, d.data()));
-      dessinerListe(); dessinerNotes();
+      tout();
     }, erreur);
-    document.addEventListener("tdb:eleves", () => { dessinerListe(); dessinerNotes(); });
+    document.addEventListener("tdb:eleves", tout);
     if (location.hash === "#quiz") b.click();
   }
 
@@ -97,14 +129,68 @@
     }
   }
 
+  const tout = () => { dessinerCartes(); dessinerListe(); dessinerNotes(); };
+
+  /* Les quiz importés avant les cartes vont dans la première carte (« Maths 3PM ») */
+  async function migrer() {
+    if (migre || !cartes || !cartes.length || !quiz.length) return;
+    migre = true;
+    for (const q of quiz.filter(x => !x.dossier)) { try { await FB.updateDoc(FB.doc(db, "quiz", q.qid), { dossier: cartes[0].id }); } catch (e) { erreur(e); break; } }
+  }
+
+  function dessinerCartes() {
+    const z = $("qpCartes"); if (!z || refus || !cartes) return;
+    z.innerHTML = cartes.map((c, i) => {
+      const l = quiz.filter(q => carteDe(q) === c.id), o = l.filter(q => q.ouvert).length;
+      return `<button type="button" class="qp-tuile ${c.id === carte ? "actif" : ""}" data-carte="${esc(c.id)}" style="--c:${COULEURS[i % COULEURS.length]}">
+        <b>${esc(c.nom)}</b><span>${l.length} quiz</span>${o ? `<span class="ouv">🟢 ${o} ouvert${o > 1 ? "s" : ""}</span>` : `<span>tous fermés</span>`}</button>`;
+    }).join("") + `<button type="button" class="qp-tuile ajout" id="qpAjoutCarte">➕ Nouvelle carte<span>ex. Maths 1re, Sciences Tle…</span></button>`;
+    z.querySelectorAll("[data-carte]").forEach(b => b.onclick = () => {
+      carte = b.dataset.carte; localStorage.setItem("qp-carte", carte);
+      if (choisi && carteDe(quiz.find(q => q.qid === choisi) || {}) !== carte) choisi = "";
+      tout();
+    });
+    $("qpAjoutCarte").onclick = ajouterCarte;
+    const i = cartes.findIndex(c => c.id === carte), nom = nomCarte(carte);
+    $("qpTitreCarte").innerHTML = nom ? `<span style="color:${COULEURS[i % COULEURS.length]}">●</span> ${esc(nom)}` : "";
+    $("qpNomImport").textContent = nom;
+  }
+
+  const enregistrerCartes = l => FB.setDoc(FB.doc(db, "config", "quiz"), { dossiers: l }).catch(e => { erreur(e); alert("Impossible : " + (e.code || e.message)); });
+  function ajouterCarte() {
+    const nom = (prompt("Nom de la nouvelle carte (par exemple « Maths 1re » ou « Sciences Tle ») :") || "").trim().slice(0, 40);
+    if (!nom) return;
+    if (cartes.some(c => c.nom.toLowerCase() === nom.toLowerCase())) return alert("Une carte porte déjà ce nom.");
+    let id = QuizMoteur.slug(nom), k = 2; while (cartes.some(c => c.id === id)) id = QuizMoteur.slug(nom) + "-" + k++;
+    carte = id; localStorage.setItem("qp-carte", id);
+    enregistrerCartes(cartes.concat([{ id, nom }]));
+  }
+  function renommerCarte() {
+    const c = cartes.find(x => x.id === carte); if (!c) return;
+    const nom = (prompt("Nouveau nom de la carte :", c.nom) || "").trim().slice(0, 40);
+    if (!nom || nom === c.nom) return;
+    enregistrerCartes(cartes.map(x => x.id === c.id ? { id: x.id, nom } : x));
+  }
+  function supprimerCarte() {
+    const c = cartes.find(x => x.id === carte); if (!c) return;
+    const n = quiz.filter(q => carteDe(q) === c.id).length;
+    if (n) return alert(`La carte « ${c.nom} » contient encore ${n} quiz : déplace-les vers une autre carte (menu 📁 de chaque quiz) ou supprime-les d'abord.`);
+    if (cartes.length < 2) return alert("Il faut garder au moins une carte.");
+    if (!confirm(`Supprimer la carte « ${c.nom} » ?`)) return;
+    enregistrerCartes(cartes.filter(x => x.id !== c.id));
+  }
+
   const classes = () => [...new Set(TDB.eleves().map(e => e.classe).filter(Boolean))].sort();
   const parQuiz = qid => notes.filter(n => n.quiz === qid);
 
   function dessinerListe() {
-    const l = $("qpListe"); if (!l || refus) return;
-    if (!quiz.length) { l.innerHTML = `<p class="doux">Aucun quiz pour le moment : importe tes fichiers ci-dessous.</p>`; return; }
-    const cl = classes(), defaut = cl.find(c => /3/.test(c)) || cl[0] || "";
-    l.innerHTML = quiz.map(q => {
+    const l = $("qpListe"); if (!l || refus || !cartes) return;
+    const liste = quiz.filter(q => carteDe(q) === carte);
+    if (!liste.length) { l.innerHTML = `<p class="doux">Aucun quiz dans cette carte : importe tes fichiers ci-dessous.</p>`; return; }
+    const nom = nomCarte(carte).toLowerCase();
+    const cl = classes(), defaut = cl.find(c => nom.includes(c.toLowerCase())) || cl.find(c => /3/.test(c)) || cl[0] || "";
+    const autres = cartes.filter(c => c.id !== carte);
+    l.innerHTML = liste.map(q => {
       const n = parQuiz(q.qid).length;
       return `<div class="qp-quiz ${q.ouvert ? "on" : ""} ${choisi === q.qid ? "choisi" : ""}" data-q="${esc(q.qid)}">
         <h3>📝 ${esc(q.titre)}<small>${q.n ? q.n + " questions · " : ""}${n} note${n > 1 ? "s" : ""}${q.fichier ? " · " + esc(q.fichier) : ""}</small></h3>
@@ -113,11 +199,14 @@
           : `<select data-cl aria-label="Classe">${cl.map(c => `<option ${c === defaut ? "selected" : ""}>${esc(c)}</option>`).join("")}</select><button class="btn violet" type="button" data-a="ouvrir">🟢 Ouvrir</button>`}
         <button class="btn" type="button" data-a="apercu">👁 Aperçu</button>
         <button class="btn" type="button" data-a="notes">📊 Notes</button>
+        ${autres.length ? `<select data-dep aria-label="Déplacer vers une autre carte" title="Déplacer vers une autre carte"><option value="">📁 Déplacer…</option>${autres.map(c => `<option value="${esc(c.id)}">→ ${esc(c.nom)}</option>`).join("")}</select>` : ""}
         <button class="btn" type="button" data-a="suppr" title="Supprimer le quiz">🗑</button></div>`;
     }).join("");
     l.querySelectorAll(".qp-quiz").forEach(div => {
       const q = quiz.find(x => x.qid === div.dataset.q);
       div.querySelectorAll("[data-a]").forEach(b => b.onclick = () => action(q, b.dataset.a, div));
+      const dep = div.querySelector("[data-dep]");
+      if (dep) dep.onchange = () => { if (dep.value) FB.updateDoc(FB.doc(db, "quiz", q.qid), { dossier: dep.value }).catch(e => alert("Impossible : " + (e.code || e.message))); };
     });
   }
 
@@ -136,7 +225,7 @@
         const n = parQuiz(q.qid);
         if (!confirm(`Supprimer le quiz « ${q.titre} » ?` + (n.length ? `\n\nSes ${n.length} note(s) seront aussi supprimées. Pense à exporter le tableur avant.` : ""))) return;
         for (const x of n) await FB.deleteDoc(FB.doc(db, "notes", x.nid));
-        await FB.deleteDoc(FB.doc(db, "quizContenu", q.qid));
+        await QuizMoteur.effacerContenu(db, q.qid);
         await FB.deleteDoc(ref);
       }
     } catch (e) { erreur(e); if (!refus) alert("Action impossible : " + (e.code || e.message)); }
@@ -157,7 +246,7 @@
 
   function dessinerNotes() {
     const z = $("qpNotes"); if (!z || refus) return;
-    const q = quiz.find(x => x.qid === choisi);
+    const q = quiz.find(x => x.qid === choisi && carteDe(x) === carte);
     if (!q) { z.innerHTML = `<h2>📊 Notes</h2><p class="doux">Touche « 📊 Notes » sur un quiz pour voir les notes de la classe.</p>`; return; }
     const r = lignes(q), faites = r.filter(x => x.n), vals = faites.map(x => x.n.note);
     const moy = vals.length ? Math.round(10 * vals.reduce((a, b) => a + b, 0) / vals.length) / 10 : null;
@@ -189,11 +278,11 @@
 
   function csv(q, r) {
     const c = v => { const t = String(v ?? ""); return /[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
-    const l = [["Quiz", "Élève", "Classe", "Note /20", "Détail", "Groupe", "Saisi par", "Sorties de la page", "Recommencé", "Rendu le"]];
+    const l = [["Carte", "Quiz", "Élève", "Classe", "Note /20", "Détail", "Groupe", "Saisi par", "Sorties de la page", "Recommencé", "Rendu le"]];
     r.forEach(x => {
       const n = x.n;
-      l.push(n ? [q.titre, x.id, x.classe || "", virgule(n.note), n.resultat || "", (n.groupe || []).join(" + "), n.par, n.sorties || 0, n.reprises || 0, quand(n.le)]
-        : [q.titre, x.id, x.classe || "", "", "pas encore fait", "", "", "", "", ""]);
+      l.push(n ? [nomCarte(carteDe(q)), q.titre, x.id, x.classe || "", virgule(n.note), n.resultat || "", (n.groupe || []).join(" + "), n.par, n.sorties || 0, n.reprises || 0, quand(n.le)]
+        : [nomCarte(carteDe(q)), q.titre, x.id, x.classe || "", "", "pas encore fait", "", "", "", "", ""]);
     });
     const blob = new Blob(["﻿" + l.map(x => x.map(c).join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
@@ -203,7 +292,7 @@
   /* ---------- Aperçu ---------- */
   async function apercu(q) {
     let html;
-    try { const s = await FB.getDoc(FB.doc(db, "quizContenu", q.qid)); html = s.exists() ? s.data().html : null; } catch (e) { html = null; }
+    try { html = await QuizMoteur.lireContenu(db, q.qid); } catch (e) { html = null; }
     if (!html) return alert("Contenu du quiz introuvable : importe-le à nouveau.");
     const fermer = document.createElement("button");
     fermer.className = "qp-apercu-fermer"; fermer.type = "button"; fermer.textContent = "✕ Fermer l'aperçu";
@@ -229,6 +318,7 @@
   async function importer(fichiers) {
     const j = $("qpJournal");
     if (!fichiers.length) return;
+    if (!carte) return alert("Choisis d'abord une carte.");
     j.innerHTML = "";
     const log = (t, cls) => j.insertAdjacentHTML("beforeend", `<div class="${cls || ""}">${t}</div>`);
     let ok = 0;
@@ -236,15 +326,18 @@
       try {
         const html = await fi.text();
         if (!/<html|<body|<script/i.test(html)) { log(`❌ ${esc(fi.name)} : ce n'est pas un fichier de quiz.`, "faible"); continue; }
-        if (html.length > MAX) { log(`❌ ${esc(fi.name)} : trop lourd (${Math.round(html.length / 1000)} ko, maximum ${MAX / 1000} ko). Allège les images du quiz.`, "faible"); continue; }
+        if (html.length > MAX) { log(`❌ ${esc(fi.name)} : trop lourd (${Math.round(html.length / 1e6)} Mo, maximum ${MAX / 1e6} Mo). Allège les images du quiz.`, "faible"); continue; }
         const n = await essayer(html);
         if (!n) { log(`❌ ${esc(fi.name)} : aucune question trouvée. Ce fichier n'a pas le format habituel des quiz.`, "faible"); continue; }
-        const titre = QuizMoteur.titreDe(html), qid = QuizMoteur.slug(titre);
+        const titre = QuizMoteur.titreDe(html);
+        let qid = QuizMoteur.slug(titre);
+        // Même titre dans une autre carte (ex. « Statistiques » en maths et en sciences) : quiz distinct
+        if (quiz.some(q => q.qid === qid && carteDe(q) !== carte)) qid = QuizMoteur.slug(carte + "-" + titre);
         const ancien = quiz.find(q => q.qid === qid);
-        await FB.setDoc(FB.doc(db, "quizContenu", qid), { html });
+        await QuizMoteur.ecrireContenu(db, qid, html);
         await FB.setDoc(FB.doc(db, "quiz", qid), ancien
-          ? { titre, n, fichier: fi.name, importe: FB.serverTimestamp() }
-          : { titre, n, fichier: fi.name, importe: FB.serverTimestamp(), ouvert: false, classes: [] }, { merge: true });
+          ? { titre, n, fichier: fi.name, importe: FB.serverTimestamp(), dossier: carte }
+          : { titre, n, fichier: fi.name, importe: FB.serverTimestamp(), ouvert: false, classes: [], dossier: carte }, { merge: true });
         ok++;
         log(`✅ ${esc(titre)} · ${n} questions${ancien ? " (remplacé)" : ""}`, "bon");
       } catch (e) {
@@ -261,13 +354,14 @@
     notesDe: id => notes.filter(n => n.id === id).sort((a, b) => ms(a.le) - ms(b.le)),
     blocFiche(id) {
       const l = this.notesDe(id); if (!l.length) return "";
-      return `<div class="fiche-app" style="--c:#d6336c"><h3>📝 Quiz notés</h3><div style="overflow:auto"><table><thead><tr><th>Quiz</th><th>Note /20</th><th>Détail</th><th>Groupe</th><th>Sorties</th><th>Date</th></tr></thead><tbody>
-        ${l.map(n => `<tr><td>${esc(n.titre)}</td><td><b class="${coul(n.note)}">${virgule(n.note)}</b></td><td>${esc(n.resultat || "")}</td>
+      return `<div class="fiche-app" style="--c:#d6336c"><h3>📝 Quiz notés</h3><div style="overflow:auto"><table><thead><tr><th>Carte</th><th>Quiz</th><th>Note /20</th><th>Détail</th><th>Groupe</th><th>Sorties</th><th>Date</th></tr></thead><tbody>
+        ${l.map(n => `<tr><td>${esc(this.carteNote(n))}</td><td>${esc(n.titre)}</td><td><b class="${coul(n.note)}">${virgule(n.note)}</b></td><td>${esc(n.resultat || "")}</td>
           <td>${(n.groupe || []).length > 1 ? "avec " + esc(n.groupe.filter(g => g !== id).join(", ")) : "seul(e)"}</td><td>${n.sorties || 0}</td><td>${quand(n.le)}</td></tr>`).join("")}
         </tbody></table></div></div>`;
     },
+    carteNote(n) { const q = quiz.find(x => x.qid === n.quiz); return q ? nomCarte(carteDe(q)) : ""; },
     lignesCSV(id, classe) {
-      return this.notesDe(id).map(n => [id, classe, "Quiz notés", n.titre, virgule(n.note) + "/20" + ((n.groupe || []).length > 1 ? " (groupe : " + n.groupe.join(" + ") + ")" : "")]);
+      return this.notesDe(id).map(n => [id, classe, "Quiz notés" + (this.carteNote(n) ? " · " + this.carteNote(n) : ""), n.titre, virgule(n.note) + "/20" + ((n.groupe || []).length > 1 ? " (groupe : " + n.groupe.join(" + ") + ")" : "")]);
     },
   };
 
