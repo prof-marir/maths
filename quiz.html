@@ -8,7 +8,7 @@
 <script src="affichage.js?v=67e76832"></script>
 <script src="compte/firebase.js?v=bb7511c6"></script>
 <script src="compte/compte.js?v=06a5d0ac" data-app="quiz"></script>
-<script src="compte/quiz-moteur.js?v=663932a7"></script>
+<script src="compte/quiz-moteur.js?v=0da6a760"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -181,7 +181,6 @@
           <input id="eq${i}" class="eq" autocapitalize="none" autocomplete="off" spellcheck="false" placeholder="son identifiant (ex. 3pm-07)"></div>`).join("") : ""}
         <div class="err" id="errEq"></div>
         <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" id="go">C'est parti !</button><button class="btn clair" type="button" id="annuler">Retour</button></div>
-        <p class="doux" style="margin:14px 0 0">Une fois commencé, reste sur la page de ${G.le} jusqu'au bout : chaque sortie est comptée et signalée au professeur.</p>
       </div>`;
       zone.querySelectorAll("[data-nb]").forEach(b => b.onclick = () => { nb = +b.dataset.nb; dessiner(); });
       $("annuler").onclick = () => { zone.innerHTML = `<div id="liste"></div>`; afficherListe(); };
@@ -217,25 +216,25 @@
     $("go").onclick = () => lancer(q, ids);
   }
 
-  /* Suivi en direct pour le prof (avancement, sorties) : peu d'écritures, et rien de bloquant si le réseau manque */
+  /* Suivi en direct pour le prof (avancement) : peu d'écritures, et rien de bloquant si le réseau manque.
+     Le champ « sorties » reste à 0 (les règles de sécurité l'attendent) : les sorties de la page ne sont plus comptées */
   function suivi(q, ids) {
     const ref = FB.doc(db(), "encours", q.qid + "__" + eleve.id);
-    let premier = true, dernier = 0, avance = 0, total = 0, sorties = 0, prevu = 0, vu = "";
+    let premier = true, dernier = 0, avance = 0, total = 0, prevu = 0, vu = "";
     const ecrire = () => {
       clearTimeout(prevu); dernier = Date.now();
-      const d = { quiz: q.qid, id: eleve.id, groupe: ids, maj: FB.serverTimestamp(), sorties, avance, total };
+      const d = { quiz: q.qid, id: eleve.id, groupe: ids, maj: FB.serverTimestamp(), sorties: 0, avance, total };
       if (premier) d.debut = FB.serverTimestamp();
-      vu = avance + "/" + total + "/" + sorties;
+      vu = avance + "/" + total;
       FB.setDoc(ref, d, { merge: !premier }).then(() => { premier = false; }).catch(() => {});
     };
     return m => {
       if (m.type === "pret") { total = m.total | 0; ecrire(); return; }
-      if (m.type === "etat") { avance = m.avance | 0; total = m.total | 0; }
-      else if (m.type === "sorties") sorties = m.sorties | 0;
-      else return;
-      if (avance + "/" + total + "/" + sorties === vu) return;
-      // Au plus une écriture toutes les 8 secondes ; les sorties de la page partent tout de suite
-      const attente = m.type === "sorties" ? 0 : Math.max(0, 8000 - (Date.now() - dernier));
+      if (m.type !== "etat") return;
+      avance = m.avance | 0; total = m.total | 0;
+      if (avance + "/" + total === vu) return;
+      // Au plus une écriture toutes les 8 secondes
+      const attente = Math.max(0, 8000 - (Date.now() - dernier));
       clearTimeout(prevu); prevu = setTimeout(ecrire, attente);
     };
   }
@@ -264,7 +263,7 @@
       f.arreter(); f.remove(); enQuiz = false;
       const e2 = lireLS(ENC, {}); delete e2[cle]; ecrireLS(ENC, e2); oublier();
       let texte = ""; try { texte = m.etat ? JSON.stringify(m.etat) : ""; } catch (e) {}
-      rendre({ qid: q.qid, titre: q.titre, par: eleve.id, groupe: ids, note: m.note, resultat: m.resultat, sorties: m.sorties, reprises, copie: texte.length <= 20000 ? texte : "" }, ids);
+      rendre({ qid: q.qid, titre: q.titre, par: eleve.id, groupe: ids, note: m.note, resultat: m.resultat, reprises, copie: texte.length <= 20000 ? texte : "" }, ids);
     });
     document.body.appendChild(f);
   }
@@ -282,7 +281,7 @@
 
   async function ecrireNote(rec, id) {
     const d = { quiz: rec.qid, titre: String(rec.titre).slice(0, 120), id, par: rec.par, groupe: rec.groupe, note: rec.note,
-                resultat: String(rec.resultat || "").slice(0, 190), sorties: rec.sorties | 0, reprises: rec.reprises | 0, le: FB.serverTimestamp() };
+                resultat: String(rec.resultat || "").slice(0, 190), sorties: 0, reprises: rec.reprises | 0, le: FB.serverTimestamp() };
     if (rec.copie) d.copie = rec.copie;
     try { await avecDelai(FB.setDoc(FB.doc(db(), "notes", rec.qid + "__" + id), d), 15000); }
     catch (e) {

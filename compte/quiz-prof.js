@@ -2,7 +2,7 @@
    - Importer les quiz (fichiers HTML de l'enseignant) : ils sont rangés dans la base, jamais sur le site public.
    - Ouvrir un quiz pour une classe le jour de l'évaluation, le fermer ensuite (fermé = invisible pour les élèves).
    - Aperçu : le quiz exactement comme le verront les élèves (même présentation pour tous les quiz).
-   - Notes : par quiz et par élève (seul ou en groupe), sorties de la page, quiz recommencé ; export tableur ;
+   - Notes : par quiz et par élève (seul ou en groupe), quiz recommencé ; export tableur ;
      « Repasser » efface la note d'un élève pour qu'il puisse refaire le quiz.
    - Cartes (« Maths 3PM », « Sciences 3PM »…) : les quiz sont rangés par carte ; l'enseignant en ajoute, renomme, supprime.
      Liste des cartes : config/quiz { dossiers: [{ id, nom }] }. Chaque quiz porte l'id de sa carte (champ dossier).
@@ -320,7 +320,6 @@
       const pause = ms(d.maj) && Date.now() - ms(d.maj) > 3 * 60000;
       return `<span class="qp-direct ${pause ? "pause" : "en"}">${pause ? "⏸ plus d'activité" : "✏️ en cours"}</span>
         ${d.avance || 0} / ${d.total || "?"} <span class="qp-barre"><i style="width:${d.total ? Math.round(100 * (d.avance || 0) / d.total) : 0}%"></i></span>
-        ${d.sorties ? ` · <span class="faible">${d.sorties} sortie${d.sorties > 1 ? "s" : ""}</span>` : ""}
         ${(d.groupe || []).length > 1 ? ` · <span class="doux">groupe ${esc(d.groupe.join(", "))}</span>` : ""} · <span class="doux">${ilya(d.maj)}</span>`;
     };
     const nEnCours = r.filter(x => !x.n && direct(x.id)).length;
@@ -331,19 +330,19 @@
         ${q.ouvert || nEnCours ? `<div><b style="color:#d9480f">${nEnCours}</b>en cours</div>` : ""}
         <div><b>${moy === null ? "—" : virgule(moy)}</b>moyenne /20</div>
         <div><b>${vals.length ? virgule(Math.min(...vals)) + " – " + virgule(Math.max(...vals)) : "—"}</b>note mini – maxi</div></div>
-      <div style="overflow:auto"><table><thead><tr><th>Élève</th><th>Classe</th><th>Note /20</th><th>Détail</th><th>Groupe</th><th>Sorties de la page</th><th>Rendu le</th><th></th></tr></thead><tbody>
+      <div style="overflow:auto"><table><thead><tr><th>Élève</th><th>Classe</th><th>Note /20</th><th>Détail</th><th>Groupe</th><th>Recommencé</th><th>Rendu le</th><th></th></tr></thead><tbody>
       ${r.map(x => {
         const n = x.n;
         if (!n) return `<tr><td>${esc(x.id)}</td><td>${esc(x.classe || "")}</td><td colspan="6">${etatDirect(x.id)}</td></tr>`;
         const grp = (n.groupe || []).filter(g => g !== n.id);
-        const alerte = [n.sorties ? `<span class="faible">${n.sorties}</span>` : `<span class="bon">0</span>`, n.reprises ? `<span class="faible">· recommencé ${n.reprises} fois</span>` : ""].join(" ");
+        const alerte = n.reprises ? `<span class="faible">${n.reprises} fois</span>` : `<span class="doux">non</span>`;
         return `<tr><td>${esc(x.id)}${x.inconnu ? ` <span class="faible" title="Aucun compte ne porte cet identifiant">⚠️ identifiant inconnu</span>` : ""}</td><td>${esc(x.classe || "")}</td>
           <td><b class="${coul(n.note)}" style="font-size:1.05rem">${virgule(n.note)}</b></td><td class="doux">${esc(n.resultat || "")}</td>
           <td>${grp.length ? "avec " + grp.map(esc).join(", ") + (n.par !== n.id ? ` <span class="doux">(saisi par ${esc(n.par)})</span>` : "") : `<span class="doux">seul(e)</span>`}</td>
           <td>${alerte}</td><td class="doux">${quand(n.le)}</td>
           <td><button class="btn" type="button" data-refaire="${esc(n.nid)}" title="Efface cette note : l'élève pourra refaire ${M.le}">↺ Repasser</button></td></tr>`;
       }).join("")}</tbody></table></div>
-      <p class="doux" style="margin:10px 0 0">« Sorties de la page » : nombre de fois où l'élève a quitté ${M.le} (autre application, autre onglet). « Recommencé » : ${M.le} a été rechargé${M.e} avant d'être rendu${M.e}.</p>`;
+      <p class="doux" style="margin:10px 0 0">« Recommencé » : ${M.le} a été rechargé${M.e} avant d'être rendu${M.e} (l'élève retrouve ses réponses).</p>`;
     $("qpCSV").onclick = () => csv(q, r);
     z.querySelectorAll("[data-refaire]").forEach(b => b.onclick = async () => {
       const n = notes.find(x => x.nid === b.dataset.refaire);
@@ -387,11 +386,11 @@
 
   function csv(q, r) {
     const c = v => { const t = String(v ?? ""); return /[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
-    const l = [["Carte", M.Titre, "Élève", "Classe", "Note /20", "Détail", "Groupe", "Saisi par", "Sorties de la page", "Recommencé", "Rendu le"]];
+    const l = [["Carte", M.Titre, "Élève", "Classe", "Note /20", "Détail", "Groupe", "Saisi par", "Recommencé", "Rendu le"]];
     r.forEach(x => {
       const n = x.n;
-      l.push(n ? [nomCarte(carteDe(q)), q.titre, x.id, x.classe || "", virgule(n.note), n.resultat || "", (n.groupe || []).join(" + "), n.par, n.sorties || 0, n.reprises || 0, quand(n.le)]
-        : [nomCarte(carteDe(q)), q.titre, x.id, x.classe || "", "", "pas encore fait", "", "", "", "", ""]);
+      l.push(n ? [nomCarte(carteDe(q)), q.titre, x.id, x.classe || "", virgule(n.note), n.resultat || "", (n.groupe || []).join(" + "), n.par, n.reprises || 0, quand(n.le)]
+        : [nomCarte(carteDe(q)), q.titre, x.id, x.classe || "", "", "pas encore fait", "", "", "", ""]);
     });
     const blob = new Blob(["﻿" + l.map(x => x.map(c).join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
@@ -464,9 +463,9 @@
     notesDe: id => notes.filter(n => n.id === id).sort((a, b) => ms(a.le) - ms(b.le)),
     blocFiche(id) {
       const l = this.notesDe(id); if (!l.length) return "";
-      return `<div class="fiche-app" style="--c:${G.c}"><h3>${G.nom}</h3><div style="overflow:auto"><table><thead><tr><th>Carte</th><th>${M.Titre}</th><th>Note /20</th><th>Détail</th><th>Groupe</th><th>Sorties</th><th>Date</th></tr></thead><tbody>
+      return `<div class="fiche-app" style="--c:${G.c}"><h3>${G.nom}</h3><div style="overflow:auto"><table><thead><tr><th>Carte</th><th>${M.Titre}</th><th>Note /20</th><th>Détail</th><th>Groupe</th><th>Date</th></tr></thead><tbody>
         ${l.map(n => `<tr><td>${esc(this.carteNote(n))}</td><td>${esc(n.titre)}</td><td><b class="${coul(n.note)}">${virgule(n.note)}</b></td><td>${esc(n.resultat || "")}</td>
-          <td>${(n.groupe || []).length > 1 ? "avec " + esc(n.groupe.filter(g => g !== id).join(", ")) : "seul(e)"}</td><td>${n.sorties || 0}</td><td>${quand(n.le)}</td></tr>`).join("")}
+          <td>${(n.groupe || []).length > 1 ? "avec " + esc(n.groupe.filter(g => g !== id).join(", ")) : "seul(e)"}</td><td>${quand(n.le)}</td></tr>`).join("")}
         </tbody></table></div></div>`;
     },
     carteNote(n) { const q = quiz.find(x => x.qid === n.quiz); return q ? nomCarte(carteDe(q)) : ""; },

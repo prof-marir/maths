@@ -230,9 +230,6 @@
     document.addEventListener("input", maj, true);
     // Graphiques à construire (barres, secteurs…) : l'exercice compte comme commencé dès qu'on le touche
     document.addEventListener("pointerup", e => { const c = e.target.closest && e.target.closest(".qz-q"); if (c && e.target.closest("svg,canvas")) { c.qzTouche = true; maj(); } }, true);
-    const lireSorties = () => { try { return Math.max(0, parseInt(Function("return typeof sorties !== 'undefined' ? sorties : 0")(), 10) || 0); } catch (e) { return 0; } };
-    // Sorties de la page : transmises tout de suite (suivi en direct de l'enseignant)
-    document.addEventListener("visibilitychange", () => setTimeout(() => { if (!fini && !C.revoir) envoyer({ type: "sorties", sorties: lireSorties() }); }, 0));
 
     // Pavé numérique de l'iPad dans les cases de réponse (sauf si on attend un mot)
     cartes.forEach(c => {
@@ -277,7 +274,7 @@
       const resultat = [big ? big.textContent.replace(/\s+/g, " ").trim() : "", det ? det[0] : "", pastilles.join(" · ")].filter(Boolean).join(" · ").slice(0, 190);
       document.body.classList.add("qz-fini");
       document.body.insertAdjacentHTML("beforeend", `<div class="qz-attente">Ta copie est rendue…</div>`);
-      envoyer({ type: "fin", note: Math.round(note * 10) / 10, resultat, sorties: lireSorties(), total: N, etat: lireEtat() });
+      envoyer({ type: "fin", note: Math.round(note * 10) / 10, resultat, total: N, etat: lireEtat() });
     };
     if (res) new MutationObserver(lire).observe(res, { childList: true, subtree: true, characterData: true });
 
@@ -379,7 +376,10 @@
       (cfg.police ? `<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">` : "") +
       `<style id="qz-style">${CSS}</style>`;
     const fin = `<script>(${pont.toString()})(${enJSON(cfg)});<\/script>`;
+    // Placé avant les scripts du quiz : ils ne peuvent plus surveiller les sorties de la page (plus de compteur ni d'alerte)
+    const sansSorties = `<script>(function(){var B={blur:1,visibilitychange:1,pagehide:1};[window,document].forEach(function(o){var a=o.addEventListener;o.addEventListener=function(t){if(B[t])return;return a.apply(this,arguments);};});})();<\/script>`;
     let s = String(html);
+    s = /<head(\s[^>]*)?>/i.test(s) ? s.replace(/<head(\s[^>]*)?>/i, m => m + sansSorties) : sansSorties + s;
     s = /<\/head>/i.test(s) ? s.replace(/<\/head>/i, tete + "</head>") : tete + s;
     const i = s.search(/<\/body>(?![\s\S]*<\/body>)/i);
     return i >= 0 ? s.slice(0, i) + fin + s.slice(i) : s + fin;
