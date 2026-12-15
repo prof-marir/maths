@@ -9,7 +9,7 @@
 <script src="affichage.js?v=67e76832"></script>
 <script src="compte/firebase.js?v=bb7511c6"></script>
 <script src="compte/moderation.js?v=96589dbb"></script>
-<script src="compte/regles.js?v=c335bdc0"></script>
+<script src="compte/regles.js?v=b2fa29f6"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -92,6 +92,13 @@
   .onglets [data-onglet=comptes] { --c: #f08c00; --l: #fff1db; }
   .onglets [data-onglet=creer] { --c: #7048e8; --l: #ece6ff; }
   .onglets [data-onglet=messagerie] { --c: #e8590c; --l: #ffece0; }
+  /* Onglets regroupés : « Comptes » (liste / créer) et « Quiz et évaluations » (quiz / évaluations) */
+  .onglets .cache-onglet { display: none !important; }
+  .onglets button.groupe-actif { background: var(--c); color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 40%, transparent); }
+  .sous-onglets { display: flex; gap: 8px; flex-wrap: wrap; margin: -6px 0 18px; }
+  .sous-onglets button { font: 600 .9rem 'Poppins', system-ui, sans-serif; border: 2px solid var(--bord, #e6e1f0); background: #fff; color: #4a4e69; padding: 8px 16px; border-radius: 99px; cursor: pointer; min-height: 40px; }
+  .sous-onglets button.actif { border-color: var(--c, #7048e8); color: var(--c, #7048e8); background: var(--l, #ece6ff); }
+  .sous-onglets.cache { display: none; }
   .carte { border: 0; box-shadow: 0 6px 24px rgba(29,27,51,.07); position: relative; overflow: hidden; }
   .carte::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 5px; background: linear-gradient(90deg, #7048e8, #3b82f6, #20c997); }
   .connexion::before { background: linear-gradient(90deg, #7048e8, #e64980); }
@@ -761,8 +768,41 @@
 </script>
 <script src="compte/comptes-import.js?v=e4d5d4bb"></script>
 <script src="compte/messagerie-prof.js?v=d6346b07"></script>
-<script src="compte/quiz-moteur.js?v=f4ec762d"></script>
-<script src="compte/quiz-prof.js?v=a2e713d0"></script>
+<script src="compte/quiz-moteur.js?v=663932a7"></script>
+<script src="compte/quiz-prof.js?v=064058ae"></script>
 <script src="compte/numworks.js?v=1bd10769"></script>
+<script>
+/* 5 onglets au lieu de 7 : les onglets d'origine restent (cachés) et une sous-barre permet de passer de l'un à l'autre */
+(function () {
+  const nav = document.querySelector(".onglets"); if (!nav) return;
+  const GROUPES = [
+    { chef: "comptes", membres: ["comptes", "creer"], noms: { comptes: "📋 Liste des comptes", creer: "➕ Créer des comptes" } },
+    { chef: "quiz", titre: "📝 Quiz et évaluations", membres: ["quiz", "eval"], noms: { quiz: "📝 Quiz notés", eval: "📋 Évaluations" } },
+  ];
+  const sous = document.createElement("div"); sous.className = "sous-onglets cache"; nav.after(sous);
+  const bouton = o => nav.querySelector(`[data-onglet="${o}"]`);
+  const classe = (el, c, oui) => { if (el && el.classList.contains(c) !== oui) el.classList.toggle(c, oui); };
+  let vu = "";
+  function maj() {
+    GROUPES.forEach(g => {
+      g.membres.slice(1).forEach(m => classe(bouton(m), "cache-onglet", true));
+      const c = bouton(g.chef); if (g.titre && c && !c.dataset.regroupe) { c.dataset.regroupe = "1"; c.innerHTML = g.titre; }
+    });
+    const a = nav.querySelector("[data-onglet].actif"), o = a ? a.dataset.onglet : "";
+    const g = GROUPES.find(x => x.membres.includes(o));
+    GROUPES.forEach(x => classe(bouton(x.chef), "groupe-actif", x === g && o !== x.chef));
+    const etat = o + "|" + (g ? g.membres.filter(bouton).join(",") : "");
+    if (etat === vu) return; vu = etat;
+    if (!g) { sous.classList.add("cache"); sous.innerHTML = ""; return; }
+    const c = getComputedStyle(bouton(g.chef));
+    sous.style.setProperty("--c", c.getPropertyValue("--c")); sous.style.setProperty("--l", c.getPropertyValue("--l"));
+    sous.innerHTML = g.membres.filter(bouton).map(m => `<button type="button" data-sous="${m}" class="${m === o ? "actif" : ""}">${g.noms[m]}</button>`).join("");
+    sous.querySelectorAll("[data-sous]").forEach(b => b.onclick = () => bouton(b.dataset.sous).click());
+    sous.classList.remove("cache");
+  }
+  new MutationObserver(maj).observe(nav, { subtree: true, childList: true, attributes: true, attributeFilter: ["class"] });
+  maj();
+})();
+</script>
 </body>
 </html>

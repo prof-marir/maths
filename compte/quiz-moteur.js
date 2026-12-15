@@ -85,6 +85,28 @@
     background:#fff4e6!important;color:#8a4b00!important;border:2px solid #ffa94d!important;border-radius:14px!important;padding:10px 18px!important;font:600 .95rem 'Poppins',system-ui,sans-serif!important;box-shadow:0 6px 20px rgba(0,0,0,.12)!important}
   html.qz .modal-overlay:not(#modal) .modal-content,html.qz #confirm-box>div{border-radius:18px!important;font-family:'Poppins',system-ui,sans-serif!important}
   html.qz .qz-fini :is(.wrap,.container){display:none!important}
+  .qz-avert{position:fixed;inset:0;z-index:100;background:rgba(20,16,40,.45);display:flex;align-items:center;justify-content:center;padding:20px}
+  .qz-avert>div{background:var(--qz-carte);color:var(--qz-texte);border-radius:20px;padding:24px 26px;max-width:480px;box-shadow:0 20px 50px rgba(0,0,0,.3);font-family:'Poppins',system-ui,sans-serif}
+  .qz-avert b{font-size:1.15rem}.qz-avert p{margin:10px 0;color:var(--qz-doux)}
+  .qz-avert-b{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .qz-avert-b button{flex:1;min-height:48px;border-radius:14px;font:700 1rem 'Poppins',system-ui,sans-serif;cursor:pointer;border:2px solid var(--qz-violet)}
+  .qz-revenir{background:var(--qz-violet);color:#fff}.qz-rendre{background:var(--qz-carte);color:var(--qz-violet)}
+  .qz-repris{background:#e6fcf5!important;color:#087f5b!important;border-color:#63e6be!important}
+  /* Correction : la copie de l'élève, corrigée par le quiz lui-même */
+  html.qz.qz-revoir.qz-revoir :is(.qz-q .correction-note,.qz-q.card>.note,.qz-q .feedback,.qz-q .fb,.qz-q .explication,.qz-q .explanation){display:block!important}
+  html.qz.qz-revoir :is(#actions,#warn,#alerte){display:none!important}
+  html.qz.qz-revoir :is(#confirm-box,.modal-overlay:has(#conf-oui)){opacity:0!important;pointer-events:none!important}
+  html.qz .qz-q label.qz-bon{border-color:#16a34a!important;background:#dcfce7!important;color:#14532d!important}
+  html.qz .qz-q label.qz-faux{border-color:#dc2626!important;background:#fee2e2!important;color:#7f1d1d!important}
+  html.qz .qz-q label.qz-bon::after{content:" ✓";font-weight:700;color:#16a34a}
+  html.qz .qz-q label.qz-faux::after{content:" ✗";font-weight:700;color:#dc2626}
+  html.qz .qz-q input.qz-bon{border-color:#16a34a!important;background:#dcfce7!important}
+  html.qz .qz-q input.qz-faux{border-color:#dc2626!important;background:#fee2e2!important}
+  .qz-verdict{display:inline-block;width:fit-content;align-self:flex-start;margin:0 0 8px 8px;padding:3px 12px;border-radius:99px;font:700 .85rem 'Poppins',system-ui,sans-serif}
+  .qz-verdict.ok{background:#dcfce7;color:#166534}.qz-verdict.ko{background:#fee2e2;color:#991b1b}.qz-verdict.vide{background:#f3f4f6;color:#4b5563}.qz-verdict.mi{background:#fef3c7;color:#92400e}
+  .qz-rappel{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:99;background:#b45309;color:#fff;padding:12px 22px;border-radius:14px;font:700 1rem 'Poppins',system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92%}
+  .qz-corr{margin-top:8px;font-weight:600;color:#166534}
+  html.qz.qz-revoir .qz-fini :is(.wrap,.container){display:block!important}
   .qz-attente{max-width:600px;margin:60px auto;text-align:center;font:600 1.1rem 'Poppins',system-ui,sans-serif;color:var(--qz-doux)}
   `;
 
@@ -147,43 +169,206 @@
 
     const repondue = c => c.qzTouche || [...c.querySelectorAll("input,select,textarea")].some(i =>
       i.type === "radio" || i.type === "checkbox" ? i.checked : String(i.value || "").trim() !== "");
+    const avance = () => cartes.filter(c => !bonus(c) && repondue(c)).length;
+
+    /* Copie de l'élève. Certains quiz mélangent les questions et les réponses à chaque ouverture :
+       chaque question est donc reconnue par son texte, chaque case à cocher par son étiquette (empreintes courtes) */
+    const empreinte = t => { let a = 0x811c9dc5; for (const ch of String(t)) { a ^= ch.codePointAt(0); a = Math.imul(a, 16777619); } return (a >>> 0).toString(36); };
+    const texte = el => (el.textContent || "").replace(/\s+/g, " ").trim();
+    // Empreinte de toute la question (énoncé, figure, tableau, image), sans le numéro ni les réponses : calculée une fois
+    const contenu = (el, sauf) => { const k = el.cloneNode(true);
+      k.querySelectorAll((sauf ? sauf + "," : "") + "input,select,textarea,[class^=qz-],[class*=' qz-']").forEach(x => x.remove());
+      return k.innerHTML.replace(/\s+/g, " ").replace(/ (class|style)="[^"]*"/g, "").trim(); };
+    const cleCarte = c => contenu(c, ".q-num,label");
+    let kcMemo = null;
+    const clesCartes = () => { if (kcMemo) return kcMemo; const vu = {}; return (kcMemo = cartes.map(c => { const k = empreinte(cleCarte(c)); vu[k] = (vu[k] || 0) + 1; return k + (vu[k] > 1 ? "." + vu[k] : ""); })); };
+    const champsDe = c => [...c.querySelectorAll("input,select,textarea")].filter(i => !["hidden", "file", "button", "submit"].includes(i.type));
+    const clesChamps = c => { const vu = {}; return champsDe(c).map((i, n) => {
+      const coche = i.type === "radio" || i.type === "checkbox";
+      const lab = coche && (i.closest("label,.opt") || i.parentNode);
+      const base = coche ? "o" + empreinte(contenu(lab)) : i.tagName[0] + n;
+      vu[base] = (vu[base] || 0) + 1; return base + (vu[base] > 1 ? "." + vu[base] : ""); }); };
+    const lireEtat = () => {
+      const kc = clesCartes(), e = { c: {} };
+      cartes.forEach((c, n) => {
+        const kf = clesChamps(c), f = {};
+        champsDe(c).forEach((i, m) => {
+          if (i.type === "radio" || i.type === "checkbox") { if (i.checked) f[kf[m]] = 1; }
+          else if (String(i.value || "") !== "") f[kf[m]] = String(i.value).slice(0, 200);
+        });
+        if (Object.keys(f).length || c.qzTouche) e.c[kc[n]] = c.qzTouche ? Object.assign({ "!": 1 }, f) : f;
+      });
+      return e;
+    };
+    function remettre(e) {
+      if (!e || !e.c) return false;
+      const kc = clesCartes(); let n = 0;
+      cartes.forEach((c, k) => {
+        const f = e.c[kc[k]]; if (!f) return;
+        if (f["!"]) c.qzTouche = true;
+        const kf = clesChamps(c);
+        champsDe(c).forEach((i, m) => {
+          const v = f[kf[m]];
+          if (i.type === "radio" || i.type === "checkbox") { if (!!v !== i.checked) i.click(); }
+          else if (v !== undefined) { i.value = v; i.dispatchEvent(new Event("input", { bubbles: true })); i.dispatchEvent(new Event("change", { bubbles: true })); }
+        });
+        n++;
+      });
+      return n > 0;
+    }
+
+    let fini = false, attente = 0, demarre = false;
     const maj = () => {
-      const f = cartes.filter(c => !bonus(c) && repondue(c)).length;
+      const f = avance();
       const t = $("#qz-nb"), b = $("#qz-barre");
       if (t) t.textContent = f + " / " + N + " " + unite[2];
       if (b) b.style.width = (N ? Math.round(100 * f / N) : 0) + "%";
+      // Sauvegarde au fil de l'eau (la page de l'élève la garde sur l'iPad) et avancement pour le suivi en direct
+      if (demarre && !C.revoir && !fini) { clearTimeout(attente); attente = setTimeout(() => envoyer({ type: "etat", etat: lireEtat(), avance: avance(), total: N }), 400); }
     };
     document.addEventListener("change", maj, true);
     document.addEventListener("input", maj, true);
     // Graphiques à construire (barres, secteurs…) : l'exercice compte comme commencé dès qu'on le touche
     document.addEventListener("pointerup", e => { const c = e.target.closest && e.target.closest(".qz-q"); if (c && e.target.closest("svg,canvas")) { c.qzTouche = true; maj(); } }, true);
+    const lireSorties = () => { try { return Math.max(0, parseInt(Function("return typeof sorties !== 'undefined' ? sorties : 0")(), 10) || 0); } catch (e) { return 0; } };
+    // Sorties de la page : transmises tout de suite (suivi en direct de l'enseignant)
+    document.addEventListener("visibilitychange", () => setTimeout(() => { if (!fini && !C.revoir) envoyer({ type: "sorties", sorties: lireSorties() }); }, 0));
+
+    // Pavé numérique de l'iPad dans les cases de réponse (sauf si on attend un mot)
+    cartes.forEach(c => {
+      if (/\bmot\b|\bphrase\b/i.test(c.textContent)) return;
+      c.querySelectorAll('input[type=text]:not([inputmode]),input:not([type]):not([inputmode])').forEach(i => i.setAttribute("inputmode", "decimal"));
+    });
+
+    // Avant de rendre la copie : prévenir s'il reste des questions sans réponse
+    let forcer = false;
+    document.addEventListener("click", e => {
+      const b = e.target.closest && e.target.closest("#valider,.btn-valider");
+      if (!b || forcer || fini || C.revoir) return;
+      const manque = cartes.filter(c => !bonus(c) && !repondue(c));
+      if (!manque.length) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      const noms = manque.map(c => (c.querySelector(".q-num") || {}).textContent || "").map(t => t.replace(/\s*\/\s*\d+$/, ""));
+      const d = document.createElement("div");
+      d.className = "qz-avert";
+      d.innerHTML = `<div><b>⚠️ Il te reste ${manque.length} ${manque.length > 1 ? unite[1] : unite[0]} sans réponse</b>
+        <p>${esc(noms.join(", "))}</p><p>Tu peux encore y répondre avant de rendre ta copie.</p>
+        <div class="qz-avert-b"><button type="button" class="qz-revenir">Revenir à ma copie</button><button type="button" class="qz-rendre">Rendre quand même</button></div></div>`;
+      document.body.appendChild(d);
+      d.querySelector(".qz-revenir").onclick = () => { d.remove(); manque[0].scrollIntoView({ behavior: "smooth", block: "start" }); window.scrollBy(0, -90); };
+      d.querySelector(".qz-rendre").onclick = () => { d.remove(); forcer = true; const c0 = window.confirm; window.confirm = () => true; try { b.click(); } finally { window.confirm = c0; forcer = false; } };
+    }, true);
 
     // Fin : la note sur 20 apparaît dans le cadre du résultat (masqué) → on la transmet
     const res = $("#result");
-    let fini = false;
     const lire = () => {
-      if (fini || !res) return;
+      if (fini || !res || C.revoir) return;
       // Textes du résultat séparés par des espaces (sinon « 6 / 20 » + « 3 bonnes » deviendrait « 6 / 203 »)
       const morceaux = [], w = document.createTreeWalker(res, NodeFilter.SHOW_TEXT);
       while (w.nextNode()) morceaux.push(w.currentNode.nodeValue);
       const t = morceaux.join(" ").replace(/\s+/g, " ");
       const m = t.match(/(\d+(?:[.,]\d+)?)\s*\/\s*20(?!\d)/);
       if (!m) return;
-      fini = true;
+      fini = true; clearTimeout(attente);
       const note = Math.max(0, Math.min(20, parseFloat(m[1].replace(",", "."))));
       const big = res.querySelector(".big");
       const det = t.match(/\d+(?:[.,]\d+)?\s*(?:bonnes? réponses?|point\(s\)|points?) sur \d+(?: questions)?/);
       const pastilles = [...res.querySelectorAll(".score-pill")].map(x => x.textContent.replace(/\s+/g, " ").replace(/\s*\/\s*/g, "/").trim());   // évaluations : détail par exercice
       const resultat = [big ? big.textContent.replace(/\s+/g, " ").trim() : "", det ? det[0] : "", pastilles.join(" · ")].filter(Boolean).join(" · ").slice(0, 190);
-      let sorties = 0;
-      try { sorties = Function("return typeof sorties !== 'undefined' ? sorties : 0")(); } catch (e) {}
       document.body.classList.add("qz-fini");
       document.body.insertAdjacentHTML("beforeend", `<div class="qz-attente">Ta copie est rendue…</div>`);
-      envoyer({ type: "fin", note: Math.round(note * 10) / 10, resultat, sorties: Math.max(0, parseInt(sorties, 10) || 0), total: N });
+      envoyer({ type: "fin", note: Math.round(note * 10) / 10, resultat, sorties: lireSorties(), total: N, etat: lireEtat() });
     };
     if (res) new MutationObserver(lire).observe(res, { childList: true, subtree: true, characterData: true });
+
+    // Fermeture automatique choisie par le prof : rappel 5 minutes avant, puis la copie est rendue telle quelle
+    const rendreAuto = () => {
+      if (fini) return;
+      document.querySelectorAll(".qz-avert").forEach(x => x.remove());
+      forcer = true; window.confirm = () => true; window.alert = () => {};
+      const b = $("#valider") || $(".btn-valider"); if (b) b.click();
+      setTimeout(() => { const o = $("#conf-oui") || $("#confirm-box button"); if (o && o.offsetParent) o.click(); }, 150);
+    };
+    if (C.fermeLe && !C.revoir && !C.apercu) {
+      const h0 = new Date(C.fermeLe), heure = h0.getHours() + "h" + String(h0.getMinutes()).padStart(2, "0");
+      const pt = tete.querySelector(".qz-titre small"); if (pt) pt.insertAdjacentText("beforeend", " · ⏰ à rendre avant " + heure);
+      let prevenu = false;
+      const tic = setInterval(() => {
+        const r = C.fermeLe - Date.now();
+        if (fini) clearInterval(tic);
+        else if (r <= 0) { clearInterval(tic); rendreAuto(); }
+        else if (r <= 5 * 60000 && !prevenu) {
+          prevenu = true;
+          const d = document.createElement("div"); d.className = "qz-rappel";
+          d.textContent = `⏰ Plus que ${Math.max(1, Math.round(r / 60000))} min : ta copie sera rendue automatiquement à ${heure}.`;
+          document.body.appendChild(d); setTimeout(() => d.remove(), 15000);
+        }
+      }, 2000);
+    }
+
+    // Reprise (page rechargée) ou correction : les réponses sont remises une fois le quiz entièrement chargé
+    // Correction des quiz qui n'affichent que la note : on lit leur corrigé (order[n].q.ok) pour colorer chaque réponse
+    const marquer = () => {
+      let od = null; try { od = Function("return typeof order!=='undefined'?order:null")(); } catch (e) {}
+      if (!Array.isArray(od)) return;
+      // Certains quiz donnent des points partiels aux questions à plusieurs réponses
+      const partiel = [...document.scripts].some(x => /justes\s*\/\s*q\.ok\.length/.test(x.textContent));
+      const sansAccent = v => String(v).trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+      od.forEach((it, n) => {
+        const q = it && it.q; if (!q) return;
+        const fn = nom => { try { return Function("return typeof " + nom + "==='function'?" + nom + ":null")(); } catch (e) { return null; } };
+        const virg = x => String(x).replace(".", ",");
+        const fraction = p => { for (let d = 2; d <= 100; d++) { const k = Math.round(p * d); if (Math.abs(k / d - p) < 1e-9) return k + "/" + d; } return virg(Math.round(p * 1000) / 1000); };
+        let champs = [...document.querySelectorAll('input[name="q' + n + '"]')];
+        if (!champs.length && document.getElementById("qtext" + n)) champs = [document.getElementById("qtext" + n)];
+        if (!champs.length) return;
+        const carte = champs[0].closest(".qz-q"); let bon = false, vide = false, mi = false;
+        if (q.type === "text") {
+          const i = champs[0], brut = String(i.value || ""), unite = q.unit ? " " + q.unit : ""; let attendu = null;
+          vide = !brut.trim();
+          if (Array.isArray(q.okText)) { bon = q.okText.includes(sansAccent(brut)); attendu = q.okText[0]; }
+          else if (q.numAns !== undefined && fn("verifierReponseNumerique")) { bon = !!fn("verifierReponseNumerique")(brut, q.numAns, q.unit); attendu = virg(q.numAns) + unite; }
+          else if (q.targetProb !== undefined && fn("verifierProbabiliteLibre")) { const vp = fn("verifierProbabiliteLibre"); bon = !!vp(brut, /cibles/.test(String(vp).slice(0, 80)) ? q.altProbs || [q.targetProb] : q.targetProb); const t = [].concat(q.targetProb)[0]; attendu = typeof t === "number" ? fraction(t) : String(t); }
+          else if (Array.isArray(q.accept)) { const v = brut.replace(",", ".").replace(/[a-zA-Zµ²³]+/g, "").replace(/\s/g, ""); bon = v !== "" && q.accept.includes(parseFloat(v)); attendu = virg(q.accept[0]) + unite; }
+          else return;
+          if (!vide) i.classList.add(bon ? "qz-bon" : "qz-faux");
+          if (!bon && attendu !== null) (i.closest(".txt-ans") || i).insertAdjacentHTML("afterend", `<div class="qz-corr">Bonne réponse : ${esc(attendu)}</div>`);
+        } else if (Array.isArray(q.ok)) {
+          const pris = champs.filter(i => i.checked).map(i => +i.value); vide = !pris.length;
+          bon = q.any || q.anyOrMulti ? pris.length > 0 && pris.every(k => q.ok.includes(k))
+            : q.type === "multi" ? pris.length === q.ok.length && q.ok.every(k => pris.includes(k))
+            : pris.length === 1 && q.ok.includes(pris[0]);
+          if (q.type === "multi" && partiel && !bon && pris.length && pris.every(k => q.ok.includes(k))) mi = true;
+          champs.forEach(i => { const l = i.closest("label"); if (!l) return; l.classList.toggle("sel", i.checked);
+            if (q.ok.includes(+i.value)) l.classList.add("qz-bon"); else if (i.checked) l.classList.add("qz-faux"); });
+        } else return;
+        if (carte) { const num = carte.querySelector(".q-num"), v = document.createElement("span");
+          v.className = "qz-verdict " + (bon ? "ok" : mi ? "mi" : vide ? "vide" : "ko"); v.textContent = bon ? "✓ Juste" : mi ? "◐ En partie juste" : vide ? "– Sans réponse" : "✗ Faux";
+          if (num) num.after(v); else carte.prepend(v); }
+      });
+    };
+
+    const demarrer = () => {
+      clesCartes(); demarre = true;
+      const remis = C.etat ? remettre(C.etat) : false;
+      if (C.revoir) {
+        h.classList.add("qz-revoir");
+        window.confirm = () => true; window.alert = () => {};
+        tete.querySelector(".qz-prog").innerHTML = `<span>📖 Correction · ta note : <b>${esc(String(C.note).replace(".", ","))} / 20</b></span>`;
+        if (!remis) tete.querySelector(".qz-prog").insertAdjacentHTML("beforeend", " · ta copie n'a pas pu être retrouvée");
+        forcer = true;
+        const b = $("#valider") || $(".btn-valider"); if (b) b.click();
+        setTimeout(() => { const o = $("#conf-oui") || $("#confirm-box button"); if (o && o.offsetParent) o.click(); setTimeout(() => window.scrollTo(0, 0), 50); }, 150);
+        document.querySelectorAll("input,select,textarea,button").forEach(x => { if (x.closest(".qz-q")) x.disabled = true; });
+        setTimeout(marquer, 250);
+      } else if (remis) {
+        maj();
+        if (zone) zone.insertAdjacentHTML("afterbegin", `<div class="qz-apercu qz-repris">💾 Tes réponses ont été retrouvées : tu reprends là où tu t'étais arrêté(e).</div>`);
+      }
+      envoyer({ type: "pret", total: N, repris: remis });
+    };
     maj();
-    envoyer({ type: "pret", total: N });
+    if (document.readyState === "complete") setTimeout(demarrer, 0); else window.addEventListener("load", () => setTimeout(demarrer, 0));
   }
 
   const enJSON = o => JSON.stringify(o).replace(/</g, "\\u003c");

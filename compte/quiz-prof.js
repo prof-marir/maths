@@ -27,7 +27,7 @@
   const P = G.p;                                        // préfixe des identifiants de la page (qp, ev)
   const $ = id => document.getElementById(id.replace(/^qp/, P));
   const M = G.mots;
-  let db, quiz = [], notes = [], choisi = "", refus = false, cartes = null, migre = false;
+  let db, quiz = [], notes = [], encours = [], choisi = "", refus = false, cartes = null, migre = false, classeRecap = localStorage.getItem(P + "-recap") || "";
   let carte = localStorage.getItem(P + "-carte") || "";
   const CARTES_DEPART = G.cartes;
   const aMoi = qid => G.genre === "eval" ? String(qid).startsWith("eval--") : !String(qid).startsWith("eval--");
@@ -62,6 +62,15 @@
   .qp-tuile.actif{border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,#fff);box-shadow:0 0 0 3px color-mix(in srgb,var(--c) 25%,transparent)}
   .qp-tuile.ajout{border-style:dashed;align-items:center;justify-content:center;color:var(--doux);font-weight:600;box-shadow:none}
   .qp-tuile.ajout::before{display:none}
+  .qp-quiz input[type=time]{padding:6px 8px;font:inherit;font-size:.88rem;border:2px solid var(--bord);border-radius:10px}
+  .qp-quiz .qp-heure{font-size:.82rem;color:var(--doux);display:inline-flex;align-items:center;gap:6px}
+  .qp-etat.corr{background:#fff3bf;color:#8a5a00}
+  .qp-direct{display:inline-block;font-size:.85rem;font-weight:600;padding:3px 10px;border-radius:99px}
+  .qp-direct.en{background:#fff4e6;color:#d9480f}.qp-direct.pause{background:#f1f3f5;color:#868e96}
+  .qp-barre{display:inline-block;width:70px;height:8px;border-radius:99px;background:#f1f3f5;vertical-align:middle;margin-left:6px;overflow:hidden}
+  .qp-barre i{display:block;height:100%;background:#f08c00}
+  .qp-recap td,.qp-recap th{text-align:center;white-space:nowrap}
+  .qp-recap td:first-child,.qp-recap th:first-child{text-align:left;position:sticky;left:0;background:#fff}
   .qp-apercu-fermer{position:fixed;bottom:16px;right:16px;box-shadow:0 6px 20px rgba(0,0,0,.25);z-index:2147483601;font:700 .95rem 'Poppins',system-ui,sans-serif;border:0;border-radius:12px;padding:10px 16px;background:#1d1b33;color:#fff;cursor:pointer}
   ${window.QuizMoteur ? QuizMoteur.CSS_CADRE : ""}`;
 
@@ -98,6 +107,7 @@
         <div class="qp-liste" id="qpListe"></div>
       </div>
       <div class="carte" id="qpNotes"></div>
+      <div class="carte" id="qpRecap"></div>
       <div class="carte">
         <h2>➕ Importer des ${M.des} dans « <span id="qpNomImport"></span> »</h2>
         <p class="sous">Choisis un ou plusieurs fichiers ${M.de} (.html), par exemple tous ceux d'un dossier. Ils sont rangés dans la carte choisie ci-dessus. ${M.Un} déjà importé${M.e} avec le même titre est remplacé${M.e} (ses notes sont gardées). Les ${M.des} importé${M.e}s sont fermé${M.e}s.</p>
@@ -111,6 +121,8 @@
     $("qpFichiers").onchange = e => importer([...e.target.files]).then(() => { e.target.value = ""; });
     // Règles d'une version antérieure (sans les morceaux des gros quiz) : on propose tout de suite la mise à jour
     if (G.genre !== "eval") FB.getDoc(FB.doc(db, "quizContenu", "_sonde", "morceaux", "1")).catch(erreur);
+    // Règles sans le suivi en direct ni les copies corrigées : on propose la mise à jour, sans bloquer le reste
+    if (G.genre !== "eval") FB.getDoc(FB.doc(db, "encours", "_sonde")).catch(e => { if (e && e.code === "permission-denied" && $("qpRegles")) { $("qpTexteRegles").textContent = TDB.regles(); $("qpRegles").classList.remove("cache"); } });
     $("qpRenommer").onclick = renommerCarte;
     $("qpSupprCarte").onclick = supprimerCarte;
     FB.onSnapshot(FB.doc(db, "config", G.config), s => {
@@ -128,6 +140,14 @@
       notes = s.docs.map(d => Object.assign({ nid: d.id }, d.data())).filter(n => aMoi(n.quiz));
       tout();
     }, erreur);
+    // Suivi en direct (élèves en train de faire le quiz)
+    FB.onSnapshot(FB.collection(db, "encours"), s => {
+      encours = s.docs.map(d => Object.assign({ eid: d.id }, d.data())).filter(x => aMoi(x.quiz));
+      dessinerListe(); dessinerNotes();
+    }, e => console.warn("encours", e && e.code));
+    // Fermeture automatique à l'heure choisie (+ 15 min pour les copies rendues juste à temps)
+    setInterval(fermerExpires, 30000);
+    setInterval(() => { if (encours.length) dessinerNotes(); }, 20000);
     document.addEventListener("tdb:eleves", tout);
     if (location.hash === "#" + G.onglet) b.click();
   }
@@ -141,7 +161,19 @@
     }
   }
 
-  const tout = () => { dessinerCartes(); dessinerListe(); dessinerNotes(); };
+  const tout = () => { fermerExpires(); dessinerCartes(); dessinerListe(); dessinerNotes(); dessinerRecap(); };
+  const MARGE = 15 * 60000;
+  const heure = t => { const d = new Date(ms(t)); return d.getHours() + "h" + String(d.getMinutes()).padStart(2, "0"); };
+  let enFermeture = false;
+  async function fermerExpires() {
+    if (enFermeture || !db) return;
+    const l = quiz.filter(q => q.ouvert && ms(q.fermeLe) && ms(q.fermeLe) + MARGE <= Date.now());
+    if (!l.length) return;
+    enFermeture = true;
+    try { for (const q of l) { await FB.updateDoc(FB.doc(db, "quiz", q.qid), { ouvert: false, fermeLe: FB.deleteField() }); await effacerEncours(q.qid); } }
+    catch (e) { console.warn(e); } finally { enFermeture = false; }
+  }
+  const effacerEncours = async qid => { for (const x of encours.filter(x => x.quiz === qid)) await FB.deleteDoc(FB.doc(db, "encours", x.eid)).catch(() => {}); };
 
   /* Les quiz importés avant les cartes vont dans la première carte (« Maths 3PM ») */
   async function migrer() {
@@ -203,12 +235,17 @@
     const cl = classes(), defaut = cl.find(c => nom.includes(c.toLowerCase())) || cl.find(c => /3/.test(c)) || cl[0] || "";
     const autres = cartes.filter(c => c.id !== carte);
     l.innerHTML = liste.map(q => {
-      const n = parQuiz(q.qid).length;
+      const n = parQuiz(q.qid).length, enc = encours.filter(x => x.quiz === q.qid).length, f = ms(q.fermeLe);
+      const fin = !f ? "" : f > Date.now() ? " · ⏰ fermeture à " + heure(q.fermeLe) : " · ⏰ fermé aux élèves à " + heure(q.fermeLe) + " (dernières copies jusqu'à " + heure({ toMillis: () => f + MARGE }) + ")";
       return `<div class="qp-quiz ${q.ouvert ? "on" : ""} ${choisi === q.qid ? "choisi" : ""}" data-q="${esc(q.qid)}">
-        <h3>${G.icone} ${esc(q.titre)}<small>${q.n ? q.n + " " + M.questions + " · " : ""}${n} note${n > 1 ? "s" : ""}${q.fichier ? " · " + esc(q.fichier) : ""}</small></h3>
-        <span class="qp-etat ${q.ouvert ? "on" : "off"}">${q.ouvert ? "🟢 Ouvert · " + esc((q.classes || []).join(", ")) : "🔒 Fermé"}</span>
+        <h3>${G.icone} ${esc(q.titre)}<small>${q.n ? q.n + " " + M.questions + " · " : ""}${n} note${n > 1 ? "s" : ""}${q.ouvert && enc ? ` · <b style="color:#d9480f">${enc} en cours</b>` : ""}${q.fichier ? " · " + esc(q.fichier) : ""}</small></h3>
+        <span class="qp-etat ${q.ouvert ? "on" : q.correction ? "corr" : "off"}">${q.ouvert ? "🟢 Ouvert · " + esc((q.classes || []).join(", ")) + fin : q.correction ? "📖 Copies rendues · " + esc((q.classes || []).join(", ")) : "🔒 Fermé"}</span>
         ${q.ouvert ? `<button class="btn" type="button" data-a="fermer">🔒 Fermer</button>`
-          : `<select data-cl aria-label="Classe">${cl.map(c => `<option ${c === defaut ? "selected" : ""}>${esc(c)}</option>`).join("")}</select><button class="btn violet" type="button" data-a="ouvrir">🟢 Ouvrir</button>`}
+          : `<select data-cl aria-label="Classe">${cl.map(c => `<option ${c === defaut ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+             <label class="qp-heure" title="Facultatif : ${M.le} se ferme tout seul à cette heure, aujourd'hui">⏰ fermeture <input type="time" data-fin></label>
+             <button class="btn violet" type="button" data-a="ouvrir">🟢 Ouvrir</button>
+             ${n ? (q.correction ? `<button class="btn" type="button" data-a="cacher" title="Les élèves ne voient plus leur copie corrigée">🙈 Reprendre les copies</button>`
+               : `<button class="btn" type="button" data-a="corriger" title="Chaque élève noté peut revoir sa copie avec la correction">📖 Rendre les copies</button>`) : ""}`}
         <button class="btn" type="button" data-a="apercu">👁 Aperçu</button>
         <button class="btn" type="button" data-a="notes">📊 Notes</button>
         ${autres.length ? `<select data-dep aria-label="Déplacer vers une autre carte" title="Déplacer vers une autre carte"><option value="">📁 Déplacer…</option>${autres.map(c => `<option value="${esc(c.id)}">→ ${esc(c.nom)}</option>`).join("")}</select>` : ""}
@@ -228,15 +265,28 @@
       if (a === "ouvrir") {
         const c = div.querySelector("[data-cl]").value;
         if (!c) return alert("Crée d'abord les comptes de la classe.");
-        await FB.updateDoc(ref, { ouvert: true, classes: [c], ouvertLe: FB.serverTimestamp() });
+        const h = (div.querySelector("[data-fin]") || {}).value || "";
+        let fermeLe = FB.deleteField();
+        if (h) {
+          const [hh, mm] = h.split(":").map(Number), d = new Date(); d.setHours(hh, mm, 0, 0);
+          if (d.getTime() <= Date.now() + 60000) return alert(`L'heure de fermeture (${h}) est déjà passée : choisis une heure plus tard aujourd'hui, ou laisse la case vide.`);
+          fermeLe = FB.Timestamp.fromMillis(d.getTime());
+        }
+        // Rouvrir reprend les copies corrigées (les élèves ne doivent pas voir la correction pendant le quiz)
+        await FB.updateDoc(ref, { ouvert: true, classes: [c], ouvertLe: FB.serverTimestamp(), fermeLe, correction: false });
         choisi = q.qid;
-      } else if (a === "fermer") await FB.updateDoc(ref, { ouvert: false });
+      } else if (a === "fermer") { await FB.updateDoc(ref, { ouvert: false, fermeLe: FB.deleteField() }); await effacerEncours(q.qid); }
+      else if (a === "corriger") {
+        if (!confirm(`Rendre les copies de « ${q.titre} » ?\n\nChaque élève qui a une note pourra revoir sa copie avec la correction (bonnes réponses en vert, erreurs en rouge). Tu pourras les reprendre à tout moment.`)) return;
+        await FB.updateDoc(ref, { correction: true });
+      } else if (a === "cacher") await FB.updateDoc(ref, { correction: false });
       else if (a === "apercu") apercu(q);
       else if (a === "notes") { choisi = q.qid; dessinerListe(); dessinerNotes(); $("qpNotes").scrollIntoView({ behavior: "smooth" }); }
       else if (a === "suppr") {
         const n = parQuiz(q.qid);
         if (!confirm(`Supprimer ${M.le} « ${q.titre} » ?` + (n.length ? `\n\nSes ${n.length} note(s) seront aussi supprimées. Pense à exporter le tableur avant.` : ""))) return;
         for (const x of n) await FB.deleteDoc(FB.doc(db, "notes", x.nid));
+        await effacerEncours(q.qid);
         await QuizMoteur.effacerContenu(db, q.qid);
         await FB.deleteDoc(ref);
       }
@@ -261,16 +311,30 @@
     const q = quiz.find(x => x.qid === choisi && carteDe(x) === carte);
     if (!q) { z.innerHTML = `<h2>📊 Notes</h2><p class="doux">Touche « 📊 Notes » sur ${M.un_} pour voir les notes de la classe.</p>`; return; }
     const r = lignes(q), faites = r.filter(x => x.n), vals = faites.map(x => x.n.note);
+    // En direct : la fiche « encours » est écrite par l'élève qui tient l'iPad (ses coéquipiers y sont listés)
+    const enc = encours.filter(x => x.quiz === q.qid);
+    const direct = id => enc.find(x => x.id === id) || enc.find(x => (x.groupe || []).includes(id));
+    const ilya = t => { const m = Math.max(0, Math.round((Date.now() - ms(t)) / 60000)); return m < 1 ? "à l'instant" : "il y a " + m + " min"; };
+    const etatDirect = id => {
+      const d = direct(id); if (!d) return q.ouvert ? `<span class="doux">pas commencé</span>` : `<span class="doux">pas fait</span>`;
+      const pause = ms(d.maj) && Date.now() - ms(d.maj) > 3 * 60000;
+      return `<span class="qp-direct ${pause ? "pause" : "en"}">${pause ? "⏸ plus d'activité" : "✏️ en cours"}</span>
+        ${d.avance || 0} / ${d.total || "?"} <span class="qp-barre"><i style="width:${d.total ? Math.round(100 * (d.avance || 0) / d.total) : 0}%"></i></span>
+        ${d.sorties ? ` · <span class="faible">${d.sorties} sortie${d.sorties > 1 ? "s" : ""}</span>` : ""}
+        ${(d.groupe || []).length > 1 ? ` · <span class="doux">groupe ${esc(d.groupe.join(", "))}</span>` : ""} · <span class="doux">${ilya(d.maj)}</span>`;
+    };
+    const nEnCours = r.filter(x => !x.n && direct(x.id)).length;
     const moy = vals.length ? Math.round(10 * vals.reduce((a, b) => a + b, 0) / vals.length) / 10 : null;
     z.innerHTML = `<div class="barre" style="justify-content:space-between"><h2 style="margin:0">📊 ${esc(q.titre)}</h2>
         <button class="btn" type="button" id="${P}CSV">⬇ Export tableur (CSV)</button></div>
       <div class="qp-moy"><div><b>${faites.length} / ${r.filter(x => !x.inconnu).length}</b>copies rendues</div>
+        ${q.ouvert || nEnCours ? `<div><b style="color:#d9480f">${nEnCours}</b>en cours</div>` : ""}
         <div><b>${moy === null ? "—" : virgule(moy)}</b>moyenne /20</div>
         <div><b>${vals.length ? virgule(Math.min(...vals)) + " – " + virgule(Math.max(...vals)) : "—"}</b>note mini – maxi</div></div>
       <div style="overflow:auto"><table><thead><tr><th>Élève</th><th>Classe</th><th>Note /20</th><th>Détail</th><th>Groupe</th><th>Sorties de la page</th><th>Rendu le</th><th></th></tr></thead><tbody>
       ${r.map(x => {
         const n = x.n;
-        if (!n) return `<tr><td>${esc(x.id)}</td><td>${esc(x.classe || "")}</td><td class="doux" colspan="6">pas encore fait</td></tr>`;
+        if (!n) return `<tr><td>${esc(x.id)}</td><td>${esc(x.classe || "")}</td><td colspan="6">${etatDirect(x.id)}</td></tr>`;
         const grp = (n.groupe || []).filter(g => g !== n.id);
         const alerte = [n.sorties ? `<span class="faible">${n.sorties}</span>` : `<span class="bon">0</span>`, n.reprises ? `<span class="faible">· recommencé ${n.reprises} fois</span>` : ""].join(" ");
         return `<tr><td>${esc(x.id)}${x.inconnu ? ` <span class="faible" title="Aucun compte ne porte cet identifiant">⚠️ identifiant inconnu</span>` : ""}</td><td>${esc(x.classe || "")}</td>
@@ -284,8 +348,41 @@
     z.querySelectorAll("[data-refaire]").forEach(b => b.onclick = async () => {
       const n = notes.find(x => x.nid === b.dataset.refaire);
       if (!n || !confirm(`Effacer la note de ${n.id} (${virgule(n.note)}/20) pour qu'il ou elle puisse refaire « ${q.titre} » ?`)) return;
-      try { await FB.deleteDoc(FB.doc(db, "notes", n.nid)); } catch (e) { alert("Impossible : " + (e.code || e.message)); }
+      try { await FB.deleteDoc(FB.doc(db, "notes", n.nid)); } catch (e) { return alert("Impossible : " + (e.code || e.message)); }
+      for (const x of encours.filter(x => x.quiz === n.quiz && (x.id === n.id || x.id === n.par))) await FB.deleteDoc(FB.doc(db, "encours", x.eid)).catch(() => {});
     });
+  }
+
+  /* ---------- Récapitulatif d'une classe : élèves × quiz de la carte, moyennes, export ---------- */
+  function dessinerRecap() {
+    const z = $("qpRecap"); if (!z || refus || !cartes) return;
+    const liste = quiz.filter(q => carteDe(q) === carte && parQuiz(q.qid).length);
+    const comptes = TDB.eleves(), cl = classes();
+    if (!liste.length || !cl.length) { z.innerHTML = `<h2>📈 Récapitulatif de la classe</h2><p class="doux">Les notes de la carte « ${esc(nomCarte(carte))} » apparaîtront ici, élève par élève.</p>`; return; }
+    const classeDe = id => { const e = comptes.find(x => x.id === id); return e ? e.classe : ""; };
+    const avec = [...new Set(liste.flatMap(q => parQuiz(q.qid).map(n => classeDe(n.id))).filter(Boolean))];
+    if (!cl.includes(classeRecap)) classeRecap = avec[0] || cl[0];
+    const eleves = comptes.filter(e => e.classe === classeRecap).sort((a, b) => String(a.id).localeCompare(String(b.id), "fr", { numeric: true }));
+    const note = (q, id) => { const n = notes.find(x => x.quiz === q.qid && x.id === id); return n ? n.note : null; };
+    const moyenne = v => { const l = v.filter(x => x !== null); return l.length ? Math.round(10 * l.reduce((a, b) => a + b, 0) / l.length) / 10 : null; };
+    const lignes = eleves.map(e => { const v = liste.map(q => note(q, e.id)); return { id: e.id, v, m: moyenne(v) }; });
+    const parCol = liste.map((q, k) => moyenne(lignes.map(l => l.v[k])));
+    const cellule = x => x === null ? `<td class="doux">—</td>` : `<td><b class="${coul(x)}">${virgule(x)}</b></td>`;
+    z.innerHTML = `<div class="barre" style="justify-content:space-between"><h2 style="margin:0">📈 Récapitulatif · ${esc(nomCarte(carte))}</h2>
+        <div class="barre" style="margin:0"><select id="${P}RecapCl" aria-label="Classe">${cl.map(c => `<option ${c === classeRecap ? "selected" : ""}>${esc(c)}</option>`).join("")}</select>
+        <button class="btn" type="button" id="${P}RecapCSV">⬇ Export tableur (CSV)</button></div></div>
+      <p class="sous">Toutes les notes de la classe pour ${M.des} de cette carte. La moyenne de chaque élève ne compte que ${M.des} qu'il ou elle a fait${M.e}s.</p>
+      <div style="overflow:auto"><table class="qp-recap"><thead><tr><th>Élève</th>${liste.map(q => `<th title="${esc(q.titre)}">${esc(String(q.titre).length > 22 ? String(q.titre).slice(0, 21) + "…" : q.titre)}</th>`).join("")}<th>Moyenne</th></tr></thead><tbody>
+      ${lignes.map(l => `<tr><td>${esc(l.id)}</td>${l.v.map(cellule).join("")}${cellule(l.m)}</tr>`).join("") || `<tr><td colspan="${liste.length + 2}" class="doux">Aucun élève dans cette classe.</td></tr>`}
+      </tbody><tfoot><tr><th>Moyenne de la classe</th>${parCol.map(cellule).join("")}${cellule(moyenne(lignes.map(l => l.m)))}</tr></tfoot></table></div>`;
+    $(P + "RecapCl").onchange = e => { classeRecap = e.target.value; localStorage.setItem(P + "-recap", classeRecap); dessinerRecap(); };
+    $(P + "RecapCSV").onclick = () => {
+      const c = v => { const t = String(v ?? ""); return /[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+      const t = [["Élève", ...liste.map(q => q.titre), "Moyenne"], ...lignes.map(l => [l.id, ...l.v.map(virgule), virgule(l.m)]), ["Moyenne de la classe", ...parCol.map(virgule), virgule(moyenne(lignes.map(l => l.m)))]];
+      const blob = new Blob(["\ufeff" + t.map(x => x.map(c).join(";")).join("\n")], { type: "text/csv;charset=utf-8" });
+      const a = document.createElement("a"); a.href = URL.createObjectURL(blob);
+      a.download = `recap-${G.genre}-${String(nomCarte(carte)).replace(/[^a-z0-9]+/gi, "-")}-${classeRecap}.csv`.toLowerCase(); a.click();
+    };
   }
 
   function csv(q, r) {

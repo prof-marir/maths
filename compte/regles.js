@@ -121,20 +121,43 @@ service cloud.firestore {
 
     // ---------- Quiz notés ----------
     function eleveActif() { return request.auth != null && exists(chemin('eleves', request.auth.uid)) && fiche().get('actif', true) != false; }
-    function quizOuvertPourMoi(q) { let d = get(chemin('quiz', q)).data; return d.get('ouvert', false) == true && fiche().classe in d.get('classes', []); }
-    // Titre et état de chaque quiz : un élève ne voit que les quiz ouverts
+    // Ouvert pour ma classe, et pas encore l'heure de fermeture automatique (avec une marge pour les copies rendues à l'heure)
+    function quizOuvertPourMoi(q, marge) { let d = get(chemin('quiz', q)).data;
+      return d.get('ouvert', false) == true && fiche().classe in d.get('classes', [])
+        && (d.get('fermeLe', null) == null || request.time < d.fermeLe + duration.value(marge, 'm')); }
+    // Copie corrigée rendue par le prof (quiz fermé) : seulement à ceux de la classe qui ont une note
+    function correctionPourMoi(q) { let d = get(chemin('quiz', q)).data;
+      return d.get('correction', false) == true && fiche().classe in d.get('classes', [])
+        && exists(chemin('notes', q + '__' + fiche().id)); }
+    // Titre et état de chaque quiz : un élève ne voit que les quiz ouverts ou dont la correction est rendue
     match /quiz/{q} {
-      allow read: if estProf() || (eleveActif() && resource.data.ouvert == true);
+      allow read: if estProf() || (eleveActif() && (resource.data.ouvert == true || resource.data.get('correction', false) == true));
       allow write: if estProf();
     }
     // Questions du quiz : lisibles seulement quand le prof l'a ouvert, et pour les classes choisies
     match /quizContenu/{q} {
-      allow read: if estProf() || (eleveActif() && quizOuvertPourMoi(q));
+      allow read: if estProf() || (eleveActif() && (quizOuvertPourMoi(q, 0) || correctionPourMoi(q)));
       allow write: if estProf();
       // Suite des quiz trop lourds pour un seul document (photos)
       match /morceaux/{i} {
-        allow read: if estProf() || (eleveActif() && quizOuvertPourMoi(q));
+        allow read: if estProf() || (eleveActif() && (quizOuvertPourMoi(q, 0) || correctionPourMoi(q)));
         allow write: if estProf();
+      }
+    }
+    // Suivi en direct le jour du quiz (commencé, avancement, sorties) : écrit par l'élève, lu par le prof seulement
+    match /encours/{e} {
+      allow read, delete: if estProf();
+      allow create, update: if eleveActif() && encoursOk();
+      function encoursOk() {
+        let d = request.resource.data;
+        let f = fiche();
+        return d.keys().hasOnly(['quiz', 'id', 'groupe', 'debut', 'maj', 'sorties', 'avance', 'total'])
+          && d.quiz is string && e == d.quiz + '__' + f.id && d.id == f.id && quizOuvertPourMoi(d.quiz, 15)
+          && d.groupe is list && d.groupe.size() <= 3 && f.id in d.groupe
+          && d.debut is timestamp && d.maj == request.time
+          && d.sorties is int && d.sorties >= 0 && d.sorties <= 999
+          && d.avance is int && d.avance >= 0 && d.avance <= 999
+          && d.total is int && d.total >= 0 && d.total <= 999;
       }
     }
     // Notes : nom du document = quiz__identifiant ; une seule note par élève et par quiz, jamais modifiable par l'élève
@@ -145,8 +168,9 @@ service cloud.firestore {
       function noteOk() {
         let d = request.resource.data;
         let f = fiche();
-        return d.keys().hasOnly(['quiz', 'titre', 'id', 'par', 'groupe', 'note', 'resultat', 'sorties', 'reprises', 'le'])
-          && d.quiz is string && quizOuvertPourMoi(d.quiz) && n == d.quiz + '__' + d.id
+        return d.keys().hasOnly(['quiz', 'titre', 'id', 'par', 'groupe', 'note', 'resultat', 'sorties', 'reprises', 'le', 'copie'])
+          && d.quiz is string && quizOuvertPourMoi(d.quiz, 15) && n == d.quiz + '__' + d.id
+          && (!('copie' in d) || (d.copie is string && d.copie.size() <= 20000))
           && d.id is string && d.id.size() > 0 && d.id.size() <= 40
           && d.par == f.id && d.groupe is list && d.groupe.size() <= 3 && d.id in d.groupe && f.id in d.groupe
           && d.note is number && d.note >= 0 && d.note <= 20

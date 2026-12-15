@@ -8,7 +8,7 @@
 <script src="affichage.js?v=67e76832"></script>
 <script src="compte/firebase.js?v=bb7511c6"></script>
 <script src="compte/compte.js?v=06a5d0ac" data-app="quiz"></script>
-<script src="compte/quiz-moteur.js?v=f4ec762d"></script>
+<script src="compte/quiz-moteur.js?v=663932a7"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -87,11 +87,14 @@
   const aMoi = qid => EVAL === String(qid).startsWith("eval--");
   document.title = G.titre;
   $("titrePage").innerHTML = `${G.icone} ${G.titre}<small>${G.sous}</small>`;
-  const ATT = "quiz:attente", ENC = "quiz:en-cours";
+  const ATT = "quiz:attente", ENC = "quiz:en-cours", COPIE = "quiz:copie";
   const lireLS = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
   const ecrireLS = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
   const css = document.createElement("style"); css.textContent = QuizMoteur.CSS_CADRE; document.head.appendChild(css);
-  let eleve = null, arret = null, enQuiz = false, liste = [], cartes = [];
+  let eleve = null, arret = null, arret2 = null, enQuiz = false, liste = [], cartes = [], ouverts = [], corriges = [];
+  const ms = t => t && t.toMillis ? t.toMillis() : 0;
+  const heure = t => { const d = new Date(ms(t)); return d.getHours() + "h" + String(d.getMinutes()).padStart(2, "0"); };
+  const expire = x => ms(x.fermeLe) && ms(x.fermeLe) <= Date.now();
   const nomCarte = q => { const c = cartes.find(x => x.id === q.dossier); return c ? c.nom : ""; };
   const chargerCartes = () => FB.getDoc(FB.doc(db(), "config", G.config)).then(s => { cartes = s.exists() ? s.data().dossiers || [] : []; }).catch(() => {});
 
@@ -102,18 +105,26 @@
   function demarrerEleve(e) {
     if (eleve) return;
     eleve = e;
+    // Copies de quiz abandonnés depuis plus d'un jour (iPad partagé) : effacées
+    { const c = lireLS(COPIE, {}); let k = 0; for (const x in c) if (!c[x] || Date.now() - (c[x].t || 0) > 864e5) { delete c[x]; k++; } if (k) ecrireLS(COPIE, c); }
     zone.innerHTML = `<p class="info">Bonjour <b>${esc(eleve.id)}</b>. ${G.Les} apparaissent ici le jour où ton professeur les ouvre.</p><div id="liste"></div>`;
     reessayer();
     const pretes = chargerCartes();
-    const q = FB.query(FB.collection(db(), "quiz"), FB.where("ouvert", "==", true));
-    arret = FB.onSnapshot(q, async snap => {
-      liste = snap.docs.map(d => Object.assign({ qid: d.id }, d.data()))
-        .filter(x => aMoi(x.qid) && (x.classes || []).includes(eleve.classe))
-        .sort((a, b) => String(a.titre).localeCompare(String(b.titre), "fr"));
+    const lire = snap => snap.docs.map(d => Object.assign({ qid: d.id }, d.data())).filter(x => aMoi(x.qid) && (x.classes || []).includes(eleve.classe));
+    const ranger = async () => {
       await pretes;
-      liste.sort((a, b) => cartes.findIndex(c => c.id === a.dossier) - cartes.findIndex(c => c.id === b.dossier));
+      const ordre = (a, b) => (cartes.findIndex(c => c.id === a.dossier) - cartes.findIndex(c => c.id === b.dossier)) || String(a.titre).localeCompare(String(b.titre), "fr");
+      // Heure de fermeture passée : le quiz disparaît de la liste (le prof le ferme aussi depuis son tableau de bord)
+      liste = ouverts.filter(x => !expire(x)).sort(ordre);
+      corriges = corriges.sort(ordre);
       await afficherListe();
-    }, err => { console.warn(err); if ($("liste")) $("liste").innerHTML = `<p class="info">Impossible de lire ${G.les} (${esc(err.code || "erreur")}). Vérifie ta connexion internet.</p>`; });
+    };
+    const erreur = err => { console.warn(err); if ($("liste")) $("liste").innerHTML = `<p class="info">Impossible de lire ${G.les} (${esc(err.code || "erreur")}). Vérifie ta connexion internet.</p>`; };
+    arret = FB.onSnapshot(FB.query(FB.collection(db(), "quiz"), FB.where("ouvert", "==", true)), snap => { ouverts = lire(snap); ranger(); }, erreur);
+    // Copies corrigées rendues par le prof (anciennes règles : simplement rien)
+    arret2 = FB.onSnapshot(FB.query(FB.collection(db(), "quiz"), FB.where("correction", "==", true)), snap => { corriges = lire(snap).filter(x => !x.ouvert); ranger(); }, e => console.warn(e));
+    // Une fermeture automatique arrive pendant que la liste est affichée
+    setInterval(() => { if (!enQuiz && liste.some(expire)) ranger(); }, 30000);
   }
 
   async function maNote(qid) {
@@ -123,18 +134,38 @@
 
   async function afficherListe() {
     if (enQuiz || !$("liste")) return;
-    if (!liste.length) { $("liste").innerHTML = `<p class="info" style="margin-top:16px">${G.aucun} pour le moment. Ton professeur l'ouvrira le jour de l'évaluation.</p>`; return; }
-    const notes = await Promise.all(liste.map(x => maNote(x.qid)));
-    const att = lireLS(ATT, []);
+    const [notes, notesC] = await Promise.all([Promise.all(liste.map(x => maNote(x.qid))), Promise.all(corriges.map(x => maNote(x.qid)))]);
+    const att = lireLS(ATT, []), copies = lireLS(COPIE, {});
     if (enQuiz || !$("liste")) return;
+    const revus = corriges.map((x, i) => ({ x, n: notesC[i] })).filter(r => r.n);
+    if (!liste.length && !revus.length) { $("liste").innerHTML = `<p class="info" style="margin-top:16px">${G.aucun} pour le moment. Ton professeur l'ouvrira le jour de l'évaluation.</p>`; return; }
     $("liste").innerHTML = liste.map((x, i) => {
       const n = notes[i], enAtt = att.some(a => a.rec.qid === x.qid && a.ids.includes(eleve.id));
+      const repris = !!copies[x.qid + "__" + eleve.id];
       const etat = n ? `<span class="fait">✅ Ta note : ${virgule(n.note)} / 20</span>`
         : enAtt ? `<span class="attente">⏳ Note en attente d'envoi</span>`
-        : `<button class="btn" type="button" data-q="${esc(x.qid)}">${G.commencer}</button>`;
-      return `<div class="quiz"><h2>${G.icone} ${esc(x.titre)}<small>${nomCarte(x) ? esc(nomCarte(x)) + " · " : ""}${x.n ? x.n + " " + G.questions + " · " : ""}note sur 20</small></h2>${etat}</div>`;
-    }).join("");
+        : `<button class="btn" type="button" data-q="${esc(x.qid)}">${repris ? "▶️ Reprendre" : G.commencer}</button>`;
+      return `<div class="quiz"><h2>${G.icone} ${esc(x.titre)}<small>${nomCarte(x) ? esc(nomCarte(x)) + " · " : ""}${x.n ? x.n + " " + G.questions + " · " : ""}note sur 20${ms(x.fermeLe) ? " · ⏰ jusqu'à " + heure(x.fermeLe) : ""}</small></h2>${etat}</div>`;
+    }).join("") + (revus.length ? `<h2 style="margin:28px 0 0;font-size:1.15rem">📖 Copies corrigées</h2>` + revus.map(({ x, n }) => `<div class="quiz"><h2>${G.icone} ${esc(x.titre)}<small>${nomCarte(x) ? esc(nomCarte(x)) + " · " : ""}ta note : ${virgule(n.note)} / 20</small></h2>
+      <button class="btn clair" type="button" data-r="${esc(x.qid)}">📖 Revoir ma copie</button></div>`).join("") : "");
     $("liste").querySelectorAll("[data-q]").forEach(b => b.onclick = () => preparer(liste.find(x => x.qid === b.dataset.q)));
+    $("liste").querySelectorAll("[data-r]").forEach(b => b.onclick = () => { const r = revus.find(y => y.x.qid === b.dataset.r); revoir(r.x, r.n, b); });
+  }
+
+  /* Copie corrigée : le quiz s'ouvre avec les réponses de l'élève, la correction et sa note, sans rien enregistrer */
+  async function revoir(q, n, bouton) {
+    bouton.disabled = true;
+    let html = null;
+    try { html = await avecDelai(QuizMoteur.lireContenu(db(), q.qid), 30000); } catch (e) {}
+    bouton.disabled = false;
+    if (!html) return alert("Impossible d'ouvrir la correction : vérifie ta connexion internet.");
+    let etat = null; try { etat = n.copie ? JSON.parse(n.copie) : null; } catch (e) {}
+    const fermer = document.createElement("button");
+    fermer.className = "btn fermer-apercu"; fermer.textContent = "✕ Fermer la correction";
+    const f = QuizMoteur.cadre(html, { titre: q.titre, ids: n.groupe || [eleve.id], classe: eleve.classe, revoir: true, etat, note: n.note }, () => {});
+    const fin = () => { f.arreter(); f.remove(); fermer.remove(); enQuiz = false; afficherListe(); };
+    fermer.onclick = fin; enQuiz = true;
+    document.body.append(f, fermer);
   }
 
   /* Seul ou en groupe */
@@ -163,11 +194,50 @@
           if (ids.includes(v)) { $("errEq").textContent = "Chaque identifiant ne doit apparaître qu'une fois."; i.focus(); return; }
           ids.push(v);
         }
-        lancer(q, ids);
+        if (ids.length > 1) confirmer(q, ids, dessiner); else lancer(q, ids);
       };
       const p = zone.querySelector(".eq"); if (p) p.focus();
     };
     dessiner();
+  }
+
+  /* Groupe : on relit les identifiants avant de commencer (une faute de frappe donnerait la note à un autre élève) */
+  function confirmer(q, ids, retour) {
+    const prefixe = id => id.includes("-") ? id.slice(0, id.lastIndexOf("-")) : "";
+    const autres = ids.slice(1).filter(id => prefixe(id) !== prefixe(eleve.id));
+    zone.innerHTML = `<div class="panneau">
+      <h2>👥 Vous êtes bien ${ids.length} ?</h2>
+      <p>Vérifiez ensemble les identifiants : <b>chacun recevra la même note</b>, sur son propre compte.</p>
+      <ul style="font-size:1.15rem;font-weight:700;margin:0 0 14px;padding-left:22px">${ids.map(i => `<li>${esc(i)}</li>`).join("")}</ul>
+      ${autres.length ? `<p class="err" style="min-height:0">⚠️ ${esc(autres.join(", "))} ne commence pas comme ton identifiant (${esc(prefixe(eleve.id) || eleve.id)}…) : vérifie qu'il n'y a pas de faute de frappe.</p>` : ""}
+      <div class="err" id="errEq"></div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="button" id="go">✅ Oui, c'est bien nous</button><button class="btn clair" type="button" id="corriger">✏️ Corriger</button></div>
+    </div>`;
+    $("corriger").onclick = () => { retour(); ids.slice(1).forEach((v, i) => { const c = $("eq" + i); if (c) c.value = v; }); };
+    $("go").onclick = () => lancer(q, ids);
+  }
+
+  /* Suivi en direct pour le prof (avancement, sorties) : peu d'écritures, et rien de bloquant si le réseau manque */
+  function suivi(q, ids) {
+    const ref = FB.doc(db(), "encours", q.qid + "__" + eleve.id);
+    let premier = true, dernier = 0, avance = 0, total = 0, sorties = 0, prevu = 0, vu = "";
+    const ecrire = () => {
+      clearTimeout(prevu); dernier = Date.now();
+      const d = { quiz: q.qid, id: eleve.id, groupe: ids, maj: FB.serverTimestamp(), sorties, avance, total };
+      if (premier) d.debut = FB.serverTimestamp();
+      vu = avance + "/" + total + "/" + sorties;
+      FB.setDoc(ref, d, { merge: !premier }).then(() => { premier = false; }).catch(() => {});
+    };
+    return m => {
+      if (m.type === "pret") { total = m.total | 0; ecrire(); return; }
+      if (m.type === "etat") { avance = m.avance | 0; total = m.total | 0; }
+      else if (m.type === "sorties") sorties = m.sorties | 0;
+      else return;
+      if (avance + "/" + total + "/" + sorties === vu) return;
+      // Au plus une écriture toutes les 8 secondes ; les sorties de la page partent tout de suite
+      const attente = m.type === "sorties" ? 0 : Math.max(0, 8000 - (Date.now() - dernier));
+      clearTimeout(prevu); prevu = setTimeout(ecrire, attente);
+    };
   }
 
   async function lancer(q, ids) {
@@ -181,12 +251,20 @@
     const enc = lireLS(ENC, {}), cle = q.qid + "__" + eleve.id;
     const reprises = enc[cle] === undefined ? 0 : enc[cle] + 1;
     enc[cle] = reprises; ecrireLS(ENC, enc);
+    // Copie gardée sur l'iPad au fil des réponses : après un rechargement, l'élève reprend là où il en était
+    const copie = lireLS(COPIE, {})[cle];
+    const garder = etat => { const c = lireLS(COPIE, {}); c[cle] = { etat, ids, t: Date.now() }; ecrireLS(COPIE, c); };
+    const oublier = () => { const c = lireLS(COPIE, {}); delete c[cle]; ecrireLS(COPIE, c); };
+    const direct = suivi(q, ids);
     enQuiz = true;
-    const f = QuizMoteur.cadre(html, { titre: q.titre, ids, classe: eleve.classe }, m => {
+    const f = QuizMoteur.cadre(html, { titre: q.titre, ids, classe: eleve.classe, etat: copie ? copie.etat : null, fermeLe: ms(q.fermeLe) }, m => {
+      direct(m);
+      if (m.type === "etat" && m.etat) garder(m.etat);
       if (m.type !== "fin") return;
       f.arreter(); f.remove(); enQuiz = false;
-      const e2 = lireLS(ENC, {}); delete e2[cle]; ecrireLS(ENC, e2);
-      rendre({ qid: q.qid, titre: q.titre, par: eleve.id, groupe: ids, note: m.note, resultat: m.resultat, sorties: m.sorties, reprises }, ids);
+      const e2 = lireLS(ENC, {}); delete e2[cle]; ecrireLS(ENC, e2); oublier();
+      let texte = ""; try { texte = m.etat ? JSON.stringify(m.etat) : ""; } catch (e) {}
+      rendre({ qid: q.qid, titre: q.titre, par: eleve.id, groupe: ids, note: m.note, resultat: m.resultat, sorties: m.sorties, reprises, copie: texte.length <= 20000 ? texte : "" }, ids);
     });
     document.body.appendChild(f);
   }
@@ -205,7 +283,14 @@
   async function ecrireNote(rec, id) {
     const d = { quiz: rec.qid, titre: String(rec.titre).slice(0, 120), id, par: rec.par, groupe: rec.groupe, note: rec.note,
                 resultat: String(rec.resultat || "").slice(0, 190), sorties: rec.sorties | 0, reprises: rec.reprises | 0, le: FB.serverTimestamp() };
-    await avecDelai(FB.setDoc(FB.doc(db(), "notes", rec.qid + "__" + id), d), 15000);
+    if (rec.copie) d.copie = rec.copie;
+    try { await avecDelai(FB.setDoc(FB.doc(db(), "notes", rec.qid + "__" + id), d), 15000); }
+    catch (e) {
+      // Règles pas encore republiées par le prof : la note part sans la copie (la correction ne montrera alors pas les réponses)
+      if (e.code !== "permission-denied" || !d.copie) throw e;
+      delete d.copie;
+      await avecDelai(FB.setDoc(FB.doc(db(), "notes", rec.qid + "__" + id), d), 15000);
+    }
   }
 
   let envoi = false;

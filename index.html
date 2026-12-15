@@ -32,6 +32,10 @@
   .pied { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
   .pied .pastille { margin: 0; letter-spacing: .02em; text-transform: none; font-size: .9rem; }
   a.carte.violet { --c: #7048e8; --l: #ece6ff; }
+  .pastille-ouvert { display: table; margin: -4px 0 12px; font-size: .85rem; font-weight: 700; color: #087443; background: #e6f7ea;
+                     border-radius: 99px; padding: 4px 12px; animation: pouls 2s ease-in-out infinite; }
+  @keyframes pouls { 50% { box-shadow: 0 0 0 6px rgba(8,116,67,.12); } }
+  @media (prefers-reduced-motion: reduce) { .pastille-ouvert { animation: none; } }
   a.carte.orange { --c: #f08c00; --l: #fff0de; }
   a.carte.vert   { --c: #2f9e44; --l: #e3f6e6; }
   a.carte.bleu   { --c: #3b7cf0; --l: #e4eeff; }
@@ -186,6 +190,30 @@
     </form>
   </div>
 <script>
+/* Élève connecté : pastille « 🟢 1 ouvert » sur les cartes Quiz notés / Évaluations quand le prof en a ouvert un pour sa classe */
+(function () {
+  let fait = false;
+  async function pastilles(e) {
+    if (fait || !e || !window.FB || !window.Compte) return; fait = true;
+    const db = Compte.db;
+    FB.onSnapshot(FB.query(FB.collection(db, "quiz"), FB.where("ouvert", "==", true)), async snap => {
+      const l = snap.docs.map(d => Object.assign({ qid: d.id }, d.data()))
+        .filter(q => (q.classes || []).includes(e.classe) && !(q.fermeLe && q.fermeLe.toMillis() <= Date.now()));
+      // Déjà rendu : plus de pastille
+      const notes = await Promise.all(l.map(q => FB.getDoc(FB.doc(db, "notes", q.qid + "__" + e.id)).then(s => s.exists()).catch(() => false)));
+      const reste = l.filter((q, i) => !notes[i]);
+      [["quiz.html", reste.filter(q => !q.qid.startsWith("eval--")).length, "ouvert"], ["quiz.html?t=eval", reste.filter(q => q.qid.startsWith("eval--")).length, "ouverte"]].forEach(([href, n, mot]) => {
+        const h = document.querySelector(`a.carte[href="${href}"] h2`); if (!h) return;
+        let p = h.parentNode.querySelector(".pastille-ouvert");
+        if (!n) { if (p) p.remove(); return; }
+        if (!p) { p = document.createElement("span"); p.className = "pastille-ouvert"; h.after(p); }
+        p.textContent = `🟢 ${n} ${mot}${n > 1 ? "s" : ""}`;
+      });
+    }, () => {});
+  }
+  document.addEventListener("compte:pret", ev => pastilles(ev.detail && ev.detail.eleve));
+  if (window.Compte && Compte.pret && Compte.pret() && Compte.eleve()) pastilles(Compte.eleve());
+})();
 (function () {
   const $ = id => document.getElementById(id), btn = $("btnProf"), voile = $("voile");
   function maj() {
