@@ -104,6 +104,9 @@
   html.qz .qz-q input.qz-faux{border-color:#dc2626!important;background:#fee2e2!important}
   .qz-verdict{display:inline-block;width:fit-content;align-self:flex-start;margin:0 0 8px 8px;padding:3px 12px;border-radius:99px;font:700 .85rem 'Poppins',system-ui,sans-serif}
   .qz-verdict.ok{background:#dcfce7;color:#166534}.qz-verdict.ko{background:#fee2e2;color:#991b1b}.qz-verdict.vide{background:#f3f4f6;color:#4b5563}.qz-verdict.mi{background:#fef3c7;color:#92400e}
+  html.qz .qz-q.qz-manque{border-color:#dc2626!important;box-shadow:0 0 0 4px rgba(220,38,38,.35)!important}
+  html.qz .qz-q .qz-vide{border-color:#dc2626!important;background:#fee2e2!important;box-shadow:0 0 0 2px #dc2626!important;color:#7f1d1d!important}
+  html.qz.qz-revoir .qz-manque,html.qz.qz-revoir .qz-vide{box-shadow:none!important}
   .qz-rappel{position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:99;background:#b45309;color:#fff;padding:12px 22px;border-radius:14px;font:700 1rem 'Poppins',system-ui,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:92%}
   .qz-corr{margin-top:8px;font-weight:600;color:#166534}
   html.qz.qz-revoir .qz-fini :is(.wrap,.container){display:block!important}
@@ -217,12 +220,13 @@
       return n > 0;
     }
 
-    let fini = false, attente = 0, demarre = false;
+    let fini = false, attente = 0, demarre = false, remarque = 0;
     const maj = () => {
       const f = avance();
       const t = $("#qz-nb"), b = $("#qz-barre");
       if (t) t.textContent = f + " / " + N + " " + unite[2];
       if (b) b.style.width = (N ? Math.round(100 * f / N) : 0) + "%";
+      if (marque && !fini && !C.revoir) { clearTimeout(remarque); remarque = setTimeout(effacerMarques, 150); }
       // Sauvegarde au fil de l'eau (la page de l'élève la garde sur l'iPad) et avancement pour le suivi en direct
       if (demarre && !C.revoir && !fini) { clearTimeout(attente); attente = setTimeout(() => envoyer({ type: "etat", etat: lireEtat(), avance: avance(), total: N }), 400); }
     };
@@ -237,22 +241,53 @@
       c.querySelectorAll('input[type=text]:not([inputmode]),input:not([type]):not([inputmode])').forEach(i => i.setAttribute("inputmode", "decimal"));
     });
 
+    /* Questions sans réponse (cadre rouge) et cases vides dans les questions commencées (case rouge).
+       Les marques s'effacent dès que l'élève complète (voir maj) */
+    let marque = false;
+    const visible = i => !i.disabled && i.offsetParent !== null && !["hidden", "button", "submit", "file"].includes(i.type);
+    function marquerVides() {
+      marque = true;
+      const manque = [], vides = [];
+      cartes.forEach(c => {
+        const sans = !bonus(c) && !repondue(c);
+        c.classList.toggle("qz-manque", sans);
+        if (sans) manque.push(c);
+        const groupes = {};
+        champsDe(c).filter(visible).forEach(i => {
+          let vide = false, cible = i;
+          if (i.type === "checkbox") vide = false;
+          else if (i.type === "radio") {
+            if (groupes[i.name]) return; groupes[i.name] = 1;
+            const g = [...c.querySelectorAll('input[type=radio]')].filter(x => x.name === i.name);
+            vide = !g.some(x => x.checked);
+            g.forEach(x => { const l = x.closest("label"); if (l) l.classList.toggle("qz-vide", vide && !sans && !bonus(c)); });
+            if (vide && !sans && !bonus(c)) vides.push(i.closest("label") || i);
+            return;
+          } else vide = String(i.value || "").trim() === "";
+          const v = vide && !bonus(c);
+          cible.classList.toggle("qz-vide", v);
+          if (v) vides.push(cible);
+        });
+      });
+      return { manque, vides };
+    }
+    const effacerMarques = () => { if (marque) marquerVides(); };
+
     // Avant de rendre la copie : prévenir s'il reste des questions sans réponse
     let forcer = false;
     document.addEventListener("click", e => {
       const b = e.target.closest && e.target.closest("#valider,.btn-valider");
       if (!b || forcer || fini || C.revoir) return;
-      const manque = cartes.filter(c => !bonus(c) && !repondue(c));
-      if (!manque.length) return;
+      const { manque, vides } = marquerVides();
+      if (!manque.length && !vides.length) return;
       e.preventDefault(); e.stopImmediatePropagation();
-      const noms = manque.map(c => (c.querySelector(".q-num") || {}).textContent || "").map(t => t.replace(/\s*\/\s*\d+$/, ""));
       const d = document.createElement("div");
       d.className = "qz-avert";
-      d.innerHTML = `<div><b>⚠️ Il te reste ${manque.length} ${manque.length > 1 ? unite[1] : unite[0]} sans réponse</b>
-        <p>${esc(noms.join(", "))}</p><p>Tu peux encore y répondre avant de rendre ta copie.</p>
+      d.innerHTML = `<div><b>⚠️ Ta copie n'est pas complète</b>
+        <p>${manque.length ? `Il te reste ${manque.length} ${manque.length > 1 ? unite[1] : unite[0]} sans réponse. ` : ""}Ce qui n'est pas rempli est entouré <b style="color:#dc2626">en rouge</b>.</p><p>Tu peux encore compléter avant de rendre ta copie.</p>
         <div class="qz-avert-b"><button type="button" class="qz-revenir">Revenir à ma copie</button><button type="button" class="qz-rendre">Rendre quand même</button></div></div>`;
       document.body.appendChild(d);
-      d.querySelector(".qz-revenir").onclick = () => { d.remove(); manque[0].scrollIntoView({ behavior: "smooth", block: "start" }); window.scrollBy(0, -90); };
+      d.querySelector(".qz-revenir").onclick = () => { d.remove(); const p = manque[0] || vides[0]; p.scrollIntoView({ behavior: "smooth", block: "center" }); };
       d.querySelector(".qz-rendre").onclick = () => { d.remove(); forcer = true; const c0 = window.confirm; window.confirm = () => true; try { b.click(); } finally { window.confirm = c0; forcer = false; } };
     }, true);
 
