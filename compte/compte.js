@@ -45,6 +45,10 @@
     "proportionnalite": { nom: "Proportionnalité et pourcentage", cles: ["automatismes_3pm_prop_progress_v1", "automatismes_3pm_prop_game_v1"], resume: auto3pm("automatismes_3pm_prop_progress_v1", "automatismes_3pm_prop_game_v1") },
     "pythagore": { nom: "Théorème de Pythagore", cles: ["automatismes_3pm_pythagore_progress_v1", "automatismes_3pm_pythagore_game_v1"], resume: auto3pm("automatismes_3pm_pythagore_progress_v1", "automatismes_3pm_pythagore_game_v1") },
     "thales": { nom: "Théorème de Thalès", cles: ["automatismes_3pm_thales_progress_v1", "automatismes_3pm_thales_game_v1"], resume: auto3pm("automatismes_3pm_thales_progress_v1", "automatismes_3pm_thales_game_v1") },
+    "ludimaths": { nom: "Ludi'Maths", cles: ["pixelart-v1"],
+      resume: d => { const s = lireJSON(d["pixelart-v1"]); if (!s) return "";
+        const v = Object.entries(s), ok = v.filter(([k, x]) => x && (k === "deform" ? Object.keys(x.done || {}).length : x.done)).length;
+        return `${ok} activité${ok > 1 ? "s" : ""} réussie${ok > 1 ? "s" : ""} · ${v.length - ok} commencée${v.length - ok > 1 ? "s" : ""}`; } },
     "3pm": { nom: "Fiches 3e" }, "1re": { nom: "Fiches 1re" }, "terminale": { nom: "Fiches Terminale" },
     "quiz": { nom: "Quiz notés" },
     "accueil": { nom: "Accueil" },

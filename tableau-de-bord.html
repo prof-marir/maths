@@ -9,6 +9,7 @@
 <script src="affichage.js?v=67e76832"></script>
 <script src="compte/firebase.js?v=bb7511c6"></script>
 <script src="compte/moderation.js?v=96589dbb"></script>
+<script src="compte/ludimaths-catalogue.js?v=39d5dd76"></script>
 <script src="compte/regles.js?v=b2fa29f6"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
@@ -92,6 +93,17 @@
   .onglets [data-onglet=comptes] { --c: #f08c00; --l: #fff1db; }
   .onglets [data-onglet=creer] { --c: #7048e8; --l: #ece6ff; }
   .onglets [data-onglet=messagerie] { --c: #e8590c; --l: #ffece0; }
+  .onglets [data-onglet=ludimaths] { --c: #e67700; --l: #fff3bf; }
+  .ludi-sec { margin: 4px 0 10px; }
+  .ludi-sec > b { display: block; font-size: .85rem; margin-bottom: 3px; }
+  .ludi-c { display: inline-block; margin: 2px; padding: 2px 8px; border-radius: 8px; font-size: .78rem; background: #eeeaf6; color: #4a4766; }
+  .ludi-c.ok { background: #d3f0d9; color: #1b6b30; }
+  .ludi-c.cours { background: #fff3c4; color: #7a5b00; }
+  #ludiDetail .carte, #ludiClasse .carte { margin-top: 18px; }
+  [data-vue=ludimaths] table th, [data-vue=ludimaths] table td { padding-left: 7px; padding-right: 7px; }
+  [data-vue=ludimaths] th.ludi-th { text-align: center; font-size: 1rem; line-height: 1.1; }
+  [data-vue=ludimaths] th.ludi-th small { display: block; font-size: .62rem; margin-top: 3px; white-space: normal; }
+  [data-vue=ludimaths] td { white-space: nowrap; }
   /* Onglets regroupés : « Comptes » (liste / créer) et « Quiz et évaluations » (quiz / évaluations) */
   .onglets .cache-onglet { display: none !important; }
   .onglets button.groupe-actif { background: var(--c); color: #fff; box-shadow: 0 4px 12px color-mix(in srgb, var(--c) 40%, transparent); }
@@ -214,6 +226,7 @@
       <button type="button" data-onglet="activite">📈 Suivi par activité</button>
       <button type="button" data-onglet="comptes">🔑 Comptes</button>
       <button type="button" data-onglet="creer">➕ Créer des comptes</button>
+      <button type="button" data-onglet="ludimaths">🎲 Ludi'Maths</button>
       <button type="button" data-onglet="messagerie">💬 Messagerie <span class="compteur cache" id="msgCompteur"></span></button>
     </nav>
 
@@ -235,6 +248,19 @@
       <div style="overflow:auto"><table class="tri"><thead id="actTete"></thead><tbody id="actCorps"></tbody></table></div>
       <div id="actDetail"></div>
       <div id="actClasse"></div>
+    </section>
+
+    <section data-vue="ludimaths" class="cache">
+      <div class="barre">
+        <label for="filtreClasse4" style="margin:0">Classe</label><select id="filtreClasse4"></select>
+        <button class="btn" type="button" id="ludiMaj">↻ Actualiser</button>
+        <button class="btn" type="button" id="ludiCSV">⬇ Export tableur (CSV)</button>
+        <a class="btn" href="ludimaths.html">🎲 Ouvrir Ludi'Maths</a>
+      </div>
+      <p class="doux" id="ludiInfo" style="margin:0 0 12px"></p>
+      <div style="overflow:auto"><table class="tri"><thead id="ludiTete"></thead><tbody id="ludiCorps"></tbody></table></div>
+      <div id="ludiDetail"></div>
+      <div id="ludiClasse"></div>
     </section>
 
     <section data-vue="comptes" class="cache">
@@ -276,7 +302,7 @@
     appId: "1:537435382853:web:8bf902d84ff7bd0b032f2c",
   };
   const DOMAINE = "eleves.maths-lp.fr";
-  const NOMS = { "appli-3pm": "Maths 3PM", "cap-brevet": "Cap sur le Brevet", "talents-valmont-1": "Valmont 1", "talents-valmont-2": "Valmont 2",
+  const NOMS = { "ludimaths": "Ludi'Maths", "appli-3pm": "Maths 3PM", "cap-brevet": "Cap sur le Brevet", "talents-valmont-1": "Valmont 1", "talents-valmont-2": "Valmont 2",
     "automatismes-challenge": "Automatismes", "pourcentages-challenge": "Pourcentages", "automatismes-brevet": "Automatismes du Brevet", "proportionnalite": "Proportionnalité", "pythagore": "Pythagore", "thales": "Thalès", "3pm": "Fiches 3e", "1re": "Fiches 1re", "terminale": "Fiches Tle", "accueil": "Accueil" };
   const MOTS = ["lapin", "tigre", "soleil", "nuage", "pomme", "fusee", "robot", "dauphin", "volcan", "cactus", "planete", "girafe", "orange", "guitare",
     "banane", "comete", "pirate", "chateau", "olive", "koala", "panda", "zebre", "citron", "requin", "ballon", "cerise", "mouette", "renard", "tortue", "flocon"];
@@ -348,7 +374,7 @@
 
   function majClasses() {
     const cl = [...new Set(eleves.map(e => e.classe || "Sans classe"))].sort();
-    ["filtreClasse", "filtreClasse2", "filtreClasse3"].forEach(id => {
+    ["filtreClasse", "filtreClasse2", "filtreClasse3", "filtreClasse4"].forEach(id => {
       const s = $(id), v = s.value;
       s.innerHTML = `<option value="">Toutes</option>` + cl.map(c => `<option>${esc(c)}</option>`).join("");
       if (cl.includes(v)) s.value = v;
@@ -356,7 +382,7 @@
   }
   const filtre = id => eleves.filter(e => !$(id).value || (e.classe || "Sans classe") === $(id).value);
 
-  const COULEURS = { "appli-3pm": "#7048e8", "cap-brevet": "#1c7ed6", "talents-valmont-1": "#0ca678", "talents-valmont-2": "#099268", "automatismes-challenge": "#f08c00",
+  const COULEURS = { "ludimaths": "#e67700", "appli-3pm": "#7048e8", "cap-brevet": "#1c7ed6", "talents-valmont-1": "#0ca678", "talents-valmont-2": "#099268", "automatismes-challenge": "#f08c00",
     "pourcentages-challenge": "#e64980", "automatismes-brevet": "#2f9e44", "proportionnalite": "#e8590c", "pythagore": "#4263eb", "thales": "#1098ad", "accueil": "#868e96" };
   const TEINTES = ["#4263eb", "#2f9e44", "#c2255c", "#e8590c", "#0c8599", "#7048e8", "#5c940d", "#d6336c", "#1971c2", "#9c36b5"];
   // Pastille ronde : 2 premières lettres du prénom, couleur fixe par élève, point vert si en ligne
@@ -472,7 +498,42 @@
       },
     };
   }
+  /* Ludi'Maths : activités réussies (✓) ou commencées, par thème (liste dans compte/ludimaths-catalogue.js) */
+  const LUDI = window.LUDI_CATALOGUE || { onglets: [], miroirs: 0 };
+  const ludiActs = o => o.sections.flatMap(s => s.activites);
+  const LUDI_TOUT = LUDI.onglets.flatMap(ludiActs);
+  const ludiFait = (S, id) => { const x = S && S[id]; return !!x && (id === "deform" ? Object.keys(x.done || {}).length > 0 : !!x.done); };
+  const ludiEtat = (S, id) => ludiFait(S, id) ? "ok" : S && S[id] ? "cours" : "";
+  const ludiNb = (S, l) => l.filter(a => ludiFait(S, a[0])).length;
+  function ludiPuce(S, [id, t]) {
+    const x = S && S[id], e = ludiEtat(S, id), v = x && x.wins ? Object.values(x.wins).reduce((a, b) => a + (+b || 0), 0) : 0;
+    const plus = id === "deform" && x ? ` · ${Object.keys(x.done || {}).length}/${LUDI.miroirs} miroirs` : v > 1 ? ` ×${v}` : "";
+    return `<span class="ludi-c ${e}" title="${e === "ok" ? "Réussi" : e ? "Commencé" : "Pas encore ouvert"}">${e === "ok" ? "✓ " : ""}${esc(t)}${plus}</span>`;
+  }
+  const ludiSuivi = {
+    cle: "pixelart-v1",
+    cols: ["Réussies", ...LUDI.onglets.map(o => o.titre), "Commencées"],
+    ligne(S) {
+      const ok = ludiNb(S, LUDI_TOUT), cours = LUDI_TOUT.filter(a => ludiEtat(S, a[0]) === "cours").length;
+      return [C(`${ok}/${LUDI_TOUT.length}`, `<b>${ok}</b>/${LUDI_TOUT.length}`),
+        ...LUDI.onglets.map(o => { const l = ludiActs(o), n = ludiNb(S, l); return C(`${n}/${l.length}`, n ? `${n}/${l.length}` : `<span class="doux">0/${l.length}</span>`); }), C(cours)];
+    },
+    detail(S) {
+      return `<p class="doux">Vert ✓ : réussi · jaune : commencé · gris : pas encore ouvert · ×n : nombre de victoires.</p>` + LUDI.onglets.map(o => {
+        const l = ludiActs(o);
+        return `<h3>${esc(o.titre)} <span class="doux" style="font-weight:400">· ${ludiNb(S, l)}/${l.length} réussies</span></h3>` +
+          o.sections.map(s => `<div class="ludi-sec">${o.sections.length > 1 ? `<b>${esc(s.titre)}</b>` : ""}${s.activites.map(a => ludiPuce(S, a)).join("")}</div>`).join("");
+      }).join("");
+    },
+    classe(liste) {
+      const l = LUDI.onglets.map(o => { const a = ludiActs(o); return [o.titre, liste.reduce((n, S) => n + ludiNb(S, a), 0), a.length * liste.length]; });
+      const top = LUDI_TOUT.map(a => [a[1], liste.filter(S => ludiFait(S, a[0])).length]).filter(x => x[1]).sort((a, b) => b[1] - a[1]).slice(0, 10);
+      return `<h2>Activités réussies par la classe, par thème</h2>${barres(l)}` +
+        (top.length ? `<h3>Les plus réussies</h3><p>${top.map(([t, n]) => `<span class="ludi-c ok">${esc(t)} · ${n} élève${n > 1 ? "s" : ""}</span>`).join("")}</p>` : "");
+    },
+  };
   const SUIVI = {
+    "ludimaths": ludiSuivi,
     "talents-valmont-1": valmont("tdv_v1", false),
     "talents-valmont-2": valmont("tdv_s2", true),
     "cap-brevet": {
@@ -702,11 +763,59 @@
     a.download = `suivi-${app}${$("filtreClasse3").value ? "-" + nettoie($("filtreClasse3").value) : ""}.csv`; a.click();
   };
   document.querySelector('[data-onglet="activite"]').addEventListener("click", () => chargerActivite(false));
+
+  /* ---------- Onglet Ludi'Maths : tous les élèves de la classe, par thème ---------- */
+  let ludiChoisi = null, ludiLignes = [];
+  const ludiVisible = () => !document.querySelector('[data-vue="ludimaths"]').classList.contains("cache");
+  async function chargerLudi(force) {
+    if (force) actCache.ludimaths = {};
+    const l = filtre("filtreClasse4").filter(e => e.actif !== false);
+    const avec = l.filter(e => e.apps && e.apps.ludimaths);
+    if (avec.length) $("ludiInfo").textContent = "Chargement…";
+    const S = await Promise.all(l.map(e => e.apps && e.apps.ludimaths ? lireProgression(e, "ludimaths") : null));
+    ludiLignes = l.map((e, i) => ({ e, S: S[i] }));
+    afficherLudi();
+  }
+  function afficherLudi() {
+    const def = SUIVI.ludimaths, avec = ludiLignes.filter(x => x.S);
+    $("ludiInfo").textContent = `${avec.length} élève${avec.length > 1 ? "s" : ""} sur ${ludiLignes.length} ${avec.length > 1 ? "ont" : "a"} joué à Ludi'Maths (${LUDI_TOUT.length} activités). Clique sur un élève pour voir le détail de ses activités.`;
+    const th = c => { const m = c.match(/^(\S+)\s+(.*)$/); return m && /\p{Extended_Pictographic}/u.test(m[1]) ? `<th class="ludi-th" title="${esc(m[2])}">${m[1]}<small>${esc(m[2])}</small></th>` : `<th>${esc(c)}</th>`; };
+    $("ludiTete").innerHTML = `<tr><th>Élève</th><th>Classe</th><th>Dernier envoi</th><th>Temps</th>${def.cols.map(th).join("")}</tr>`;
+    $("ludiCorps").innerHTML = ludiLignes.map(({ e, S }) => {
+      const a = (e.apps || {}).ludimaths || {};
+      let cells;
+      if (S) { try { cells = def.ligne(S).map(c => `<td>${c.h}</td>`).join(""); } catch (x) { cells = `<td colspan="${def.cols.length}" class="doux">données illisibles</td>`; } }
+      else cells = `<td colspan="${def.cols.length}" class="doux">pas encore commencé</td>`;
+      return `<tr data-uid="${e.uid}" class="${ludiChoisi === e.uid ? "choisi" : ""}"><td>${avatar(e, { on: enLigne(e) && e.app === "ludimaths" })}<b>${esc(e.id)}</b></td><td>${esc(e.classe)}</td><td>${S ? depuis(a.maj) : ""}</td><td>${a.temps ? duree(a.temps) : ""}</td>${cells}</tr>`;
+    }).join("") || `<tr><td colspan="${def.cols.length + 4}" class="doux">Aucun élève.</td></tr>`;
+    const choisi = ludiLignes.find(x => x.e.uid === ludiChoisi && x.S);
+    $("ludiDetail").innerHTML = choisi ? `<div class="carte"><div class="barre" style="justify-content:space-between"><h2 style="margin:0">${esc(choisi.e.id)} · Ludi'Maths</h2><button class="btn" type="button" id="ludiFermer">Fermer</button></div>${def.detail(choisi.S)}</div>` : "";
+    if ($("ludiFermer")) $("ludiFermer").onclick = () => { ludiChoisi = null; afficherLudi(); };
+    $("ludiClasse").innerHTML = avec.length ? `<div class="carte">${def.classe(avec.map(x => x.S))}</div>` : "";
+  }
+  $("ludiCorps").onclick = ev => {
+    const tr = ev.target.closest("tr[data-uid]"); if (!tr) return;
+    ludiChoisi = ludiChoisi === tr.dataset.uid ? null : tr.dataset.uid; afficherLudi();
+    if (ludiChoisi && $("ludiDetail").firstChild) $("ludiDetail").scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  $("filtreClasse4").onchange = () => { ludiChoisi = null; chargerLudi(false); };
+  $("ludiMaj").onclick = () => chargerLudi(true);
+  $("ludiCSV").onclick = () => {
+    const def = SUIVI.ludimaths, q = v => { const t = String(v ?? ""); return /[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; };
+    const tete = ["Élève", "Classe", "Temps", ...def.cols, ...LUDI_TOUT.map(a => a[1])];
+    const lignes = [tete.map(q).join(";")].concat(ludiLignes.filter(x => x.S).map(({ e, S }) => [e.id, e.classe, duree(((e.apps || {}).ludimaths || {}).temps),
+      ...def.ligne(S).map(c => c.v), ...LUDI_TOUT.map(a => ({ ok: "réussi", cours: "commencé" })[ludiEtat(S, a[0])] || "")].map(q).join(";")));
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob(["\ufeff" + lignes.join("\n")], { type: "text/csv;charset=utf-8" }));
+    a.download = `ludimaths${$("filtreClasse4").value ? "-" + nettoie($("filtreClasse4").value) : ""}.csv`; a.click();
+  };
+  document.querySelector('[data-onglet="ludimaths"]').addEventListener("click", () => chargerLudi(false));
   const ouvrirApp = new URLSearchParams(location.search).get("app");
   if (ouvrirApp && SUIVI[ouvrirApp]) $("actApp").value = ouvrirApp;
   let actOuvert = false;
   function actApresInstantane() {        // à chaque mise à jour des fiches élèves
-    if (!actOuvert && ouvrirApp && SUIVI[ouvrirApp]) { actOuvert = true; document.querySelector('[data-onglet="activite"]').click(); return; }
+    if (!actOuvert && ouvrirApp && SUIVI[ouvrirApp]) { actOuvert = true; document.querySelector(`[data-onglet="${ouvrirApp === "ludimaths" ? "ludimaths" : "activite"}"]`).click(); return; }
+    if (ludiVisible()) chargerLudi(false);
     if (!document.querySelector('[data-vue="activite"]').classList.contains("cache")) chargerActivite(false);
   }
   /* ---------- Comptes ---------- */

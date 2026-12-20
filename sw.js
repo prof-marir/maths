@@ -4,7 +4,7 @@
    - Polices Google : copie gardée, mise à jour en arrière-plan.
    - Firebase (comptes, progression, messagerie) n'est pas touché : la progression reste sur l'iPad
      et part toute seule au retour du réseau (voir compte/compte.js). */
-const VERSION = "2026-12-14";
+const VERSION = "2026-12-20";
 const CACHE = "maths-" + VERSION;
 const COQUILLE = [
   "./", "index.html", "accueil.js", "prof.js", "affichage.js", "site.css", "calculatrice.js",
@@ -15,7 +15,7 @@ const COQUILLE = [
 const ACTIVITES = [
   "appli-3pm.html", "cap-brevet.html", "talents-valmont-1.html", "talents-valmont-2.html",
   "automatismes-challenge.html", "pourcentages-challenge.html", "automatismes-brevet.html",
-  "proportionnalite.html", "pythagore.html", "thales.html"
+  "proportionnalite.html", "pythagore.html", "thales.html", "ludimaths.html"
 ];
 
 self.addEventListener("install", e => {

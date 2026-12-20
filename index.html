@@ -7,7 +7,7 @@
 <script src="prof.js?v=130ae31d"></script>
 <script src="affichage.js?v=67e76832"></script>
 <script src="compte/firebase.js?v=bb7511c6"></script>
-<script src="compte/compte.js?v=06a5d0ac" data-app="accueil"></script>
+<script src="compte/compte.js?v=e8ea53c4" data-app="accueil"></script>
 <script src="compte/moderation.js?v=96589dbb"></script>
 <script src="compte/messagerie.js?v=5056f13a"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -59,6 +59,8 @@
   .entete .cpt-puce button { background: #fff !important; color: #5b3fd6 !important; padding: 2px 9px !important; font: 600 .8rem/1.2 'Poppins', system-ui, sans-serif !important; border: 0 !important; border-radius: 99px !important; }
   .btn-prof { order: 3; background: #fff; border-color: #fff; color: #5b3fd6; cursor: pointer; }
   .btn-prof:hover { background: #f3f0ff; }
+  .btn-ludi { order: -1; display: inline-flex; align-items: center; gap: 5px; font: 700 .8rem/1.2 'Poppins', system-ui, sans-serif; padding: 5px 11px; border: 2px solid transparent; border-radius: 99px; white-space: nowrap; background: #ffd43b; color: #3b2a8f; text-decoration: none; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+  .btn-ludi:hover { background: #ffe066; }
   .btn-prof.actif { background: linear-gradient(120deg, #f76707, #d6336c); border-color: transparent; color: #fff; }
   .btn-prof.actif:hover { filter: brightness(1.08); }
   @media (max-width: 700px) { .entete { padding: 16px 18px; } .entete h1 { font-size: 1.2rem; } }
@@ -92,7 +94,7 @@
 <body>
   <header class="entete">
     <h1>📐 Maths : Cours et activités<small>Cours, entraînements et défis pour progresser en maths</small></h1>
-    <div id="site-barre"><button class="btn-prof" id="btnProf" type="button">🔑 Mode prof</button></div>
+    <div id="site-barre"><a class="btn-ludi" href="ludimaths.html" title="Jeux, énigmes et défis mathématiques">🎲 Ludi'Maths</a><button class="btn-prof" id="btnProf" type="button">🔑 Mode prof</button></div>
   </header>
   <div class="bandeau" id="bandeau">👩‍🏫 <b>Mode prof actif</b> jusqu'à <span id="finProf"></span> : réponses, corrigés et espaces enseignant sont ouverts dans toutes les applications. <a href="tableau-de-bord.html" style="font-weight:600;margin-left:6px">📊 Suivi des élèves →</a></div>
   <div class="reserve-prof">

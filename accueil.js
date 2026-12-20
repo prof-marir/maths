@@ -10,6 +10,7 @@
     ["header.top", "#me"],                            // Talents de Valmont
     ["header.top", ".hbtn"],                          // Automatismes / Pourcentages Challenge
     [".app-container > header", "#teacherTool"],      // Pythagore, Thalès, Proportionnalité, Automatismes brevet
+    ["#ludi-bandeau", null],                          // Ludi'Maths : au bout du bandeau
   ];
   const css = `
   #site-barre{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap;margin-left:auto;
