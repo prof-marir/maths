@@ -95,6 +95,17 @@ ACCUEIL = r"""
   #home[data-ludi=liste] #ludi-themes,#home[data-ludi=liste] #ludi-intro,#home[data-ludi=liste] #htabs{display:none}
   #home[data-ludi=liste].ludi-sous #hsub{display:none!important}
   #home[data-ludi=sous] #ludi-titre{margin-bottom:18px}
+  /* Une couleur différente pour chaque carte d'une même liste (palette de 10 couleurs qui tourne) */
+  #home .cards > .card:nth-child(10n+1){--c:#e64980}
+  #home .cards > .card:nth-child(10n+2){--c:#2f9e44}
+  #home .cards > .card:nth-child(10n+3){--c:#0c9fb5}
+  #home .cards > .card:nth-child(10n+4){--c:#f76707}
+  #home .cards > .card:nth-child(10n+5){--c:#7048e8}
+  #home .cards > .card:nth-child(10n+6){--c:#1c7ed6}
+  #home .cards > .card:nth-child(10n+7){--c:#e03131}
+  #home .cards > .card:nth-child(10n+8){--c:#d9a400}
+  #home .cards > .card:nth-child(10n+9){--c:#0ca678}
+  #home .cards > .card:nth-child(10n+10){--c:#ae3ec9}
   #ludi-intro{text-align:center;color:var(--muted);margin:4px 0 18px}
 </style>
 <script>
@@ -108,6 +119,8 @@ ACCUEIL = r"""
   titre.innerHTML = `<button type="button" id="ludi-retour">← Tous les thèmes</button><h2></h2>`;
   nav.before(intro, titre, grille);
   const sansEmoji = t => t.replace(/^[^A-Za-zÀ-ÿ0-9]+/u, "").trim();
+  const PAL = ["#e64980", "#2f9e44", "#0c9fb5", "#f76707", "#7048e8", "#1c7ed6", "#e03131", "#d9a400", "#0ca678", "#ae3ec9"];
+  const pal = i => [PAL[i % PAL.length], `color-mix(in srgb, ${PAL[i % PAL.length]} 14%, #fff)`];
   let niveau = "themes";                       // themes | sous | liste
   const SOUS = typeof SUBTABS !== "undefined" ? SUBTABS : [];
   const coul = id => COUL[id] || ["#7048e8", "#ece6ff"];
@@ -129,10 +142,10 @@ ACCUEIL = r"""
       carte(coul(x.id), m[1], m[2], [...new Set(x.sections.map(s => (typeof SUBNAMES !== "undefined" && SUBNAMES[s.id] ? sansEmoji(SUBNAMES[s.id]).replace(/\s*\d+$/, "") : sansEmoji(s.titre))))].join(" · "),
         b ? b.querySelector(".hcnt").textContent : "", () => { if (b) b.click(); niveau = SOUS.includes(x.id) ? "sous" : "liste"; maj(); window.scrollTo(0, 0); });
     });
-    if (niveau === "sous") o.sections.forEach(s => {
+    if (niveau === "sous") o.sections.forEach((s, i) => {
       const h = document.getElementById("sec-" + s.id), m = coupe(s.titre);
       const sous = h && h.querySelector(".count") ? h.querySelector(".count").textContent : `${s.activites.length} activités`;
-      carte(coul(o.id), m[1], m[2], sous, h && h.querySelector(".hprog") ? h.querySelector(".hprog").textContent : "",
+      carte(pal(i), m[1], m[2], sous, h && h.querySelector(".hprog") ? h.querySelector(".hprog").textContent : "",
         () => { HUI.subs[o.id] = s.id; hSave(); homeUIApply(); niveau = "liste"; maj(); window.scrollTo(0, 0); });
     });
     const sec = SOUS.includes(o.id) && o.sections.find(s => s.id === HUI.subs[o.id]);
