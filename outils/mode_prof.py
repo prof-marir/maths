@@ -5,7 +5,7 @@ Usage :
   python3 outils/mode_prof.py --src DOSSIER_ORIGINAUX --out DOSSIER_SITE [--mdp NOUVEAU]
 
 DOSSIER_ORIGINAUX contient les fichiers d'origine, déjà renommés comme sur le site
-(1re.html, terminale.html, 3pm.html, appli-3pm.html, cap-brevet.html,
+(2nde.html, 1re.html, terminale.html, 3pm.html, appli-3pm.html, cap-brevet.html,
 talents-valmont-1.html, talents-valmont-2.html, automatismes-challenge.html,
 pourcentages-challenge.html). Un fichier absent est ignoré.
 --mdp change le mot de passe : l'empreinte est recalculée dans prof.js et dans les applis.
@@ -142,7 +142,7 @@ VERROU = """<!DOCTYPE html>
 </body>
 </html>
 """
-NOMS_COURS = {"1re.html": "Maths 1re Bac Pro", "terminale.html": "Maths Terminale Bac Pro", "3pm.html": "Maths 3e Prépa-métiers"}
+NOMS_COURS = {"2nde.html": "Maths 2nde Bac Pro", "1re.html": "Maths 1re Bac Pro", "terminale.html": "Maths Terminale Bac Pro", "3pm.html": "Maths 3e Prépa-métiers"}
 
 
 def chiffrer(s, f, mdp):
@@ -157,11 +157,11 @@ def chiffrer(s, f, mdp):
             .replace("__DONNEES__", base64.b64encode(paquet).decode()))
 
 
-NW26_COURS = ("1re.html", "terminale.html")
+NW26_COURS = ("2nde.html", "1re.html", "terminale.html")
 
 
 def numworks26(s, f):
-    """1re et Terminale : la calculatrice NumWorks récente remplace l'émulateur Epsilon 15.5 intégré.
+    """2nde, 1re et Terminale : la calculatrice NumWorks récente remplace l'émulateur Epsilon 15.5 intégré.
     Son fichier n'est pas sur le site : compte/numworks.js le prend dans l'espace Firebase privé de l'enseignant."""
     i = s.find('<script type="text/plain" id="nw-epsilon">')
     j = s.find("</script>", i)
@@ -544,7 +544,7 @@ def main():
         open(pj, "w", encoding="utf-8").write(js)
     emp = re.search(r'const EMPREINTE = "([0-9a-f]+)"', js).group(1)
     regles = {
-        "1re.html": "cours", "terminale.html": "cours", "3pm.html": "cours",
+        "2nde.html": "cours", "1re.html": "cours", "terminale.html": "cours", "3pm.html": "cours",
         "appli-3pm.html": lambda s, f, e: appli3pm(s, f, e, a.mdp),
         "cap-brevet.html": cap,
         "talents-valmont-1.html": valmont, "talents-valmont-2.html": valmont,

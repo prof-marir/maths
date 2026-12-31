@@ -1,4 +1,4 @@
-/* Calculatrice NumWorks récente des cours projetés (1re et Terminale).
+/* Calculatrice NumWorks récente des cours projetés (2nde, 1re et Terminale).
    Le fichier de l'émulateur n'est PAS sur le site public : l'enseignant l'importe depuis le tableau de bord
    (onglet « Quiz notés »). Il est rangé dans sa base Firebase (quizContenu/_numworks, lisible par son seul compte),
    puis gardé sur l'appareil (IndexedDB) pour s'ouvrir vite et sans réseau.
@@ -148,9 +148,9 @@
       db = TDB.db;
       const c = document.createElement("div");
       c.className = "carte"; c.id = "nwCarte";
-      c.innerHTML = `<h2>🧮 Calculatrice NumWorks des cours de 1re et de Terminale</h2>
+      c.innerHTML = `<h2>🧮 Calculatrice NumWorks des cours de 2nde, de 1re et de Terminale</h2>
         <p class="sous">Le fichier de l'émulateur reste <b>privé</b> : il est rangé dans ta base Firebase, lisible par ton seul compte, jamais sur le site public.
-        Les cours de 1re et de Terminale l'affichent quand tu touches le bouton calculatrice, sur un appareil où tu es connecté(e) à ce tableau de bord (ensuite il reste sur l'appareil).</p>
+        Les cours de 2nde, de 1re et de Terminale l'affichent quand tu touches le bouton calculatrice, sur un appareil où tu es connecté(e) à ce tableau de bord (ensuite il reste sur l'appareil).</p>
         <p id="nwEtat" class="doux">Chargement…</p>
         <div class="barre"><label class="btn violet" style="cursor:pointer">📂 Importer le fichier de l'émulateur (.html)<input type="file" id="nwFichier" accept=".html,.htm,text/html" hidden></label>
           <button class="btn cache" type="button" id="nwRetirer">🗑 Retirer</button></div>`;
