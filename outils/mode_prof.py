@@ -5,7 +5,7 @@ Usage :
   python3 outils/mode_prof.py --src DOSSIER_ORIGINAUX --out DOSSIER_SITE [--mdp NOUVEAU]
 
 DOSSIER_ORIGINAUX contient les fichiers d'origine, déjà renommés comme sur le site
-(2nde.html, 1re.html, terminale.html, 3pm.html, appli-3pm.html, cap-brevet.html,
+(2nde.html, 1re.html, terminale.html, appli-3pm.html, cap-brevet.html,
 talents-valmont-1.html, talents-valmont-2.html, automatismes-challenge.html,
 pourcentages-challenge.html). Un fichier absent est ignoré.
 --mdp change le mot de passe : l'empreinte est recalculée dans prof.js et dans les applis.
@@ -142,7 +142,7 @@ VERROU = """<!DOCTYPE html>
 </body>
 </html>
 """
-NOMS_COURS = {"2nde.html": "Maths 2nde Bac Pro", "1re.html": "Maths 1re Bac Pro", "terminale.html": "Maths Terminale Bac Pro", "3pm.html": "Maths 3e Prépa-métiers"}
+NOMS_COURS = {"2nde.html": "Maths 2nde Bac Pro", "1re.html": "Maths 1re Bac Pro", "terminale.html": "Maths Terminale Bac Pro"}
 
 
 def chiffrer(s, f, mdp):
@@ -544,7 +544,7 @@ def main():
         open(pj, "w", encoding="utf-8").write(js)
     emp = re.search(r'const EMPREINTE = "([0-9a-f]+)"', js).group(1)
     regles = {
-        "2nde.html": "cours", "1re.html": "cours", "terminale.html": "cours", "3pm.html": "cours",
+        "2nde.html": "cours", "1re.html": "cours", "terminale.html": "cours",
         "appli-3pm.html": lambda s, f, e: appli3pm(s, f, e, a.mdp),
         "cap-brevet.html": cap,
         "talents-valmont-1.html": valmont, "talents-valmont-2.html": valmont,
